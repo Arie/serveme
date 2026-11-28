@@ -18,7 +18,7 @@ class PlayerStatisticDecorator < Draper::Decorator
 
   sig { returns(T.nilable(ActiveSupport::SafeBuffer)) }
   def flag
-    geocoded && h.content_tag(:span, "", class: "flags flags-#{flag_abbreviation}", title: geocoded.country)
+    h.content_tag(:span, "", class: "flags flags-#{flag_abbreviation}", title: geocoded.country) if geocoded
   end
 
   sig { returns(String) }

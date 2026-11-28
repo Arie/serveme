@@ -39,7 +39,7 @@ class StvtfHub
     sig { returns(T::Boolean) }
     def stalled?
       age = data["data_age"]
-      !data["done"] && !age.nil? && age > STALLED_AFTER
+      !!(!data["done"] && !age.nil? && age > STALLED_AFTER)
     end
 
     sig { params(team: String).returns(T::Array[T::Hash[String, T.untyped]]) }

@@ -2499,7 +2499,7 @@ module RuboCop::AST::MethodDispatchNode
   # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/method_dispatch_node.rb:64
   def access_modifier?; end
 
-  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/method_dispatch_node.rb:272
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/method_dispatch_node.rb:283
   def adjacent_def_modifier?(param0 = T.unsafe(nil)); end
 
   # Checks whether this node is an arithmetic operation
@@ -2507,10 +2507,10 @@ module RuboCop::AST::MethodDispatchNode
   # @return [Boolean] whether the dispatched method is an arithmetic
   #                   operation
   #
-  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/method_dispatch_node.rb:175
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/method_dispatch_node.rb:186
   def arithmetic_operation?; end
 
-  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/method_dispatch_node.rb:110
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/method_dispatch_node.rb:121
   def assignment?; end
 
   # Checks whether the dispatched method is a bare access modifier that
@@ -2522,7 +2522,7 @@ module RuboCop::AST::MethodDispatchNode
   # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/method_dispatch_node.rb:73
   def bare_access_modifier?; end
 
-  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/method_dispatch_node.rb:277
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/method_dispatch_node.rb:288
   def bare_access_modifier_declaration?(param0 = T.unsafe(nil)); end
 
   # Checks whether this is a binary operation.
@@ -2533,14 +2533,14 @@ module RuboCop::AST::MethodDispatchNode
   #
   # @return [Boolean] whether this method is a binary operation
   #
-  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/method_dispatch_node.rb:247
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/method_dispatch_node.rb:258
   def binary_operation?; end
 
   # Whether this method dispatch has an explicit block.
   #
   # @return [Boolean] whether the dispatched method has a block
   #
-  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/method_dispatch_node.rb:167
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/method_dispatch_node.rb:178
   def block_literal?; end
 
   # The `block`, `numblock`, or `itblock` node associated with this method dispatch, if any.
@@ -2560,13 +2560,24 @@ module RuboCop::AST::MethodDispatchNode
   # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/method_dispatch_node.rb:100
   def command?(name); end
 
+  # Checks whether this is a command call: one that has arguments and no
+  # parentheses around them, like `foo bar` or `foo.bar baz`. A command
+  # call can't be used everywhere a call with parentheses can, and it
+  # takes over what follows it on the line. Operators, `foo[bar]` and
+  # setters are not command calls.
+  #
+  # @return [Boolean] whether this is a command call
+  #
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/method_dispatch_node.rb:111
+  def command_call?; end
+
   # Checks whether the *explicit* receiver of this method dispatch is a
   # `const` node.
   #
   # @return [Boolean] whether the receiver of this method dispatch
   #                   is a `const` node
   #
-  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/method_dispatch_node.rb:152
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/method_dispatch_node.rb:163
   def const_receiver?; end
 
   # Checks if this node is part of a chain of `def` or `defs` modifiers.
@@ -2578,7 +2589,7 @@ module RuboCop::AST::MethodDispatchNode
   # @return [Node | nil] returns the `def|defs` node this is a modifier for,
   # or `nil` if it isn't a def modifier
   #
-  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/method_dispatch_node.rb:199
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/method_dispatch_node.rb:210
   def def_modifier(node = T.unsafe(nil)); end
 
   # Checks if this node is part of a chain of `def` or `defs` modifiers.
@@ -2590,7 +2601,7 @@ module RuboCop::AST::MethodDispatchNode
   # @return whether the `def|defs` node is a modifier or not.
   # See also `def_modifier` that returns the node or `nil`
   #
-  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/method_dispatch_node.rb:187
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/method_dispatch_node.rb:198
   def def_modifier?(node = T.unsafe(nil)); end
 
   # Checks whether the dispatched method uses a dot to connect the
@@ -2601,7 +2612,7 @@ module RuboCop::AST::MethodDispatchNode
   #
   # @return [Boolean] whether the method was called with a connecting dot
   #
-  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/method_dispatch_node.rb:119
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/method_dispatch_node.rb:130
   def dot?; end
 
   # Checks whether the dispatched method uses a double colon to connect the
@@ -2609,7 +2620,7 @@ module RuboCop::AST::MethodDispatchNode
   #
   # @return [Boolean] whether the method was called with a connecting dot
   #
-  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/method_dispatch_node.rb:127
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/method_dispatch_node.rb:138
   def double_colon?; end
 
   # Checks whether the method dispatch is the implicit form of `#call`,
@@ -2617,10 +2628,10 @@ module RuboCop::AST::MethodDispatchNode
   #
   # @return [Boolean] whether the method is the implicit form of `#call`
   #
-  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/method_dispatch_node.rb:160
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/method_dispatch_node.rb:171
   def implicit_call?; end
 
-  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/method_dispatch_node.rb:256
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/method_dispatch_node.rb:267
   def in_macro_scope?(param0 = T.unsafe(nil)); end
 
   # Checks whether this is a lambda. Some versions of parser parses
@@ -2628,7 +2639,7 @@ module RuboCop::AST::MethodDispatchNode
   #
   # @return [Boolean] whether this method is a lambda
   #
-  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/method_dispatch_node.rb:212
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/method_dispatch_node.rb:223
   def lambda?; end
 
   # Checks whether this is a lambda literal (stabby lambda.)
@@ -2639,7 +2650,7 @@ module RuboCop::AST::MethodDispatchNode
   #
   # @return [Boolean] whether this method is a lambda literal
   #
-  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/method_dispatch_node.rb:223
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/method_dispatch_node.rb:234
   def lambda_literal?; end
 
   # Checks whether the dispatched method is a macro method. A macro method
@@ -2669,7 +2680,7 @@ module RuboCop::AST::MethodDispatchNode
   # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/method_dispatch_node.rb:82
   def non_bare_access_modifier?; end
 
-  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/method_dispatch_node.rb:282
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/method_dispatch_node.rb:293
   def non_bare_access_modifier_declaration?(param0 = T.unsafe(nil)); end
 
   # The receiving node of the method dispatch.
@@ -2684,7 +2695,7 @@ module RuboCop::AST::MethodDispatchNode
   #
   # @return [Boolean] whether the method was called with a connecting dot
   #
-  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/method_dispatch_node.rb:135
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/method_dispatch_node.rb:146
   def safe_navigation?; end
 
   # The source range for the method name or keyword that dispatches this call.
@@ -2699,14 +2710,14 @@ module RuboCop::AST::MethodDispatchNode
   #
   # @return [Boolean] whether the receiver of this method dispatch is `self`
   #
-  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/method_dispatch_node.rb:143
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/method_dispatch_node.rb:154
   def self_receiver?; end
 
   # Checks whether the dispatched method is a setter method.
   #
   # @return [Boolean] whether the dispatched method is a setter
   #
-  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/method_dispatch_node.rb:107
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/method_dispatch_node.rb:118
   def setter_method?; end
 
   # Checks whether the dispatched method is a bare `private` or `protected`
@@ -2726,7 +2737,7 @@ module RuboCop::AST::MethodDispatchNode
   #
   # @return [Boolean] whether this method is a unary operation
   #
-  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/method_dispatch_node.rb:234
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/method_dispatch_node.rb:245
   def unary_operation?; end
 end
 
@@ -6063,6 +6074,9 @@ RuboCop::AST::NodePattern::Sets::SET_REJECT_DELETE_IF = T.let(T.unsafe(nil), Set
 RuboCop::AST::NodePattern::Sets::SET_REJECT_REJECT = T.let(T.unsafe(nil), Set)
 
 # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/sets.rb:10
+RuboCop::AST::NodePattern::Sets::SET_REMOVE_METHOD_UNDEF_METHOD = T.let(T.unsafe(nil), Set)
+
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/sets.rb:10
 RuboCop::AST::NodePattern::Sets::SET_RENDER_REDIRECT_TO = T.let(T.unsafe(nil), Set)
 
 # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/sets.rb:10
@@ -7358,27 +7372,27 @@ class RuboCop::AST::PrismCompiler < ::Prism::Compiler
 
   # `tail` is the range up to the trailing comma of `in a,`.
   #
-  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:1751
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:1762
   def array_pattern(begin_l, elements, end_l, tail); end
 
   # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:1347
   def assign(target, operator, value); end
 
-  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:1616
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:1627
   def begin_body(body, rescue_bodies, else_l, else_body, ensure_l, ensure_body); end
 
-  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:1579
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:1590
   def begin_keyword(begin_l, body, end_l); end
 
   # --- begin, rescue, ensure ---------------------------------------------
   #
-  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:1568
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:1579
   def begin_node(begin_l, body, end_l); end
 
   # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:1202
   def binary(type, left, operator, right); end
 
-  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:1535
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:1546
   def block_node(call, begin_l, parameters, body, end_l); end
 
   # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:1396
@@ -7386,16 +7400,16 @@ class RuboCop::AST::PrismCompiler < ::Prism::Compiler
 
   # Conditions give regexp and range literals a different meaning.
   #
-  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:1499
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:1510
   def check_condition(condition); end
 
   # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:1214
   def check_duplicate_keys(pairs); end
 
-  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:1926
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:1937
   def check_regexp(parts, options, range); end
 
-  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:1864
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:1875
   def collapse_string_parts?(parts); end
 
   # --- source maps -------------------------------------------------------
@@ -7403,13 +7417,13 @@ class RuboCop::AST::PrismCompiler < ::Prism::Compiler
   # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:1257
   def collection_map(begin_l, parts, end_l); end
 
-  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:1480
-  def compile_regexp(parts, options); end
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:1492
+  def compile_regexp(source, options); end
 
   # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:1322
   def condition_map(keyword, condition, begin_l, body, else_l, else_body, end_l); end
 
-  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:1764
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:1775
   def const_pattern(const, begin_l, pattern, end_l); end
 
   # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:1384
@@ -7426,22 +7440,22 @@ class RuboCop::AST::PrismCompiler < ::Prism::Compiler
 
   # The anonymous parameters that a method body is allowed to forward.
   #
-  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:1695
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:1706
   def find_forwarding(parameters); end
 
   # --- pattern matching --------------------------------------------------
   #
-  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:1739
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:1750
   def guard_node(type, keyword, body); end
 
   # --- conditionals ------------------------------------------------------
   #
-  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:1637
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:1648
   def if_statement_map(node, predicate, statements, if_false); end
 
   # `{ foo: }` and the pattern `in { foo: }`.
   #
-  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:1772
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:1783
   def implicit_assoc(key, value); end
 
   # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:1410
@@ -7464,19 +7478,19 @@ class RuboCop::AST::PrismCompiler < ::Prism::Compiler
   # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:1290
   def kwarg_map(label, value); end
 
-  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:1801
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:1812
   def match_hash_var(key); end
 
-  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:1807
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:1818
   def match_hash_var_from_str(begin_l, strings, end_l); end
 
   # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:1456
   def match_op(receiver, operator, argument); end
 
-  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:1743
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:1754
   def match_rest(operator, name_location); end
 
-  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:1710
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:1721
   def multi_target_elements(node); end
 
   # --- node construction -------------------------------------------------
@@ -7484,7 +7498,7 @@ class RuboCop::AST::PrismCompiler < ::Prism::Compiler
   # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:1198
   def n(type, children, map); end
 
-  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:2079
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:2090
   def non_interpolating_lines(unescaped, escaped, start_offset, percent_array); end
 
   # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:1441
@@ -7492,27 +7506,27 @@ class RuboCop::AST::PrismCompiler < ::Prism::Compiler
 
   # --- numbers -----------------------------------------------------------
   #
-  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:1849
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:1860
   def numeric(type, node, value); end
 
   # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:1352
   def op_assign(target, operator, operator_l, value); end
 
-  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:1819
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:1830
   def pair_keyword(name, key_range, value); end
 
-  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:1840
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:1851
   def pair_quoted(begin_l, parts, end_l, value); end
 
-  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:1934
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:1945
   def percent_array_elements(node, opening); end
 
-  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:1992
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:2003
   def push_heredoc_child(children, child); end
 
   # The parts of the key in `{ "foo": 1 }`, one for each of its lines.
   #
-  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:1827
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:1838
   def quoted_key_parts(key); end
 
   # --- ranges ------------------------------------------------------------
@@ -7520,13 +7534,13 @@ class RuboCop::AST::PrismCompiler < ::Prism::Compiler
   # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:1231
   def r(location); end
 
-  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:1914
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:1925
   def regexp(node, parts); end
 
-  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:1609
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:1620
   def rescue_body(keyword, exceptions, assoc, variable, then_l, body); end
 
-  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:1589
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:1600
   def rescue_clause_body(node, clause); end
 
   # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:1237
@@ -7550,12 +7564,18 @@ class RuboCop::AST::PrismCompiler < ::Prism::Compiler
   # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:1468
   def static_regexp?(node); end
 
+  # The source of the parts that are string literals, or interpolations
+  # of nothing but string literals.
+  #
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:1482
+  def static_string(parts); end
+
   # --- strings, symbols, regexps -----------------------------------------
   #
-  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:1860
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:1871
   def str_internal(value, range); end
 
-  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:1868
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:1879
   def string_compose(begin_l, parts, end_l, heredoc: T.unsafe(nil)); end
 
   # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:1269
@@ -7564,17 +7584,17 @@ class RuboCop::AST::PrismCompiler < ::Prism::Compiler
   # The `parser` gem creates a string node for each line of a string whose
   # content spans several lines.
   #
-  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:2006
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:2017
   def string_nodes_from_interpolation(node, opening); end
 
   # Splits the content of a single prism string node into the string nodes
   # the `parser` gem has for it, which "glues" lines together when a line
   # continuation is encountered.
   #
-  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:2020
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:2031
   def string_nodes_from_line_continuations(unescaped, escaped, start_offset, opening); end
 
-  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:1878
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:1889
   def symbol_compose(begin_l, parts, end_l); end
 
   # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:1276
@@ -7589,22 +7609,22 @@ class RuboCop::AST::PrismCompiler < ::Prism::Compiler
   # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:1362
   def variable_write(type, node); end
 
-  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:1888
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:1899
   def visit_delimited_string_node(node, opening); end
 
   # Visit a heredoc that can be either a string or an xstring.
   #
-  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:1954
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:1965
   def visit_heredoc(node); end
 
   # --- loops -------------------------------------------------------------
   #
-  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:1659
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:1670
   def visit_loop(type, node, keyword_loc); end
 
   # --- parameters --------------------------------------------------------
   #
-  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:1682
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:1693
   def visit_positional_parameter(param); end
 
   # The calls that do not end up as a plain `send`. Returns nil for the rest.
@@ -7614,16 +7634,16 @@ class RuboCop::AST::PrismCompiler < ::Prism::Compiler
 
   # --- blocks ------------------------------------------------------------
   #
-  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:1528
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:1539
   def with_block(call, prism_block); end
 
-  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:1717
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:1728
   def with_forwarding(forwarding); end
 
-  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:1725
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:1736
   def with_pattern(in_pattern); end
 
-  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:1733
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:1744
   def within_pattern(&block); end
 end
 
@@ -7998,19 +8018,19 @@ end
 #
 # pkg:gem/rubocop-ast#lib/rubocop/ast/processed_source.rb:69
 class RuboCop::AST::ProcessedSource
-  # pkg:gem/rubocop-ast#lib/rubocop/ast/processed_source.rb:94
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/processed_source.rb:119
   def initialize(source, ruby_version, path = T.unsafe(nil), parser_engine: T.unsafe(nil), prism_result: T.unsafe(nil)); end
 
-  # pkg:gem/rubocop-ast#lib/rubocop/ast/processed_source.rb:135
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/processed_source.rb:160
   def [](*args); end
 
   # pkg:gem/rubocop-ast#lib/rubocop/ast/processed_source.rb:79
   def ast; end
 
-  # pkg:gem/rubocop-ast#lib/rubocop/ast/processed_source.rb:114
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/processed_source.rb:139
   def ast_with_comments; end
 
-  # pkg:gem/rubocop-ast#lib/rubocop/ast/processed_source.rb:174
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/processed_source.rb:199
   def blank?; end
 
   # pkg:gem/rubocop-ast#lib/rubocop/ast/processed_source.rb:79
@@ -8018,17 +8038,17 @@ class RuboCop::AST::ProcessedSource
 
   # Raw source checksum for tracking infinite loops.
   #
-  # pkg:gem/rubocop-ast#lib/rubocop/ast/processed_source.rb:146
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/processed_source.rb:171
   def checksum; end
 
   # @return [Comment, nil] the comment at that line, if any.
   #
-  # pkg:gem/rubocop-ast#lib/rubocop/ast/processed_source.rb:179
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/processed_source.rb:204
   def comment_at_line(line); end
 
   # @deprecated use contains_comment?
   #
-  # pkg:gem/rubocop-ast#lib/rubocop/ast/processed_source.rb:205
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/processed_source.rb:230
   def commented?(source_range); end
 
   # pkg:gem/rubocop-ast#lib/rubocop/ast/processed_source.rb:79
@@ -8037,16 +8057,16 @@ class RuboCop::AST::ProcessedSource
   # @deprecated Use `each_comment_in_lines`
   # Should have been called `comments_before_or_at_line`. Doubtful it has of any valid use.
   #
-  # pkg:gem/rubocop-ast#lib/rubocop/ast/processed_source.rb:209
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/processed_source.rb:234
   def comments_before_line(line); end
 
   # @return [Boolean] if any of the lines in the given `source_range` has a comment.
   # Consider using `each_comment_in_lines` instead
   #
-  # pkg:gem/rubocop-ast#lib/rubocop/ast/processed_source.rb:201
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/processed_source.rb:226
   def contains_comment?(source_range); end
 
-  # pkg:gem/rubocop-ast#lib/rubocop/ast/processed_source.rb:225
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/processed_source.rb:250
   def current_line(token); end
 
   # pkg:gem/rubocop-ast#lib/rubocop/ast/processed_source.rb:79
@@ -8054,53 +8074,53 @@ class RuboCop::AST::ProcessedSource
 
   # @deprecated Use `comments.each`
   #
-  # pkg:gem/rubocop-ast#lib/rubocop/ast/processed_source.rb:151
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/processed_source.rb:176
   def each_comment(&block); end
 
   # Enumerates on the comments contained with the given `line_range`
   #
-  # pkg:gem/rubocop-ast#lib/rubocop/ast/processed_source.rb:189
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/processed_source.rb:214
   def each_comment_in_lines(line_range); end
 
   # @deprecated Use `tokens.each`
   #
-  # pkg:gem/rubocop-ast#lib/rubocop/ast/processed_source.rb:161
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/processed_source.rb:186
   def each_token(&block); end
 
-  # pkg:gem/rubocop-ast#lib/rubocop/ast/processed_source.rb:170
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/processed_source.rb:195
   def file_path; end
 
   # @deprecated Use `comment_at_line`, `each_comment_in_lines`, or `comments.find`
   #
-  # pkg:gem/rubocop-ast#lib/rubocop/ast/processed_source.rb:156
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/processed_source.rb:181
   def find_comment(&block); end
 
   # @deprecated Use `tokens.find`
   #
-  # pkg:gem/rubocop-ast#lib/rubocop/ast/processed_source.rb:166
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/processed_source.rb:191
   def find_token(&block); end
 
-  # pkg:gem/rubocop-ast#lib/rubocop/ast/processed_source.rb:259
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/processed_source.rb:284
   def first_token_of(range_or_node); end
 
-  # pkg:gem/rubocop-ast#lib/rubocop/ast/processed_source.rb:229
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/processed_source.rb:254
   def following_line(token); end
 
-  # pkg:gem/rubocop-ast#lib/rubocop/ast/processed_source.rb:263
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/processed_source.rb:288
   def last_token_of(range_or_node); end
 
-  # pkg:gem/rubocop-ast#lib/rubocop/ast/processed_source.rb:233
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/processed_source.rb:258
   def line_indentation(line_number); end
 
   # @return [Boolean] if the given line number has a comment.
   #
-  # pkg:gem/rubocop-ast#lib/rubocop/ast/processed_source.rb:184
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/processed_source.rb:209
   def line_with_comment?(line); end
 
   # Returns the source lines, line break characters removed, excluding a
   # possible __END__ and everything that comes after.
   #
-  # pkg:gem/rubocop-ast#lib/rubocop/ast/processed_source.rb:122
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/processed_source.rb:147
   def lines; end
 
   # pkg:gem/rubocop-ast#lib/rubocop/ast/processed_source.rb:79
@@ -8112,7 +8132,7 @@ class RuboCop::AST::ProcessedSource
   # pkg:gem/rubocop-ast#lib/rubocop/ast/processed_source.rb:79
   def path; end
 
-  # pkg:gem/rubocop-ast#lib/rubocop/ast/processed_source.rb:219
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/processed_source.rb:244
   def preceding_line(token); end
 
   # pkg:gem/rubocop-ast#lib/rubocop/ast/processed_source.rb:79
@@ -8126,98 +8146,109 @@ class RuboCop::AST::ProcessedSource
   # commonly, whenever the source contains comments, whose tokens the
   # lexer emits out of band.
   #
-  # pkg:gem/rubocop-ast#lib/rubocop/ast/processed_source.rb:271
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/processed_source.rb:296
   def sorted_tokens; end
 
-  # pkg:gem/rubocop-ast#lib/rubocop/ast/processed_source.rb:213
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/processed_source.rb:238
   def start_with?(string); end
 
   # The tokens of the source. With the prism engine the tokens are built
   # lazily on first access, since their conversion is costly and not
   # every caller needs them.
   #
-  # pkg:gem/rubocop-ast#lib/rubocop/ast/processed_source.rb:243
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/processed_source.rb:268
   def tokens; end
 
-  # pkg:gem/rubocop-ast#lib/rubocop/ast/processed_source.rb:253
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/processed_source.rb:278
   def tokens_within(range_or_node); end
 
-  # pkg:gem/rubocop-ast#lib/rubocop/ast/processed_source.rb:139
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/processed_source.rb:164
   def valid_syntax?; end
 
   private
 
-  # pkg:gem/rubocop-ast#lib/rubocop/ast/processed_source.rb:309
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/processed_source.rb:334
   def comment_index; end
 
-  # pkg:gem/rubocop-ast#lib/rubocop/ast/processed_source.rb:460
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/processed_source.rb:485
   def create_parser(ruby_version, parser_engine, prism_result); end
 
-  # Prism is used for all Ruby versions it can parse (3.3 and later);
-  # the Parser gem does not support Ruby 3.5 or later and is not fully
-  # compatible with Ruby 3.4. The translation layer of Prism needs the
-  # Parser gem as well, so without it the `prism` engine is the default.
-  #
-  # pkg:gem/rubocop-ast#lib/rubocop/ast/processed_source.rb:506
-  def default_parser_engine(ruby_version); end
-
-  # pkg:gem/rubocop-ast#lib/rubocop/ast/processed_source.rb:516
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/processed_source.rb:527
   def first_token_index(range_or_node); end
 
-  # pkg:gem/rubocop-ast#lib/rubocop/ast/processed_source.rb:521
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/processed_source.rb:532
   def last_token_index(range_or_node); end
 
-  # pkg:gem/rubocop-ast#lib/rubocop/ast/processed_source.rb:488
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/processed_source.rb:513
   def normalize_parser_engine(parser_engine, ruby_version); end
 
-  # pkg:gem/rubocop-ast#lib/rubocop/ast/processed_source.rb:315
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/processed_source.rb:340
   def parse(source, ruby_version, parser_engine, prism_result); end
 
-  # pkg:gem/rubocop-ast#lib/rubocop/ast/processed_source.rb:366
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/processed_source.rb:391
   def parse_and_lex(parser); end
 
-  # pkg:gem/rubocop-ast#lib/rubocop/ast/processed_source.rb:384
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/processed_source.rb:409
   def parser_class(ruby_version, parser_engine); end
 
-  # pkg:gem/rubocop-ast#lib/rubocop/ast/processed_source.rb:374
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/processed_source.rb:399
   def parser_tokens; end
 
-  # pkg:gem/rubocop-ast#lib/rubocop/ast/processed_source.rb:289
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/processed_source.rb:314
   def sort_tokens; end
 
-  # pkg:gem/rubocop-ast#lib/rubocop/ast/processed_source.rb:526
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/processed_source.rb:537
   def source_range(range_or_node); end
 
   # The tokens may be an already converted array, or a deferred conversion
   # to be performed when the tokens are first accessed.
   #
-  # pkg:gem/rubocop-ast#lib/rubocop/ast/processed_source.rb:336
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/processed_source.rb:361
   def store_tokens(tokens); end
 
-  # pkg:gem/rubocop-ast#lib/rubocop/ast/processed_source.rb:344
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/processed_source.rb:369
   def tokenize(parser); end
 
-  # pkg:gem/rubocop-ast#lib/rubocop/ast/processed_source.rb:283
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/processed_source.rb:308
   def tokens_sorted?; end
 
-  # pkg:gem/rubocop-ast#lib/rubocop/ast/processed_source.rb:453
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/processed_source.rb:478
   def translation_parser(ruby_version, prism); end
 
   # `__END__` only starts a data section when it isn't nested inside a
   # string or heredoc, which is what the last token's line disambiguates.
   #
-  # pkg:gem/rubocop-ast#lib/rubocop/ast/processed_source.rb:298
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/processed_source.rb:323
   def trim_lines_after_data_marker(all_lines); end
 
   class << self
+    # The parser engine that `:default` stands for with a target Ruby version.
+    #
+    # Prism is used for all Ruby versions it can parse (3.3 and later);
+    # the Parser gem does not support Ruby 3.5 or later and is not fully
+    # compatible with Ruby 3.4. The `prism` engine needs Prism 2, so with
+    # an older Prism its translation layer is used, which needs the Parser
+    # gem as well.
+    #
+    # @return [Symbol] `:parser_whitequark`, `:parser_prism` or `:prism`
+    #
+    # pkg:gem/rubocop-ast#lib/rubocop/ast/processed_source.rb:96
+    def default_parser_engine(ruby_version); end
+
     # pkg:gem/rubocop-ast#lib/rubocop/ast/processed_source.rb:82
     def from_file(path, ruby_version, parser_engine: T.unsafe(nil)); end
 
     # Subclasses of the prism translation parsers with lazily built tokens.
     # @api private
     #
-    # pkg:gem/rubocop-ast#lib/rubocop/ast/processed_source.rb:89
+    # pkg:gem/rubocop-ast#lib/rubocop/ast/processed_source.rb:114
     def lazy_tokens_parser_class(base); end
+
+    # Whether the `parser` gem is installed. The `parser_whitequark` and
+    # `parser_prism` engines need it, the `prism` engine does not.
+    #
+    # pkg:gem/rubocop-ast#lib/rubocop/ast/processed_source.rb:108
+    def parser_gem_available?; end
   end
 end
 

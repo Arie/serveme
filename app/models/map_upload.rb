@@ -426,7 +426,7 @@ class MapUpload < ActiveRecord::Base
     elsif self[:file].present?
       # CarrierWave upload - use preloaded existence if available
       if file_exists_lookup && file_exists_lookup.key?(id)
-        file_exists_lookup[id]
+        file_exists_lookup.fetch(id)
       else
         # Fallback: check bucket objects
         bucket_key = "maps/#{self[:file]}"

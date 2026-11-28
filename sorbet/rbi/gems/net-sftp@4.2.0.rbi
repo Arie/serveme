@@ -2952,13 +2952,13 @@ class Net::SFTP::Request
   # Returns the value of property with the given +key+. If +key+ is not a
   # symbol, it will be converted to a symbol before lookup.
   #
-  # pkg:gem/net-sftp#lib/net/sftp/request.rb:50
+  # pkg:gem/net-sftp#lib/net/sftp/request.rb:51
   def [](key); end
 
   # Sets the value of the property with name +key+ to +value+. If +key+ is
   # not a symbol, it will be converted to a symbol before lookup.
   #
-  # pkg:gem/net-sftp#lib/net/sftp/request.rb:56
+  # pkg:gem/net-sftp#lib/net/sftp/request.rb:57
   def []=(key, value); end
 
   # The callback (if any) associated with this request. When the response
@@ -2966,6 +2966,12 @@ class Net::SFTP::Request
   #
   # pkg:gem/net-sftp#lib/net/sftp/request.rb:29
   def callback; end
+
+  # Marks this request as failed without a response; #wait will raise
+  # +error+.
+  #
+  # pkg:gem/net-sftp#lib/net/sftp/request.rb:96
+  def fail!(error); end
 
   # The SFTP packet identifier for this request
   #
@@ -2976,7 +2982,7 @@ class Net::SFTP::Request
   # server, and +false+ otherwise. The SSH event loop must be run in order
   # for a request to be processed; see #wait.
   #
-  # pkg:gem/net-sftp#lib/net/sftp/request.rb:63
+  # pkg:gem/net-sftp#lib/net/sftp/request.rb:64
   def pending?; end
 
   # The hash of properties associated with this request. Properties allow
@@ -2991,7 +2997,7 @@ class Net::SFTP::Request
   # object to encapsulate it. If a #callback has been provided for this
   # request, the callback is invoked with the new response object.
   #
-  # pkg:gem/net-sftp#lib/net/sftp/request.rb:82
+  # pkg:gem/net-sftp#lib/net/sftp/request.rb:86
   def respond_to(packet); end
 
   # The response that was received for this request (see Net::SFTP::Response)
@@ -3012,9 +3018,11 @@ class Net::SFTP::Request
   # Waits (blocks) until the server responds to this packet. If prior
   # SFTP packets were also pending, they will be processed as well (since
   # SFTP packets are processed in the order in which they are received by
-  # the server). Returns the request object itself.
+  # the server). Returns the request object itself. Raises
+  # Net::SFTP::SessionClosedError if the channel closed before the server
+  # responded.
   #
-  # pkg:gem/net-sftp#lib/net/sftp/request.rb:71
+  # pkg:gem/net-sftp#lib/net/sftp/request.rb:74
   def wait; end
 end
 
@@ -3884,19 +3892,19 @@ class Net::SFTP::Session
   # Parses the packet, finds the associated Request instance, and tells
   # the Request instance to respond to the packet (see Request#respond_to).
   #
-  # pkg:gem/net-sftp#lib/net/sftp/session.rb:965
+  # pkg:gem/net-sftp#lib/net/sftp/session.rb:979
   def dispatch_request(packet); end
 
   # Called to handle FXP_VERSION packets. This performs the SFTP protocol
   # version negotiation, instantiating the appropriate Protocol instance
   # and invoking the callback given to #connect, if any.
   #
-  # pkg:gem/net-sftp#lib/net/sftp/session.rb:931
+  # pkg:gem/net-sftp#lib/net/sftp/session.rb:945
   def do_version(packet); end
 
   # The input buffer used to accumulate packet data
   #
-  # pkg:gem/net-sftp#lib/net/sftp/session.rb:836
+  # pkg:gem/net-sftp#lib/net/sftp/session.rb:837
   def input; end
 
   # pkg:gem/net-sftp#lib/net/sftp/session.rb:803
@@ -3906,7 +3914,7 @@ class Net::SFTP::Session
   # given arguments. Returns a new Request instance that encapsulates the
   # request.
   #
-  # pkg:gem/net-sftp#lib/net/sftp/session.rb:841
+  # pkg:gem/net-sftp#lib/net/sftp/session.rb:842
   def request(type, *args, &callback); end
 
   # Waits for the given request to complete. If the response is
@@ -3916,19 +3924,22 @@ class Net::SFTP::Session
   # will be returned; otherwise, the response object itself will be
   # returned.
   #
-  # pkg:gem/net-sftp#lib/net/sftp/session.rb:853
+  # pkg:gem/net-sftp#lib/net/sftp/session.rb:854
   def wait_for(request, property = T.unsafe(nil)); end
 
-  # Called when the SSH server closes the underlying channel.
+  # Called when the SSH server closes the underlying channel. Raises
+  # SessionClosedError out of the event loop if requests were still pending
+  # or the session had not finished opening; the pending requests are
+  # failed with the same error.
   #
-  # pkg:gem/net-sftp#lib/net/sftp/session.rb:895
+  # pkg:gem/net-sftp#lib/net/sftp/session.rb:899
   def when_channel_closed(channel); end
 
   # Called when the SSH channel is confirmed as "open" by the server.
   # This is one of the states of the SFTP state machine, and is followed
   # by the #when_subsystem_started state.
   #
-  # pkg:gem/net-sftp#lib/net/sftp/session.rb:869
+  # pkg:gem/net-sftp#lib/net/sftp/session.rb:870
   def when_channel_confirmed(channel); end
 
   # Called whenever Net::SSH polls the SFTP channel for pending activity.
@@ -3936,7 +3947,7 @@ class Net::SFTP::Session
   # accumulated to handle. If there has, the packet is parsed and
   # dispatched, according to its type (see #do_version and #dispatch_request).
   #
-  # pkg:gem/net-sftp#lib/net/sftp/session.rb:905
+  # pkg:gem/net-sftp#lib/net/sftp/session.rb:919
   def when_channel_polled(channel); end
 
   # Called when the SSH server confirms that the SFTP subsystem was
@@ -3944,7 +3955,7 @@ class Net::SFTP::Session
   # SSH channel and then starts the SFTP protocol version negotiation
   # process.
   #
-  # pkg:gem/net-sftp#lib/net/sftp/session.rb:879
+  # pkg:gem/net-sftp#lib/net/sftp/session.rb:881
   def when_subsystem_started(channel, success); end
 end
 
@@ -3953,40 +3964,49 @@ end
 # pkg:gem/net-sftp#lib/net/sftp/session.rb:50
 Net::SFTP::Session::HIGHEST_PROTOCOL_VERSION_SUPPORTED = T.let(T.unsafe(nil), Integer)
 
+# Raised when the SFTP channel closes while requests are pending or before
+# the session is open, and when sending on a closed session.
+#
+# pkg:gem/net-sftp#lib/net/sftp/errors.rb:8
+class Net::SFTP::SessionClosedError < ::Net::SFTP::Exception
+  # pkg:gem/net-sftp#lib/net/sftp/errors.rb:9
+  def initialize(message = T.unsafe(nil)); end
+end
+
 # A exception class for reporting a non-success result of an operation.
 #
-# pkg:gem/net-sftp#lib/net/sftp/errors.rb:7
+# pkg:gem/net-sftp#lib/net/sftp/errors.rb:15
 class Net::SFTP::StatusException < ::Net::SFTP::Exception
   # Create a new status exception that reports the given code and
   # description.
   #
-  # pkg:gem/net-sftp#lib/net/sftp/errors.rb:23
+  # pkg:gem/net-sftp#lib/net/sftp/errors.rb:31
   def initialize(response, text = T.unsafe(nil)); end
 
   # The error code (numeric)
   #
-  # pkg:gem/net-sftp#lib/net/sftp/errors.rb:13
+  # pkg:gem/net-sftp#lib/net/sftp/errors.rb:21
   def code; end
 
   # The description of the error
   #
-  # pkg:gem/net-sftp#lib/net/sftp/errors.rb:16
+  # pkg:gem/net-sftp#lib/net/sftp/errors.rb:24
   def description; end
 
   # Override the default message format, to include the code and
   # description.
   #
-  # pkg:gem/net-sftp#lib/net/sftp/errors.rb:32
+  # pkg:gem/net-sftp#lib/net/sftp/errors.rb:40
   def message; end
 
   # The response object that caused the exception.
   #
-  # pkg:gem/net-sftp#lib/net/sftp/errors.rb:10
+  # pkg:gem/net-sftp#lib/net/sftp/errors.rb:18
   def response; end
 
   # Any incident-specific text given when the exception was raised
   #
-  # pkg:gem/net-sftp#lib/net/sftp/errors.rb:19
+  # pkg:gem/net-sftp#lib/net/sftp/errors.rb:27
   def text; end
 end
 

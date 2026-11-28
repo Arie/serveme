@@ -19,7 +19,7 @@ class WhitelistTf < ActiveRecord::Base
       tf_whitelist.content = new_content
       tf_whitelist.save!
     else
-      tf_whitelist.persisted? && tf_whitelist.content.present?
+      !!(tf_whitelist.persisted? && tf_whitelist.content.present?)
     end
   end
 

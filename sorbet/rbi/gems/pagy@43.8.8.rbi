@@ -21,58 +21,58 @@ class Pagy
   include ::Pagy::HelperLoader
   extend ::Pagy::Configurable
 
-  # pkg:gem/pagy#lib/pagy.rb:41
+  # pkg:gem/pagy#lib/pagy.rb:42
   def in; end
 
-  # pkg:gem/pagy#lib/pagy.rb:41
+  # pkg:gem/pagy#lib/pagy.rb:42
   def limit; end
 
-  # pkg:gem/pagy#lib/pagy.rb:41
+  # pkg:gem/pagy#lib/pagy.rb:42
   def next; end
 
-  # pkg:gem/pagy#lib/pagy.rb:41
+  # pkg:gem/pagy#lib/pagy.rb:42
   def options; end
 
-  # pkg:gem/pagy#lib/pagy.rb:41
+  # pkg:gem/pagy#lib/pagy.rb:42
   def page; end
 
   protected
 
   # Validate presence and min value of options
   #
-  # pkg:gem/pagy#lib/pagy.rb:54
+  # pkg:gem/pagy#lib/pagy.rb:55
   def assign_and_check(name_min); end
 
   # Merge all the DEFAULT constants of the class hierarchy with the options
   #
-  # pkg:gem/pagy#lib/pagy.rb:74
+  # pkg:gem/pagy#lib/pagy.rb:75
   def assign_options(**options); end
 
-  # pkg:gem/pagy#lib/pagy.rb:48
+  # pkg:gem/pagy#lib/pagy.rb:49
   def calendar?; end
 
-  # pkg:gem/pagy#lib/pagy.rb:47
+  # pkg:gem/pagy#lib/pagy.rb:48
   def countless?; end
 
-  # pkg:gem/pagy#lib/pagy.rb:51
+  # pkg:gem/pagy#lib/pagy.rb:52
   def keynav?; end
 
-  # pkg:gem/pagy#lib/pagy.rb:50
+  # pkg:gem/pagy#lib/pagy.rb:51
   def keyset?; end
 
   # Instance identity methods, overridden by the respective classes
   #
-  # pkg:gem/pagy#lib/pagy.rb:46
+  # pkg:gem/pagy#lib/pagy.rb:47
   def offset?; end
 
-  # pkg:gem/pagy#lib/pagy.rb:49
+  # pkg:gem/pagy#lib/pagy.rb:50
   def search?; end
 
-  # pkg:gem/pagy#lib/pagy.rb:66
+  # pkg:gem/pagy#lib/pagy.rb:67
   def validate_string_values(options); end
 end
 
-# pkg:gem/pagy#lib/pagy.rb:18
+# pkg:gem/pagy#lib/pagy.rb:19
 Pagy::A_TAG = T.let(T.unsafe(nil), String)
 
 # Cheap Base64 specialized methods to avoid dependencies
@@ -126,8 +126,13 @@ class Pagy::Calendar < ::Hash
 
   # Create an instance of a Unit subclass by using its name (internal use)
   #
-  # pkg:gem/pagy#lib/pagy/classes/calendar/calendar.rb:92
+  # pkg:gem/pagy#lib/pagy/classes/calendar/calendar.rb:107
   def create(unit, **); end
+
+  # Delete the offset page param from the params of a calendar link, wherever the offset paginator puts it
+  #
+  # pkg:gem/pagy#lib/pagy/classes/calendar/calendar.rb:95
+  def delete_offset_page(params); end
 
   # Create the calendar
   #
@@ -777,6 +782,9 @@ end
 # pkg:gem/pagy#lib/pagy/classes/exceptions.rb:25
 class Pagy::InternalError < ::StandardError; end
 
+# pkg:gem/pagy#lib/pagy.rb:15
+Pagy::JSONAPI_KEY = T.let(T.unsafe(nil), String)
+
 # pkg:gem/pagy#lib/pagy/toolbox/paginators/keynav_js.rb:6
 module Pagy::KeynavJsPaginator
   private
@@ -1031,10 +1039,10 @@ module Pagy::KeysetPaginator
   end
 end
 
-# pkg:gem/pagy#lib/pagy.rb:17
+# pkg:gem/pagy#lib/pagy.rb:18
 Pagy::LABEL_TOKEN = T.let(T.unsafe(nil), String)
 
-# pkg:gem/pagy#lib/pagy.rb:16
+# pkg:gem/pagy#lib/pagy.rb:17
 Pagy::LIMIT_TOKEN = T.let(T.unsafe(nil), Pagy::EscapedValue)
 
 # Handle the url and anchor
@@ -1198,12 +1206,12 @@ end
 
 # Hook module for numeric UI helpers
 #
-# pkg:gem/pagy#lib/pagy.rb:92
+# pkg:gem/pagy#lib/pagy.rb:93
 module Pagy::NumericHelpers
   include ::Pagy::NumericHelperLoader
 end
 
-# pkg:gem/pagy#lib/pagy.rb:35
+# pkg:gem/pagy#lib/pagy.rb:36
 Pagy::OPTIONS = T.let(T.unsafe(nil), Hash)
 
 # Implements Offset Pagination
@@ -1349,7 +1357,9 @@ class Pagy::OptionError < ::ArgumentError
   def value; end
 end
 
-# pkg:gem/pagy#lib/pagy.rb:15
+# the :root_key enforced by the :jsonapi option
+#
+# pkg:gem/pagy#lib/pagy.rb:16
 Pagy::PAGE_TOKEN = T.let(T.unsafe(nil), Pagy::EscapedValue)
 
 # pkg:gem/pagy#lib/pagy.rb:13

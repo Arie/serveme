@@ -111,7 +111,7 @@ class Reservation < ActiveRecord::Base
 
   sig { returns(T::Boolean) }
   def schedulable?
-    !persisted? || (persisted? && !active? && !past?)
+    !persisted? || (!active? && !past?)
   end
 
   # Site settings can be flipped after a reservation was stored, so re-check them

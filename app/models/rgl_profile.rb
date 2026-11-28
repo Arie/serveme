@@ -38,7 +38,7 @@ class RglProfile
   sig { returns(T.nilable(Date)) }
   def ban_expires_at
     expires_at = json.dig("banInformation", "endsAt")
-    expires_at && Date.parse(expires_at)
+    Date.parse(expires_at) if expires_at
   end
 
   sig { params(steam_uid: T.any(Integer, String)).returns(T.nilable(RglProfile)) }

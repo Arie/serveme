@@ -53,7 +53,7 @@
 # pkg:gem/net-ssh#lib/net/ssh/config.rb:5
 module Net::SSH
   class << self
-    # pkg:gem/net-ssh#lib/net/ssh.rb:388
+    # pkg:gem/net-ssh#lib/net/ssh.rb:414
     def assign_defaults(options); end
 
     # Returns a hash of the configuration options for the given host, as read
@@ -68,8 +68,33 @@ module Net::SSH
     #
     # See Net::SSH::Config for the full description of all supported options.
     #
-    # pkg:gem/net-ssh#lib/net/ssh.rb:378
+    # pkg:gem/net-ssh#lib/net/ssh.rb:404
     def configuration_for(host, use_ssh_config, user: T.unsafe(nil)); end
+
+    # A callable that supplies default options for every connection made
+    # with Net::SSH.start, including those opened by libraries such as
+    # net-sftp, net-scp or SSHKit. It is called with the host as passed to
+    # +start+ and the options read from ssh_config for it, and returns a Hash
+    # of options. Set it to +nil+ to remove it.
+    #
+    # Options are applied in this order, later ones winning: ssh_config, the
+    # hook's Hash, then the options passed to +start+. An option passed to
+    # +start+ as +nil+ counts as not given, so the hook's value applies. The
+    # hook can't set :user or :config, as both are needed to read ssh_config.
+    #
+    #   Net::SSH.default_configuration = ->(host, ssh_config) {
+    #     { timeout: ssh_config.fetch(:timeout, 5), keepalive: true }
+    #   }
+    #   Net::SSH.start("host", "user") do |ssh|
+    #     # will have a default 5 seconds connection timeout
+    #     # will use keepalive
+    #   end
+    #
+    # pkg:gem/net-ssh#lib/net/ssh.rb:96
+    def default_configuration; end
+
+    # pkg:gem/net-ssh#lib/net/ssh.rb:98
+    def default_configuration=(callable); end
 
     # The standard means of starting a new SSH connection. When used with a
     # block, the connection will be closed when the block terminates, otherwise
@@ -101,6 +126,8 @@ module Net::SSH
     # option to use its default or ssh_config value; passing +nil+ (or an array
     # containing +nil+) raises ArgumentError, except for :password,
     # :passphrase, :logger and :password_prompt, where +nil+ means the default.
+    # Options given here override Net::SSH.default_configuration, which
+    # overrides ssh_config.
     #
     # * :auth_methods => an array of authentication methods to try
     # * :bind_address => the IP address on the connecting machine to use in
@@ -292,16 +319,22 @@ module Net::SSH
     # If +user+ parameter is nil it defaults to USER from ssh_config, or
     # local username
     #
-    # pkg:gem/net-ssh#lib/net/ssh.rb:297
+    # pkg:gem/net-ssh#lib/net/ssh.rb:329
     def start(host, user = T.unsafe(nil), options = T.unsafe(nil), &block); end
 
     private
 
-    # pkg:gem/net-ssh#lib/net/ssh.rb:354
+    # pkg:gem/net-ssh#lib/net/ssh.rb:380
     def connect_directly(host, user, options); end
 
-    # pkg:gem/net-ssh#lib/net/ssh.rb:421
-    def reject_nil_options(options); end
+    # pkg:gem/net-ssh#lib/net/ssh.rb:447
+    def default_options_for(host, config_options); end
+
+    # pkg:gem/net-ssh#lib/net/ssh.rb:479
+    def reject_nil_options(options, source); end
+
+    # pkg:gem/net-ssh#lib/net/ssh.rb:465
+    def validate_options!(options, source = T.unsafe(nil)); end
   end
 end
 
@@ -942,7 +975,7 @@ class Net::SSH::Authentication::KeyManager
   # agent process. Returns nil if use of an SSH agent has been disabled,
   # or if the agent is otherwise not available.
   #
-  # pkg:gem/net-ssh#lib/net/ssh/authentication/key_manager.rb:233
+  # pkg:gem/net-ssh#lib/net/ssh/authentication/key_manager.rb:244
   def agent; end
 
   # Clear all knowledge of any loaded user keys. This also clears the list
@@ -1004,7 +1037,7 @@ class Net::SSH::Authentication::KeyManager
   # pkg:gem/net-ssh#lib/net/ssh/authentication/key_manager.rb:39
   def known_identities; end
 
-  # pkg:gem/net-ssh#lib/net/ssh/authentication/key_manager.rb:242
+  # pkg:gem/net-ssh#lib/net/ssh/authentication/key_manager.rb:253
   def no_keys?; end
 
   # The map of options that were passed to the key-manager
@@ -1022,19 +1055,19 @@ class Net::SSH::Authentication::KeyManager
   # will always return the signature in an SSH2-specified "signature
   # blob" format.
   #
-  # pkg:gem/net-ssh#lib/net/ssh/authentication/key_manager.rb:175
+  # pkg:gem/net-ssh#lib/net/ssh/authentication/key_manager.rb:176
   def sign(identity, data, sig_alg = T.unsafe(nil)); end
 
   # Toggles whether the ssh-agent will be used or not. If true, an
   # attempt will be made to use the ssh-agent. If false, any existing
   # connection to an agent is closed and the agent will not be used.
   #
-  # pkg:gem/net-ssh#lib/net/ssh/authentication/key_manager.rb:225
+  # pkg:gem/net-ssh#lib/net/ssh/authentication/key_manager.rb:236
   def use_agent=(use_agent); end
 
   # Identifies whether the ssh-agent will be used or not.
   #
-  # pkg:gem/net-ssh#lib/net/ssh/authentication/key_manager.rb:218
+  # pkg:gem/net-ssh#lib/net/ssh/authentication/key_manager.rb:229
   def use_agent?; end
 
   private
@@ -1042,33 +1075,33 @@ class Net::SSH::Authentication::KeyManager
   # Like OpenSSH's pubkey_prepare, an agent that fails to list its keys is
   # dropped for the session so that key files are still tried.
   #
-  # pkg:gem/net-ssh#lib/net/ssh/authentication/key_manager.rb:250
+  # pkg:gem/net-ssh#lib/net/ssh/authentication/key_manager.rb:261
   def agent_identities; end
 
   # Load keycerts from files and data.
   #
-  # pkg:gem/net-ssh#lib/net/ssh/authentication/key_manager.rb:261
+  # pkg:gem/net-ssh#lib/net/ssh/authentication/key_manager.rb:272
   def keycerts; end
 
   # Load prepared identities. Private key decryption errors ignored if ignore_decryption_errors
   #
-  # pkg:gem/net-ssh#lib/net/ssh/authentication/key_manager.rb:303
+  # pkg:gem/net-ssh#lib/net/ssh/authentication/key_manager.rb:314
   def load_identities(identities, ask_passphrase, ignore_decryption_errors); end
 
   # Prepared identities from user key_data, preserving their order and sources.
   #
-  # pkg:gem/net-ssh#lib/net/ssh/authentication/key_manager.rb:296
+  # pkg:gem/net-ssh#lib/net/ssh/authentication/key_manager.rb:307
   def prepare_identities_from_data; end
 
   # Prepares identities from user key_files for loading, preserving their order and sources.
   #
-  # pkg:gem/net-ssh#lib/net/ssh/authentication/key_manager.rb:267
+  # pkg:gem/net-ssh#lib/net/ssh/authentication/key_manager.rb:278
   def prepare_identities_from_files; end
 
-  # pkg:gem/net-ssh#lib/net/ssh/authentication/key_manager.rb:340
+  # pkg:gem/net-ssh#lib/net/ssh/authentication/key_manager.rb:351
   def process_identity_loading_error(identity, e); end
 
-  # pkg:gem/net-ssh#lib/net/ssh/authentication/key_manager.rb:291
+  # pkg:gem/net-ssh#lib/net/ssh/authentication/key_manager.rb:302
   def readable_file?(path); end
 end
 
@@ -1222,14 +1255,14 @@ Net::SSH::Authentication::Methods::Password::NUMBER_OF_PASSWORD_PROMPTS = T.let(
 
 # Implements the "publickey" SSH authentication method.
 #
-# pkg:gem/net-ssh#lib/net/ssh/authentication/methods/publickey.rb:10
+# pkg:gem/net-ssh#lib/net/ssh/authentication/methods/publickey.rb:11
 class Net::SSH::Authentication::Methods::Publickey < ::Net::SSH::Authentication::Methods::Abstract
   # Attempts to perform public-key authentication for the given
   # username, trying each identity known to the key manager. If any of
   # them succeed, returns +true+, otherwise returns +false+. This
   # requires the presence of a key manager.
   #
-  # pkg:gem/net-ssh#lib/net/ssh/authentication/methods/publickey.rb:34
+  # pkg:gem/net-ssh#lib/net/ssh/authentication/methods/publickey.rb:35
   def authenticate(next_service, username, password = T.unsafe(nil)); end
 
   private
@@ -1238,42 +1271,42 @@ class Net::SSH::Authentication::Methods::Publickey < ::Net::SSH::Authentication:
   # username, with the given identity (public key). Returns +true+ if
   # successful, or +false+ otherwise.
   #
-  # pkg:gem/net-ssh#lib/net/ssh/authentication/methods/publickey.rb:115
+  # pkg:gem/net-ssh#lib/net/ssh/authentication/methods/publickey.rb:121
   def authenticate_with(identity, next_service, username); end
 
-  # pkg:gem/net-ssh#lib/net/ssh/authentication/methods/publickey.rb:67
+  # pkg:gem/net-ssh#lib/net/ssh/authentication/methods/publickey.rb:68
   def authenticate_with_alg(identity, next_service, username, alg, sig_alg = T.unsafe(nil)); end
 
   # Builds a packet that contains the request formatted for sending
   # a public-key request to the server.
   #
-  # pkg:gem/net-ssh#lib/net/ssh/authentication/methods/publickey.rb:50
+  # pkg:gem/net-ssh#lib/net/ssh/authentication/methods/publickey.rb:51
   def build_request(pub_key, username, next_service, alg, has_sig); end
 
   # Picks the single algorithm to offer for the identity, following
   # key_sig_algorithm() in OpenSSH 10.2 sshconnect2.c.
   #
-  # pkg:gem/net-ssh#lib/net/ssh/authentication/methods/publickey.rb:127
+  # pkg:gem/net-ssh#lib/net/ssh/authentication/methods/publickey.rb:133
   def key_algorithm(identity); end
 
   # Builds and sends a request formatted for a public-key
   # authentication request.
   #
-  # pkg:gem/net-ssh#lib/net/ssh/authentication/methods/publickey.rb:60
+  # pkg:gem/net-ssh#lib/net/ssh/authentication/methods/publickey.rb:61
   def send_request(pub_key, username, next_service, alg, signature = T.unsafe(nil)); end
 end
 
-# pkg:gem/net-ssh#lib/net/ssh/authentication/methods/publickey.rb:11
+# pkg:gem/net-ssh#lib/net/ssh/authentication/methods/publickey.rb:12
 Net::SSH::Authentication::Methods::Publickey::RSA_CERT = T.let(T.unsafe(nil), String)
 
 # Key algorithms usable with each RSA key type, mapped to the signature algorithm they imply.
 #
-# pkg:gem/net-ssh#lib/net/ssh/authentication/methods/publickey.rb:14
+# pkg:gem/net-ssh#lib/net/ssh/authentication/methods/publickey.rb:15
 Net::SSH::Authentication::Methods::Publickey::RSA_SIGNATURE_ALGORITHMS = T.let(T.unsafe(nil), Hash)
 
 # Servers that OpenSSH flags with SSH_BUG_SIGTYPE (compat.c): no RSA/SHA-2 certificate signatures.
 #
-# pkg:gem/net-ssh#lib/net/ssh/authentication/methods/publickey.rb:28
+# pkg:gem/net-ssh#lib/net/ssh/authentication/methods/publickey.rb:29
 Net::SSH::Authentication::Methods::Publickey::SIGTYPE_BUG = T.let(T.unsafe(nil), Regexp)
 
 # Public key fingerprinting utility module - internal not part of API.
@@ -4606,10 +4639,10 @@ Net::SSH::Multiplex::ProxyTransport::UNSUPPORTED_CHANNEL_REQUESTS = T.let(T.unsa
 # pkg:gem/net-ssh#lib/net/ssh/multiplex.rb:33
 Net::SSH::Multiplex::VALUES = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/net-ssh#lib/net/ssh.rb:404
+# pkg:gem/net-ssh#lib/net/ssh.rb:430
 Net::SSH::NIL_ALLOWED_OPTIONS = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/net-ssh#lib/net/ssh.rb:406
+# pkg:gem/net-ssh#lib/net/ssh.rb:432
 Net::SSH::NIL_OPTION_HINTS = T.let(T.unsafe(nil), Hash)
 
 # Raised when a session connected through an OpenSSH ControlMaster (see the
@@ -6791,44 +6824,44 @@ Net::SSH::Transport::Session::REMOVED_VERIFY_HOST_KEY_VALUES = T.let(T.unsafe(ni
 # forth. This class will never be instantiated directly, but is used as
 # part of the internal state of the PacketStream module.
 #
-# pkg:gem/net-ssh#lib/net/ssh/transport/state.rb:13
+# pkg:gem/net-ssh#lib/net/ssh/transport/state.rb:14
 class Net::SSH::Transport::State
   # Creates a new state object, belonging to the given socket. Initializes
   # the algorithms to "none".
   #
-  # pkg:gem/net-ssh#lib/net/ssh/transport/state.rb:58
+  # pkg:gem/net-ssh#lib/net/ssh/transport/state.rb:62
   def initialize(socket, role); end
 
   # The block size for the cipher
   #
-  # pkg:gem/net-ssh#lib/net/ssh/transport/state.rb:39
+  # pkg:gem/net-ssh#lib/net/ssh/transport/state.rb:43
   def block_size; end
 
   # The number of data blocks processed since the last call to #reset!
   #
-  # pkg:gem/net-ssh#lib/net/ssh/transport/state.rb:33
+  # pkg:gem/net-ssh#lib/net/ssh/transport/state.rb:37
   def blocks; end
 
   # The cipher algorithm in use for this socket endpoint.
   #
-  # pkg:gem/net-ssh#lib/net/ssh/transport/state.rb:36
+  # pkg:gem/net-ssh#lib/net/ssh/transport/state.rb:40
   def cipher; end
 
   # Closes any the compressor and/or decompressor objects that have been
   # instantiated.
   #
-  # pkg:gem/net-ssh#lib/net/ssh/transport/state.rb:168
+  # pkg:gem/net-ssh#lib/net/ssh/transport/state.rb:174
   def cleanup; end
 
   # Compresses the data. If no compression is in effect, this will just return
   # the data unmodified, otherwise it uses #compressor to compress the data.
   #
-  # pkg:gem/net-ssh#lib/net/ssh/transport/state.rb:121
+  # pkg:gem/net-ssh#lib/net/ssh/transport/state.rb:125
   def compress(data); end
 
   # The compression algorithm in use for this endpoint.
   #
-  # pkg:gem/net-ssh#lib/net/ssh/transport/state.rb:24
+  # pkg:gem/net-ssh#lib/net/ssh/transport/state.rb:28
   def compression; end
 
   # Returns true if data compression/decompression is enabled. This will
@@ -6836,130 +6869,138 @@ class Net::SSH::Transport::State
   # compression is selected and the :authenticated hint has been received
   # by the socket.
   #
-  # pkg:gem/net-ssh#lib/net/ssh/transport/state.rb:115
+  # pkg:gem/net-ssh#lib/net/ssh/transport/state.rb:119
   def compression?; end
 
   # The compression level to use when compressing data (or nil, for the default).
   #
-  # pkg:gem/net-ssh#lib/net/ssh/transport/state.rb:27
+  # pkg:gem/net-ssh#lib/net/ssh/transport/state.rb:31
   def compression_level; end
 
   # The compressor object to use when compressing data. This takes into account
   # the desired compression level.
   #
-  # pkg:gem/net-ssh#lib/net/ssh/transport/state.rb:102
+  # pkg:gem/net-ssh#lib/net/ssh/transport/state.rb:106
   def compressor; end
 
   # Decompresses the data. If no compression is in effect, this will just return
   # the data unmodified, otherwise it uses #decompressor to decompress the data.
   #
-  # pkg:gem/net-ssh#lib/net/ssh/transport/state.rb:130
+  # pkg:gem/net-ssh#lib/net/ssh/transport/state.rb:134
   def decompress(data); end
 
   # The decompressor object to use when decompressing data.
   #
-  # pkg:gem/net-ssh#lib/net/ssh/transport/state.rb:107
+  # pkg:gem/net-ssh#lib/net/ssh/transport/state.rb:111
   def decompressor; end
 
-  # pkg:gem/net-ssh#lib/net/ssh/transport/state.rb:85
+  # pkg:gem/net-ssh#lib/net/ssh/transport/state.rb:89
   def final_cipher; end
 
   # The hmac algorithm in use for this endpoint.
   #
-  # pkg:gem/net-ssh#lib/net/ssh/transport/state.rb:21
+  # pkg:gem/net-ssh#lib/net/ssh/transport/state.rb:25
   def hmac; end
 
   # Increments the counters. The sequence number is incremented (and remapped
   # so it always fits in a 32-bit integer). The number of packets and blocks
   # are also incremented.
   #
-  # pkg:gem/net-ssh#lib/net/ssh/transport/state.rb:94
+  # pkg:gem/net-ssh#lib/net/ssh/transport/state.rb:98
   def increment(packet_length); end
 
   # The maximum number of blocks that this endpoint wants to process before
   # needing a rekey.
   #
-  # pkg:gem/net-ssh#lib/net/ssh/transport/state.rb:50
+  # pkg:gem/net-ssh#lib/net/ssh/transport/state.rb:54
   def max_blocks; end
 
   # The maximum number of blocks that this endpoint wants to process before
   # needing a rekey.
   #
-  # pkg:gem/net-ssh#lib/net/ssh/transport/state.rb:50
+  # pkg:gem/net-ssh#lib/net/ssh/transport/state.rb:54
   def max_blocks=(_arg0); end
 
   # The maximum number of packets that this endpoint wants to process before
   # needing a rekey.
   #
-  # pkg:gem/net-ssh#lib/net/ssh/transport/state.rb:46
+  # pkg:gem/net-ssh#lib/net/ssh/transport/state.rb:50
   def max_packets; end
 
   # The maximum number of packets that this endpoint wants to process before
   # needing a rekey.
   #
-  # pkg:gem/net-ssh#lib/net/ssh/transport/state.rb:46
+  # pkg:gem/net-ssh#lib/net/ssh/transport/state.rb:50
   def max_packets=(_arg0); end
 
   # Returns true if the number of packets processed exceeds the maximum
   # number of packets, or if the number of blocks processed exceeds the
   # maximum number of blocks.
   #
-  # pkg:gem/net-ssh#lib/net/ssh/transport/state.rb:187
+  # pkg:gem/net-ssh#lib/net/ssh/transport/state.rb:193
   def needs_rekey?; end
 
   # The number of packets processed since the last call to #reset!
   #
-  # pkg:gem/net-ssh#lib/net/ssh/transport/state.rb:30
+  # pkg:gem/net-ssh#lib/net/ssh/transport/state.rb:34
   def packets; end
 
   # The user-specified maximum number of bytes that this endpoint ought to
   # process before needing a rekey.
   #
-  # pkg:gem/net-ssh#lib/net/ssh/transport/state.rb:54
+  # pkg:gem/net-ssh#lib/net/ssh/transport/state.rb:58
   def rekey_limit; end
 
   # The user-specified maximum number of bytes that this endpoint ought to
   # process before needing a rekey.
   #
-  # pkg:gem/net-ssh#lib/net/ssh/transport/state.rb:54
+  # pkg:gem/net-ssh#lib/net/ssh/transport/state.rb:58
   def rekey_limit=(_arg0); end
 
   # Resets the counters on the state object, but leaves the sequence_number
   # unchanged. It also sets defaults for and recomputes the max_packets and
   # max_blocks values.
   #
-  # pkg:gem/net-ssh#lib/net/ssh/transport/state.rb:140
+  # pkg:gem/net-ssh#lib/net/ssh/transport/state.rb:146
   def reset!; end
 
   # The role that this state plays (either :client or :server)
   #
-  # pkg:gem/net-ssh#lib/net/ssh/transport/state.rb:42
+  # pkg:gem/net-ssh#lib/net/ssh/transport/state.rb:46
   def role; end
 
   # The next packet sequence number for this socket endpoint.
   #
-  # pkg:gem/net-ssh#lib/net/ssh/transport/state.rb:18
+  # pkg:gem/net-ssh#lib/net/ssh/transport/state.rb:22
   def sequence_number; end
 
   # A convenience method for quickly setting multiple values in a single
   # command.
   #
-  # pkg:gem/net-ssh#lib/net/ssh/transport/state.rb:72
+  # pkg:gem/net-ssh#lib/net/ssh/transport/state.rb:76
   def set(values); end
 
   # The socket object that owns this state object.
   #
-  # pkg:gem/net-ssh#lib/net/ssh/transport/state.rb:15
+  # pkg:gem/net-ssh#lib/net/ssh/transport/state.rb:19
   def socket; end
 
-  # pkg:gem/net-ssh#lib/net/ssh/transport/state.rb:79
+  # pkg:gem/net-ssh#lib/net/ssh/transport/state.rb:83
   def update_cipher(data); end
 
   private
 
-  # pkg:gem/net-ssh#lib/net/ssh/transport/state.rb:194
+  # pkg:gem/net-ssh#lib/net/ssh/transport/state.rb:200
+  def append_decompressed(result, chunk); end
+
+  # pkg:gem/net-ssh#lib/net/ssh/transport/state.rb:207
   def update_next_iv(data, reset = T.unsafe(nil)); end
 end
+
+# Mirrors PacketStream::PACKET_MAX_SIZE; legitimate packets never decompress beyond it.
+#
+# pkg:gem/net-ssh#lib/net/ssh/transport/state.rb:16
+Net::SSH::Transport::State::MAX_DECOMPRESSED_SIZE = T.let(T.unsafe(nil), Integer)
 
 # This exception is raised when a key blob has a key type that Net::SSH
 # cannot parse.

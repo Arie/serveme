@@ -307,22 +307,22 @@ class WebSocket::Driver::Hybi < ::WebSocket::Driver
   # pkg:gem/websocket-driver#lib/websocket/driver/hybi.rb:86
   def add_extension(extension); end
 
-  # pkg:gem/websocket-driver#lib/websocket/driver/hybi.rb:129
+  # pkg:gem/websocket-driver#lib/websocket/driver/hybi.rb:132
   def binary(message); end
 
-  # pkg:gem/websocket-driver#lib/websocket/driver/hybi.rb:142
+  # pkg:gem/websocket-driver#lib/websocket/driver/hybi.rb:145
   def close(reason = T.unsafe(nil), code = T.unsafe(nil)); end
 
-  # pkg:gem/websocket-driver#lib/websocket/driver/hybi.rb:159
+  # pkg:gem/websocket-driver#lib/websocket/driver/hybi.rb:162
   def frame(buffer, type = T.unsafe(nil), code = T.unsafe(nil)); end
 
   # pkg:gem/websocket-driver#lib/websocket/driver/hybi.rb:91
   def parse(chunk); end
 
-  # pkg:gem/websocket-driver#lib/websocket/driver/hybi.rb:133
+  # pkg:gem/websocket-driver#lib/websocket/driver/hybi.rb:136
   def ping(message = T.unsafe(nil), &callback); end
 
-  # pkg:gem/websocket-driver#lib/websocket/driver/hybi.rb:138
+  # pkg:gem/websocket-driver#lib/websocket/driver/hybi.rb:141
   def pong(message = T.unsafe(nil)); end
 
   # pkg:gem/websocket-driver#lib/websocket/driver/hybi.rb:82
@@ -330,34 +330,34 @@ class WebSocket::Driver::Hybi < ::WebSocket::Driver
 
   private
 
-  # pkg:gem/websocket-driver#lib/websocket/driver/hybi.rb:339
+  # pkg:gem/websocket-driver#lib/websocket/driver/hybi.rb:342
   def check_frame_length; end
 
-  # pkg:gem/websocket-driver#lib/websocket/driver/hybi.rb:350
+  # pkg:gem/websocket-driver#lib/websocket/driver/hybi.rb:353
   def emit_frame(buffer); end
 
-  # pkg:gem/websocket-driver#lib/websocket/driver/hybi.rb:398
+  # pkg:gem/websocket-driver#lib/websocket/driver/hybi.rb:401
   def emit_message; end
 
-  # pkg:gem/websocket-driver#lib/websocket/driver/hybi.rb:272
+  # pkg:gem/websocket-driver#lib/websocket/driver/hybi.rb:275
   def fail(type, message); end
 
-  # pkg:gem/websocket-driver#lib/websocket/driver/hybi.rb:234
+  # pkg:gem/websocket-driver#lib/websocket/driver/hybi.rb:237
   def handshake_response; end
 
-  # pkg:gem/websocket-driver#lib/websocket/driver/hybi.rb:328
+  # pkg:gem/websocket-driver#lib/websocket/driver/hybi.rb:331
   def parse_extended_length(buffer); end
 
-  # pkg:gem/websocket-driver#lib/websocket/driver/hybi.rb:311
+  # pkg:gem/websocket-driver#lib/websocket/driver/hybi.rb:314
   def parse_length(octet); end
 
-  # pkg:gem/websocket-driver#lib/websocket/driver/hybi.rb:278
+  # pkg:gem/websocket-driver#lib/websocket/driver/hybi.rb:281
   def parse_opcode(octet); end
 
-  # pkg:gem/websocket-driver#lib/websocket/driver/hybi.rb:198
+  # pkg:gem/websocket-driver#lib/websocket/driver/hybi.rb:201
   def send_frame(frame); end
 
-  # pkg:gem/websocket-driver#lib/websocket/driver/hybi.rb:260
+  # pkg:gem/websocket-driver#lib/websocket/driver/hybi.rb:263
   def shutdown(code, reason, error = T.unsafe(nil)); end
 
   class << self

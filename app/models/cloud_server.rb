@@ -342,7 +342,7 @@ class CloudServer < RemoteServer
       f.chmod(0o600)
       f.close
       @cloud_ssh_key_tempfile = f # prevent GC
-      f.path
+      T.must(f.path)
     end
   end
 end

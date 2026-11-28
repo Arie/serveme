@@ -58,7 +58,7 @@ module ApplicationHelper
 
   sig { returns(Integer) }
   def docker_hosts_total_slots
-    @docker_hosts_total_slots ||= DockerHost.active.sum(:max_containers)
+    @docker_hosts_total_slots ||= DockerHost.active.sum(:max_containers).to_i
   end
 
   sig { returns(Integer) }

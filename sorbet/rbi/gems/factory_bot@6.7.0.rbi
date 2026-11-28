@@ -50,7 +50,7 @@ module FactoryBot
     def definition_file_paths=(_arg0); end
 
     # pkg:gem/factory_bot#lib/factory_bot.rb:107
-    def factories(*_arg0, **_arg1, &_arg2); end
+    def factories(*, **, &); end
 
     # pkg:gem/factory_bot#lib/factory_bot/find_definitions.rb:12
     def find_definitions; end
@@ -67,16 +67,16 @@ module FactoryBot
     def lint(*args); end
 
     # pkg:gem/factory_bot#lib/factory_bot.rb:107
-    def register_strategy(strategy_name, strategy_class, &_arg2); end
+    def register_strategy(strategy_name, strategy_class, &); end
 
     # pkg:gem/factory_bot#lib/factory_bot/reload.rb:2
     def reload; end
 
     # pkg:gem/factory_bot#lib/factory_bot.rb:107
-    def rewind_sequence(*_arg0, **_arg1, &_arg2); end
+    def rewind_sequence(*, **, &); end
 
     # pkg:gem/factory_bot#lib/factory_bot.rb:107
-    def rewind_sequences(&_arg0); end
+    def rewind_sequences(&); end
 
     # pkg:gem/factory_bot#lib/factory_bot.rb:57
     def sequence_setting_timeout; end
@@ -85,10 +85,10 @@ module FactoryBot
     def sequence_setting_timeout=(val); end
 
     # pkg:gem/factory_bot#lib/factory_bot.rb:107
-    def set_sequence(*_arg0, **_arg1, &_arg2); end
+    def set_sequence(*, **, &); end
 
     # pkg:gem/factory_bot#lib/factory_bot.rb:107
-    def strategy_by_name(name, &_arg1); end
+    def strategy_by_name(name, &); end
 
     # pkg:gem/factory_bot#lib/factory_bot.rb:51
     def use_parent_strategy; end
@@ -109,7 +109,7 @@ class FactoryBot::AssociationDefinitionError < ::RuntimeError; end
 # pkg:gem/factory_bot#lib/factory_bot/attribute/dynamic.rb:2
 class FactoryBot::Attribute
   # pkg:gem/factory_bot#lib/factory_bot/attribute.rb:10
-  def initialize(name, ignored); end
+  def initialize(name, transient); end
 
   # pkg:gem/factory_bot#lib/factory_bot/attribute.rb:23
   def alias_for?(attr); end
@@ -118,13 +118,13 @@ class FactoryBot::Attribute
   def association?; end
 
   # pkg:gem/factory_bot#lib/factory_bot/attribute.rb:8
-  def ignored; end
-
-  # pkg:gem/factory_bot#lib/factory_bot/attribute.rb:8
   def name; end
 
   # pkg:gem/factory_bot#lib/factory_bot/attribute.rb:15
   def to_proc; end
+
+  # pkg:gem/factory_bot#lib/factory_bot/attribute.rb:8
+  def transient; end
 end
 
 # @api private
@@ -149,7 +149,7 @@ end
 # pkg:gem/factory_bot#lib/factory_bot/attribute/dynamic.rb:4
 class FactoryBot::Attribute::Dynamic < ::FactoryBot::Attribute
   # pkg:gem/factory_bot#lib/factory_bot/attribute/dynamic.rb:5
-  def initialize(name, ignored, block); end
+  def initialize(name, transient, block); end
 
   # pkg:gem/factory_bot#lib/factory_bot/attribute/dynamic.rb:10
   def to_proc; end
@@ -160,7 +160,7 @@ end
 # pkg:gem/factory_bot#lib/factory_bot/attribute/sequence.rb:4
 class FactoryBot::Attribute::Sequence < ::FactoryBot::Attribute
   # pkg:gem/factory_bot#lib/factory_bot/attribute/sequence.rb:5
-  def initialize(name, sequence, ignored); end
+  def initialize(name, sequence, transient); end
 
   # pkg:gem/factory_bot#lib/factory_bot/attribute/sequence.rb:10
   def to_proc; end
@@ -224,7 +224,7 @@ class FactoryBot::AttributeAssigner
 
   # Is the attribute an ignorable alias of the override?
   # An attribute is ignorable when it is an alias of the override AND it is
-  # either interrupting an assocciation OR is not the name of another attribute
+  # either interrupting an association OR is not the name of another attribute
   #
   # @note An "alias" is currently an overloaded term for two distinct cases:
   #   (1) attributes which are aliases and reference the same value
@@ -232,9 +232,6 @@ class FactoryBot::AttributeAssigner
   #
   # pkg:gem/factory_bot#lib/factory_bot/attribute_assigner.rb:128
   def ignorable_alias?(attribute, override); end
-
-  # pkg:gem/factory_bot#lib/factory_bot/attribute_assigner.rb:89
-  def ignored_attribute_names; end
 
   # Track evaluation of methods on the evaluator to prevent the duplicate
   # assignment of attributes accessed and via `initialize_with` syntax
@@ -246,7 +243,7 @@ class FactoryBot::AttributeAssigner
   def methods_invoked_on_evaluator; end
 
   # pkg:gem/factory_bot#lib/factory_bot/attribute_assigner.rb:85
-  def non_ignored_attribute_names; end
+  def non_transient_attribute_names; end
 
   # Does this override interrupt an association?
   # When true, this indicates the aliased attribute is related to a declared association and the
@@ -266,8 +263,8 @@ class FactoryBot::AttributeAssigner
   # Does this override match the name of any declared attribute?
   #
   # @note Checking against the names of all attributes, resolves any issues with having both
-  #   <attribute> and <attribute>_id in the same factory. This also takes into account ignored
-  #   attributes that should not be assigned (aka transient attributes)
+  #   <attribute> and <attribute>_id in the same factory. This also takes into account transient
+  #   attributes that should not be assigned.
   #
   # @param [Symbol] override the name of an override
   #
@@ -276,6 +273,9 @@ class FactoryBot::AttributeAssigner
 
   # pkg:gem/factory_bot#lib/factory_bot/attribute_assigner.rb:97
   def override_names; end
+
+  # pkg:gem/factory_bot#lib/factory_bot/attribute_assigner.rb:89
+  def transient_attribute_names; end
 end
 
 # Raised when defining an attribute twice in the same factory
@@ -304,14 +304,14 @@ class FactoryBot::AttributeList
   # pkg:gem/factory_bot#lib/factory_bot/attribute_list.rb:18
   def each(&block); end
 
-  # pkg:gem/factory_bot#lib/factory_bot/attribute_list.rb:30
-  def ignored; end
-
   # pkg:gem/factory_bot#lib/factory_bot/attribute_list.rb:22
   def names; end
 
   # pkg:gem/factory_bot#lib/factory_bot/attribute_list.rb:34
-  def non_ignored; end
+  def non_transient; end
+
+  # pkg:gem/factory_bot#lib/factory_bot/attribute_list.rb:30
+  def transient; end
 
   private
 
@@ -386,22 +386,22 @@ class FactoryBot::Configuration
   def initialize; end
 
   # pkg:gem/factory_bot#lib/factory_bot/configuration.rb:26
-  def after(*_arg0, **_arg1, &_arg2); end
+  def after(*, **, &); end
 
   # pkg:gem/factory_bot#lib/factory_bot/configuration.rb:26
-  def before(*_arg0, **_arg1, &_arg2); end
+  def before(*, **, &); end
 
   # pkg:gem/factory_bot#lib/factory_bot/configuration.rb:26
-  def callback(*_arg0, **_arg1, &_arg2); end
+  def callback(*, **, &); end
 
   # pkg:gem/factory_bot#lib/factory_bot/configuration.rb:4
   def callback_names; end
 
   # pkg:gem/factory_bot#lib/factory_bot/configuration.rb:26
-  def callbacks(*_arg0, **_arg1, &_arg2); end
+  def callbacks(*, **, &); end
 
   # pkg:gem/factory_bot#lib/factory_bot/configuration.rb:26
-  def constructor(*_arg0, **_arg1, &_arg2); end
+  def constructor(*, **, &); end
 
   # pkg:gem/factory_bot#lib/factory_bot/configuration.rb:4
   def factories; end
@@ -416,13 +416,13 @@ class FactoryBot::Configuration
   def sequences; end
 
   # pkg:gem/factory_bot#lib/factory_bot/configuration.rb:26
-  def skip_create(*_arg0, **_arg1, &_arg2); end
+  def skip_create(*, **, &); end
 
   # pkg:gem/factory_bot#lib/factory_bot/configuration.rb:4
   def strategies; end
 
   # pkg:gem/factory_bot#lib/factory_bot/configuration.rb:26
-  def to_create(*_arg0, **_arg1, &_arg2); end
+  def to_create(*, **, &); end
 
   # pkg:gem/factory_bot#lib/factory_bot/configuration.rb:4
   def traits; end
@@ -433,7 +433,7 @@ end
 # pkg:gem/factory_bot#lib/factory_bot/declaration/dynamic.rb:2
 class FactoryBot::Declaration
   # pkg:gem/factory_bot#lib/factory_bot/declaration.rb:10
-  def initialize(name, ignored = T.unsafe(nil)); end
+  def initialize(name, transient = T.unsafe(nil)); end
 
   # pkg:gem/factory_bot#lib/factory_bot/declaration.rb:8
   def name; end
@@ -444,7 +444,7 @@ class FactoryBot::Declaration
   protected
 
   # pkg:gem/factory_bot#lib/factory_bot/declaration.rb:21
-  def ignored; end
+  def transient; end
 end
 
 # @api private
@@ -485,7 +485,7 @@ end
 # pkg:gem/factory_bot#lib/factory_bot/declaration/dynamic.rb:4
 class FactoryBot::Declaration::Dynamic < ::FactoryBot::Declaration
   # pkg:gem/factory_bot#lib/factory_bot/declaration/dynamic.rb:5
-  def initialize(name, ignored = T.unsafe(nil), block = T.unsafe(nil)); end
+  def initialize(name, transient = T.unsafe(nil), block = T.unsafe(nil)); end
 
   # pkg:gem/factory_bot#lib/factory_bot/declaration/dynamic.rb:10
   def ==(other); end
@@ -506,7 +506,7 @@ end
 # pkg:gem/factory_bot#lib/factory_bot/declaration/implicit.rb:4
 class FactoryBot::Declaration::Implicit < ::FactoryBot::Declaration
   # pkg:gem/factory_bot#lib/factory_bot/declaration/implicit.rb:5
-  def initialize(name, factory = T.unsafe(nil), ignored = T.unsafe(nil)); end
+  def initialize(name, factory = T.unsafe(nil), transient = T.unsafe(nil)); end
 
   # pkg:gem/factory_bot#lib/factory_bot/declaration/implicit.rb:10
   def ==(other); end
@@ -561,10 +561,10 @@ class FactoryBot::Decorator < ::BasicObject
   def initialize(component); end
 
   # pkg:gem/factory_bot#lib/factory_bot/decorator.rb:9
-  def method_missing(*_arg0, **_arg1, &_arg2); end
+  def method_missing(*, **, &); end
 
   # pkg:gem/factory_bot#lib/factory_bot/decorator.rb:13
-  def send(*_arg0, **_arg1, &_arg2); end
+  def send(*, **, &); end
 
   private
 
@@ -597,11 +597,11 @@ class FactoryBot::Decorator::InvocationTracker < ::FactoryBot::Decorator
   # pkg:gem/factory_bot#lib/factory_bot/decorator/invocation_tracker.rb:4
   def initialize(component); end
 
-  # pkg:gem/factory_bot#lib/factory_bot/decorator/invocation_tracker.rb:15
+  # pkg:gem/factory_bot#lib/factory_bot/decorator/invocation_tracker.rb:14
   def __invoked_methods__; end
 
   # pkg:gem/factory_bot#lib/factory_bot/decorator/invocation_tracker.rb:9
-  def method_missing(name, *args, **_arg2, &block); end
+  def method_missing(name, *, **, &); end
 end
 
 # pkg:gem/factory_bot#lib/factory_bot/decorator/new_constructor.rb:3
@@ -610,86 +610,92 @@ class FactoryBot::Decorator::NewConstructor < ::FactoryBot::Decorator
   def initialize(component, build_class); end
 
   # pkg:gem/factory_bot#lib/factory_bot/decorator/new_constructor.rb:9
-  def new(*_arg0, **_arg1, &_arg2); end
+  def new(*, **, &); end
 end
 
 # @api private
 #
 # pkg:gem/factory_bot#lib/factory_bot/definition.rb:3
 class FactoryBot::Definition
-  # pkg:gem/factory_bot#lib/factory_bot/definition.rb:7
+  # pkg:gem/factory_bot#lib/factory_bot/definition.rb:8
   def initialize(name, base_traits = T.unsafe(nil), **opts); end
 
-  # pkg:gem/factory_bot#lib/factory_bot/definition.rb:87
+  # pkg:gem/factory_bot#lib/factory_bot/definition.rb:94
   def add_callback(callback); end
 
-  # pkg:gem/factory_bot#lib/factory_bot/definition.rb:115
+  # pkg:gem/factory_bot#lib/factory_bot/definition.rb:122
   def after(*names, &block); end
 
-  # pkg:gem/factory_bot#lib/factory_bot/definition.rb:83
+  # pkg:gem/factory_bot#lib/factory_bot/definition.rb:90
   def append_traits(new_traits); end
 
-  # pkg:gem/factory_bot#lib/factory_bot/definition.rb:25
+  # pkg:gem/factory_bot#lib/factory_bot/definition.rb:27
   def attributes; end
 
-  # pkg:gem/factory_bot#lib/factory_bot/definition.rb:111
+  # pkg:gem/factory_bot#lib/factory_bot/definition.rb:4
+  def automatically_define_enum_traits; end
+
+  # pkg:gem/factory_bot#lib/factory_bot/definition.rb:118
   def before(*names, &block); end
 
-  # pkg:gem/factory_bot#lib/factory_bot/definition.rb:119
+  # pkg:gem/factory_bot#lib/factory_bot/definition.rb:126
   def callback(*names, &block); end
 
-  # pkg:gem/factory_bot#lib/factory_bot/definition.rb:46
+  # pkg:gem/factory_bot#lib/factory_bot/definition.rb:48
   def callbacks; end
 
-  # pkg:gem/factory_bot#lib/factory_bot/definition.rb:50
+  # pkg:gem/factory_bot#lib/factory_bot/definition.rb:52
   def compile(klass = T.unsafe(nil)); end
 
-  # pkg:gem/factory_bot#lib/factory_bot/definition.rb:42
+  # pkg:gem/factory_bot#lib/factory_bot/definition.rb:44
   def constructor; end
 
   # pkg:gem/factory_bot#lib/factory_bot/definition.rb:4
   def declarations; end
 
-  # pkg:gem/factory_bot#lib/factory_bot/definition.rb:23
-  def declare_attribute(*_arg0, **_arg1, &_arg2); end
+  # pkg:gem/factory_bot#lib/factory_bot/definition.rb:25
+  def declare_attribute(*, **, &); end
 
-  # pkg:gem/factory_bot#lib/factory_bot/definition.rb:107
+  # pkg:gem/factory_bot#lib/factory_bot/definition.rb:114
   def define_constructor(&block); end
 
-  # pkg:gem/factory_bot#lib/factory_bot/definition.rb:95
+  # pkg:gem/factory_bot#lib/factory_bot/definition.rb:102
   def define_trait(trait); end
 
   # pkg:gem/factory_bot#lib/factory_bot/definition.rb:4
   def defined_traits; end
 
-  # pkg:gem/factory_bot#lib/factory_bot/definition.rb:99
+  # pkg:gem/factory_bot#lib/factory_bot/definition.rb:106
   def defined_traits_names; end
 
-  # pkg:gem/factory_bot#lib/factory_bot/definition.rb:79
+  # pkg:gem/factory_bot#lib/factory_bot/definition.rb:84
+  def inherit_automatically_define_enum_traits(parent_definition); end
+
+  # pkg:gem/factory_bot#lib/factory_bot/definition.rb:80
   def inherit_traits(new_traits); end
 
-  # pkg:gem/factory_bot#lib/factory_bot/definition.rb:5
+  # pkg:gem/factory_bot#lib/factory_bot/definition.rb:6
   def klass; end
 
-  # pkg:gem/factory_bot#lib/factory_bot/definition.rb:5
+  # pkg:gem/factory_bot#lib/factory_bot/definition.rb:6
   def klass=(_arg0); end
 
   # pkg:gem/factory_bot#lib/factory_bot/definition.rb:4
   def name; end
 
-  # pkg:gem/factory_bot#lib/factory_bot/definition.rb:74
+  # pkg:gem/factory_bot#lib/factory_bot/definition.rb:75
   def overridable; end
 
-  # pkg:gem/factory_bot#lib/factory_bot/definition.rb:103
+  # pkg:gem/factory_bot#lib/factory_bot/definition.rb:110
   def register_enum(enum); end
 
   # pkg:gem/factory_bot#lib/factory_bot/definition.rb:4
   def registered_enums; end
 
-  # pkg:gem/factory_bot#lib/factory_bot/definition.rb:91
+  # pkg:gem/factory_bot#lib/factory_bot/definition.rb:98
   def skip_create; end
 
-  # pkg:gem/factory_bot#lib/factory_bot/definition.rb:34
+  # pkg:gem/factory_bot#lib/factory_bot/definition.rb:36
   def to_create(&block); end
 
   # pkg:gem/factory_bot#lib/factory_bot/definition.rb:4
@@ -697,47 +703,69 @@ class FactoryBot::Definition
 
   private
 
-  # pkg:gem/factory_bot#lib/factory_bot/definition.rb:156
-  def additional_traits; end
+  # pkg:gem/factory_bot#lib/factory_bot/definition.rb:140
+  def additional_trait_names; end
 
-  # pkg:gem/factory_bot#lib/factory_bot/definition.rb:176
+  # pkg:gem/factory_bot#lib/factory_bot/definition.rb:217
   def aggregate_from_traits_and_self(method_name, &block); end
 
-  # pkg:gem/factory_bot#lib/factory_bot/definition.rb:201
+  # pkg:gem/factory_bot#lib/factory_bot/definition.rb:146
+  def all_registered_trait_names; end
+
+  # pkg:gem/factory_bot#lib/factory_bot/definition.rb:250
+  def automatically_define_enum_traits?; end
+
+  # pkg:gem/factory_bot#lib/factory_bot/definition.rb:242
   def automatically_register_defined_enums(klass); end
 
-  # pkg:gem/factory_bot#lib/factory_bot/definition.rb:205
+  # pkg:gem/factory_bot#lib/factory_bot/definition.rb:246
   def automatically_register_defined_enums?(klass); end
 
-  # pkg:gem/factory_bot#lib/factory_bot/definition.rb:127
-  def base_traits; end
+  # pkg:gem/factory_bot#lib/factory_bot/definition.rb:134
+  def base_trait_names; end
 
-  # pkg:gem/factory_bot#lib/factory_bot/definition.rb:136
+  # pkg:gem/factory_bot#lib/factory_bot/definition.rb:150
+  def error_options(error); end
+
+  # pkg:gem/factory_bot#lib/factory_bot/definition.rb:178
   def error_with_definition_name(error); end
 
-  # pkg:gem/factory_bot#lib/factory_bot/definition.rb:186
+  # pkg:gem/factory_bot#lib/factory_bot/definition.rb:227
   def expand_enum_traits(klass); end
 
-  # pkg:gem/factory_bot#lib/factory_bot/definition.rb:169
+  # pkg:gem/factory_bot#lib/factory_bot/definition.rb:210
   def initialize_copy(source); end
 
-  # pkg:gem/factory_bot#lib/factory_bot/definition.rb:160
+  # Embed the suggestions so Exception#original_message includes them too.
+  #
+  # pkg:gem/factory_bot#lib/factory_bot/definition.rb:190
+  def new_error(error, message); end
+
+  # Before Ruby 3.2, did_you_mean embeds its suggestions in the message itself.
+  #
+  # pkg:gem/factory_bot#lib/factory_bot/definition.rb:166
+  def original_message(error); end
+
+  # pkg:gem/factory_bot#lib/factory_bot/definition.rb:170
+  def registered_trait_message(all_registered_traits); end
+
+  # pkg:gem/factory_bot#lib/factory_bot/definition.rb:201
   def trait_by_name(name); end
 
-  # pkg:gem/factory_bot#lib/factory_bot/definition.rb:164
+  # pkg:gem/factory_bot#lib/factory_bot/definition.rb:205
   def trait_for(name); end
 end
 
 # pkg:gem/factory_bot#lib/factory_bot/definition_hierarchy.rb:2
 class FactoryBot::DefinitionHierarchy
   # pkg:gem/factory_bot#lib/factory_bot/definition_hierarchy.rb:3
-  def callbacks(*_arg0, **_arg1, &_arg2); end
+  def callbacks(*, **, &); end
 
   # pkg:gem/factory_bot#lib/factory_bot/definition_hierarchy.rb:3
-  def constructor(*_arg0, **_arg1, &_arg2); end
+  def constructor(*, **, &); end
 
   # pkg:gem/factory_bot#lib/factory_bot/definition_hierarchy.rb:3
-  def to_create(*_arg0, **_arg1, &_arg2); end
+  def to_create(*, **, &); end
 
   class << self
     # pkg:gem/factory_bot#lib/factory_bot/definition_hierarchy.rb:5
@@ -759,7 +787,7 @@ end
 # pkg:gem/factory_bot#lib/factory_bot/definition_proxy.rb:2
 class FactoryBot::DefinitionProxy
   # pkg:gem/factory_bot#lib/factory_bot/definition_proxy.rb:26
-  def initialize(definition, ignore = T.unsafe(nil)); end
+  def initialize(definition, transient = T.unsafe(nil)); end
 
   # Adds an attribute to the factory.
   # The attribute value will be generated "lazily"
@@ -776,7 +804,7 @@ class FactoryBot::DefinitionProxy
   def add_attribute(name, &block); end
 
   # pkg:gem/factory_bot#lib/factory_bot/definition_proxy.rb:22
-  def after(*_arg0, **_arg1, &_arg2); end
+  def after(*, **, &); end
 
   # Adds an attribute that builds an association. The associated instance will
   # be built using the same build strategy as the parent instance.
@@ -806,10 +834,10 @@ class FactoryBot::DefinitionProxy
   def association(name, *options); end
 
   # pkg:gem/factory_bot#lib/factory_bot/definition_proxy.rb:22
-  def before(*_arg0, **_arg1, &_arg2); end
+  def before(*, **, &); end
 
   # pkg:gem/factory_bot#lib/factory_bot/definition_proxy.rb:22
-  def callback(*_arg0, **_arg1, &_arg2); end
+  def callback(*, **, &); end
 
   # pkg:gem/factory_bot#lib/factory_bot/definition_proxy.rb:24
   def child_factories; end
@@ -1005,13 +1033,13 @@ class FactoryBot::Evaluation
   def create(result_instance); end
 
   # pkg:gem/factory_bot#lib/factory_bot/evaluation.rb:10
-  def hash(*_arg0, **_arg1, &_arg2); end
+  def hash(*, **, &); end
 
   # pkg:gem/factory_bot#lib/factory_bot/evaluation.rb:19
   def notify(name, result_instance); end
 
   # pkg:gem/factory_bot#lib/factory_bot/evaluation.rb:10
-  def object(*_arg0, **_arg1, &_arg2); end
+  def object(*, **, &); end
 end
 
 # @api private
@@ -1046,7 +1074,7 @@ class FactoryBot::Evaluator
   def instance=(_arg0); end
 
   # pkg:gem/factory_bot#lib/factory_bot/evaluator.rb:37
-  def method_missing(method_name, *_arg1, **_arg2, &_arg3); end
+  def method_missing(method_name, *, **, &); end
 
   private
 
@@ -1097,44 +1125,44 @@ class FactoryBot::Factory
   # pkg:gem/factory_bot#lib/factory_bot/factory.rb:9
   def initialize(name, options = T.unsafe(nil)); end
 
-  # pkg:gem/factory_bot#lib/factory_bot/factory.rb:20
-  def add_callback(*_arg0, **_arg1, &_arg2); end
+  # pkg:gem/factory_bot#lib/factory_bot/factory.rb:25
+  def add_callback(*, **, &); end
 
-  # pkg:gem/factory_bot#lib/factory_bot/factory.rb:20
-  def append_traits(*_arg0, **_arg1, &_arg2); end
+  # pkg:gem/factory_bot#lib/factory_bot/factory.rb:25
+  def append_traits(*, **, &); end
 
-  # pkg:gem/factory_bot#lib/factory_bot/factory.rb:58
+  # pkg:gem/factory_bot#lib/factory_bot/factory.rb:63
   def associations; end
 
-  # pkg:gem/factory_bot#lib/factory_bot/factory.rb:24
+  # pkg:gem/factory_bot#lib/factory_bot/factory.rb:29
   def build_class; end
 
-  # pkg:gem/factory_bot#lib/factory_bot/factory.rb:91
+  # pkg:gem/factory_bot#lib/factory_bot/factory.rb:96
   def compile; end
 
-  # pkg:gem/factory_bot#lib/factory_bot/factory.rb:20
-  def constructor(*_arg0, **_arg1, &_arg2); end
+  # pkg:gem/factory_bot#lib/factory_bot/factory.rb:25
+  def constructor(*, **, &); end
 
-  # pkg:gem/factory_bot#lib/factory_bot/factory.rb:20
-  def declare_attribute(*_arg0, **_arg1, &_arg2); end
+  # pkg:gem/factory_bot#lib/factory_bot/factory.rb:25
+  def declare_attribute(*, **, &); end
 
-  # pkg:gem/factory_bot#lib/factory_bot/factory.rb:20
-  def define_trait(*_arg0, **_arg1, &_arg2); end
+  # pkg:gem/factory_bot#lib/factory_bot/factory.rb:25
+  def define_trait(*, **, &); end
 
-  # pkg:gem/factory_bot#lib/factory_bot/factory.rb:20
-  def defined_traits(*_arg0, **_arg1, &_arg2); end
+  # pkg:gem/factory_bot#lib/factory_bot/factory.rb:25
+  def defined_traits(*, **, &); end
 
-  # pkg:gem/factory_bot#lib/factory_bot/factory.rb:20
-  def defined_traits_names(*_arg0, **_arg1, &_arg2); end
+  # pkg:gem/factory_bot#lib/factory_bot/factory.rb:25
+  def defined_traits_names(*, **, &); end
 
   # pkg:gem/factory_bot#lib/factory_bot/factory.rb:7
   def definition; end
 
-  # pkg:gem/factory_bot#lib/factory_bot/factory.rb:54
+  # pkg:gem/factory_bot#lib/factory_bot/factory.rb:59
   def human_names; end
 
-  # pkg:gem/factory_bot#lib/factory_bot/factory.rb:20
-  def inherit_traits(*_arg0, **_arg1, &_arg2); end
+  # pkg:gem/factory_bot#lib/factory_bot/factory.rb:25
+  def inherit_traits(*, **, &); end
 
   # pkg:gem/factory_bot#lib/factory_bot/factory.rb:7
   def name; end
@@ -1165,59 +1193,59 @@ class FactoryBot::Factory
   #   FactoryBot.create(:post).author.class
   #   # => User
   #
-  # pkg:gem/factory_bot#lib/factory_bot/factory.rb:87
+  # pkg:gem/factory_bot#lib/factory_bot/factory.rb:92
   def names; end
 
-  # pkg:gem/factory_bot#lib/factory_bot/factory.rb:34
+  # pkg:gem/factory_bot#lib/factory_bot/factory.rb:39
   def run(build_strategy, overrides, &block); end
 
-  # pkg:gem/factory_bot#lib/factory_bot/factory.rb:20
-  def to_create(*_arg0, **_arg1, &_arg2); end
+  # pkg:gem/factory_bot#lib/factory_bot/factory.rb:25
+  def to_create(*, **, &); end
 
-  # pkg:gem/factory_bot#lib/factory_bot/factory.rb:101
+  # pkg:gem/factory_bot#lib/factory_bot/factory.rb:107
   def with_traits(traits); end
 
   protected
 
-  # pkg:gem/factory_bot#lib/factory_bot/factory.rb:117
+  # pkg:gem/factory_bot#lib/factory_bot/factory.rb:123
   def attributes; end
 
-  # pkg:gem/factory_bot#lib/factory_bot/factory.rb:132
+  # pkg:gem/factory_bot#lib/factory_bot/factory.rb:138
   def build_hierarchy; end
 
-  # pkg:gem/factory_bot#lib/factory_bot/factory.rb:136
+  # pkg:gem/factory_bot#lib/factory_bot/factory.rb:142
   def callbacks; end
 
-  # pkg:gem/factory_bot#lib/factory_bot/factory.rb:109
+  # pkg:gem/factory_bot#lib/factory_bot/factory.rb:115
   def class_name; end
 
-  # pkg:gem/factory_bot#lib/factory_bot/factory.rb:144
+  # pkg:gem/factory_bot#lib/factory_bot/factory.rb:150
   def compiled_constructor; end
 
-  # pkg:gem/factory_bot#lib/factory_bot/factory.rb:140
+  # pkg:gem/factory_bot#lib/factory_bot/factory.rb:146
   def compiled_to_create; end
 
-  # pkg:gem/factory_bot#lib/factory_bot/factory.rb:113
+  # pkg:gem/factory_bot#lib/factory_bot/factory.rb:119
   def evaluator_class; end
 
-  # pkg:gem/factory_bot#lib/factory_bot/factory.rb:124
+  # pkg:gem/factory_bot#lib/factory_bot/factory.rb:130
   def hierarchy_class; end
 
-  # pkg:gem/factory_bot#lib/factory_bot/factory.rb:128
+  # pkg:gem/factory_bot#lib/factory_bot/factory.rb:134
   def hierarchy_instance; end
 
   private
 
-  # pkg:gem/factory_bot#lib/factory_bot/factory.rb:150
+  # pkg:gem/factory_bot#lib/factory_bot/factory.rb:156
   def assert_valid_options(options); end
 
-  # pkg:gem/factory_bot#lib/factory_bot/factory.rb:162
+  # pkg:gem/factory_bot#lib/factory_bot/factory.rb:172
   def inherit_parent_traits; end
 
-  # pkg:gem/factory_bot#lib/factory_bot/factory.rb:169
+  # pkg:gem/factory_bot#lib/factory_bot/factory.rb:179
   def initialize_copy(source); end
 
-  # pkg:gem/factory_bot#lib/factory_bot/factory.rb:154
+  # pkg:gem/factory_bot#lib/factory_bot/factory.rb:164
   def parent; end
 end
 
@@ -1236,31 +1264,31 @@ end
 module FactoryBot::Internal
   class << self
     # pkg:gem/factory_bot#lib/factory_bot/internal.rb:5
-    def after(*_arg0, **_arg1, &_arg2); end
+    def after(*, **, &); end
 
     # pkg:gem/factory_bot#lib/factory_bot/internal.rb:5
-    def before(*_arg0, **_arg1, &_arg2); end
+    def before(*, **, &); end
 
     # pkg:gem/factory_bot#lib/factory_bot/internal.rb:5
-    def callbacks(*_arg0, **_arg1, &_arg2); end
+    def callbacks(*, **, &); end
 
     # pkg:gem/factory_bot#lib/factory_bot/internal.rb:19
     def configuration; end
 
     # pkg:gem/factory_bot#lib/factory_bot/internal.rb:5
-    def constructor(*_arg0, **_arg1, &_arg2); end
+    def constructor(*, **, &); end
 
     # pkg:gem/factory_bot#lib/factory_bot/internal.rb:5
-    def factories(*_arg0, **_arg1, &_arg2); end
+    def factories(*, **, &); end
 
     # pkg:gem/factory_bot#lib/factory_bot/internal.rb:86
     def factory_by_name(name); end
 
     # pkg:gem/factory_bot#lib/factory_bot/internal.rb:5
-    def initialize_with(*_arg0, **_arg1, &_arg2); end
+    def initialize_with(*, **, &); end
 
     # pkg:gem/factory_bot#lib/factory_bot/internal.rb:5
-    def inline_sequences(*_arg0, **_arg1, &_arg2); end
+    def inline_sequences(*, **, &); end
 
     # pkg:gem/factory_bot#lib/factory_bot/internal.rb:99
     def register_default_strategies; end
@@ -1296,33 +1324,33 @@ module FactoryBot::Internal
     def sequence_by_name(name); end
 
     # pkg:gem/factory_bot#lib/factory_bot/internal.rb:5
-    def sequences(*_arg0, **_arg1, &_arg2); end
+    def sequences(*, **, &); end
 
     # pkg:gem/factory_bot#lib/factory_bot/internal.rb:72
     def set_sequence(*uri_parts, value); end
 
     # pkg:gem/factory_bot#lib/factory_bot/internal.rb:5
-    def skip_create(*_arg0, **_arg1, &_arg2); end
+    def skip_create(*, **, &); end
 
     # pkg:gem/factory_bot#lib/factory_bot/internal.rb:5
-    def strategies(*_arg0, **_arg1, &_arg2); end
+    def strategies(*, **, &); end
 
     # pkg:gem/factory_bot#lib/factory_bot/internal.rb:95
     def strategy_by_name(name); end
 
     # pkg:gem/factory_bot#lib/factory_bot/internal.rb:5
-    def to_create(*_arg0, **_arg1, &_arg2); end
+    def to_create(*, **, &); end
 
     # pkg:gem/factory_bot#lib/factory_bot/internal.rb:43
     def trait_by_name(name, klass); end
 
     # pkg:gem/factory_bot#lib/factory_bot/internal.rb:5
-    def traits(*_arg0, **_arg1, &_arg2); end
+    def traits(*, **, &); end
 
     private
 
     # pkg:gem/factory_bot#lib/factory_bot/internal.rb:109
-    def build_uri(*_arg0, **_arg1, &_arg2); end
+    def build_uri(*, **, &); end
 
     # pkg:gem/factory_bot#lib/factory_bot/internal.rb:113
     def fail_argument_count(received, expected); end
@@ -1420,10 +1448,10 @@ class FactoryBot::NullFactory
   def initialize; end
 
   # pkg:gem/factory_bot#lib/factory_bot/null_factory.rb:10
-  def attributes(*_arg0, **_arg1, &_arg2); end
+  def attributes(*, **, &); end
 
   # pkg:gem/factory_bot#lib/factory_bot/null_factory.rb:10
-  def callbacks(*_arg0, **_arg1, &_arg2); end
+  def callbacks(*, **, &); end
 
   # pkg:gem/factory_bot#lib/factory_bot/null_factory.rb:16
   def class_name; end
@@ -1432,10 +1460,10 @@ class FactoryBot::NullFactory
   def compile; end
 
   # pkg:gem/factory_bot#lib/factory_bot/null_factory.rb:10
-  def constructor(*_arg0, **_arg1, &_arg2); end
+  def constructor(*, **, &); end
 
   # pkg:gem/factory_bot#lib/factory_bot/null_factory.rb:10
-  def defined_traits(*_arg0, **_arg1, &_arg2); end
+  def defined_traits(*, **, &); end
 
   # pkg:gem/factory_bot#lib/factory_bot/null_factory.rb:4
   def definition; end
@@ -1447,7 +1475,7 @@ class FactoryBot::NullFactory
   def hierarchy_class; end
 
   # pkg:gem/factory_bot#lib/factory_bot/null_factory.rb:10
-  def to_create(*_arg0, **_arg1, &_arg2); end
+  def to_create(*, **, &); end
 end
 
 # @api private
@@ -1496,9 +1524,6 @@ class FactoryBot::Registry
 
   # pkg:gem/factory_bot#lib/factory_bot/registry.rb:40
   def key_error_with_custom_message(key_error); end
-
-  # pkg:gem/factory_bot#lib/factory_bot/registry.rb:50
-  def new_key_error(message, key_error); end
 end
 
 # Sequences are defined using sequence within a FactoryBot.define block.
@@ -1774,28 +1799,28 @@ end
 # pkg:gem/factory_bot#lib/factory_bot/syntax/default.rb:14
 class FactoryBot::Syntax::Default::DSL
   # pkg:gem/factory_bot#lib/factory_bot/syntax/default.rb:40
-  def after(*_arg0, **_arg1, &_arg2); end
+  def after(*, **, &); end
 
   # pkg:gem/factory_bot#lib/factory_bot/syntax/default.rb:40
-  def before(*_arg0, **_arg1, &_arg2); end
+  def before(*, **, &); end
 
   # pkg:gem/factory_bot#lib/factory_bot/syntax/default.rb:40
-  def callback(*_arg0, **_arg1, &_arg2); end
+  def callback(*, **, &); end
 
   # pkg:gem/factory_bot#lib/factory_bot/syntax/default.rb:15
   def factory(name, options = T.unsafe(nil), &block); end
 
   # pkg:gem/factory_bot#lib/factory_bot/syntax/default.rb:40
-  def initialize_with(*_arg0, **_arg1, &_arg2); end
+  def initialize_with(*, **, &); end
 
   # pkg:gem/factory_bot#lib/factory_bot/syntax/default.rb:28
-  def sequence(name, *_arg1, **_arg2, &_arg3); end
+  def sequence(name, *, **, &); end
 
   # pkg:gem/factory_bot#lib/factory_bot/syntax/default.rb:40
-  def skip_create(*_arg0, **_arg1, &_arg2); end
+  def skip_create(*, **, &); end
 
   # pkg:gem/factory_bot#lib/factory_bot/syntax/default.rb:40
-  def to_create(*_arg0, **_arg1, &_arg2); end
+  def to_create(*, **, &); end
 
   # pkg:gem/factory_bot#lib/factory_bot/syntax/default.rb:32
   def trait(name, &block); end
@@ -1962,31 +1987,31 @@ class FactoryBot::Trait
   def ==(other); end
 
   # pkg:gem/factory_bot#lib/factory_bot/trait.rb:6
-  def add_callback(*_arg0, **_arg1, &_arg2); end
+  def add_callback(*, **, &); end
 
   # pkg:gem/factory_bot#lib/factory_bot/trait.rb:6
-  def attributes(*_arg0, **_arg1, &_arg2); end
+  def attributes(*, **, &); end
 
   # pkg:gem/factory_bot#lib/factory_bot/trait.rb:6
-  def callbacks(*_arg0, **_arg1, &_arg2); end
+  def callbacks(*, **, &); end
 
   # pkg:gem/factory_bot#lib/factory_bot/trait.rb:22
   def clone; end
 
   # pkg:gem/factory_bot#lib/factory_bot/trait.rb:6
-  def constructor(*_arg0, **_arg1, &_arg2); end
+  def constructor(*, **, &); end
 
   # pkg:gem/factory_bot#lib/factory_bot/trait.rb:6
-  def declare_attribute(*_arg0, **_arg1, &_arg2); end
+  def declare_attribute(*, **, &); end
 
   # pkg:gem/factory_bot#lib/factory_bot/trait.rb:6
-  def define_trait(*_arg0, **_arg1, &_arg2); end
+  def define_trait(*, **, &); end
 
   # pkg:gem/factory_bot#lib/factory_bot/trait.rb:4
   def definition; end
 
   # pkg:gem/factory_bot#lib/factory_bot/trait.rb:6
-  def klass(*_arg0, **_arg1, &_arg2); end
+  def klass(*, **, &); end
 
   # pkg:gem/factory_bot#lib/factory_bot/trait.rb:6
   def klass=(arg); end
@@ -1998,7 +2023,7 @@ class FactoryBot::Trait
   def names; end
 
   # pkg:gem/factory_bot#lib/factory_bot/trait.rb:6
-  def to_create(*_arg0, **_arg1, &_arg2); end
+  def to_create(*, **, &); end
 
   # pkg:gem/factory_bot#lib/factory_bot/trait.rb:4
   def uid; end
@@ -2031,31 +2056,31 @@ class FactoryBot::UriManager
   def initialize(*endpoints, paths: T.unsafe(nil)); end
 
   # pkg:gem/factory_bot#lib/factory_bot/uri_manager.rb:6
-  def any?(*_arg0, **_arg1, &_arg2); end
+  def any?(*, **, &); end
 
   # pkg:gem/factory_bot#lib/factory_bot/uri_manager.rb:7
-  def build_uri(*_arg0, **_arg1, &_arg2); end
+  def build_uri(*, **, &); end
 
   # pkg:gem/factory_bot#lib/factory_bot/uri_manager.rb:6
-  def each?(*_arg0, **_arg1, &_arg2); end
+  def each?(*, **, &); end
 
   # pkg:gem/factory_bot#lib/factory_bot/uri_manager.rb:6
-  def empty?(*_arg0, **_arg1, &_arg2); end
+  def empty?(*, **, &); end
 
   # pkg:gem/factory_bot#lib/factory_bot/uri_manager.rb:4
   def endpoints; end
 
   # pkg:gem/factory_bot#lib/factory_bot/uri_manager.rb:6
-  def first(*_arg0, **_arg1, &_arg2); end
+  def first(*, **, &); end
 
   # pkg:gem/factory_bot#lib/factory_bot/uri_manager.rb:6
-  def include?(*_arg0, **_arg1, &_arg2); end
+  def include?(*, **, &); end
 
   # pkg:gem/factory_bot#lib/factory_bot/uri_manager.rb:4
   def paths; end
 
   # pkg:gem/factory_bot#lib/factory_bot/uri_manager.rb:6
-  def size(*_arg0, **_arg1, &_arg2); end
+  def size(*, **, &); end
 
   # pkg:gem/factory_bot#lib/factory_bot/uri_manager.rb:47
   def to_a; end

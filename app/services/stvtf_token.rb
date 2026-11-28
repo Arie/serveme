@@ -61,14 +61,14 @@ class StvtfToken
   sig { params(token: String, discord_uid: String, now: T.any(Time, ActiveSupport::TimeWithZone)).returns(T::Boolean) }
   def self.link?(token, discord_uid, now: Time.current)
     claims = open(token)
-    !claims.nil? && discord_uid.present? && claims["link"] == discord_uid && claims["exp"].is_a?(Integer) && claims["exp"] >= now.to_i
+    !!(!claims.nil? && discord_uid.present? && claims["link"] == discord_uid && claims["exp"].is_a?(Integer) && claims["exp"] >= now.to_i)
   end
 
   # Whether `token` is the map server's, asking about players in the league: {league, exp}.
   sig { params(token: String, now: T.any(Time, ActiveSupport::TimeWithZone)).returns(T::Boolean) }
   def self.league?(token, now: Time.current)
     claims = open(token)
-    !claims.nil? && claims["league"] == true && claims["exp"].is_a?(Integer) && claims["exp"] >= now.to_i
+    !!(!claims.nil? && claims["league"] == true && claims["exp"].is_a?(Integer) && claims["exp"] >= now.to_i)
   end
 
   sig { params(token: String).returns(T.nilable(T::Hash[String, T.untyped])) }

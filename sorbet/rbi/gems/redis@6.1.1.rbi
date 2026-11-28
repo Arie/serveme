@@ -12032,8 +12032,19 @@ class Redis::SubscribedClient
 
   protected
 
-  # pkg:gem/redis#lib/redis/subscribe.rb:139
-  def guarded_read(slice); end
+  # true/false once the wait is over; nil when the driver gives no way to
+  # tell (hiredis exposes no socket), or the socket is gone and the read
+  # itself should raise the mapped error.
+  #
+  # pkg:gem/redis#lib/redis/subscribe.rb:154
+  def data_ready?(slice); end
+
+  # A driver read that times out partway through a message cannot be resumed,
+  # so only the wait for data is sliced; once bytes are there the message is
+  # read whole, with the caller's timeout (0 blocks).
+  #
+  # pkg:gem/redis#lib/redis/subscribe.rb:137
+  def guarded_read(timeout); end
 
   # Reads the next subscription event in short monitor-guarded slices rather
   # than one indefinite read: on a connection error the driver's read path
@@ -12056,7 +12067,7 @@ class Redis::SubscribedClient
   # is a hint MRI 3.2 ignores in favor of the barging re-acquirer); the bound
   # means a counter defect could only throttle reads, never stop them.
   #
-  # pkg:gem/redis#lib/redis/subscribe.rb:151
+  # pkg:gem/redis#lib/redis/subscribe.rb:172
   def writer_priority_wait; end
 end
 
@@ -12066,39 +12077,39 @@ end
 # pkg:gem/redis#lib/redis/subscribe.rb:7
 Redis::SubscribedClient::READ_SLICE = T.let(T.unsafe(nil), Float)
 
-# pkg:gem/redis#lib/redis/subscribe.rb:160
+# pkg:gem/redis#lib/redis/subscribe.rb:181
 class Redis::Subscription
-  # pkg:gem/redis#lib/redis/subscribe.rb:163
+  # pkg:gem/redis#lib/redis/subscribe.rb:184
   def initialize; end
 
-  # pkg:gem/redis#lib/redis/subscribe.rb:161
+  # pkg:gem/redis#lib/redis/subscribe.rb:182
   def callbacks; end
 
-  # pkg:gem/redis#lib/redis/subscribe.rb:176
+  # pkg:gem/redis#lib/redis/subscribe.rb:197
   def message(&block); end
 
-  # pkg:gem/redis#lib/redis/subscribe.rb:188
+  # pkg:gem/redis#lib/redis/subscribe.rb:209
   def pmessage(&block); end
 
-  # pkg:gem/redis#lib/redis/subscribe.rb:180
+  # pkg:gem/redis#lib/redis/subscribe.rb:201
   def psubscribe(&block); end
 
-  # pkg:gem/redis#lib/redis/subscribe.rb:184
+  # pkg:gem/redis#lib/redis/subscribe.rb:205
   def punsubscribe(&block); end
 
-  # pkg:gem/redis#lib/redis/subscribe.rb:200
+  # pkg:gem/redis#lib/redis/subscribe.rb:221
   def smessage(&block); end
 
-  # pkg:gem/redis#lib/redis/subscribe.rb:192
+  # pkg:gem/redis#lib/redis/subscribe.rb:213
   def ssubscribe(&block); end
 
-  # pkg:gem/redis#lib/redis/subscribe.rb:168
+  # pkg:gem/redis#lib/redis/subscribe.rb:189
   def subscribe(&block); end
 
-  # pkg:gem/redis#lib/redis/subscribe.rb:196
+  # pkg:gem/redis#lib/redis/subscribe.rb:217
   def sunsubscribe(&block); end
 
-  # pkg:gem/redis#lib/redis/subscribe.rb:172
+  # pkg:gem/redis#lib/redis/subscribe.rb:193
   def unsubscribe(&block); end
 end
 

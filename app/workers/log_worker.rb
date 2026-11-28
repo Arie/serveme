@@ -342,7 +342,7 @@ class LogWorker
 
   sig { returns(User) }
   def reserver
-    @reserver ||= reservation&.user
+    @reserver ||= T.must(reservation&.user)
   end
 
   sig { returns(String) }

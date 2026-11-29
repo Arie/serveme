@@ -100,7 +100,6 @@ FROM tf2-sourcemod AS tf2-plugins
 ARG CACHEBUST=0
 
 COPY --chown=tf2:tf2 ExtendHumiliation.smx /tmp/ExtendHumiliation.smx
-COPY --chown=tf2:tf2 tf2.rue.txt /tmp/tf2.rue.txt
 RUN echo "Cache bust: ${CACHEBUST}" \
     && cd /home/tf2/hlserver/tf2/tf \
     # SteamWorks
@@ -108,7 +107,7 @@ RUN echo "Cache bust: ${CACHEBUST}" \
     && tar -xf steamworks.tar.gz --strip-components 1 \
     && rm steamworks.tar.gz \
     # SOAP-DM
-    && wget -nv "https://github.com/sapphonie/SOAP-TF2DM/releases/download/v4.5.0b/soap.zip" -O "soap-dm.zip" \
+    && wget -nv "https://github.com/sapphonie/SOAP-TF2DM/releases/download/v4.5.0/soap.zip" -O "soap-dm.zip" \
     && unzip -o soap-dm.zip \
     && rm soap-dm.zip \
     # Enhanced-Match-Timer
@@ -159,7 +158,7 @@ RUN echo "Cache bust: ${CACHEBUST}" \
     && wget -nv "https://github.com/Arie/serveme/raw/refs/heads/master/doc/web_rcon.smx" -O "web_rcon.smx" \
     # STAC anti-cheat (zip contents are relative to addons/sourcemod/)
     && cd /home/tf2/hlserver/tf2/tf/addons/sourcemod \
-    && wget -nv "https://github.com/sapphonie/StAC-tf2/releases/download/v6.3.13/stac.zip" -O "stac.zip" \
+    && wget -nv "https://github.com/sapphonie/StAC-tf2/releases/download/v6.3.14/stac.zip" -O "stac.zip" \
     && unzip -o stac.zip \
     && rm stac.zip \
     # SourceMod execs cfg/sourcemod/stac.cfg after servercfgfile on every map load, so this
@@ -175,8 +174,8 @@ RUN echo "Cache bust: ${CACHEBUST}" \
     && wget -nv "https://github.com/sapphonie/tf2rue/releases/latest/download/tf2rue.zip" -O "tf2rue.zip" \
     && unzip -o tf2rue.zip \
     && rm tf2rue.zip \
-    # Mempatch offsets for TF2 11267535; upstream gamedata fails to verify
-    && mv /tmp/tf2.rue.txt gamedata/tf2.rue.txt \
+    # The release zip still has the pre-11267535 mempatch offsets; main has the fix
+    && wget -nv "https://raw.githubusercontent.com/sapphonie/tf2rue/refs/heads/main/gamedata/tf2.rue.txt" -O gamedata/tf2.rue.txt \
     # Remove whitelisttf.smx (conflicts with tf2rue which replaces its functionality)
     && rm -f /home/tf2/hlserver/tf2/tf/addons/sourcemod/plugins/whitelisttf.smx \
     # Accelerator crash reporter (upstream build from limetech)

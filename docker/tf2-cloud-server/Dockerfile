@@ -157,7 +157,7 @@ RUN echo "Cache bust: ${CACHEBUST}" \
     && wget -nv "https://github.com/Arie/serveme/raw/refs/heads/master/doc/web_rcon.smx" -O "web_rcon.smx" \
     # STAC anti-cheat (zip contents are relative to addons/sourcemod/)
     && cd /home/tf2/hlserver/tf2/tf/addons/sourcemod \
-    && wget -nv "https://github.com/sapphonie/StAC-tf2/releases/download/v6.3.14/stac.zip" -O "stac.zip" \
+    && wget -nv "https://github.com/sapphonie/StAC-tf2/releases/download/v6.4.0/stac.zip" -O "stac.zip" \
     && unzip -o stac.zip \
     && rm stac.zip \
     # SourceMod execs cfg/sourcemod/stac.cfg after servercfgfile on every map load, so this

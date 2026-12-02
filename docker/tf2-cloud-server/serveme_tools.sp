@@ -380,7 +380,9 @@ bool SetAttributes(Handle item, const char[] attributes)
 	int pairs = attributes[0] ? ExplodeString(attributes, ",", parts, sizeof(parts), sizeof(parts[])) : 0;
 	if (pairs > 15)
 		return false;
-	TF2Items_SetNumAttributes(item, pairs);
+	// A real item has style 0, a generated one has none and misses the look its style gives (Golden Frying Pan).
+	bool styled = false;
+	TF2Items_SetNumAttributes(item, pairs + 1);
 	for (int i = 0; i < pairs; i++)
 	{
 		if (ExplodeString(parts[i], "=", pair, sizeof(pair), sizeof(pair[])) != 2)
@@ -389,8 +391,13 @@ bool SetAttributes(Handle item, const char[] attributes)
 		TrimString(pair[1]);
 		if (!pair[0][0] || !pair[1][0])
 			return false;
+		styled = styled || StringToInt(pair[0]) == 542;
 		TF2Items_SetAttribute(item, i, StringToInt(pair[0]), StringToFloat(pair[1]));
 	}
+	if (styled)
+		TF2Items_SetNumAttributes(item, pairs);
+	else
+		TF2Items_SetAttribute(item, pairs, 542, 0.0);
 	return true;
 }
 
@@ -446,7 +453,7 @@ Action Command_GiveWeapon(int client, int args)
 		return Plugin_Handled;
 	}
 
-	Handle item = TF2Items_CreateItem(OVERRIDE_ALL | FORCE_GENERATION);
+	Handle item = TF2Items_CreateItem(OVERRIDE_ALL | FORCE_GENERATION | PRESERVE_ATTRIBUTES);
 	TF2Items_SetItemIndex(item, index);
 	TF2Items_SetQuality(item, quality);
 	TF2Items_SetLevel(item, 1);
@@ -659,7 +666,7 @@ Action Command_GiveHat(int client, int args)
 	if (args > 3)
 		GetCmdArg(4, attributes, sizeof(attributes));
 
-	Handle item = TF2Items_CreateItem(OVERRIDE_ALL | FORCE_GENERATION);
+	Handle item = TF2Items_CreateItem(OVERRIDE_ALL | FORCE_GENERATION | PRESERVE_ATTRIBUTES);
 	TF2Items_SetClassname(item, "tf_wearable");
 	TF2Items_SetItemIndex(item, GetCmdArgInt(2));
 	TF2Items_SetQuality(item, args > 2 ? GetCmdArgInt(3) : 6);

@@ -6,12 +6,15 @@ class ItemSearchService
 
   KINDS = %w[weapon cosmetic effect].freeze
   QUALIFIERS = %w[unusual strange vintage genuine haunted collectors australium killstreak valve community].freeze
+  AUSTRALIUM = [ 36, 38, 45, 61, 132, 141, 194, 197, 200, 201, 202, 203, 205, 206, 207, 208, 211, 228, 424 ].freeze
+  AUSTRALIUM_ATTRIBUTES = "11 2027=1,542=1"
 
   sig { params(query: String).void }
   def initialize(query)
     terms = TfItem.normalize(query).split
     named = terms - QUALIFIERS
     @terms = T.let(named.empty? ? terms : named, T::Array[String])
+    @australium = T.let(terms.include?("australium"), T::Boolean)
     @unused = T.let([], T::Array[String])
   end
 
@@ -25,6 +28,8 @@ class ItemSearchService
     best = entries.first&.first
     @unused = unmatched(entries.first)
     found = entries.map { |entry| describe(entry.first) }
+    return golden(T.must(best), found) if best&.kind == "weapon" && (@australium || @unused.intersect?(%w[gold golden]))
+
     other = { "cosmetic" => "effect", "effect" => "cosmetic" }[best&.kind]
     partner, rest = other && @unused.any? ? self.class.new(@unused.join(" ")).first_of(other) : nil
     return found unless partner
@@ -32,6 +37,17 @@ class ItemSearchService
     @unused = T.must(rest)
     hat, effect = other == "effect" ? [ T.must(best), partner ] : [ partner, T.must(best) ]
     found[0] = describe(hat).merge(command: "#{hat.give_command} 5 134=#{-effect.defindex}", effect: effect.name)
+    found
+  end
+
+  sig { params(best: TfItem, found: T::Array[T::Hash[Symbol, T.untyped]]).returns(T::Array[T::Hash[Symbol, T.untyped]]) }
+  def golden(best, found)
+    if AUSTRALIUM.include?(best.defindex)
+      @unused -= %w[gold golden]
+      T.must(found.first).merge!(command: "#{best.give_command} #{AUSTRALIUM_ATTRIBUTES}", version: "Australium")
+    elsif @australium
+      T.must(found.first)[:version] = "plain, this weapon has no Australium version"
+    end
     found
   end
 

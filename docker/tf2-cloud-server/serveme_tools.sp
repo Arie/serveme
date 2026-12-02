@@ -468,6 +468,7 @@ Action Command_GiveWeapon(int client, int args)
 			continue;
 		// An engineer's shotgun is his primary, the schema lists it as a secondary.
 		TF2_RemoveWeaponSlot(targets[i], StrEqual(translated, "tf_weapon_shotgun_primary") ? 0 : slot);
+		SetEntProp(weapon, Prop_Send, "m_bValidatedAttachedEntity", 1);
 		EquipPlayerWeapon(targets[i], weapon);
 		given++;
 	}
@@ -614,6 +615,29 @@ Action Command_RemoveBosses(int client, int args)
 	return Plugin_Handled;
 }
 
+// A client draws only one item per equip region and prefers the player's own, so those go.
+// Boots, shields on the back and the like are weapons and stay.
+void RemoveOwnCosmetics(int client)
+{
+	static const int wornWeapons[] = { 57, 133, 231, 405, 444, 608, 642 };
+	int entity = -1;
+	while ((entity = FindEntityByClassname(entity, "tf_wearable")) != -1)
+	{
+		if (GetEntPropEnt(entity, Prop_Send, "m_hOwnerEntity") != client)
+			continue;
+		char name[16];
+		GetEntPropString(entity, Prop_Data, "m_iName", name, sizeof(name));
+		if (StrEqual(name, "serveme_given"))
+			continue;
+		int index = GetEntProp(entity, Prop_Send, "m_iItemDefinitionIndex");
+		bool weapon = false;
+		for (int i = 0; i < sizeof(wornWeapons); i++)
+			weapon = weapon || wornWeapons[i] == index;
+		if (!weapon)
+			TF2_RemoveWearable(client, entity);
+	}
+}
+
 Action Command_GiveHat(int client, int args)
 {
 	if (args < 2)
@@ -653,6 +677,9 @@ Action Command_GiveHat(int client, int args)
 		int wearable = TF2Items_GiveNamedItem(targets[i], item);
 		if (wearable == -1 || !IsValidEntity(wearable))
 			continue;
+		RemoveOwnCosmetics(targets[i]);
+		SetEntProp(wearable, Prop_Send, "m_bValidatedAttachedEntity", 1);
+		SetEntPropString(wearable, Prop_Data, "m_iName", "serveme_given");
 		SDKCall(g_EquipWearable, targets[i], wearable);
 		given++;
 	}

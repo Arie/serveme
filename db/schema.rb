@@ -10,10 +10,11 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_09_21_120000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_02_150000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "btree_gist"
   enable_extension "pg_catalog.plpgsql"
+  enable_extension "pg_trgm"
 
   create_table "action_text_rich_texts", force: :cascade do |t|
     t.text "body"
@@ -517,6 +518,19 @@ ActiveRecord::Schema[8.1].define(version: 2026_09_21_120000) do
     t.integer "reservation_id"
     t.datetime "updated_at", null: false
     t.index ["reservation_id"], name: "index_stac_logs_on_reservation_id"
+  end
+
+  create_table "tf_items", force: :cascade do |t|
+    t.string "classes", default: [], null: false, array: true
+    t.string "classname", null: false
+    t.integer "defindex", null: false
+    t.string "item_type"
+    t.string "kind", null: false
+    t.string "name", null: false
+    t.string "search_name", null: false
+    t.integer "slot"
+    t.index ["defindex"], name: "index_tf_items_on_defindex", unique: true
+    t.index ["search_name"], name: "index_tf_items_on_search_name", opclass: :gist_trgm_ops, using: :gist
   end
 
   create_table "users", force: :cascade do |t|

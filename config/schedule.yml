@@ -13,6 +13,11 @@ server_updates_tz:
   class: "ServerVersionWorker"
   queue: default
 
+item_schema_tz:
+  cron: "40 4 * * * Europe/Amsterdam"
+  class: "ItemSchemaWorker"
+  queue: default
+
 monthly_donations_tz:
   cron: "15 2,21 * * * Europe/Amsterdam"
   class: "MonthlyDonationProgressAnnouncerWorker"

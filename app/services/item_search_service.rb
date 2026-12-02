@@ -21,10 +21,34 @@ class ItemSearchService
 
   sig { returns(T::Array[T::Hash[Symbol, T.untyped]]) }
   def search
+    entries = ranked
+    best = entries.first&.first
+    @unused = unmatched(entries.first)
+    found = entries.map { |entry| describe(entry.first) }
+    other = { "cosmetic" => "effect", "effect" => "cosmetic" }[best&.kind]
+    partner, rest = other && @unused.any? ? self.class.new(@unused.join(" ")).first_of(other) : nil
+    return found unless partner
+
+    @unused = T.must(rest)
+    hat, effect = other == "effect" ? [ T.must(best), partner ] : [ partner, T.must(best) ]
+    found[0] = describe(hat).merge(command: "#{hat.give_command} 5 134=#{-effect.defindex}", effect: effect.name)
+    found
+  end
+
+  sig { params(kind: String).returns(T.nilable([ TfItem, T::Array[String] ])) }
+  def first_of(kind)
+    entry = ranked.find { |found| found.first.kind == kind }
+    entry && [ entry.first, unmatched(entry) ]
+  end
+
+  private
+
+  sig { returns(T::Array[[ TfItem, T::Array[Float] ]]) }
+  def ranked
     return [] if @terms.empty?
 
     query = @terms.join(" ")
-    ranked = TfItem.nearest(query).filter_map do |item|
+    found = TfItem.nearest(query).filter_map do |item|
       words = item.search_name.split
       # "gun boats" is one word in the item's name, "fan o war" is split differently.
       same = words.include?(@terms.join) || words.join == @terms.join
@@ -33,13 +57,13 @@ class ItemSearchService
 
       [ item, scores, [ -scores.sum, item.search_name == query ? 0 : 1, KINDS.index(item.kind) || KINDS.size, (words - @terms).size, item.defindex ] ]
     end
-    ranked = ranked.sort_by(&:last).first(8)
-    best_scores = T.cast(ranked.first&.at(1) || [], T::Array[Float])
-    @unused = @terms.zip(best_scores).filter_map { |term, score| term if score&.zero? }
-    ranked.map { |entry| describe(entry.first) }
+    found.sort_by(&:last).first(8).map { |entry| [ entry[0], entry[1] ] }
   end
 
-  private
+  sig { params(entry: T.nilable([ TfItem, T::Array[Float] ])).returns(T::Array[String]) }
+  def unmatched(entry)
+    @terms.zip(entry&.last || []).filter_map { |term, score| term if score&.zero? }
+  end
 
   # One or two words must all match, a longer description at least half of them.
   sig { returns(Integer) }

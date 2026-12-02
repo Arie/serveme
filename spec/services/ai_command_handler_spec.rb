@@ -973,6 +973,19 @@ RSpec.describe AiCommandHandler do
       expect(found[:items].first[:command]).to eq("sm_giveweapon <target> 0 tf_weapon_rocketlauncher_directhit 127")
     end
 
+    it 'refuses an effect number that is not a known effect' do
+      TfItem.create!(defindex: -13, name: "Burning Flames", search_name: "burning flames", kind: "effect", classname: "superrare_burning1")
+      allow(reservation.server).to receive(:rcon_exec)
+      allow(reservation.server).to receive(:rcon_say)
+
+      handler.send(:process_ai_result, { "command" => "sm_givehat #3 378 5 134=99", "response" => "Done.", "success" => true }, "sunbeams team captain")
+      handler.send(:process_ai_result, { "command" => "sm_givehat #3 378 5 134=13", "response" => "Done.", "success" => true }, "burning team captain")
+
+      expect(reservation.server).to have_received(:rcon_say).with(/could not find that effect/)
+      expect(reservation.server).not_to have_received(:rcon_exec).with("sm_givehat #3 378 5 134=99")
+      expect(reservation.server).to have_received(:rcon_exec).with("sm_givehat #3 378 5 134=13")
+    end
+
     it 'queues a refresh when the item list is empty' do
       allow(ItemSchemaWorker).to receive(:perform_async)
 

@@ -50,14 +50,22 @@ RSpec.describe ItemSearchService do
     expect(commands("golden pan").first).to include("saxxy 1071")
   end
 
-  it "finds an unusual effect and reports the words the best match did not use" do
+  it "puts an unusual effect named with the hat in the hat's command" do
     TfItem.create!(defindex: -13, name: "Burning Flames", search_name: "burning flames", kind: "effect", classname: "superrare_burning1")
     search = described_class.new("unusual burning team captain")
 
-    expect(search.search.first[:command]).to eq("sm_givehat <target> 378")
-    expect(search.unused).to eq([ "burning" ])
+    expect(search.search.first).to include(command: "sm_givehat <target> 378 5 134=13", effect: "Burning Flames")
+    expect(search.unused).to eq([])
+    expect(commands("burnin flames team captain").first).to eq("sm_givehat <target> 378 5 134=13")
+    expect(commands("burning flames gibus").first).to eq("sm_givehat <target> 116 5 134=13")
     expect(commands("burning")).to eq([ "append to the sm_givehat command of the hat: 5 134=13" ])
-    expect(commands("burnin flames")).to eq([ "append to the sm_givehat command of the hat: 5 134=13" ])
+  end
+
+  it "reports the words that are neither in the hat's name nor an effect" do
+    search = described_class.new("shimmering team captain")
+
+    expect(search.search.first).to eq(name: "Team Captain", type: nil, classes: "all", command: "sm_givehat <target> 378")
+    expect(search.unused).to eq([ "shimmering" ])
   end
 
   it "ignores quality words" do

@@ -642,7 +642,7 @@ class AiCommandHandler
     {
       items: search.search,
       unused_words: search.unused,
-      note: "sm_giveweapon takes [quality] [attributes] after the item index. Qualities: 1 genuine, 3 vintage, 5 unusual, 6 unique, 7 community, 8 Valve, 9 self-made, 11 strange, 13 haunted, 14 collector's. For a Community or Self-Made weapon append the quality and the sparkle: 7 134=4. For a Valve or Robin Walker's weapon append: 8 2=100,6=0.25,4=10,26=500. unused_words are words of your query that are not in the first item's name. An unusual effect is found by its own search: when the player asked for an unusual hat or unused_words looks like an effect ('burning', 'sunbeams', 'green confetti'), call find_items again with just those words and append what the effect result says to the hat's sm_givehat command. Never write an effect number from memory. Say which version you gave, and do not claim a version you did not append."
+      note: "sm_giveweapon takes [quality] [attributes] after the item index. Qualities: 1 genuine, 3 vintage, 5 unusual, 6 unique, 7 community, 8 Valve, 9 self-made, 11 strange, 13 haunted, 14 collector's. For a Community or Self-Made weapon append the quality and the sparkle: 7 134=4. For a Valve or Robin Walker's weapon append: 8 2=100,6=0.25,4=10,26=500. unused_words are words of your query that are not in the first item's name. An unusual effect named with the hat is already in the first item's command (5 134=<effect>) and named in its effect field: use that command as it is. When the player asked for an effect and the first item has no effect field, the effect was not found: say so and give the plain hat. To change the effect of a hat you gave earlier, call find_items with just the effect's name and append what the result says to that hat's sm_givehat command. Never write an effect number from memory. Say which version you gave, and do not claim a version you did not append."
     }
   end
 
@@ -775,9 +775,12 @@ class AiCommandHandler
   sig { params(command: String).returns(T.nilable(String)) }
   def rejected_command_reason(command)
     group_renames = command.scan(/\bsm_rename\s+(@\w+)/i).flatten.map(&:downcase)
-    return unless group_renames.uniq.length < group_renames.length
+    return "Sorry, I mixed that up: a team target gives everyone the same name. Ask again and I will name the players one by one." if group_renames.uniq.length < group_renames.length
 
-    "Sorry, I mixed that up: a team target gives everyone the same name. Ask again and I will name the players one by one."
+    effects = command.scan(/\b134=(\d+)/).flatten.map { |id| -id.to_i }.uniq
+    return if effects.empty? || !TfItem.exists?(kind: "effect")
+
+    "Sorry, I could not find that effect, so I gave nothing. Ask again with the effect's name." if TfItem.where(kind: "effect", defindex: effects).count < effects.size
   end
 
   sig { params(command: String).returns(T::Boolean) }

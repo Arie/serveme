@@ -253,6 +253,7 @@ RUN curl -sf --max-time 30 "https://direct.serveme.tf/api/maps.txt" -o /home/tf2
 
 # Serveme-specific plugins (.smx files copied from live server)
 COPY --chown=tf2:tf2 serveme-plugins/ /home/tf2/hlserver/tf2/tf/addons/sourcemod/plugins/
+COPY --chown=tf2:tf2 serveme_tools.games.txt /home/tf2/hlserver/tf2/tf/addons/sourcemod/gamedata/serveme_tools.games.txt
 
 COPY --chown=tf2:tf2 healthcheck.sh /home/tf2/hlserver/healthcheck.sh
 COPY --chown=tf2:tf2 entrypoint.sh /home/tf2/hlserver/entrypoint.sh

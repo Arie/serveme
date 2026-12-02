@@ -15,6 +15,7 @@ class TfItemSchema
     return 0 if rows.empty?
 
     rows += effects(fetch_effects)
+    raise "Steam item schema shrank from #{TfItem.count} to #{rows.size} items" if rows.size < TfItem.count / 2
 
     TfItem.transaction do
       TfItem.upsert_all(rows, unique_by: :defindex)

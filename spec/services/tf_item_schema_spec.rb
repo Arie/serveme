@@ -52,6 +52,14 @@ RSpec.describe TfItemSchema do
     expect(TfItem.order(:defindex).pluck(:defindex)).to eq([ -13, 126, 205 ])
   end
 
+  it "keeps the previous list when Steam returns far fewer items" do
+    10.times { |n| TfItem.create!(defindex: 9000 + n, name: "Old #{n}", search_name: "old #{n}", kind: "cosmetic", classname: "tf_wearable") }
+    stub_steam([ { "result" => { "items" => raw.first(2) } } ])
+
+    expect { described_class.refresh }.to raise_error(/shrank/)
+    expect(TfItem.count).to eq(10)
+  end
+
   it "keeps the previous list when Steam fails" do
     TfItem.create!(defindex: 1, name: "Kept", search_name: "kept", kind: "cosmetic", classname: "tf_wearable")
     allow(Faraday).to receive(:get).and_return(instance_double(Faraday::Response, status: 503, body: ""))

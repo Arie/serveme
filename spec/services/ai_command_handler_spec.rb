@@ -982,6 +982,29 @@ RSpec.describe AiCommandHandler do
       expect(ItemSchemaWorker).to have_received(:perform_async)
     end
 
+    %w[quit exit killserver restart].each do |command|
+      it "asks for confirmation before #{command}" do
+        allow(reservation.server).to receive(:rcon_say)
+        allow(reservation.server).to receive(:rcon_exec)
+        result = { "command" => "sv_cheats 0\n#{command}", "response" => "Done.", "success" => true }
+
+        handler.send(:process_ai_result, result, "kill it")
+
+        expect(result).to include("command" => nil, "awaiting" => "_restart")
+        expect(reservation.server).not_to have_received(:rcon_exec)
+      end
+    end
+
+    it 'checks a config name after a newline' do
+      allow(reservation.server).to receive(:rcon_say)
+      allow(reservation.server).to receive(:rcon_exec)
+      result = { "command" => "sv_cheats 0\nexec no_such_config", "response" => "Done.", "success" => true }
+
+      handler.send(:process_ai_result, result, "exec it")
+
+      expect(reservation.server).not_to have_received(:rcon_exec)
+    end
+
     it 'tells the player when the plugin declined the command' do
       handler.instance_variable_set(:@server_status, '44 "serveme tools" (1.0) by serveme.tf')
       allow(reservation.server).to receive(:rcon_say)
@@ -1152,15 +1175,17 @@ RSpec.describe AiCommandHandler do
   describe 'reservation modification actions' do
     define_method(:modify) { |action| handler.send(:perform_reservation_modification, { "action" => action }) }
 
-    it 'ends the reservation when the request names the reservation or the server' do
-      handler.instance_variable_set(:@request, "close server")
-      expect(reservation).to receive(:end_reservation).and_return(true)
+    it 'ends the reservation when the request says to end the reservation or the server' do
+      [ "close server", "end the reservation", "shut the server down", "shutdown this server" ].each do |request|
+        handler.instance_variable_set(:@request, request)
+        expect(reservation).to receive(:end_reservation).and_return(true)
 
-      expect(modify("end")).to include(success: true)
+        expect(modify("end")).to include(success: true)
+      end
     end
 
     it 'asks for confirmation before ending on a request that names neither' do
-      %w[restart end\ game reload\ the\ server].each do |request|
+      [ "restart", "end game", "reload the server", "end the game on this server", "kick bob from the server" ].each do |request|
         handler.instance_variable_set(:@request, request)
         expect(reservation).not_to receive(:end_reservation)
 

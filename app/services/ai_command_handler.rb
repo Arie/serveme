@@ -151,11 +151,13 @@ class AiCommandHandler
     Array(get_previous_context).last&.dig("awaiting") == action
   end
 
+  EXPLICIT_END = /\b(end|close|stop|kill|terminate|shut\s*down)\s+(down\s+)?((the|this|my|our)\s+)?(reservation|server)\b|\bshut\s+((the|this|my|our)\s+)?(reservation|server)\s+down\b/i
+  DISCONNECTING_COMMANDS = %w[_restart restart quit exit killserver].freeze
+
   # "end the game" and "restart" have ended reservations.
   sig { returns(T::Boolean) }
   def end_needs_confirmation?
-    request = @request.to_s
-    return false if request.match?(/reservation|server/i) && !request.match?(/restart|reload|reboot/i)
+    return false if @request.to_s.match?(EXPLICIT_END)
 
     !confirmation_pending?("end")
   end
@@ -780,7 +782,7 @@ class AiCommandHandler
 
   sig { params(command: String).returns(T::Boolean) }
   def restart_needs_confirmation?(command)
-    command.split(/[;\r\n]/).any? { |part| part.strip.split(" ", 2).first == "_restart" } && !confirmation_pending?("_restart")
+    command.split(/[;\r\n]/).any? { |part| DISCONNECTING_COMMANDS.include?(part.strip.split(" ", 2).first) } && !confirmation_pending?("_restart")
   end
 
   # Models invent plausible config names like rgl_6v6_koth; exec of a missing file is a
@@ -791,7 +793,7 @@ class AiCommandHandler
     unknown = T.let([], T::Array[String])
     suggestions = T.let([], T::Array[String])
 
-    resolved = command.gsub(/(\A|;)(\s*exec\s+)("[^"]+"|[^\s;]+)/i) do
+    resolved = command.gsub(/(\A|[;\r\n])(\s*exec\s+)("[^"]+"|[^\s;]+)/i) do
       prefix = "#{Regexp.last_match(1)}#{Regexp.last_match(2)}"
       quoted = T.must(Regexp.last_match(3))
       name = quoted.delete('"').delete_suffix(".cfg")

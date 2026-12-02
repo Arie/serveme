@@ -1,0 +1,16 @@
+"Games"
+{
+	"tf"
+	{
+		"Offsets"
+		{
+			"EquipWearable"
+			{
+				"windows"	"439"
+				"windows64"	"439"
+				"linux"		"440"
+				"linux64"	"440"
+			}
+		}
+	}
+}

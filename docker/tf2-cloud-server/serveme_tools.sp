@@ -37,20 +37,24 @@ public void OnPluginStart()
 {
 	LoadTranslations("common.phrases");
 
-	// EquipWearable sits right before RemoveWearable, the one SourceMod ships an offset for
-	GameData conf = new GameData("sm-tf2.games");
-	if (conf != null)
+	// EquipWearable sits right before RemoveWearable in the vtable; if the two disagree after an update, hats stay off.
+	GameData shipped = new GameData("sm-tf2.games");
+	GameData own = new GameData("serveme_tools.games");
+	if (shipped != null && own != null)
 	{
-		int offset = conf.GetOffset("RemoveWearable");
-		if (offset > 0)
+		int offset = own.GetOffset("EquipWearable");
+		if (offset > 0 && offset == shipped.GetOffset("RemoveWearable") - 1)
 		{
 			StartPrepSDKCall(SDKCall_Player);
-			PrepSDKCall_SetVirtual(offset - 1);
+			PrepSDKCall_SetVirtual(offset);
 			PrepSDKCall_AddParameter(SDKType_CBaseEntity, SDKPass_Pointer);
 			g_EquipWearable = EndPrepSDKCall();
 		}
-		delete conf;
+		else
+			LogError("EquipWearable offset %d does not match RemoveWearable %d, sm_givehat is off", offset, shipped.GetOffset("RemoveWearable"));
 	}
+	delete shipped;
+	delete own;
 	RegAdminCmd("sm_players", Command_Players, ADMFLAG_RCON, "sm_players - lists userid, team, class, health and name of every player");
 	RegAdminCmd("sm_readyteam", Command_ReadyTeam, ADMFLAG_RCON, "sm_readyteam <red|blue|all> [0|1] - sets a team's tournament ready state");
 	RegAdminCmd("sm_sethealth", Command_SetHealth, ADMFLAG_RCON, "sm_sethealth <target> <health>");
@@ -174,6 +178,14 @@ Action Command_SetHealth(int client, int args)
 	return Plugin_Handled;
 }
 
+bool ValidCond(int client, int cond)
+{
+	if (cond >= 0 && cond <= view_as<int>(TFCond_ImmuneToPushback))
+		return true;
+	ReplyToCommand(client, "Could not: condition numbers go from 0 to %d.", view_as<int>(TFCond_ImmuneToPushback));
+	return false;
+}
+
 Action Command_AddCond(int client, int args)
 {
 	if (args < 2)
@@ -184,6 +196,8 @@ Action Command_AddCond(int client, int args)
 	int targets[MAXPLAYERS];
 	int count = Targets(client, 1, targets);
 	int cond = GetCmdArgInt(2);
+	if (!ValidCond(client, cond))
+		return Plugin_Handled;
 	float duration = args > 2 ? GetCmdArgFloat(3) : TFCondDuration_Infinite;
 	for (int i = 0; i < count; i++)
 		TF2_AddCondition(targets[i], view_as<TFCond>(cond), duration);
@@ -202,6 +216,8 @@ Action Command_RemoveCond(int client, int args)
 	int targets[MAXPLAYERS];
 	int count = Targets(client, 1, targets);
 	int cond = GetCmdArgInt(2);
+	if (!ValidCond(client, cond))
+		return Plugin_Handled;
 	for (int i = 0; i < count; i++)
 		TF2_RemoveCondition(targets[i], view_as<TFCond>(cond));
 	if (count)
@@ -357,6 +373,27 @@ Action Command_Respawn(int client, int args)
 	return Plugin_Handled;
 }
 
+// Returns false when a pair is malformed or there are more than 15.
+bool SetAttributes(Handle item, const char[] attributes)
+{
+	char parts[16][32], pair[2][16];
+	int pairs = attributes[0] ? ExplodeString(attributes, ",", parts, sizeof(parts), sizeof(parts[])) : 0;
+	if (pairs > 15)
+		return false;
+	TF2Items_SetNumAttributes(item, pairs);
+	for (int i = 0; i < pairs; i++)
+	{
+		if (ExplodeString(parts[i], "=", pair, sizeof(pair), sizeof(pair[])) != 2)
+			return false;
+		TrimString(pair[0]);
+		TrimString(pair[1]);
+		if (!pair[0][0] || !pair[1][0])
+			return false;
+		TF2Items_SetAttribute(item, i, StringToInt(pair[0]), StringToFloat(pair[1]));
+	}
+	return true;
+}
+
 // The item schema names some weapons per group of classes, the game wants the class's own entity.
 void ClassnameFor(int client, const char[] classname, char[] buffer, int length)
 {
@@ -397,19 +434,15 @@ Action Command_GiveWeapon(int client, int args)
 		return Plugin_Handled;
 
 	int slot = GetCmdArgInt(2);
-	char classname[64], attributes[256], parts[16][32], pair[2][16];
+	char classname[64], attributes[256];
 	GetCmdArg(3, classname, sizeof(classname));
 	int index = GetCmdArgInt(4);
 	int quality = args > 4 ? GetCmdArgInt(5) : 6;
-	int pairs = 0;
 	if (args > 5)
-	{
 		GetCmdArg(6, attributes, sizeof(attributes));
-		pairs = ExplodeString(attributes, ",", parts, sizeof(parts), sizeof(parts[]));
-	}
-	if (slot < 0 || slot > 2 || (StrContains(classname, "tf_weapon_") != 0 && !StrEqual(classname, "saxxy")) || pairs > 15)
+	if (slot < 0 || slot > 2 || (StrContains(classname, "tf_weapon_") != 0 && !StrEqual(classname, "saxxy")))
 	{
-		ReplyToCommand(client, "Could not: slot is 0, 1 or 2, the classname starts with tf_weapon_ or is saxxy, and there can be at most 15 attributes.");
+		ReplyToCommand(client, "Could not: slot is 0, 1 or 2 and the classname starts with tf_weapon_ or is saxxy.");
 		return Plugin_Handled;
 	}
 
@@ -417,13 +450,11 @@ Action Command_GiveWeapon(int client, int args)
 	TF2Items_SetItemIndex(item, index);
 	TF2Items_SetQuality(item, quality);
 	TF2Items_SetLevel(item, 1);
-	TF2Items_SetNumAttributes(item, pairs);
-	for (int i = 0; i < pairs; i++)
+	if (!SetAttributes(item, attributes))
 	{
-		ExplodeString(parts[i], "=", pair, sizeof(pair), sizeof(pair[]));
-		TrimString(pair[0]);
-		TrimString(pair[1]);
-		TF2Items_SetAttribute(item, i, StringToInt(pair[0]), StringToFloat(pair[1]));
+		delete item;
+		ReplyToCommand(client, "Could not: attributes are number=value pairs separated by commas, at most 15.");
+		return Plugin_Handled;
 	}
 
 	int given = 0;
@@ -435,7 +466,8 @@ Action Command_GiveWeapon(int client, int args)
 		int weapon = TF2Items_GiveNamedItem(targets[i], item);
 		if (weapon == -1 || !IsValidEntity(weapon))
 			continue;
-		TF2_RemoveWeaponSlot(targets[i], slot);
+		// An engineer's shotgun is his primary, the schema lists it as a secondary.
+		TF2_RemoveWeaponSlot(targets[i], StrEqual(translated, "tf_weapon_shotgun_primary") ? 0 : slot);
 		EquipPlayerWeapon(targets[i], weapon);
 		given++;
 	}
@@ -599,31 +631,20 @@ Action Command_GiveHat(int client, int args)
 	if (!count)
 		return Plugin_Handled;
 
-	char attributes[256], parts[16][32], pair[2][16];
-	int pairs = 0;
+	char attributes[256];
 	if (args > 3)
-	{
 		GetCmdArg(4, attributes, sizeof(attributes));
-		pairs = ExplodeString(attributes, ",", parts, sizeof(parts), sizeof(parts[]));
-	}
-	if (pairs > 15)
-	{
-		ReplyToCommand(client, "Could not: there can be at most 15 attributes.");
-		return Plugin_Handled;
-	}
 
 	Handle item = TF2Items_CreateItem(OVERRIDE_ALL | FORCE_GENERATION);
 	TF2Items_SetClassname(item, "tf_wearable");
 	TF2Items_SetItemIndex(item, GetCmdArgInt(2));
 	TF2Items_SetQuality(item, args > 2 ? GetCmdArgInt(3) : 6);
 	TF2Items_SetLevel(item, 1);
-	TF2Items_SetNumAttributes(item, pairs);
-	for (int i = 0; i < pairs; i++)
+	if (!SetAttributes(item, attributes))
 	{
-		ExplodeString(parts[i], "=", pair, sizeof(pair), sizeof(pair[]));
-		TrimString(pair[0]);
-		TrimString(pair[1]);
-		TF2Items_SetAttribute(item, i, StringToInt(pair[0]), StringToFloat(pair[1]));
+		delete item;
+		ReplyToCommand(client, "Could not: attributes are number=value pairs separated by commas, at most 15.");
+		return Plugin_Handled;
 	}
 
 	int given = 0;

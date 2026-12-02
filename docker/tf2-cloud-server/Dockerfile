@@ -85,7 +85,6 @@ RUN echo "Sourcemod cache bust: ${SOURCEMOD_CACHEBUST}" \
     && wget -nv "https://github.com/Arie/sourcemod/releases/download/1.12.0.7264-collision-owner-fix/sdktools.ext.2.tf2.so" -O addons/sourcemod/extensions/sdktools.ext.2.tf2.so \
     && echo "4215050cbe9e5055c5bbea2bf6f955022b9f2cf552063bc73b9392c1fb8d87fd  addons/sourcemod/extensions/sdktools.ext.2.tf2.so" | sha256sum -c - \
     && rm -f addons/sourcemod/plugins/nextmap.smx \
-           addons/sourcemod/plugins/funcommands.smx \
            addons/sourcemod/plugins/funvotes.smx
 
 # ============================================================
@@ -178,6 +177,12 @@ RUN echo "Cache bust: ${CACHEBUST}" \
     && wget -nv "https://raw.githubusercontent.com/sapphonie/tf2rue/refs/heads/main/gamedata/tf2.rue.txt" -O gamedata/tf2.rue.txt \
     # Remove whitelisttf.smx (conflicts with tf2rue which replaces its functionality)
     && rm -f /home/tf2/hlserver/tf2/tf/addons/sourcemod/plugins/whitelisttf.smx \
+    # TF2Items (voided's build, the limetech one stopped loading after TF2 11267535), for sm_giveweapon in serveme_tools
+    && cd /home/tf2/hlserver/tf2/tf \
+    && wget -nv "https://github.com/voided/SM-TF2Items/releases/download/v1.6.4.300/TF2Items-1.6.4.300-sm1.12-linux.tar.gz" -O tf2items.tar.gz \
+    && echo "94fab03d3aa3cfab977441053d707f71300f58da08992e3534512e4ae1d72337  tf2items.tar.gz" | sha256sum -c - \
+    && tar -xzf tf2items.tar.gz addons/sourcemod/extensions addons/sourcemod/gamedata \
+    && rm tf2items.tar.gz \
     # Accelerator crash reporter (upstream build from limetech)
     && cd /home/tf2/hlserver/tf2/tf \
     && wget -nv "https://builds.limetech.io/files/accelerator-2.6.0-git165-dcf3449-linux.zip" -O "accelerator.zip" \

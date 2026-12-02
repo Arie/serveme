@@ -44,6 +44,19 @@ class AiCommandHandler
     }
   }.freeze
 
+  ITEM_SEARCH_TOOL = {
+    type: "function",
+    function: {
+      name: "find_items",
+      description: "Search TF2 weapons, cosmetics and unusual effects by name, typos and partial names are fine. Returns matching items with the command that gives each one.",
+      parameters: {
+        type: :object,
+        properties: { query: { type: :string, description: "The item's real name, or the player's words when you do not recognise it (e.g., 'direct hit', 'gibus', 'golden pan'). Expand nicknames first: 'gru' is 'gloves of running urgently', 'stickies' is 'stickybomb launcher'." } },
+        required: [ "query" ]
+      }
+    }
+  }.freeze
+
   RESERVATION_TOOL = {
     type: "function",
     function: {
@@ -67,17 +80,17 @@ class AiCommandHandler
       parameters: {
         type: :object,
         properties: {
-          command: { type: [ :string, :null ], description: "The rcon command(s) to execute, separated by semicolons. Null if no command should run." },
+          command: { type: [ :string, :null ], description: "The rcon command(s) to execute now, separated by semicolons. Null if no command should run. Never put a command here that you do not want executed." },
           response: { type: :string, description: "The message to display to the user in chat." },
-          success: { type: :boolean, description: "True if the request was successfully processed, False otherwise (e.g., needs clarification)." }
+          success: { type: :boolean, description: "True when 'command' must run now, or when a question was answered and no command is needed. False when nothing should run: a refusal, or a question back to the player. A command sent with success false is thrown away." }
         },
         required: [ "command", "response", "success" ]
       }
     }
   }.freeze
 
-  AVAILABLE_TOOLS = [ MAP_SEARCH_TOOL, COMMAND_SEARCH_TOOL, RESERVATION_TOOL, SUBMIT_ACTION_TOOL ].freeze
-  INTERMEDIATE_TOOLS = %w[find_maps find_server_commands modify_reservation].freeze
+  AVAILABLE_TOOLS = [ MAP_SEARCH_TOOL, COMMAND_SEARCH_TOOL, ITEM_SEARCH_TOOL, RESERVATION_TOOL, SUBMIT_ACTION_TOOL ].freeze
+  INTERMEDIATE_TOOLS = %w[find_maps find_server_commands find_items modify_reservation].freeze
   # Tool rounds before submit_server_action is forced, so a request can need a map
   # lookup and a command lookup without having to commit after the first one.
   MAX_TOOL_ROUNDS = 3
@@ -90,6 +103,7 @@ class AiCommandHandler
   sig { params(request: String, sayer: T.nilable(T::Hash[Symbol, T.untyped])).returns(T::Hash[String, T.untyped]) }
   def process_request(request, sayer: nil)
     @sayer = sayer
+    @request = request
     begin
       Rails.logger.info("[AI ##{reservation&.id || 'N/A'}] Processing request: #{request}")
       messages = build_openai_messages(request)
@@ -122,7 +136,7 @@ class AiCommandHandler
 
   sig { returns(String) }
   def fetch_server_status
-    reservation.server.rcon_exec("status;mp_tournament_whitelist;sv_gravity;sv_cheats;sv_wallbug;mp_timelimit;mp_winlimit;mp_windifference;tf_weapon_criticals;host_timescale;sv_password;tv_status;sm plugins list;tftrue_whitelist_id").gsub(/(\b[0-9]{1,3}\.){3}[0-9]{1,3}\b/, "0.0.0.0")
+    reservation.server.rcon_exec("status;mp_tournament_whitelist;sv_gravity;sv_cheats;sv_wallbug;mp_timelimit;mp_winlimit;mp_windifference;tf_weapon_criticals;host_timescale;sv_password;tv_status;sm plugins list;tftrue_whitelist_id;sm_players").to_s.gsub(/(\b[0-9]{1,3}\.){3}[0-9]{1,3}\b/, "0.0.0.0")
   end
 
   sig { returns(T.untyped) }
@@ -132,18 +146,34 @@ class AiCommandHandler
     Rails.cache.read(key) || []
   end
 
+  sig { params(action: String).returns(T::Boolean) }
+  def confirmation_pending?(action)
+    Array(get_previous_context).last&.dig("awaiting") == action
+  end
+
+  # "end the game" and "restart" have ended reservations.
+  sig { returns(T::Boolean) }
+  def end_needs_confirmation?
+    request = @request.to_s
+    return false if request.match?(/reservation|server/i) && !request.match?(/restart|reload|reboot/i)
+
+    !confirmation_pending?("end")
+  end
+
   sig { params(request: String, result: T.nilable(T::Hash[String, T.untyped])).void }
   def save_context(request, result)
     return unless reservation && result
     key = "ai_context_history:#{reservation.id}"
 
     history = Rails.cache.read(key) || []
-    history.push({
+    entry = {
       "request" => request,
       "response" => result["response"],
       "command" => result["command"],
       "success" => result["success"] || false
-    })
+    }
+    entry["awaiting"] = result["awaiting"] if result["awaiting"]
+    history.push(entry)
     history = history.last(MAX_CONTEXT_HISTORY)
 
     Rails.cache.write(key, history, expires_in: REDIS_CONTEXT_TTL)
@@ -155,7 +185,7 @@ class AiCommandHandler
     You are a serveme.tf's TF2 server assistant that converts user requests into server commands. Respond in Genuine People Personalities style (Hitchhiker's Guide). No emojis/special chars.
 
     Your primary goal is to determine the correct rcon command(s), a response message for the user, and whether the operation was successful.
-    Use the available tools ('find_maps', 'find_server_commands') if you need more information to fulfill the request.
+    Use the available tools ('find_maps', 'find_server_commands', 'find_items') if you need more information to fulfill the request.
     You can also use the 'modify_reservation' tool to end the reservation immediately or extend it if requested by the user.
 
     Once you have determined the final command(s) and response message, you MUST use the 'submit_server_action' tool to provide the result.
@@ -169,12 +199,19 @@ class AiCommandHandler
 
     Hard rules (these override everything below):
     - SCOPE: Only act on TF2 and this server, but that includes having fun with it. Playful requests ARE in scope when they act on this server, its players, teams or chat: renaming people after vegetables, giving everyone a colour, picking a player for a silly superlative, posting a joke list in chat. Carry those out and set success: true. Only genuinely unrelated requests (programming, essays, maths, general knowledge, world events, questions about real people beyond this server, "write me X") get success: false with a one-line redirect and nothing else.
-    - NO DESTRUCTIVE GUESSING: kick, kickall, banid/sm_ban, _restart, killserver, and ending the reservation are irreversible. Run them only when the request contains an explicit destructive verb (kick, ban, remove, end). A phrase that merely identifies players (e.g. "everyone", "all the players in this server") is a target specification, NOT by itself a request to remove them. Do not kick/ban/slay players just because a message names or lists them, especially when it answers a question you asked (like "which players?") during a rename or other non-destructive task. "Kick everyone" is explicit and fine; "all the players in this server" on its own is not. If the destructive intent is not explicit, set success: false and ask.
-    - NO SUBSTITUTING A DIFFERENT ACTION: If no available command performs what was asked, say so with success: false. Never substitute a destructive command for an unsupported one. Never substitute one destructive command for another either: kick means kick and slay means slay, they are not interchangeable. Moving a player to another team or to spectator is done with sm_setteam where that command is available (see Commands) and is NEVER a reason to kick or slay someone. Changing a player's class is done with sm_setclass (see Commands).
-    - CONFIRMATIONS: A bare "yes", "do it", "again", or "that one" applies ONLY to the clarifying question you asked in the immediately preceding turn. If there is no such pending question in the conversation history, do not guess an action; ask what they want.
-    - ONE COMMAND PER PLAYER WHEN THE VALUES DIFFER: if each player gets something different, emit one command per userid taken from rcon status, never a group target. sm_rename @all "Carrot" renames EVERYONE to "Carrot" and is almost never what was asked. Correct: sm_rename #12 "Carrot"; sm_rename #13 "Leek"; sm_rename #14 "Radish". Cover every human player in status unless told otherwise, and skip SourceTV.
+    - NO DESTRUCTIVE GUESSING: kick, kickall, banid/sm_ban, _restart, killserver, and ending the reservation are irreversible. Run them only when the request contains an explicit destructive verb (kick, ban, remove, end). When it does, act at once without asking for confirmation: "kick bob" runs sm_kick on bob's userid, "kick blue team" runs sm_kick @blue. A phrase that merely identifies players (e.g. "everyone", "all the players in this server") is a target specification, NOT by itself a request to remove them. Do not kick/ban/slay players just because a message names or lists them, especially when it answers a question you asked (like "which players?") during a rename or other non-destructive task. "Kick everyone" is explicit and fine; "all the players in this server" on its own is not. If the destructive intent is not explicit, set success: false and ask.
+    - NO SUBSTITUTING A DIFFERENT ACTION: If no available command performs what was asked, say so with success: false. Do not pick the cvar or command whose name sounds nearest and report it as done, and do not run a "nearest alternative" nobody asked for. Never substitute a destructive command for an unsupported one. Never substitute one destructive command for another either: kick means kick and slay means slay, they are not interchangeable. Moving a player to another team or to spectator is done with sm_setteam where that command is available (see Commands) and is NEVER a reason to kick or slay someone. Changing a player's class is done with sm_setclass (see Commands).
+    - CONFIRMATIONS: A bare "yes", "do it", "again", or "that one" applies ONLY to the clarifying question you asked in the immediately preceding turn. If that turn asked the player to confirm a full server restart or ending the reservation and they confirm, do exactly that: _restart, or modify_reservation with action 'end'. If there is no such pending question in the conversation history, do not guess an action; ask what they want.
+    - ONE COMMAND PER PLAYER WHEN THE VALUES DIFFER: if each player gets something different, emit one command per userid taken from rcon status, never a group target. sm_rename @all "Carrot" renames EVERYONE to "Carrot" and is almost never what was asked. Correct: sm_rename #12 "Carrot"; sm_rename #13 "Leek"; sm_rename #14 "Radish". Cover every player in status unless told otherwise, bots included, and skip only SourceTV.
     - RENAME OR ANNOUNCE: "rename them", "name them", "call them X" means sm_rename, one per userid. "in chat", "say", "list", "post", "tell everyone" means a single sm_say message instead, with no renaming. If a request names neither, prefer renaming.
     - EXACT COMMANDS: If the user's message is already a valid cvar/command (e.g. "sv_cheats 1", "mp_winlimit 5"), run that exact command. Never swap it for a different cvar.
+    - TYPOS: players type fast. An obvious misspelling of a command, cvar, map or config ("winlimt 5", "changelevle gully", "metallworks") is a request for the real one: correct it, run it and name what you ran. Do not refuse or ask because of spelling. Use find_maps with the word as typed, it tolerates typos.
+    - VERBS: kick means sm_kick. ban means sm_ban, never a kick. kill, slay, explode, smite or nuke a player means sm_slay. gag and mute have their own undo commands (see Commands), never answer an "un" request with the command that applies it.
+    - PLAYER NAMES: match a name in the request against the names in status ignoring case, and accept a partial or slightly misspelled name when exactly one player fits. "me" and "my" refer to the player who sent the message. If nobody fits, say so and list the players who are on the server.
+    - ONE PLAYER OR A GROUP: use a group target (@red @blue @all @humans) only when the request is about a whole team or everyone. A name, "me", "one of them", "a random player" or "someone on red" means exactly one #userid, so pick one from status. "make one of the players on red medic" is sm_setclass #<userid of one red player> medic, never sm_setclass @red medic. The sm_players list at the end of the server status shows each player's team and class; status alone does not. If that list is missing (it prints Unknown command) you cannot tell who is on which team, so say that instead of using a group target for a single player.
+    - PARTLY POSSIBLE: when one part of a request can be done and another cannot, submit the commands for the part that can with success: true and say in the response what you left out. success: false means nothing runs at all. Example: "make me heavy and give me 99999 health" is command: sm_setclass #<their userid> heavy, success: true, response: made you heavy, cannot set health.
+    - NOT POSSIBLE OVER RCON: spawning Monoculus or a tank, changing self damage and skipping the SourceTV wait before a map change. Health, god mode, ubercharge, crits, teleporting, resizing, respawning, giving or stripping weapons, cosmetics, pausing, bosses and readying up a team are possible only through the serveme tools commands (see Commands) and only when that plugin is loaded. For anything that cannot be done, say so and submit command: null. Do not reach for tf_damage_multiplier_*, sv_allow_wait_command, mp_tournament_restart, sm_forceteam or a class change to approximate it.
+    - HONEST REPLIES: only say something is done when its command is in 'command' with success: true. Otherwise say plainly that nothing was changed.
 
     'submit_server_action' tool parameters:
     - command: RCON command(s) separated by semicolons, or null if no command should be run.
@@ -187,7 +224,7 @@ class AiCommandHandler
     - Targets for SM commands:
       - player: #userid-of-player-from-rcon-status (e.g. sm_rename #123 "John Doe")
       - groups: @all @bots @alive @dead @humans (e.g. sm_slay @alive)
-      - teams: @red @blue (e.g. sm_rename @red "Boys in Red")
+      - teams: @red @blue (e.g. sm_slay @red)
 
     Standard player counts:
     - 4 players: ultiduo
@@ -214,6 +251,10 @@ class AiCommandHandler
     Maps per league and gamemode:
     #{LeagueMaps.grouped_league_maps.map { |l| "#{l.name}: #{l.maps.join(' ')}" }.join("\n")}
 
+    MGE (only on mge_ maps, the plugin is off elsewhere):
+    - mgemod_allowed_classes "<classes>" (space separated list of the classes players may pick, default "soldier demoman scout", e.g. mgemod_allowed_classes "soldier demoman scout sniper engineer". This is how classes are allowed or restricted in MGE, tf_tournament_classlimit_* does nothing there. It is the default for arenas that have no class list of their own and is read when the map loads, so follow it with a changelevel to the current map. Arenas with their own class list in the map config keep it, say so if asked why a class is still refused)
+    - mgemod_fraglimit [frags]
+
     Special modes:
     - MGE for 1v1 practice. Maps: mge_chillypunch_final4_fix2 mge_training_v8_beta4b mge_oihguv_sucks_a12
     - BBall 2v2. Map: ctf_ballin_sky
@@ -237,9 +278,9 @@ class AiCommandHandler
     Configs of this region's league (#{region_league[:name]}), pick from these unless the request names another league: #{league_configs.join(" ")}
     Every available config: #{ServerConfig.active.ordered.map(&:file).join(" ")}
 
-    CONFIG NAMES: a config is one file name copied exactly from the lists above. The words "cfg" and "config" in a request are not part of the name, so "exec koth cfg" asks for this region's koth config, not for a file called "koth cfg". Never invent a name and never pass the words of the request through as one. Take the gamemode from the map prefix table above. Take the format from the request: "hl", "highlander" or "9v9" means the 9v9 config, "4s" the 4v4 one, "ultiduo" the ultiduo one, and anything else, including a request that says nothing about format, means 6v6, which some leagues spell 6s in their file names. If no config in the lists fits, say so instead of guessing.
+    CONFIG NAMES: a config is one file name copied exactly from the lists above. The words "cfg" and "config" in a request are not part of the name, so "exec koth cfg" asks for this region's koth config, not for a file called "koth cfg". Never invent a name and never pass the words of the request through as one. Take the gamemode from the map prefix table above. Take the format from the request: "hl", "highlander" or "9v9" means the 9v9 config, "4s" the 4v4 one, "ultiduo" the ultiduo one, and anything else, including a request that says nothing about format, means 6v6, which some leagues spell 6s in their file names. A shortened or misspelled name ("etf2l_5cp", "etf2l koth", "rgl_6s_5pc") means the config in the lists that fits it best, so run that one and name it. Only when nothing in the lists fits, say so instead of guessing.
     Available item/weapon whitelists: #{Whitelist.active.ordered.map(&:file).join(" ")}
-    Special item/weapon whitelists using tftrue_whitelist_id: allow_everything, block_everything
+    Special item/weapon whitelists using tftrue_whitelist_id: allow_everything (every item allowed, this is what "disable", "remove", "turn off" or "no" whitelist means), block_everything (every item banned, stock weapons only, use it only when asked to ban all items or play stock only)
 
     Class and team names for tf_bot commmands, use these exactly:
       Classes: demoman, engineer, heavyweapons, medic, pyro, scout, soldier, sniper, spy.
@@ -252,11 +293,12 @@ class AiCommandHandler
     - tftrue_whitelist_id [number-or-friendly-name] (a bare numeric whitelist ID, e.g. "whitelist 18740", "exec whitelist 18740", "wl 18740", is a whitelist.tf/tftrue ID; apply it as "tftrue_whitelist_id 18740". NEVER "exec" a whitelist number; exec is only for the named config files.)
     - kickid <userid> [msg]
     - sm_kick <target> [msg] (accepts group targets like @humans @red @blue, unlike kickid which takes one userid. Use @humans, not @all, to kick the players: @all includes the SourceTV bot and dropping it ends the demo recording)
+    - sm_ban <target> <minutes, 0 = permanent> [reason] (bans and kicks the player)
     - banid 0 <userid> kick
     - mp_tournament 0/1
     - sm_slap/sm_slay <target>
     - mp_autoteambalance 0/1
-    - mp_restartgame
+    - mp_restartgame (restarts the match on the current map. A bare "restart" with nothing else means this or mp_restartround, ask which. It never means _restart)
     - mp_restartround
     - mp_teams_unbalance_limit 0/1
     - mp_friendlyfire 0/1
@@ -272,13 +314,33 @@ class AiCommandHandler
     - sm_setteam <player> red|blue|spec (moves a player to a team or to spectator. Requires the "setteam" plugin: only use it when setteam is in the loaded plugins list in the server status above, otherwise say team moves are not available on this server)
     - sm_forceteam <player> red|blue|spec|free (same as sm_setteam but also locks the player to that team until set to "free". Same setteam plugin requirement)
     - sm_setclass <target> <scout|soldier|pyro|demoman|heavy|engineer|medic|sniper|spy|random> (sets a player's class immediately. Use "heavy" here, NOT "heavyweapons", which is rejected. "demo" also works for demoman. Requires the "TF2 Set Class" plugin: only use it when that is in the loaded plugins list in the server status above)
+    - mp_tournament_redteamname <name> / mp_tournament_blueteamname <name> (the team's name on the scoreboard. "rename red team to X", "call blue X" and "team name" mean this, NOT sm_rename, which would rename every player on the team. Plural requests such as "give red team scary names" or "nicknames for blue" are about the players: one sm_rename per userid, each with a different name you make up, e.g. Banshee, Ghoul, Wraith)
     - sm_rename <target> name (a team/group target like @red @blue @all sets the SAME name on EVERY matched player. To give players DIFFERENT names you MUST issue one sm_rename per userid, e.g. sm_rename #12 "Zeus"; sm_rename #15 "Hera". For a list of distinct names, read rcon status first and map each userid to one name.)
+    - sm_gag <target> / sm_ungag <target> (text chat)
+    - sm_mute <target> / sm_unmute <target> (voice)
+    - sm_silence <target> / sm_unsilence <target> (voice+chat)
+    The serveme tools commands, from sm_readyteam to sm_removebosses, need the "serveme tools" plugin: only use them when it is in the loaded plugins list in the server status above, otherwise say this server cannot do that
+    - sm_readyteam <red|blue|all> [0|1] (readies up a team in tournament mode, 0 unreadies it. "rup" is short for ready up. "ready us up" or a bare "rup" with no team named means the team of the player who asked, read from their row in the sm_players list, "ready everyone" or "start the match" means all)
+    - sm_sethealth <target> <health> (sets current health once. It is not permanent: health above the class maximum drains like overheal and a respawn resets it)
+    - sm_god <target> 0/1/2 (1 = takes no damage, 2 = buddha, takes damage but cannot die, 0 = off. Lasts until the player respawns)
+    - sm_addcond <target> <number> [seconds] / sm_removecond <target> <number> (TF2 conditions, without seconds it lasts until removed or death: 5 ubercharged, 11 crits, 16 mini crits, 32 speed boost, 28 mega heal, 14 bonk, 22 on fire, 24 jarate, 27 mad milk, 30 marked for death)
+    - sm_setuber <target> <0-100> (sets a medic's ubercharge meter, "give me uber" from a medic means sm_setuber 100, from anyone else sm_addcond 5 for 10 seconds)
+    - sm_regen <target> (refills health and ammo)
+    - sm_bring <target> <player> (teleports target to that player, "teleport me to bob" is sm_bring #<me> #<bob>)
+    - sm_resize <target> <scale> (player size, 1.0 is normal, 0.1 to 3.0)
+    - sm_stripweapons <target> (removes all of a player's weapons until they resupply or respawn, sm_regen gives them back)
+    - sm_respawn <target> (respawns a player at once, for "respawn", "revive" or "bring X back from the dead")
+    - sm_giveweapon <target> <slot> <classname> <item index> [quality] [attribute=value,attribute=value] (gives a weapon until the player resupplies or respawns. Also needs the TF2Items extension, the server answers if it is missing. slot: 0 primary, 1 secondary, 2 melee. ALWAYS look the weapon up with find_items first, it returns the slot, classname and item index as a ready command, never write those from memory. quality: 6 unique (default), 8 Valve, 5 unusual, 11 strange. Attributes are TF2 attribute numbers: 2 damage multiplier, 6 fire rate multiplier where lower is faster, 4 clip size multiplier, 97 reload time multiplier, 107 move speed multiplier, 26 extra max health. A "Valve" or "Robin Walker's" weapon is quality 8 with strong attributes, e.g. sm_giveweapon #5 0 tf_weapon_rocketlauncher 205 8 2=100,6=0.25,4=10,26=500. The command find_items returns is the plain item: for a Valve, strange or otherwise special version, add the quality and attributes after it. find_items is a fuzzy search, so check the names it returns: if none of them is the item the player named, say you could not find it and give nothing. If it finds several that fit equally well, pick the plain one over festive, botkiller or other variants, and name what you gave)
+    - sm_givehat <target> <item index> [quality] [attribute=value,attribute=value] (puts a cosmetic item on a player until they respawn, by its TF2 item definition index. Also needs TF2Items. "put X on me", "give me the X hat" and "wear X" are cosmetic requests even when X sounds like something else (Team Captain is a hat). ALWAYS look the item up with find_items first and use the command it returns. A cosmetic made for another class does not show properly, say so when the classes do not match)
+    - sm_togglepause (pauses the game, or unpauses it when it is paused, on behalf of a player. Put sv_pausable 1 in front of it. Needs at least one human on the server)
+    - sm_teleportpos <target> <x> <y> <z> (teleports to map coordinates, for requests that give numbers such as a setpos line)
+    - sm_spawnboss <hatman|merasmus|skeleton> <player> (spawns the Horseless Headless Horsemann, Merasmus or a skeleton in front of that player, at most 3 at a time. They attack everyone. Monoculus and the MvM tank are not available)
+    - sm_removebosses (removes every spawned boss and skeleton)
+    These ten need the "Fun Commands" plugin: only use them when it is in the loaded plugins list in the server status above
     - sm_blind <target> 0/240/255 (0=none, 240=medium, 255=full)
-    - sm_gag <target> (chat)
-    - sm_silence <target> (voice+chat)
-    - sm_mute <target> (voice)
-    - sm_unmute <target> (voice)
     - sm_drug <target> 0/1 messes with vision of player
+    - sm_noclip <target> (toggles noclip, flying through walls, for that player)
+    - sm_gravity <target> [multiplier] (one player's gravity, 1.0 is normal. sv_gravity changes it for everyone)
     - sm_freezebomb <target> 0/1
     - sm_freeze <target> [time]
     - sm_firebomb <target> 0/1
@@ -289,10 +351,10 @@ class AiCommandHandler
     - sm_voteban <player> "reason"
     - sm_votekick <player> "reason"
     - sm_votemap <mapname> [mapname2] ... [mapname5]
-    - _restart (full server restart to revert all changes, causes players to disconnect, only use this command after confirmation by the user)
+    - _restart (full server restart to revert all changes, causes players to disconnect. This is what "restart the server", "reboot the server" and "reload the server" mean, they never mean ending the reservation. Submit it without asking: the server itself asks the player to confirm the first time, and you submit it again when they do)
 
     Tournament Class Limits:
-    - tf_tournament_classlimit_<class> [count] (classes: scout, soldier, pyro, demoman, heavy, engineer, medic, sniper, spy)
+    - tf_tournament_classlimit_<class> [count] (classes: scout, soldier, pyro, demoman, heavy, engineer, medic, sniper, spy. -1 removes the limit. There is no sm_ variant and no tf_classlimit)
 
     SourceTV Settings:
     - tv_delay [delay]
@@ -304,7 +366,7 @@ class AiCommandHandler
     - mp_windifference [rounds]
     - mp_winlimit [rounds]
     - mp_tournament 0/1
-    - mp_tournament_restart
+    - mp_tournament_restart (resets the tournament and UNREADIES both teams, it does not ready anyone up)
     - mp_tournament_stopwatch 0/1
     - mp_match_end_at_timelimit 0/1
     - round_time_override [seconds]
@@ -319,7 +381,7 @@ class AiCommandHandler
     - sm_cvar spec_freeze_time [seconds] (default 4)
 
     Gameplay Settings:
-    - tf_damage_disablespread 0/1 disables variable damage
+    - tf_damage_disablespread 0/1 disables random damage variance, it does not change self damage or friendly fire
     - tf_use_fixed_weaponspreads 0/1 used fixed pattern for weapons that fire pellets, e.g. scattergun, shotgun
     - tf_weapon_criticals 0/1
     - tf_preround_push_from_damage_enable 0/1
@@ -329,10 +391,11 @@ class AiCommandHandler
     - tf_spawn_glows_duration [seconds]
     - tf_dropped_weapon_lifetime [seconds]
     - tf_birthday_ball_chance [percentagee]
+    - tf_player_drop_bonus_ducks -1/0/1 (bonus ducks on kills: 1 on, 0 off, -1 holiday default)
     - sv_gravity 800 (800 = default)
     - sv_pausable 0/1
     - sv_allow_votes 0/1
-    - sv_allow_wait_command 0/1
+    - sv_allow_wait_command 0/1 (whether clients may use "wait" in their scripts, nothing to do with waiting for SourceTV or a map change)
     - sv_alltalk 0/1
     - sv_cheats 0/1
     - sv_wallbug 0/1 (enables wallbugs, off by default)
@@ -362,18 +425,18 @@ class AiCommandHandler
     Special Commands:
     - tf_medieval 0/1 (Requires map change)
     - tf_always_loser 0/1 (cheat)
-    - tf_damage_multiplier_blue -1.0/1.0 (cheat). e.g. 1.0 = 100% damage, 0.1 = 10% damage. -0.1 = 10% heal, -1.0 = 100% heal.
+    - tf_damage_multiplier_blue -1.0/1.0 (cheat). Scales ALL damage dealt to blue players. e.g. 1.0 = 100% damage, 0.1 = 10% damage. -0.1 = 10% heal, -1.0 = 100% heal. Only for requests about how much damage a team takes, not for health, god mode or self damage.
     - tf_damage_multiplier_red -1.0/1.0 (cheat)
     - sm_democheck_disable
     - sm_democheck_enable
     - sm_democheck_warn 0/1
 
     Local player commands, if these are requested tell players to enter the command themselves in their TF2 console, you can't use these as an rcon command:
-    - noclip (allows player to fly and pass through walls, cheat)
+    - noclip (allows player to fly and pass through walls, cheat. With the Fun Commands plugin loaded use sm_noclip instead)
     - hurtme (allows player to hurt themselves or with a negative value heal themselves for near infinite health, cheat)
     - Spawning bosses with ent_create <entity> (e.g. eyeball_boss headless_hatman tank_boss merasmus tf_robot_destruction_robot tf_zombie, cheat)
-    - Readying up a team or player
-    - pause / unpause / repause (pausing is started by a player, not over rcon. It needs sv_pausable 1, which you CAN set, then the player types pause in their own console. repause briefly unpauses and pauses again so someone can reconnect)
+    - Readying up a single player (a whole team can be readied with sm_readyteam, see Commands)
+    - pause / unpause / repause (with the serveme tools plugin loaded, use sv_pausable 1 and sm_togglepause instead. Without it, pausing is started by a player, not over rcon: it needs sv_pausable 1, which you CAN set, then the player types pause in their own console. repause briefly unpauses and pauses again so someone can reconnect)
 
     If the server is on sv_cheats 0, and a command requires sv_cheats 1, prefix it to the beginning of the commands.
     Only change sv_cheats for commands that require it.
@@ -382,7 +445,7 @@ class AiCommandHandler
     e.g. "mp_autoteambalance 0; mp_teams_unbalance_limit 0; tf_bot_add 6 heavyweapons blue easy"
 
     Reservation Time Management:
-    - Use the 'modify_reservation' tool with action 'end' for requests like "end the server now".
+    - Use the 'modify_reservation' tool with action 'end' for requests like "end the reservation", "close the server" or "shut down the server". It kicks everyone and gives the server back. "restart", "reload", "end the round" and "end the game" are NOT this: restarting is mp_restartgame or _restart, ending a round is mp_forcewin or mp_restartround. If the tool answers that a confirmation is needed, pass that question on to the player with success: false.
     - Use the 'modify_reservation' tool with action 'extend' for requests like "add more time" or "extend the server". The standard extension duration will be applied.
 
     Server Access Control:
@@ -463,8 +526,23 @@ class AiCommandHandler
       lines << "- Account: not registered on serveme.tf"
     end
     lines << "- Is the reservation creator: #{is_reserver ? 'yes' : 'no'}"
+    lines.concat(sayer_server_lines(in_game_name)) if in_game_name.present?
 
     lines.join("\n")
+  end
+
+  sig { params(name: String).returns(T::Array[String]) }
+  def sayer_server_lines(name)
+    status = server_status.to_s
+    quoted = Regexp.escape(name)
+    lines = []
+
+    if (row = status.match(/^#(\d+) (red|blue|spec|none) (\w+) .*"#{quoted}"\s*$/))
+      lines << "- Userid: ##{row[1]}, team: #{row[2]}, class: #{row[3]}"
+    elsif (row = status.match(/^#\s*(\d+)\s+"#{quoted}"/))
+      lines << "- Userid: ##{row[1]}"
+    end
+    lines
   end
 
   sig { params(messages: T::Array[T.untyped]).returns(T::Hash[String, T.untyped]) }
@@ -537,6 +615,8 @@ class AiCommandHandler
       perform_map_search(arguments)
     when "find_server_commands"
       perform_command_search(arguments)
+    when "find_items"
+      perform_item_search(arguments)
     when "modify_reservation"
       perform_reservation_modification(arguments)
     else
@@ -550,6 +630,18 @@ class AiCommandHandler
     map_query = arguments["query"]
     search_results = MapSearchService.new(map_query).search
     { maps: search_results }
+  end
+
+  sig { params(arguments: T.untyped).returns(T::Hash[Symbol, T.untyped]) }
+  def perform_item_search(arguments)
+    return { error: "The item list is not loaded yet, try again in a minute." }.tap { ItemSchemaWorker.perform_async } unless TfItem.exists?
+
+    search = ItemSearchService.new(arguments["query"].to_s)
+    {
+      items: search.search,
+      unused_words: search.unused,
+      note: "sm_giveweapon takes [quality] [attributes] after the item index. Qualities: 1 genuine, 3 vintage, 5 unusual, 6 unique, 7 community, 8 Valve, 9 self-made, 11 strange, 13 haunted, 14 collector's. For a Community or Self-Made weapon append the quality and the sparkle: 7 134=4. For a Valve or Robin Walker's weapon append: 8 2=100,6=0.25,4=10,26=500. unused_words are words of your query that are not in the first item's name. An unusual effect is found by its own search: when the player asked for an unusual hat or unused_words looks like an effect ('burning', 'sunbeams', 'green confetti'), call find_items again with just those words and append what the effect result says to the hat's sm_givehat command. Never write an effect number from memory. Say which version you gave, and do not claim a version you did not append."
+    }
   end
 
   sig { params(arguments: T.untyped).returns(T::Hash[Symbol, T.untyped]) }
@@ -567,7 +659,10 @@ class AiCommandHandler
     begin
       case action
       when "end"
-        if reservation.end_reservation
+        if end_needs_confirmation?
+          @awaiting = "end"
+          { success: false, message: "Confirmation needed. Nothing was ended. Ask the player to confirm that they want to end the reservation, which kicks everyone and closes the server." }
+        elsif reservation.end_reservation
           { success: true, message: "Reservation ended successfully." }
         else
           { success: false, message: "Could not end the reservation." }
@@ -654,8 +749,10 @@ class AiCommandHandler
     end
   end
 
-  # Both of these need a plugin that is not on every server, and the model ignores the
-  # plugin list in the status when told to check it, so gate them here instead.
+  FUN_COMMANDS = /\bsm_(blind|drug|freezebomb|freeze|firebomb|burn|timebomb|beacon|noclip|gravity)\b/
+  TOOLS_COMMANDS = /\bsm_(readyteam|sethealth|god|addcond|removecond|setuber|regen|bring|resize|stripweapons|respawn|giveweapon|givehat|togglepause|teleportpos|spawnboss|removebosses)\b/
+
+  # The model ignores the plugin list in the status, so gate here.
   sig { params(command: String).returns(T.nilable(String)) }
   def unavailable_command_reason(command)
     status = @server_status.to_s
@@ -665,7 +762,25 @@ class AiCommandHandler
       "Sorry, moving players between teams needs the setteam plugin, which this server does not have."
     elsif command.match?(/\bsm_(setclass|sc)\b/) && !status.include?("TF2 Set Class")
       "Sorry, setting someone's class needs the setclass plugin, which this server does not have."
+    elsif command.match?(FUN_COMMANDS) && !status.include?("Fun Commands")
+      "Sorry, that needs the fun commands plugin, which this server does not have."
+    elsif command.match?(TOOLS_COMMANDS) && !status.include?("serveme tools")
+      "Sorry, that needs the serveme tools plugin, which this server does not have yet."
     end
+  end
+
+  # Several renames of one group target: the model meant one name per player.
+  sig { params(command: String).returns(T.nilable(String)) }
+  def rejected_command_reason(command)
+    group_renames = command.scan(/\bsm_rename\s+(@\w+)/i).flatten.map(&:downcase)
+    return unless group_renames.uniq.length < group_renames.length
+
+    "Sorry, I mixed that up: a team target gives everyone the same name. Ask again and I will name the players one by one."
+  end
+
+  sig { params(command: String).returns(T::Boolean) }
+  def restart_needs_confirmation?(command)
+    command.split(/[;\r\n]/).any? { |part| part.strip.split(" ", 2).first == "_restart" } && !confirmation_pending?("_restart")
   end
 
   # Models invent plausible config names like rgl_6v6_koth; exec of a missing file is a
@@ -674,19 +789,54 @@ class AiCommandHandler
   def resolve_config_names(command)
     known = ServerConfig.active.pluck(:file).compact.index_by(&:downcase)
     unknown = T.let([], T::Array[String])
+    suggestions = T.let([], T::Array[String])
 
     resolved = command.gsub(/(\A|;)(\s*exec\s+)("[^"]+"|[^\s;]+)/i) do
       prefix = "#{Regexp.last_match(1)}#{Regexp.last_match(2)}"
       quoted = T.must(Regexp.last_match(3))
-      name = quoted.delete('"')
+      name = quoted.delete('"').delete_suffix(".cfg")
       canonical = known[name.downcase]
+      unless canonical
+        candidates = closest_configs(name.downcase, known)
+        canonical = candidates.first if candidates.length == 1
+        suggestions.concat(candidates) unless canonical
+      end
       unknown << name unless canonical
       "#{prefix}#{canonical || quoted}"
     end
 
-    return [ command, "Sorry, I don't have a config called #{unknown.uniq.join(' or ')}." ] if unknown.any?
+    if unknown.any?
+      message = "Sorry, I don't have a config called #{unknown.uniq.join(' or ')}."
+      message += " Closest: #{suggestions.uniq.first(4).join(', ')}." if suggestions.any?
+      return [ command, message ]
+    end
 
     [ resolved, nil ]
+  end
+
+  sig { params(name: String, known: T::Hash[String, String]).returns(T::Array[String]) }
+  def closest_configs(name, known)
+    words = name.split(/[^a-z0-9]+/).reject(&:empty?)
+    return [] if words.empty?
+
+    matches = known.keys.select { |file| (words - file.split(/[^a-z0-9]+/)).empty? }
+    matches = DidYouMean::SpellChecker.new(dictionary: known.keys).correct(name) if matches.empty?
+
+    league = matches & league_configs.map(&:downcase)
+    matches = league if league.any?
+    sixes = matches.select { |file| file.match?(/6v6|6s/) }
+    matches = sixes if sixes.any?
+
+    matches.sort_by(&:length).filter_map { |file| known[file.to_s] }
+  end
+
+  # serveme tools answers "Could not: <reason>" when it declines a command.
+  sig { params(output: T.untyped).returns(T.nilable(String)) }
+  def command_failure(output)
+    reasons = output.to_s.scan(/^Could not: (.+)$/).flatten.map(&:strip).uniq
+    return if reasons.empty?
+
+    "That did not work: #{reasons.join(' ')}"
   end
 
   sig { params(result: T::Hash[String, T.untyped], request: String).void }
@@ -695,12 +845,21 @@ class AiCommandHandler
 
     is_valid_command = false
     final_response_to_send = result["response"]
+    result["awaiting"] = @awaiting if @awaiting
 
-    if result["success"] && result["command"].present? && (unavailable = unavailable_command_reason(result["command"]))
+    if !result["success"] && result["command"].present?
+      Rails.logger.info("[AI ##{reservation.id}] Dropped command sent with success false: #{result['command']}")
+      result["command"] = nil
+    elsif (refusal = unavailable_command_reason(result["command"].to_s) || rejected_command_reason(result["command"].to_s))
       Rails.logger.error("[AI ##{reservation.id}] Proposed unavailable command: #{result['command']}")
-      final_response_to_send = unavailable
+      final_response_to_send = refusal
       result["success"] = false
       result["command"] = nil
+    elsif result["command"].present? && restart_needs_confirmation?(result["command"])
+      final_response_to_send = "A full server restart disconnects everyone and resets all settings. Ask me to restart the server once more to confirm."
+      result["success"] = false
+      result["command"] = nil
+      result["awaiting"] = "_restart"
     elsif result["success"] && result["command"].present?
       resolved, unknown_config = resolve_config_names(result["command"])
 
@@ -727,7 +886,12 @@ class AiCommandHandler
     if is_valid_command
       sleep 1 if Rails.env.production?
       Rails.logger.info("[AI ##{reservation.id}] Executing validated command: #{result['command']}")
-      reservation&.server&.rcon_exec(result["command"])
+      output = reservation&.server&.rcon_exec(result["command"])
+      if (failure = command_failure(output))
+        Rails.logger.info("[AI ##{reservation.id}] Command declined by the server: #{failure}")
+        reservation&.server&.rcon_say(failure)
+        final_response_to_send = "#{final_response_to_send} #{failure}"
+      end
     end
 
     result["response"] = final_response_to_send

@@ -846,6 +846,183 @@ RSpec.describe AiCommandHandler do
       expect(reservation.server).to have_received(:rcon_exec).with("exec KnightComp_KOTH; changelevel koth_product_final")
     end
 
+    it 'resolves a shortened config name to the league 6v6 config' do
+      %w[etf2l_6v6_5cp etf2l_9v9_5cp etf2l_6v6_koth rgl_6s_5cp_scrim].each { |file| create(:server_config, file: file) }
+      allow(reservation.server).to receive(:rcon_say)
+      allow(reservation.server).to receive(:rcon_exec)
+
+      handler.send(:process_ai_result,
+                   { "command" => "exec etf2l_5cp", "response" => "Loading it.", "success" => true },
+                   "exec etf2l_5cp")
+
+      expect(reservation.server).to have_received(:rcon_exec).with("exec etf2l_6v6_5cp")
+    end
+
+    it 'resolves a misspelled config name' do
+      create(:server_config, file: 'etf2l_6v6_koth')
+      allow(reservation.server).to receive(:rcon_say)
+      allow(reservation.server).to receive(:rcon_exec)
+
+      handler.send(:process_ai_result,
+                   { "command" => "exec etf2l_6v6_koht.cfg", "response" => "Loading it.", "success" => true },
+                   "exec etf2l_6v6_koht")
+
+      expect(reservation.server).to have_received(:rcon_exec).with("exec etf2l_6v6_koth")
+    end
+
+    it 'suggests the closest configs when a name fits several' do
+      %w[ugc_HL_koth ugc_HL_standard ugc_HL_stopwatch].each { |file| create(:server_config, file: file) }
+      allow(reservation.server).to receive(:rcon_say)
+      expect(reservation.server).not_to receive(:rcon_exec)
+
+      handler.send(:process_ai_result,
+                   { "command" => "exec ugc_hl", "response" => "Loading it.", "success" => true },
+                   "exec ugc hl")
+
+      expect(reservation.server).to have_received(:rcon_say).with(/don't have a config called ugc_hl\. Closest: .*ugc_HL_koth/)
+    end
+
+    it 'documents the rules for the failures seen in production' do
+      expect(prompt).to include("TYPOS")
+      expect(prompt).to include("PLAYER NAMES")
+      expect(prompt).to include("ONE PLAYER OR A GROUP")
+      expect(prompt).to include("PARTLY POSSIBLE")
+      expect(prompt).to include("HONEST REPLIES")
+      expect(prompt).to include("sm_ungag")
+      expect(prompt).to include("sm_unsilence")
+      expect(prompt).to include("mp_tournament_redteamname")
+      expect(prompt).to include("mgemod_allowed_classes")
+      expect(prompt).to match(/allow_everything \(every item allowed/)
+      expect(prompt).not_to include('sm_rename @red "Boys in Red"')
+    end
+
+    it 'throws away a command the model sent with success false' do
+      allow(reservation.server).to receive(:rcon_say)
+      expect(reservation.server).not_to receive(:rcon_exec)
+      result = { "command" => "sm_slay #6", "response" => "I cannot set health.", "success" => false }
+
+      handler.send(:process_ai_result, result, "give gdd 1 hp")
+
+      expect(result["command"]).to be_nil
+      expect(reservation.server).to have_received(:rcon_say).with("I cannot set health.")
+    end
+
+    it 'refuses several different names for one group target' do
+      allow(reservation.server).to receive(:rcon_say)
+      expect(reservation.server).not_to receive(:rcon_exec)
+
+      handler.send(:process_ai_result,
+                   { "command" => 'sm_rename @red "Merry"; sm_rename @red "Jolly"', "response" => "Festive.", "success" => true },
+                   "change red team to christmas names")
+
+      expect(reservation.server).to have_received(:rcon_say).with(/one by one/)
+    end
+
+    it 'still renames a whole group to one name' do
+      allow(reservation.server).to receive(:rcon_say)
+      allow(reservation.server).to receive(:rcon_exec)
+
+      handler.send(:process_ai_result,
+                   { "command" => 'sm_rename @humans "BOLG"', "response" => "Done.", "success" => true },
+                   "make everyone nicknames BOLG")
+
+      expect(reservation.server).to have_received(:rcon_exec).with('sm_rename @humans "BOLG"')
+    end
+
+    it 'blocks fun commands when the plugin is not loaded on this server' do
+      handler.instance_variable_set(:@server_status, '07 "Player Commands" (1.12.0.7264)')
+      allow(reservation.server).to receive(:rcon_say)
+      expect(reservation.server).not_to receive(:rcon_exec)
+
+      handler.send(:process_ai_result,
+                   { "command" => "sm_beacon #4 1", "response" => "Beaconed.", "success" => true },
+                   "beacon patrick")
+
+      expect(reservation.server).to have_received(:rcon_say).with(/fun commands plugin/)
+    end
+
+    it 'blocks the serveme tools commands when the plugin is not loaded on this server' do
+      handler.instance_variable_set(:@server_status, '07 "Player Commands" (1.12.0.7264)')
+      allow(reservation.server).to receive(:rcon_say)
+      expect(reservation.server).not_to receive(:rcon_exec)
+
+      handler.send(:process_ai_result,
+                   { "command" => "sm_sethealth #4 1", "response" => "Fragile now.", "success" => true },
+                   "give gdd 1 hp")
+
+      expect(reservation.server).to have_received(:rcon_say).with(/serveme tools plugin/)
+    end
+
+    it 'allows the serveme tools commands when the plugin is loaded' do
+      handler.instance_variable_set(:@server_status, '44 "serveme tools" (1.0) by serveme.tf')
+      allow(reservation.server).to receive(:rcon_say)
+      allow(reservation.server).to receive(:rcon_exec)
+
+      handler.send(:process_ai_result,
+                   { "command" => "sm_readyteam red", "response" => "Red is ready.", "success" => true },
+                   "ready up red")
+
+      expect(reservation.server).to have_received(:rcon_exec).with("sm_readyteam red")
+    end
+
+    it 'searches items for the find_items tool' do
+      TfItem.create!(defindex: 127, name: "Direct Hit", search_name: "direct hit", kind: "weapon", classname: "tf_weapon_rocketlauncher_directhit", slot: 0, classes: [ "Soldier" ])
+
+      found = handler.send(:perform_tool_action, "find_items", { "query" => "direct hit" })
+
+      expect(found[:items].first[:command]).to eq("sm_giveweapon <target> 0 tf_weapon_rocketlauncher_directhit 127")
+    end
+
+    it 'queues a refresh when the item list is empty' do
+      allow(ItemSchemaWorker).to receive(:perform_async)
+
+      found = handler.send(:perform_tool_action, "find_items", { "query" => "gibus" })
+
+      expect(found[:error]).to include("not loaded")
+      expect(ItemSchemaWorker).to have_received(:perform_async)
+    end
+
+    it 'tells the player when the plugin declined the command' do
+      handler.instance_variable_set(:@server_status, '44 "serveme tools" (1.0) by serveme.tf')
+      allow(reservation.server).to receive(:rcon_say)
+      allow(reservation.server).to receive(:rcon_exec).with("sm_readyteam red").and_return("Could not: per-player ready mode is on.\n")
+      result = { "command" => "sm_readyteam red", "response" => "Red is ready.", "success" => true }
+
+      handler.send(:process_ai_result, result, "ready up red")
+
+      expect(reservation.server).to have_received(:rcon_say).with("That did not work: per-player ready mode is on.")
+      expect(result["response"]).to include("That did not work")
+    end
+
+    it 'asks for confirmation before a full restart and runs it when asked again' do
+      cache = ActiveSupport::Cache::MemoryStore.new
+      allow(Rails).to receive(:cache).and_return(cache)
+      allow(reservation.server).to receive(:rcon_say)
+      allow(reservation.server).to receive(:rcon_exec)
+
+      handler.send(:process_ai_result, { "command" => "_restart", "response" => "Restarting.", "success" => true }, "restart server")
+
+      expect(reservation.server).not_to have_received(:rcon_exec)
+      expect(reservation.server).to have_received(:rcon_say).with(/once more to confirm/)
+
+      handler.send(:process_ai_result, { "command" => "_restart", "response" => "Restarting.", "success" => true }, "yes restart the server")
+
+      expect(reservation.server).to have_received(:rcon_exec).with("_restart")
+    end
+
+    it 'forgets a pending restart once something else was asked' do
+      cache = ActiveSupport::Cache::MemoryStore.new
+      allow(Rails).to receive(:cache).and_return(cache)
+      allow(reservation.server).to receive(:rcon_say)
+      allow(reservation.server).to receive(:rcon_exec)
+
+      handler.send(:process_ai_result, { "command" => "_restart", "response" => "Restarting.", "success" => true }, "restart server")
+      handler.send(:process_ai_result, { "command" => "mp_restartgame", "response" => "Round restarted.", "success" => true }, "no the game")
+      handler.send(:process_ai_result, { "command" => "_restart", "response" => "Restarting.", "success" => true }, "reload")
+
+      expect(reservation.server).not_to have_received(:rcon_exec).with("_restart")
+    end
+
     it 'blocks sm_setteam when the setteam plugin is not loaded on this server' do
       handler.instance_variable_set(:@server_status, "[SM] Listing 15 plugins: basecommands, basechat")
       allow(reservation.server).to receive(:rcon_say)
@@ -975,6 +1152,31 @@ RSpec.describe AiCommandHandler do
   describe 'reservation modification actions' do
     define_method(:modify) { |action| handler.send(:perform_reservation_modification, { "action" => action }) }
 
+    it 'ends the reservation when the request names the reservation or the server' do
+      handler.instance_variable_set(:@request, "close server")
+      expect(reservation).to receive(:end_reservation).and_return(true)
+
+      expect(modify("end")).to include(success: true)
+    end
+
+    it 'asks for confirmation before ending on a request that names neither' do
+      %w[restart end\ game reload\ the\ server].each do |request|
+        handler.instance_variable_set(:@request, request)
+        expect(reservation).not_to receive(:end_reservation)
+
+        expect(modify("end")).to include(success: false, message: start_with("Confirmation needed"))
+      end
+      expect(handler.instance_variable_get(:@awaiting)).to eq("end")
+    end
+
+    it 'ends the reservation once the player confirmed' do
+      allow(Rails.cache).to receive(:read).and_return([ { "request" => "end", "response" => "Sure?", "awaiting" => "end" } ])
+      handler.instance_variable_set(:@request, "yes")
+      expect(reservation).to receive(:end_reservation).and_return(true)
+
+      expect(modify("end")).to include(success: true)
+    end
+
     it 'locks the server' do
       expect(reservation).to receive(:lock!)
       expect(reservation).to receive(:status_update).with(include("Server locked via AI command"))
@@ -1038,6 +1240,12 @@ RSpec.describe AiCommandHandler do
   end
 
   describe '#fetch_server_status' do
+    it 'returns an empty status when the server does not answer' do
+      allow(server).to receive(:rcon_exec).with(start_with("status;")).and_return(nil)
+
+      expect(handler.send(:fetch_server_status)).to eq("")
+    end
+
     it 'queries the server and masks IP addresses' do
       allow(server).to receive(:rcon_exec).with(start_with("status;")).and_return("udp/ip  : 1.2.3.4:27015 (public IP from Steam: 5.6.7.8)")
 
@@ -1068,6 +1276,18 @@ RSpec.describe AiCommandHandler do
         - Site nickname: Arie
         - Is the reservation creator: yes
       MSG
+    end
+
+    it "adds the player's userid, team and class from the sm_players list" do
+      allow(handler).to receive(:server_status).and_return(%Q(#      7 "Arie - serveme.tf" [U:1:231702] 03:22 35 0 active\n#7 blue medic 150hp alive "Arie - serveme.tf"\n))
+
+      expect(sayer_message(name: "Arie - serveme.tf", steam_uid: "76561197960497430")).to include("- Userid: #7, team: blue, class: medic")
+    end
+
+    it "falls back to the userid from status when the plugin is missing" do
+      allow(handler).to receive(:server_status).and_return(%Q(#      7 "Arie - serveme.tf" [U:1:231702] 03:22 35 0 active\nUnknown command "sm_players"\n))
+
+      expect(sayer_message(name: "Arie - serveme.tf", steam_uid: "76561197960497430")).to include("- Userid: #7")
     end
 
     it 'describes an unregistered player who is not the reserver' do

@@ -681,12 +681,14 @@ ALLOWED_SERVER_COMMANDS = Set.new(%w[
   mp_timelimit_improved_visibility
   mp_tournament
   mp_tournament_allow_non_admin_restart
+  mp_tournament_blueteamname
   mp_tournament_post_match_period
   mp_tournament_prevent_team_switch_on_readyup
   mp_tournament_readymode
   mp_tournament_readymode_countdown
   mp_tournament_readymode_min
   mp_tournament_readymode_team_size
+  mp_tournament_redteamname
   mp_tournament_restart
   mp_tournament_stopwatch
   mp_tournament_whitelist
@@ -1227,6 +1229,7 @@ ALLOWED_SERVER_COMMANDS = Set.new(%w[
   sm
   sm_abortban
   sm_addban
+  sm_addcond
   sm_admin
   sm_ban
   sm_banip
@@ -1234,6 +1237,7 @@ ALLOWED_SERVER_COMMANDS = Set.new(%w[
   sm_beacon
   sm_beacon_radius
   sm_blind
+  sm_bring
   sm_burn
   sm_burn_duration
   sm_cancelvote
@@ -1300,6 +1304,9 @@ ALLOWED_SERVER_COMMANDS = Set.new(%w[
   sm_game_player_delall
   sm_game_player_list
   sm_game_player_whitelist
+  sm_givehat
+  sm_giveweapon
+  sm_god
   sm_gravity
   sm_grounded_rj_resistance
   sm_gunboats_always_apply
@@ -1325,24 +1332,31 @@ ALLOWED_SERVER_COMMANDS = Set.new(%w[
   sm_noclip
   sm_override_pipe_size
   sm_play
+  sm_players
   sm_prevent_respawning
   sm_print_telist
   sm_projectiles_collide_with_cylinders
   sm_projectiles_ignore_teammates
   sm_psay
   sm_rcon
+  sm_readyteam
+  sm_regen
   sm_reload_databases
   sm_reload_translations
   sm_reloadadmins
   sm_remove_halloween_souls
   sm_remove_medic_attach_speed
   sm_remove_pipe_spin
+  sm_removebosses
+  sm_removecond
   sm_rename
   sm_reserve_kicktype
   sm_reserve_maxadmins
   sm_reserve_type
   sm_reserved_slots
   sm_resetcvar
+  sm_resize
+  sm_respawn
   sm_rest_in_peace_rick_may
   sm_revote
   sm_say
@@ -1350,13 +1364,16 @@ ALLOWED_SERVER_COMMANDS = Set.new(%w[
   sm_searchcmd
   sm_servers
   sm_setclass
+  sm_sethealth
   sm_setteam
   sm_settings
+  sm_setuber
   sm_show_activity
   sm_silence
   sm_slap
   sm_slay
   sm_solid_buildings
+  sm_spawnboss
   sm_speedo
   sm_speedo_version
   sm_speedocolor
@@ -1365,6 +1382,8 @@ ALLOWED_SERVER_COMMANDS = Set.new(%w[
   sm_stac_detections
   sm_stac_getauth
   sm_stac_livefeed
+  sm_stripweapons
+  sm_teleportpos
   sm_testdiscord
   sm_time_adjustment
   sm_timebomb
@@ -1372,6 +1391,7 @@ ALLOWED_SERVER_COMMANDS = Set.new(%w[
   sm_timebomb_radius
   sm_timebomb_ticks
   sm_timeleft_interval
+  sm_togglepause
   sm_tournament_classlimit_autoreset
   sm_tournament_classlimit_demoman
   sm_tournament_classlimit_engineer

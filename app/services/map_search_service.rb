@@ -7,7 +7,7 @@ class MapSearchService
   sig { params(query: String).void }
   def initialize(query)
     @query = query.downcase
-    @terms = @query.split
+    @terms = @query.split(/[\s_]+/).reject(&:empty?)
   end
 
   sig { returns(T::Array[String]) }
@@ -21,10 +21,13 @@ class MapSearchService
     # still surface arena_badlands and friends, not just the map named "arena".
     exact_matches = maps.select { |map| map.downcase == @query }
 
-    ranked = maps.map { |map| [ map, calculate_score(map.downcase, league_maps) ] }
-                 .select { |_, score| score > 0 }
-                 .sort_by { |_, score| -score }
-                 .map(&:first)
+    # More matching terms first: "ulti fira" finds ulti_fira.
+    ranked = maps.each_with_index.filter_map do |map, index|
+      name = map.downcase
+      coverage = term_coverage(name, name.split("_"))
+      [ map, -coverage, -calculate_score(name, league_maps), index ] if coverage > 0
+    end
+    ranked = ranked.sort_by { |entry| entry.drop(1) }.map(&:first)
 
     (exact_matches + ranked).uniq.first(10)
   end
@@ -36,9 +39,6 @@ class MapSearchService
   sig { params(map: String, league_maps: T::Array[String]).returns(Float) }
   def calculate_score(map, league_maps)
     map_terms = map.split("_")
-
-    # Initial check: Does any query term relate to this map at all?
-    return 0.0 unless query_term_matches_map?(map, map_terms)
 
     map_name_no_prefix = map_terms[1..-1]&.join("_").to_s
     total_score = 0.0
@@ -53,25 +53,35 @@ class MapSearchService
     total_score
   end
 
-  # --- Gatekeeping Check ---
+  # --- Term Matching ---
 
-  sig { params(map: String, map_terms: T::Array[String]).returns(T::Boolean) }
-  def query_term_matches_map?(map, map_terms)
-    @terms.any? do |term|
-      # Check for inclusion in full map name first
-      next true if map.include?(term)
-
-      # Then check for fuzzy match against parts using term-length dependent distance
-      max_allowed_match_distance = case term.length
-      when 0..5 then 1
-      when 6..8 then 2
-      else 3
+  sig { params(map: String, map_terms: T::Array[String]).returns(Float) }
+  def term_coverage(map, map_terms)
+    @terms.sum do |term|
+      if map.include?(term)
+        1.0
+      elsif map_terms.any? { |part| fuzzy_match?(term, part) }
+        0.5
+      else
+        0.0
       end
+    end
+  end
 
-      map_terms.any? do |part|
-        distance = levenshtein_distance(term, part)
-        distance <= max_allowed_match_distance
-      end
+  sig { params(term: String, part: String).returns(T::Boolean) }
+  def fuzzy_match?(term, part)
+    return true if levenshtein_distance(term, part) <= max_distance(term)
+
+    # A typo in a shortened name: "gullz" for gullywash
+    term.length >= 4 && part.length > term.length && levenshtein_distance(term, T.must(part[0, term.length])) <= 1
+  end
+
+  sig { params(term: String).returns(Integer) }
+  def max_distance(term)
+    case term.length
+    when 0..5 then 1
+    when 6..8 then 2
+    else 3
     end
   end
 
@@ -128,13 +138,7 @@ class MapSearchService
         distance = levenshtein_distance(term, part)
         max_length = [ term.length, part.length ].max
 
-        # Fuzzy scoring based on term length
-        max_allowed_score_distance = case term.length
-        when 0..5 then 1
-        when 6..8 then 2
-        else 3
-        end
-        if distance <= max_allowed_score_distance && distance > 0
+        if distance <= max_distance(term) && distance > 0
           similarity_score = 1.0 - (distance.to_f / max_length)
           score += 30 * similarity_score
         end
@@ -172,6 +176,10 @@ class MapSearchService
             matrix[i][j - 1],
             matrix[i - 1][j - 1]
           ].min + 1
+          # Swapped neighbours ("oighuv" for oihguv) count as one typo
+          if i > 1 && j > 1 && str1[i - 1] == str2[j - 2] && str1[i - 2] == str2[j - 1]
+            matrix[i][j] = [ matrix[i][j], matrix[i - 2][j - 2] + 1 ].min
+          end
         end
       end
     end

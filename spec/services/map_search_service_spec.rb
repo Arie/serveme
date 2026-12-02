@@ -33,6 +33,30 @@ RSpec.describe MapSearchService do
       expect(results).to include('arena_badlands', 'arena_lumberyard')
     end
 
+    it 'finds a map when the full name was typed with a typo' do
+      create_maps('ultiduo_memories_b1', 'ultiduo_lookout_b1')
+
+      expect(described_class.new('ultiduoo_memories_b1').search.first).to eq('ultiduo_memories_b1')
+    end
+
+    it 'finds a map from a misspelled short name' do
+      expect(described_class.new('gullz').search).to include('cp_gullywash_f9')
+    end
+
+    it 'treats swapped letters as a single typo' do
+      create_maps('mge_oihguv_sucks_a12', 'mge_training_v8_beta4b')
+      allow(LeagueMaps).to receive(:all_league_maps).and_return([ 'mge_training_v8_beta4b' ])
+
+      expect(described_class.new('mge oighuv').search.first).to eq('mge_oihguv_sucks_a12')
+    end
+
+    it 'ranks a map matching every term above league maps matching one' do
+      create_maps('ulti_fira_b2a', 'ultiduo_process_f10', 'ultiduo_baloo_v2')
+      allow(LeagueMaps).to receive(:all_league_maps).and_return([ 'ultiduo_process_f10', 'ultiduo_baloo_v2' ])
+
+      expect(described_class.new('ulti fira').search.first).to eq('ulti_fira_b2a')
+    end
+
     it 'returns exact matches first' do
       service = described_class.new('cp_process_f12')
       results = service.search

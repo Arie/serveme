@@ -54,9 +54,9 @@ class DockerHost < ActiveRecord::Base
     opts = { timeout: 5, keepalive: true, keepalive_interval: 5, keepalive_maxcount: 2, bind_address: "0.0.0.0", port: ssh_port }
 
     if provider?
-      key_data = Rails.application.credentials.dig(:cloud_servers, :ssh_private_key)
-      if key_data.present?
-        opts[:key_data] = [ key_data ]
+      key_data = CloudServer.ssh_private_keys
+      if key_data.any?
+        opts[:key_data] = key_data
         opts[:keys_only] = true
       end
       opts[:verify_host_key] = :never

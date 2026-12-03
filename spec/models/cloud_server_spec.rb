@@ -105,6 +105,30 @@ describe CloudServer do
       allow(subject).to receive(:cloud_ssh_private_key).and_return('fake-key')
       expect(subject.send(:scp_command)).to match(/-i .+ -o StrictHostKeyChecking=no/)
     end
+
+    it 'offers the previous key as well during a rotation' do
+      allow(subject).to receive(:cloud_ssh_private_keys).and_return(%w[new-key old-key])
+      expect(subject.send(:scp_command).scan('-i ').size).to eq(2)
+    end
+  end
+
+  describe 'cloud key rotation' do
+    before do
+      allow(Rails.application.credentials).to receive(:dig).and_call_original
+      allow(Rails.application.credentials).to receive(:dig).with(:cloud_servers, :ssh_private_key).and_return('new-key')
+      allow(Rails.application.credentials).to receive(:dig).with(:cloud_servers, :ssh_private_key_previous).and_return('old-key')
+    end
+
+    it 'tries the current key first, then the previous one' do
+      subject.stub(ip: '1.2.3.4')
+      allow(subject).to receive(:cloud_ssh_private_key_from_file).and_return(nil)
+      Net::SSH.should_receive(:start).with('1.2.3.4', 'tf2', hash_including(key_data: %w[new-key old-key]))
+      subject.ssh
+    end
+
+    it 'exposes both keys for docker host connections' do
+      expect(described_class.ssh_private_keys).to eq(%w[new-key old-key])
+    end
   end
 
   describe '#find_process_id' do

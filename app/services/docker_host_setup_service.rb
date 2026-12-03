@@ -174,9 +174,9 @@ class DockerHostSetupService
       # doesn't exist until provision_host runs setup_app_user.
       host = docker_host.ip
       user = "root"
-      key_data = Rails.application.credentials.dig(:cloud_servers, :ssh_private_key)
-      if key_data.present?
-        opts[:key_data] = [ key_data ]
+      key_data = CloudServer.ssh_private_keys
+      if key_data.any?
+        opts[:key_data] = key_data
         opts[:keys_only] = true
       end
       opts[:verify_host_key] = :never

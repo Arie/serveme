@@ -13,8 +13,8 @@ module TF2LineParser::Events; end
 
 # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/airshot.rb:5
 class TF2LineParser::Events::Airshot < ::TF2LineParser::Events::Damage
-  # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/airshot.rb:47
-  def initialize(time, player_name, player_uid, player_steamid, player_team, target_name, target_uid, target_steamid, target_team, value, realdamage, weapon, healing, crit, airshot); end
+  # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/airshot.rb:48
+  def initialize(time, player_name, player_uid, player_steamid, player_team, target_name, target_uid, target_steamid, target_team, value, realdamage, weapon, healing, crit, airshot, attacker_position = T.unsafe(nil), victim_position = T.unsafe(nil)); end
 
   class << self
     # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/airshot.rb:19
@@ -231,8 +231,11 @@ end
 
 # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/damage.rb:5
 class TF2LineParser::Events::Damage < ::TF2LineParser::Events::Event
-  # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/damage.rb:64
-  def initialize(time, player_name, player_uid, player_steamid, player_team, target_name, target_uid, target_steamid, target_team, value, realdamage, weapon, healing, crit, headshot); end
+  # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/damage.rb:75
+  def initialize(time, player_name, player_uid, player_steamid, player_team, target_name, target_uid, target_steamid, target_team, value, realdamage, weapon, healing, crit, headshot, attacker_position = T.unsafe(nil), victim_position = T.unsafe(nil)); end
+
+  # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/damage.rb:6
+  def attacker_position; end
 
   # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/damage.rb:6
   def crit; end
@@ -249,8 +252,14 @@ class TF2LineParser::Events::Damage < ::TF2LineParser::Events::Event
   # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/damage.rb:6
   def realdamage; end
 
+  # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/damage.rb:6
+  def victim_position; end
+
   class << self
-    # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/damage.rb:36
+    # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/damage.rb:41
+    def add_positions(results, matched_line); end
+
+    # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/damage.rb:46
     def attributes; end
 
     # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/damage.rb:8
@@ -268,10 +277,15 @@ class TF2LineParser::Events::Damage < ::TF2LineParser::Events::Event
     # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/damage.rb:24
     def regex_healing; end
 
+    # supstats2 3.1.0 and later
+    #
+    # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/damage.rb:37
+    def regex_positions; end
+
     # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/damage.rb:16
     def regex_realdamage; end
 
-    # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/damage.rb:40
+    # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/damage.rb:50
     def regex_results(matched_line); end
 
     # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/damage.rb:20
@@ -607,7 +621,7 @@ end
 # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/headshot_damage.rb:5
 class TF2LineParser::Events::HeadshotDamage < ::TF2LineParser::Events::Damage
   # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/headshot_damage.rb:49
-  def initialize(time, player_name, player_uid, player_steamid, player_team, target_name, target_uid, target_steamid, target_team, value, realdamage, weapon, healing, crit, _headshot, airshot = T.unsafe(nil)); end
+  def initialize(time, player_name, player_uid, player_steamid, player_team, target_name, target_uid, target_steamid, target_team, value, realdamage, weapon, healing, crit, _headshot, airshot = T.unsafe(nil), attacker_position = T.unsafe(nil), victim_position = T.unsafe(nil)); end
 
   class << self
     # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/headshot_damage.rb:19

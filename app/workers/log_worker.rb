@@ -31,7 +31,7 @@ class LogWorker
   STV_COMMAND       = /^[!.\/]stv$/i
   UNPREFIXED_RCON   = /^rcon\s+(.+)/i
   EXTEND_DEBOUNCE   = 60.seconds
-  LOG_LINE_REGEX    = '(?\'secret\'\d*)(?\'line\'.*)'
+  LOG_LINE_REGEX    = /(?'secret'\d*)(?'line'.*)/
   # A player tag followed by chat, e.g. <3><[U:1:231702]><Red>" say "
   CHAT_PLAYER_TAG   = /<\d+><(?:\[U:\d:\d+\]|STEAM_[\d:]+|BOT)><[^<>"]*>" say(?:_team)? "/
 

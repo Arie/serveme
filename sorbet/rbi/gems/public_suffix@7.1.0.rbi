@@ -18,26 +18,6 @@
 # Domain name parser based on the Public Suffix List.
 #
 # Copyright (c) 2009-2026 Simone Carletti <weppos@weppos.net>
-# = Public Suffix
-#
-# Domain name parser based on the Public Suffix List.
-#
-# Copyright (c) 2009-2026 Simone Carletti <weppos@weppos.net>
-# = Public Suffix
-#
-# Domain name parser based on the Public Suffix List.
-#
-# Copyright (c) 2009-2026 Simone Carletti <weppos@weppos.net>
-# = Public Suffix
-#
-# Domain name parser based on the Public Suffix List.
-#
-# Copyright (c) 2009-2026 Simone Carletti <weppos@weppos.net>
-# = Public Suffix
-#
-# Domain name parser based on the Public Suffix List.
-#
-# Copyright (c) 2009-2026 Simone Carletti <weppos@weppos.net>
 #
 # pkg:gem/public_suffix#lib/public_suffix/domain.rb:9
 module PublicSuffix
@@ -58,6 +38,15 @@ module PublicSuffix
     #
     # pkg:gem/public_suffix#lib/public_suffix.rb:140
     def domain(name, **options); end
+
+    # Ruby does not match two non-ASCII strings that have different encodings, so
+    # the name and the rule values must share one. A byte string needs
+    # force_encoding, because encode raises for a byte above 0x7F.
+    #
+    # @return [String, nil] the name as mutable UTF-8, or nil if it does not hold valid UTF-8
+    #
+    # pkg:gem/public_suffix#lib/public_suffix.rb:184
+    def encode_utf8(name); end
 
     # Pretend we know how to deal with user input.
     #
@@ -452,7 +441,7 @@ class PublicSuffix::List
   # pkg:gem/public_suffix#lib/public_suffix/list.rb:106
   def initialize; end
 
-  # pkg:gem/public_suffix#lib/public_suffix/list.rb:145
+  # pkg:gem/public_suffix#lib/public_suffix/list.rb:147
   def <<(rule); end
 
   # Checks whether two lists are equal.
@@ -464,7 +453,7 @@ class PublicSuffix::List
   # @param  other [PublicSuffix::List] the List to compare
   # @return [Boolean]
   #
-  # pkg:gem/public_suffix#lib/public_suffix/list.rb:120
+  # pkg:gem/public_suffix#lib/public_suffix/list.rb:121
   def ==(other); end
 
   # Adds the given object to the list and optionally refreshes the rule index.
@@ -472,14 +461,14 @@ class PublicSuffix::List
   # @param  rule [PublicSuffix::Rule::*] the rule to add to the list
   # @return [self]
   #
-  # pkg:gem/public_suffix#lib/public_suffix/list.rb:141
+  # pkg:gem/public_suffix#lib/public_suffix/list.rb:142
   def add(rule); end
 
   # Removes all rules.
   #
   # @return [self]
   #
-  # pkg:gem/public_suffix#lib/public_suffix/list.rb:164
+  # pkg:gem/public_suffix#lib/public_suffix/list.rb:166
   def clear; end
 
   # Gets the default rule.
@@ -488,22 +477,22 @@ class PublicSuffix::List
   #
   # @return [PublicSuffix::Rule::*]
   #
-  # pkg:gem/public_suffix#lib/public_suffix/list.rb:226
+  # pkg:gem/public_suffix#lib/public_suffix/list.rb:229
   def default_rule; end
 
   # Iterates each rule in the list.
   #
-  # pkg:gem/public_suffix#lib/public_suffix/list.rb:128
+  # pkg:gem/public_suffix#lib/public_suffix/list.rb:129
   def each(&block); end
 
   # Checks whether the list is empty.
   #
   # @return [Boolean]
   #
-  # pkg:gem/public_suffix#lib/public_suffix/list.rb:157
+  # pkg:gem/public_suffix#lib/public_suffix/list.rb:159
   def empty?; end
 
-  # pkg:gem/public_suffix#lib/public_suffix/list.rb:125
+  # pkg:gem/public_suffix#lib/public_suffix/list.rb:126
   def eql?(other); end
 
   # Finds and returns the rule corresponding to the longest public suffix for the hostname.
@@ -512,27 +501,27 @@ class PublicSuffix::List
   # @param  default [PublicSuffix::Rule::*] the default rule to return in case no rule matches
   # @return [PublicSuffix::Rule::*]
   #
-  # pkg:gem/public_suffix#lib/public_suffix/list.rb:174
+  # pkg:gem/public_suffix#lib/public_suffix/list.rb:177
   def find(name, default: T.unsafe(nil), **options); end
 
   # Gets the number of rules in the list.
   #
   # @return [Integer]
   #
-  # pkg:gem/public_suffix#lib/public_suffix/list.rb:150
+  # pkg:gem/public_suffix#lib/public_suffix/list.rb:152
   def size; end
 
   protected
 
-  # pkg:gem/public_suffix#lib/public_suffix/list.rb:233
+  # pkg:gem/public_suffix#lib/public_suffix/list.rb:236
   def rules; end
 
   private
 
-  # pkg:gem/public_suffix#lib/public_suffix/list.rb:238
+  # pkg:gem/public_suffix#lib/public_suffix/list.rb:241
   def entry_to_rule(entry, value); end
 
-  # pkg:gem/public_suffix#lib/public_suffix/list.rb:242
+  # pkg:gem/public_suffix#lib/public_suffix/list.rb:245
   def rule_to_entry(rule); end
 
   # Selects all the rules matching given hostame.
@@ -552,7 +541,7 @@ class PublicSuffix::List
   # @param  ignore_private [Boolean]
   # @return [Array<PublicSuffix::Rule::*>]
   #
-  # pkg:gem/public_suffix#lib/public_suffix/list.rb:199
+  # pkg:gem/public_suffix#lib/public_suffix/list.rb:202
   def select(name, ignore_private: T.unsafe(nil)); end
 
   class << self
@@ -612,7 +601,7 @@ module PublicSuffix::Rule
     #
     # @return [PublicSuffix::Rule::Wildcard] The default rule.
     #
-    # pkg:gem/public_suffix#lib/public_suffix/rule.rb:344
+    # pkg:gem/public_suffix#lib/public_suffix/rule.rb:356
     def default; end
 
     # Takes the +name+ of the rule, detects the specific rule class
@@ -634,7 +623,7 @@ module PublicSuffix::Rule
     # @param  content [#to_s] the content of the rule
     # @return [PublicSuffix::Rule::*] A rule instance.
     #
-    # pkg:gem/public_suffix#lib/public_suffix/rule.rb:326
+    # pkg:gem/public_suffix#lib/public_suffix/rule.rb:338
     def factory(content, private: T.unsafe(nil)); end
   end
 end
@@ -730,17 +719,18 @@ class PublicSuffix::Rule::Base
   # @return [Boolean] true if this rule and other are instances of the same class
   #         and has the same value, false otherwise.
   #
-  # pkg:gem/public_suffix#lib/public_suffix/rule.rb:137
+  # pkg:gem/public_suffix#lib/public_suffix/rule.rb:139
   def ==(other); end
 
-  # @abstract
-  # @param  domain [#to_s] The domain name to decompose
-  # @return [Array<String, nil>]
+  # Decomposes the domain name according to rule properties.
   #
-  # pkg:gem/public_suffix#lib/public_suffix/rule.rb:180
-  def decompose(*_arg0); end
+  # @param  domain [#to_s] The domain name to decompose
+  # @return [Array<String, nil>] The array with [trd + sld, tld].
+  #
+  # pkg:gem/public_suffix#lib/public_suffix/rule.rb:183
+  def decompose(domain); end
 
-  # pkg:gem/public_suffix#lib/public_suffix/rule.rb:140
+  # pkg:gem/public_suffix#lib/public_suffix/rule.rb:142
   def eql?(other); end
 
   # @return [String] the length of the rule
@@ -770,12 +760,12 @@ class PublicSuffix::Rule::Base
   # @param  name [String] the domain name to check
   # @return [Boolean]
   #
-  # pkg:gem/public_suffix#lib/public_suffix/rule.rb:163
+  # pkg:gem/public_suffix#lib/public_suffix/rule.rb:165
   def match?(name); end
 
   # @abstract
   #
-  # pkg:gem/public_suffix#lib/public_suffix/rule.rb:173
+  # pkg:gem/public_suffix#lib/public_suffix/rule.rb:175
   def parts; end
 
   # @return [Boolean] true if the rule is a private domain
@@ -787,6 +777,22 @@ class PublicSuffix::Rule::Base
   #
   # pkg:gem/public_suffix#lib/public_suffix/rule.rb:105
   def value; end
+
+  private
+
+  # A rule value is literal text, so each part matches its own characters.
+  #
+  # @return [Array<String>]
+  #
+  # pkg:gem/public_suffix#lib/public_suffix/rule.rb:200
+  def escaped_parts; end
+
+  # The rule parts as a pattern that matches the suffix of a name.
+  #
+  # @return [String]
+  #
+  # pkg:gem/public_suffix#lib/public_suffix/rule.rb:193
+  def suffix_pattern; end
 
   class << self
     # Initializes a new rule from the content.
@@ -841,16 +847,8 @@ end
 
 # Exception represents an exception rule (e.g. !parliament.uk).
 #
-# pkg:gem/public_suffix#lib/public_suffix/rule.rb:265
+# pkg:gem/public_suffix#lib/public_suffix/rule.rb:287
 class PublicSuffix::Rule::Exception < ::PublicSuffix::Rule::Base
-  # Decomposes the domain name according to rule properties.
-  #
-  # @param  domain [#to_s] The domain name to decompose
-  # @return [Array<String>] The array with [trd + sld, tld].
-  #
-  # pkg:gem/public_suffix#lib/public_suffix/rule.rb:286
-  def decompose(domain); end
-
   # dot-split rule value and returns all rule parts
   # in the order they appear in the value.
   # The leftmost label is not considered a label.
@@ -861,14 +859,14 @@ class PublicSuffix::Rule::Exception < ::PublicSuffix::Rule::Base
   #
   # @return [Array<String>]
   #
-  # pkg:gem/public_suffix#lib/public_suffix/rule.rb:301
+  # pkg:gem/public_suffix#lib/public_suffix/rule.rb:313
   def parts; end
 
   # Gets the original rule definition.
   #
   # @return [String] The rule definition.
   #
-  # pkg:gem/public_suffix#lib/public_suffix/rule.rb:278
+  # pkg:gem/public_suffix#lib/public_suffix/rule.rb:300
   def rule; end
 
   class << self
@@ -877,42 +875,34 @@ class PublicSuffix::Rule::Exception < ::PublicSuffix::Rule::Base
     # @param  content [#to_s] the content of the rule
     # @param  private [Boolean]
     #
-    # pkg:gem/public_suffix#lib/public_suffix/rule.rb:271
+    # pkg:gem/public_suffix#lib/public_suffix/rule.rb:293
     def build(content, private: T.unsafe(nil)); end
   end
 end
 
 # Normal represents a standard rule (e.g. com).
 #
-# pkg:gem/public_suffix#lib/public_suffix/rule.rb:187
+# pkg:gem/public_suffix#lib/public_suffix/rule.rb:207
 class PublicSuffix::Rule::Normal < ::PublicSuffix::Rule::Base
-  # Decomposes the domain name according to rule properties.
-  #
-  # @param  domain [#to_s] The domain name to decompose
-  # @return [Array<String>] The array with [trd + sld, tld].
-  #
-  # pkg:gem/public_suffix#lib/public_suffix/rule.rb:200
-  def decompose(domain); end
-
   # dot-split rule value and returns all rule parts
   # in the order they appear in the value.
   #
   # @return [Array<String>]
   #
-  # pkg:gem/public_suffix#lib/public_suffix/rule.rb:210
+  # pkg:gem/public_suffix#lib/public_suffix/rule.rb:220
   def parts; end
 
   # Gets the original rule definition.
   #
   # @return [String] The rule definition.
   #
-  # pkg:gem/public_suffix#lib/public_suffix/rule.rb:192
+  # pkg:gem/public_suffix#lib/public_suffix/rule.rb:212
   def rule; end
 end
 
 # Wildcard represents a wildcard rule (e.g. *.co.uk).
 #
-# pkg:gem/public_suffix#lib/public_suffix/rule.rb:217
+# pkg:gem/public_suffix#lib/public_suffix/rule.rb:227
 class PublicSuffix::Rule::Wildcard < ::PublicSuffix::Rule::Base
   # Initializes a new rule.
   #
@@ -920,31 +910,43 @@ class PublicSuffix::Rule::Wildcard < ::PublicSuffix::Rule::Base
   # @param  length [Integer]
   # @param  private [Boolean]
   #
-  # pkg:gem/public_suffix#lib/public_suffix/rule.rb:232
+  # pkg:gem/public_suffix#lib/public_suffix/rule.rb:242
   def initialize(value:, length: T.unsafe(nil), private: T.unsafe(nil)); end
 
-  # Decomposes the domain name according to rule properties.
+  # Checks if this rule matches +name+.
   #
-  # @param  domain [#to_s] The domain name to decompose
-  # @return [Array<String>] The array with [trd + sld, tld].
+  # The wildcard label needs one label of the name, so the value alone
+  # does not match.
   #
-  # pkg:gem/public_suffix#lib/public_suffix/rule.rb:248
-  def decompose(domain); end
+  # @param  name [String] the domain name to check
+  # @return [Boolean]
+  #
+  # pkg:gem/public_suffix#lib/public_suffix/rule.rb:261
+  def match?(name); end
 
   # dot-split rule value and returns all rule parts
   # in the order they appear in the value.
   #
   # @return [Array<String>]
   #
-  # pkg:gem/public_suffix#lib/public_suffix/rule.rb:258
+  # pkg:gem/public_suffix#lib/public_suffix/rule.rb:271
   def parts; end
 
   # Gets the original rule definition.
   #
   # @return [String] The rule definition.
   #
-  # pkg:gem/public_suffix#lib/public_suffix/rule.rb:240
+  # pkg:gem/public_suffix#lib/public_suffix/rule.rb:250
   def rule; end
+
+  private
+
+  # The wildcard label matches one label of the name.
+  #
+  # @return [String]
+  #
+  # pkg:gem/public_suffix#lib/public_suffix/rule.rb:280
+  def suffix_pattern; end
 
   class << self
     # Initializes a new rule from the content.
@@ -952,7 +954,7 @@ class PublicSuffix::Rule::Wildcard < ::PublicSuffix::Rule::Base
     # @param  content [String] the content of the rule
     # @param  private [Boolean]
     #
-    # pkg:gem/public_suffix#lib/public_suffix/rule.rb:223
+    # pkg:gem/public_suffix#lib/public_suffix/rule.rb:233
     def build(content, private: T.unsafe(nil)); end
   end
 end

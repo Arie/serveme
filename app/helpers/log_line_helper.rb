@@ -30,8 +30,15 @@ module LogLineHelper
     log_line.match?(LogWorker::MAP_START)
   end
 
+  # The logdaemon asks this for every UDP packet, so classify the line once
+  # instead of trying each event's regex in turn.
   def interesting_event?(log_line)
-    interesting_events.any? { |event_type| log_line.match?(event_type.regex) }
+    interesting_event_types.include?(TF2LineParser::Parser.type_of(log_line))
+  end
+
+  # A feigned death reads as a kill, and has its own event class
+  def interesting_event_types
+    @interesting_event_types ||= (interesting_events + [ TF2LineParser::Events::FeignDeath ]).to_set.compare_by_identity
   end
 
   def admin_only_event?(log_line)

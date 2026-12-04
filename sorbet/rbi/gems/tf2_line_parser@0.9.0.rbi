@@ -5,7 +5,7 @@
 # Please instead update this file by running `bin/tapioca gem tf2_line_parser`.
 
 
-# pkg:gem/tf2_line_parser#lib/tf2_line_parser/parser.rb:3
+# pkg:gem/tf2_line_parser#lib/tf2_line_parser/version.rb:3
 module TF2LineParser; end
 
 # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/event.rb:4
@@ -13,7 +13,7 @@ module TF2LineParser::Events; end
 
 # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/airshot.rb:5
 class TF2LineParser::Events::Airshot < ::TF2LineParser::Events::Damage
-  # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/airshot.rb:46
+  # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/airshot.rb:47
   def initialize(time, player_name, player_uid, player_steamid, player_team, target_name, target_uid, target_steamid, target_team, value, realdamage, weapon, healing, crit, airshot); end
 
   class << self
@@ -68,31 +68,31 @@ class TF2LineParser::Events::Assist < ::TF2LineParser::Events::PVPEvent
   end
 end
 
-# pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/built_object.rb:3
+# pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/built_object.rb:5
 class TF2LineParser::Events::BuiltObject < ::TF2LineParser::Events::Event
-  # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/built_object.rb:22
+  # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/built_object.rb:24
   def initialize(time, name, uid, steam_id, team, object); end
 
-  # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/built_object.rb:4
+  # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/built_object.rb:6
   def object; end
 
-  # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/built_object.rb:4
+  # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/built_object.rb:6
   def player; end
 
-  # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/built_object.rb:4
+  # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/built_object.rb:6
   def time; end
 
   class << self
-    # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/built_object.rb:18
+    # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/built_object.rb:20
     def attributes; end
 
-    # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/built_object.rb:6
+    # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/built_object.rb:8
     def regex; end
 
-    # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/built_object.rb:10
+    # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/built_object.rb:12
     def regex_object_info; end
 
-    # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/built_object.rb:14
+    # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/built_object.rb:16
     def regex_position; end
   end
 end
@@ -133,48 +133,48 @@ class TF2LineParser::Events::ChargeDeployed < ::TF2LineParser::Events::Event
   end
 end
 
-# pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/charge_ended.rb:3
+# pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/charge_ended.rb:5
 class TF2LineParser::Events::ChargeEnded < ::TF2LineParser::Events::Event
-  # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/charge_ended.rb:18
+  # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/charge_ended.rb:20
   def initialize(time, name, uid, steam_id, team, duration); end
 
-  # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/charge_ended.rb:4
+  # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/charge_ended.rb:6
   def duration; end
 
-  # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/charge_ended.rb:4
+  # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/charge_ended.rb:6
   def player; end
 
-  # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/charge_ended.rb:4
+  # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/charge_ended.rb:6
   def time; end
 
   class << self
-    # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/charge_ended.rb:14
+    # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/charge_ended.rb:16
     def attributes; end
 
-    # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/charge_ended.rb:6
+    # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/charge_ended.rb:8
     def regex; end
 
-    # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/charge_ended.rb:10
+    # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/charge_ended.rb:12
     def regex_duration; end
   end
 end
 
-# pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/charge_ready.rb:3
+# pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/charge_ready.rb:5
 class TF2LineParser::Events::ChargeReady < ::TF2LineParser::Events::Event
-  # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/charge_ready.rb:14
+  # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/charge_ready.rb:16
   def initialize(time, name, uid, steam_id, team); end
 
-  # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/charge_ready.rb:4
+  # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/charge_ready.rb:6
   def player; end
 
-  # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/charge_ready.rb:4
+  # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/charge_ready.rb:6
   def time; end
 
   class << self
-    # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/charge_ready.rb:10
+    # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/charge_ready.rb:12
     def attributes; end
 
-    # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/charge_ready.rb:6
+    # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/charge_ready.rb:8
     def regex; end
   end
 end
@@ -231,7 +231,7 @@ end
 
 # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/damage.rb:5
 class TF2LineParser::Events::Damage < ::TF2LineParser::Events::Event
-  # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/damage.rb:63
+  # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/damage.rb:64
   def initialize(time, player_name, player_uid, player_steamid, player_team, target_name, target_uid, target_steamid, target_team, value, realdamage, weapon, healing, crit, headshot); end
 
   # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/damage.rb:6
@@ -312,42 +312,42 @@ class TF2LineParser::Events::DropObject < ::TF2LineParser::Events::ObjectEvent
   end
 end
 
-# pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/empty_uber.rb:3
+# pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/empty_uber.rb:5
 class TF2LineParser::Events::EmptyUber < ::TF2LineParser::Events::Event
-  # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/empty_uber.rb:14
+  # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/empty_uber.rb:16
   def initialize(time, name, uid, steam_id, team); end
 
-  # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/empty_uber.rb:4
+  # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/empty_uber.rb:6
   def player; end
 
-  # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/empty_uber.rb:4
+  # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/empty_uber.rb:6
   def time; end
 
   class << self
-    # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/empty_uber.rb:10
+    # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/empty_uber.rb:12
     def attributes; end
 
-    # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/empty_uber.rb:6
+    # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/empty_uber.rb:8
     def regex; end
   end
 end
 
-# pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/entered_game.rb:3
+# pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/entered_game.rb:5
 class TF2LineParser::Events::EnteredGame < ::TF2LineParser::Events::Event
-  # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/entered_game.rb:14
+  # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/entered_game.rb:16
   def initialize(time, name, uid, steam_id, team); end
 
-  # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/entered_game.rb:4
+  # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/entered_game.rb:6
   def player; end
 
-  # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/entered_game.rb:4
+  # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/entered_game.rb:6
   def time; end
 
   class << self
-    # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/entered_game.rb:10
+    # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/entered_game.rb:12
     def attributes; end
 
-    # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/entered_game.rb:6
+    # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/entered_game.rb:8
     def regex; end
   end
 end
@@ -478,11 +478,17 @@ class TF2LineParser::Events::Event
   def weapon=(_arg0); end
 
   class << self
-    # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/event.rb:81
+    # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/event.rb:96
     def parse_player_section(section); end
 
-    # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/event.rb:142
+    # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/event.rb:160
     def parse_target_section(section); end
+
+    # Consecutive lines mostly share a timestamp. Swapping the pair in one
+    # assignment is thread-safe; dup because Time#utc mutates.
+    #
+    # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/event.rb:83
+    def parse_time(time_string); end
 
     # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/event.rb:34
     def regex_cap; end
@@ -522,6 +528,12 @@ class TF2LineParser::Events::Event
   end
 end
 
+# name<uid><steamid><team>, no angle brackets in the name. Anything
+# else takes the slow path.
+#
+# pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/event.rb:94
+TF2LineParser::Events::Event::SIMPLE_PLAYER_SECTION = T.let(T.unsafe(nil), Regexp)
+
 # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/feign_death.rb:5
 class TF2LineParser::Events::FeignDeath < ::TF2LineParser::Events::PVPEvent
   # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/feign_death.rb:22
@@ -550,28 +562,28 @@ class TF2LineParser::Events::FinalScore < ::TF2LineParser::Events::Score
   end
 end
 
-# pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/first_heal_after_spawn.rb:3
+# pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/first_heal_after_spawn.rb:5
 class TF2LineParser::Events::FirstHealAfterSpawn < ::TF2LineParser::Events::Event
-  # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/first_heal_after_spawn.rb:18
+  # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/first_heal_after_spawn.rb:20
   def initialize(time, name, uid, steam_id, team, heal_time); end
 
-  # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/first_heal_after_spawn.rb:4
+  # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/first_heal_after_spawn.rb:6
   def heal_time; end
 
-  # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/first_heal_after_spawn.rb:4
+  # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/first_heal_after_spawn.rb:6
   def player; end
 
-  # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/first_heal_after_spawn.rb:4
+  # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/first_heal_after_spawn.rb:6
   def time; end
 
   class << self
-    # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/first_heal_after_spawn.rb:14
+    # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/first_heal_after_spawn.rb:16
     def attributes; end
 
-    # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/first_heal_after_spawn.rb:6
+    # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/first_heal_after_spawn.rb:8
     def regex; end
 
-    # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/first_heal_after_spawn.rb:10
+    # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/first_heal_after_spawn.rb:12
     def regex_heal_time; end
   end
 end
@@ -594,20 +606,25 @@ end
 
 # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/headshot_damage.rb:5
 class TF2LineParser::Events::HeadshotDamage < ::TF2LineParser::Events::Damage
-  # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/headshot_damage.rb:41
-  def initialize(time, player_name, player_uid, player_steamid, player_team, target_name, target_uid, target_steamid, target_team, value, realdamage, weapon, healing, crit, headshot); end
+  # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/headshot_damage.rb:49
+  def initialize(time, player_name, player_uid, player_steamid, player_team, target_name, target_uid, target_steamid, target_team, value, realdamage, weapon, healing, crit, _headshot, airshot = T.unsafe(nil)); end
 
   class << self
-    # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/headshot_damage.rb:14
+    # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/headshot_damage.rb:19
     def attributes; end
 
     # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/headshot_damage.rb:6
     def regex; end
 
+    # Logged before the headshot
+    #
+    # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/headshot_damage.rb:15
+    def regex_airshot; end
+
     # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/headshot_damage.rb:10
     def regex_headshot; end
 
-    # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/headshot_damage.rb:18
+    # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/headshot_damage.rb:23
     def regex_results(matched_line); end
   end
 end
@@ -626,45 +643,45 @@ class TF2LineParser::Events::Heal < ::TF2LineParser::Events::Event
   end
 end
 
-# pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/intermission_win_limit.rb:3
+# pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/intermission_win_limit.rb:5
 class TF2LineParser::Events::IntermissionWinLimit < ::TF2LineParser::Events::Event
-  # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/intermission_win_limit.rb:14
+  # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/intermission_win_limit.rb:16
   def initialize(time, team, reason); end
 
-  # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/intermission_win_limit.rb:4
+  # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/intermission_win_limit.rb:6
   def reason; end
 
-  # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/intermission_win_limit.rb:4
+  # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/intermission_win_limit.rb:6
   def team; end
 
-  # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/intermission_win_limit.rb:4
+  # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/intermission_win_limit.rb:6
   def time; end
 
   class << self
-    # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/intermission_win_limit.rb:10
+    # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/intermission_win_limit.rb:12
     def attributes; end
 
-    # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/intermission_win_limit.rb:6
+    # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/intermission_win_limit.rb:8
     def regex; end
   end
 end
 
-# pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/joined_team.rb:3
+# pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/joined_team.rb:5
 class TF2LineParser::Events::JoinedTeam < ::TF2LineParser::Events::PlayerActionEvent
-  # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/joined_team.rb:20
+  # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/joined_team.rb:22
   def team; end
 
   class << self
-    # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/joined_team.rb:4
+    # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/joined_team.rb:6
     def action_text; end
 
-    # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/joined_team.rb:16
+    # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/joined_team.rb:18
     def attributes; end
 
-    # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/joined_team.rb:12
+    # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/joined_team.rb:14
     def item; end
 
-    # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/joined_team.rb:8
+    # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/joined_team.rb:10
     def regex_action; end
   end
 end
@@ -689,43 +706,43 @@ class TF2LineParser::Events::Kill < ::TF2LineParser::Events::PVPEvent
   end
 end
 
-# pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/killed_object.rb:3
+# pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/killed_object.rb:5
 class TF2LineParser::Events::KilledObject < ::TF2LineParser::Events::Event
-  # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/killed_object.rb:45
+  # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/killed_object.rb:47
   def initialize(time, player_name, player_uid, player_steam_id, player_team, object, weapon, objectowner_name, objectowner_uid, objectowner_steam_id, objectowner_team, assist = T.unsafe(nil)); end
 
-  # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/killed_object.rb:4
+  # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/killed_object.rb:6
   def assist; end
 
-  # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/killed_object.rb:4
+  # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/killed_object.rb:6
   def object; end
 
-  # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/killed_object.rb:4
+  # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/killed_object.rb:6
   def objectowner; end
 
-  # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/killed_object.rb:4
+  # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/killed_object.rb:6
   def player; end
 
-  # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/killed_object.rb:4
+  # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/killed_object.rb:6
   def time; end
 
-  # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/killed_object.rb:4
+  # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/killed_object.rb:6
   def weapon; end
 
   class << self
-    # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/killed_object.rb:18
+    # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/killed_object.rb:20
     def attributes; end
 
-    # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/killed_object.rb:6
+    # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/killed_object.rb:8
     def regex; end
 
-    # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/killed_object.rb:14
+    # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/killed_object.rb:16
     def regex_attacker_position; end
 
-    # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/killed_object.rb:10
+    # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/killed_object.rb:12
     def regex_object_info; end
 
-    # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/killed_object.rb:22
+    # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/killed_object.rb:24
     def regex_results(matched_line); end
   end
 end
@@ -790,28 +807,28 @@ class TF2LineParser::Events::LogFileStarted < ::TF2LineParser::Events::Event
   end
 end
 
-# pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/lost_uber_advantage.rb:3
+# pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/lost_uber_advantage.rb:5
 class TF2LineParser::Events::LostUberAdvantage < ::TF2LineParser::Events::Event
-  # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/lost_uber_advantage.rb:18
+  # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/lost_uber_advantage.rb:20
   def initialize(time, name, uid, steam_id, team, advantage_time); end
 
-  # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/lost_uber_advantage.rb:4
+  # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/lost_uber_advantage.rb:6
   def advantage_time; end
 
-  # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/lost_uber_advantage.rb:4
+  # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/lost_uber_advantage.rb:6
   def player; end
 
-  # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/lost_uber_advantage.rb:4
+  # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/lost_uber_advantage.rb:6
   def time; end
 
   class << self
-    # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/lost_uber_advantage.rb:14
+    # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/lost_uber_advantage.rb:16
     def attributes; end
 
-    # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/lost_uber_advantage.rb:6
+    # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/lost_uber_advantage.rb:8
     def regex; end
 
-    # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/lost_uber_advantage.rb:10
+    # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/lost_uber_advantage.rb:12
     def regex_advantage_time; end
   end
 end
@@ -910,54 +927,107 @@ class TF2LineParser::Events::MedicDeath < ::TF2LineParser::Events::Event
   end
 end
 
-# pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/medic_death_ex.rb:3
+# pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/medic_death_ex.rb:5
 class TF2LineParser::Events::MedicDeathEx < ::TF2LineParser::Events::Event
-  # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/medic_death_ex.rb:18
+  # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/medic_death_ex.rb:20
   def initialize(time, player_name, player_uid, player_steam_id, player_team, uberpct); end
 
-  # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/medic_death_ex.rb:4
+  # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/medic_death_ex.rb:6
   def player; end
 
-  # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/medic_death_ex.rb:4
+  # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/medic_death_ex.rb:6
   def time; end
 
-  # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/medic_death_ex.rb:4
+  # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/medic_death_ex.rb:6
   def ubercharge; end
 
   class << self
-    # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/medic_death_ex.rb:14
+    # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/medic_death_ex.rb:16
     def attributes; end
 
-    # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/medic_death_ex.rb:6
+    # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/medic_death_ex.rb:8
     def regex; end
 
-    # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/medic_death_ex.rb:10
+    # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/medic_death_ex.rb:12
     def regex_uberpct; end
+  end
+end
+
+# pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/medigun_pickup.rb:5
+class TF2LineParser::Events::MedigunPickup < ::TF2LineParser::Events::Event
+  # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/medigun_pickup.rb:16
+  def initialize(time, player_name, player_uid, player_steam_id, player_team, medigun, uberpct, previous_medigun, previous_uberpct); end
+
+  # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/medigun_pickup.rb:6
+  def medigun; end
+
+  # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/medigun_pickup.rb:6
+  def player; end
+
+  # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/medigun_pickup.rb:6
+  def previous_medigun; end
+
+  # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/medigun_pickup.rb:6
+  def previous_ubercharge; end
+
+  # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/medigun_pickup.rb:6
+  def time; end
+
+  # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/medigun_pickup.rb:6
+  def ubercharge; end
+
+  class << self
+    # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/medigun_pickup.rb:12
+    def attributes; end
+
+    # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/medigun_pickup.rb:8
+    def regex; end
   end
 end
 
 # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/meta_data.rb:5
 class TF2LineParser::Events::MetaData < ::TF2LineParser::Events::Event
-  # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/meta_data.rb:16
+  # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/meta_data.rb:20
   def initialize(time, key, value); end
 
-  # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/meta_data.rb:6
+  # key and value are the first property
+  #
+  # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/meta_data.rb:10
   def key; end
 
-  # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/meta_data.rb:6
+  # key and value are the first property
+  #
+  # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/meta_data.rb:10
+  def properties; end
+
+  # key and value are the first property
+  #
+  # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/meta_data.rb:10
   def time; end
 
-  # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/meta_data.rb:6
+  # key and value are the first property
+  #
+  # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/meta_data.rb:10
   def value; end
 
+  private
+
+  # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/meta_data.rb:28
+  def split_properties(key, value); end
+
   class << self
-    # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/meta_data.rb:12
+    # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/meta_data.rb:16
     def attributes; end
 
-    # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/meta_data.rb:8
+    # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/meta_data.rb:12
     def regex; end
   end
 end
+
+# A line can hold several properties; a title is free text, so never split
+#
+# pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/meta_data.rb:7
+TF2LineParser::Events::MetaData::PROPERTY = T.let(T.unsafe(nil), Regexp)
 
 # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/mini_round_length.rb:5
 class TF2LineParser::Events::MiniRoundLength < ::TF2LineParser::Events::RoundEventWithVariables
@@ -973,24 +1043,24 @@ class TF2LineParser::Events::MiniRoundLength < ::TF2LineParser::Events::RoundEve
   end
 end
 
-# pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/mini_round_selected.rb:3
+# pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/mini_round_selected.rb:5
 class TF2LineParser::Events::MiniRoundSelected < ::TF2LineParser::Events::RoundEventWithVariables
   class << self
-    # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/mini_round_selected.rb:8
+    # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/mini_round_selected.rb:10
     def round_type; end
 
-    # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/mini_round_selected.rb:12
+    # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/mini_round_selected.rb:14
     def round_variable; end
 
-    # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/mini_round_selected.rb:4
+    # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/mini_round_selected.rb:6
     def round_variable_regex; end
   end
 end
 
-# pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/mini_round_start.rb:3
+# pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/mini_round_start.rb:5
 class TF2LineParser::Events::MiniRoundStart < ::TF2LineParser::Events::RoundEventWithoutVariables
   class << self
-    # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/mini_round_start.rb:4
+    # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/mini_round_start.rb:6
     def round_type; end
   end
 end
@@ -1128,34 +1198,34 @@ class TF2LineParser::Events::PlayerActionEvent < ::TF2LineParser::Events::Event
   end
 end
 
-# pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/player_extinguished.rb:3
+# pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/player_extinguished.rb:5
 class TF2LineParser::Events::PlayerExtinguished < ::TF2LineParser::Events::Event
-  # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/player_extinguished.rb:22
+  # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/player_extinguished.rb:24
   def initialize(time, player_name, player_uid, player_steam_id, player_team, target_name, target_uid, target_steam_id, target_team, weapon); end
 
-  # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/player_extinguished.rb:4
+  # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/player_extinguished.rb:6
   def player; end
 
-  # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/player_extinguished.rb:4
+  # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/player_extinguished.rb:6
   def target; end
 
-  # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/player_extinguished.rb:4
+  # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/player_extinguished.rb:6
   def time; end
 
-  # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/player_extinguished.rb:4
+  # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/player_extinguished.rb:6
   def weapon; end
 
   class << self
-    # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/player_extinguished.rb:18
+    # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/player_extinguished.rb:20
     def attributes; end
 
-    # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/player_extinguished.rb:6
+    # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/player_extinguished.rb:8
     def regex; end
 
-    # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/player_extinguished.rb:14
+    # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/player_extinguished.rb:16
     def regex_positions; end
 
-    # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/player_extinguished.rb:10
+    # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/player_extinguished.rb:12
     def regex_weapon; end
   end
 end
@@ -1303,18 +1373,18 @@ class TF2LineParser::Events::RoundOvertime < ::TF2LineParser::Events::RoundEvent
   end
 end
 
-# pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/round_setup_begin.rb:3
+# pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/round_setup_begin.rb:5
 class TF2LineParser::Events::RoundSetupBegin < ::TF2LineParser::Events::RoundEventWithoutVariables
   class << self
-    # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/round_setup_begin.rb:4
+    # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/round_setup_begin.rb:6
     def round_type; end
   end
 end
 
-# pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/round_setup_end.rb:3
+# pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/round_setup_end.rb:5
 class TF2LineParser::Events::RoundSetupEnd < ::TF2LineParser::Events::RoundEventWithoutVariables
   class << self
-    # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/round_setup_end.rb:4
+    # pkg:gem/tf2_line_parser#lib/tf2_line_parser/events/round_setup_end.rb:6
     def round_type; end
   end
 end
@@ -1520,7 +1590,7 @@ end
 
 # pkg:gem/tf2_line_parser#lib/tf2_line_parser/line.rb:6
 class TF2LineParser::Line
-  # pkg:gem/tf2_line_parser#lib/tf2_line_parser/line.rb:89
+  # pkg:gem/tf2_line_parser#lib/tf2_line_parser/line.rb:119
   def initialize(line); end
 
   # pkg:gem/tf2_line_parser#lib/tf2_line_parser/line.rb:7
@@ -1529,43 +1599,56 @@ class TF2LineParser::Line
   # pkg:gem/tf2_line_parser#lib/tf2_line_parser/line.rb:7
   def line=(_arg0); end
 
-  # pkg:gem/tf2_line_parser#lib/tf2_line_parser/line.rb:93
+  # pkg:gem/tf2_line_parser#lib/tf2_line_parser/line.rb:123
   def parse; end
 
   class << self
     # Class method to parse without object allocation
     #
-    # pkg:gem/tf2_line_parser#lib/tf2_line_parser/line.rb:98
+    # pkg:gem/tf2_line_parser#lib/tf2_line_parser/line.rb:128
     def parse(line); end
+
+    # The class parse would return, without building the event
+    #
+    # pkg:gem/tf2_line_parser#lib/tf2_line_parser/line.rb:140
+    def type_of(line); end
 
     private
 
-    # pkg:gem/tf2_line_parser#lib/tf2_line_parser/line.rb:159
+    # Invalid bytes are dropped before matching, which can join a literal
+    #
+    # pkg:gem/tf2_line_parser#lib/tf2_line_parser/line.rb:197
+    def cannot_match?(line, type); end
+
+    # pkg:gem/tf2_line_parser#lib/tf2_line_parser/line.rb:215
     def check_damage_subtypes(line); end
 
-    # pkg:gem/tf2_line_parser#lib/tf2_line_parser/line.rb:173
+    # pkg:gem/tf2_line_parser#lib/tf2_line_parser/line.rb:229
     def check_heal_subtypes(line); end
 
-    # pkg:gem/tf2_line_parser#lib/tf2_line_parser/line.rb:112
+    # pkg:gem/tf2_line_parser#lib/tf2_line_parser/line.rb:154
     def find_candidate_types(line); end
 
-    # pkg:gem/tf2_line_parser#lib/tf2_line_parser/line.rb:152
+    # pkg:gem/tf2_line_parser#lib/tf2_line_parser/line.rb:202
     def match_tidied(line, regex); end
 
-    # pkg:gem/tf2_line_parser#lib/tf2_line_parser/line.rb:144
+    # pkg:gem/tf2_line_parser#lib/tf2_line_parser/line.rb:209
+    def matches_tidied?(line, regex); end
+
+    # pkg:gem/tf2_line_parser#lib/tf2_line_parser/line.rb:186
     def try_parse_types(line, types); end
   end
 end
 
-# pkg:gem/tf2_line_parser#lib/tf2_line_parser/line.rb:85
+# pkg:gem/tf2_line_parser#lib/tf2_line_parser/line.rb:115
 TF2LineParser::Line::CHAT_REGEX = T.let(T.unsafe(nil), Regexp)
 
-# pkg:gem/tf2_line_parser#lib/tf2_line_parser/line.rb:86
+# pkg:gem/tf2_line_parser#lib/tf2_line_parser/line.rb:116
 TF2LineParser::Line::CHAT_TYPES = T.let(T.unsafe(nil), Array)
 
 # Fallback types when no keyword matches - ordered by specificity
 #
-# pkg:gem/tf2_line_parser#lib/tf2_line_parser/line.rb:69
+# pkg:gem/tf2_line_parser#lib/tf2_line_parser/line.rb:70
 TF2LineParser::Line::FALLBACK_TYPES = T.let(T.unsafe(nil), Array)
 
 # Keyword to event types mapping (order matters for subtypes!)
@@ -1573,7 +1656,13 @@ TF2LineParser::Line::FALLBACK_TYPES = T.let(T.unsafe(nil), Array)
 # pkg:gem/tf2_line_parser#lib/tf2_line_parser/line.rb:10
 TF2LineParser::Line::KEYWORD_DISPATCH = T.let(T.unsafe(nil), Hash)
 
-# pkg:gem/tf2_line_parser#lib/tf2_line_parser/line.rb:87
+# Text each type's regex requires: lines without it skip the regex.
+# Keep in step with the regexes.
+#
+# pkg:gem/tf2_line_parser#lib/tf2_line_parser/line.rb:88
+TF2LineParser::Line::REQUIRED_LITERAL = T.let(T.unsafe(nil), Hash)
+
+# pkg:gem/tf2_line_parser#lib/tf2_line_parser/line.rb:117
 TF2LineParser::Line::TEAM_CHAT_TYPES = T.let(T.unsafe(nil), Array)
 
 # pkg:gem/tf2_line_parser#lib/tf2_line_parser/parser.rb:4
@@ -1595,6 +1684,11 @@ class TF2LineParser::Parser
     #
     # pkg:gem/tf2_line_parser#lib/tf2_line_parser/parser.rb:16
     def parse(line); end
+
+    # The class parse would return, without building the event
+    #
+    # pkg:gem/tf2_line_parser#lib/tf2_line_parser/parser.rb:21
+    def type_of(line); end
   end
 end
 

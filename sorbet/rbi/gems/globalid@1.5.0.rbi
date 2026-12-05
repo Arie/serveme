@@ -11,62 +11,62 @@
 class GlobalID
   extend ::ActiveSupport::Autoload
 
-  # pkg:gem/globalid#lib/global_id/global_id.rb:49
+  # pkg:gem/globalid#lib/global_id/global_id.rb:50
   def initialize(gid, options = T.unsafe(nil)); end
 
-  # pkg:gem/globalid#lib/global_id/global_id.rb:81
+  # pkg:gem/globalid#lib/global_id/global_id.rb:82
   def ==(other); end
 
-  # pkg:gem/globalid#lib/global_id/global_id.rb:47
-  def app(*_arg0, **_arg1, &_arg2); end
+  # pkg:gem/globalid#lib/global_id/global_id.rb:48
+  def app(*, **, &); end
 
-  # pkg:gem/globalid#lib/global_id/global_id.rb:94
-  def as_json(*_arg0); end
+  # pkg:gem/globalid#lib/global_id/global_id.rb:95
+  def as_json(*); end
 
-  # pkg:gem/globalid#lib/global_id/global_id.rb:47
-  def deconstruct_keys(*_arg0, **_arg1, &_arg2); end
+  # pkg:gem/globalid#lib/global_id/global_id.rb:48
+  def deconstruct_keys(*, **, &); end
 
-  # pkg:gem/globalid#lib/global_id/global_id.rb:84
+  # pkg:gem/globalid#lib/global_id/global_id.rb:85
   def eql?(other); end
 
-  # pkg:gem/globalid#lib/global_id/global_id.rb:53
+  # pkg:gem/globalid#lib/global_id/global_id.rb:54
   def find(options = T.unsafe(nil)); end
 
-  # pkg:gem/globalid#lib/global_id/global_id.rb:86
+  # pkg:gem/globalid#lib/global_id/global_id.rb:87
   def hash; end
 
-  # pkg:gem/globalid#lib/global_id/global_id.rb:57
+  # pkg:gem/globalid#lib/global_id/global_id.rb:58
   def model_class; end
 
-  # pkg:gem/globalid#lib/global_id/global_id.rb:47
-  def model_id(*_arg0, **_arg1, &_arg2); end
+  # pkg:gem/globalid#lib/global_id/global_id.rb:48
+  def model_id(*, **, &); end
 
-  # pkg:gem/globalid#lib/global_id/global_id.rb:47
-  def model_name(*_arg0, **_arg1, &_arg2); end
+  # pkg:gem/globalid#lib/global_id/global_id.rb:48
+  def model_name(*, **, &); end
 
-  # pkg:gem/globalid#lib/global_id/global_id.rb:47
-  def params(*_arg0, **_arg1, &_arg2); end
+  # pkg:gem/globalid#lib/global_id/global_id.rb:48
+  def params(*, **, &); end
 
-  # pkg:gem/globalid#lib/global_id/global_id.rb:90
+  # pkg:gem/globalid#lib/global_id/global_id.rb:91
   def to_param; end
 
-  # pkg:gem/globalid#lib/global_id/global_id.rb:47
-  def to_s(*_arg0, **_arg1, &_arg2); end
+  # pkg:gem/globalid#lib/global_id/global_id.rb:48
+  def to_s(*, **, &); end
 
-  # pkg:gem/globalid#lib/global_id/global_id.rb:46
+  # pkg:gem/globalid#lib/global_id/global_id.rb:47
   def uri; end
 
   class << self
     # pkg:gem/globalid#lib/global_id/global_id.rb:10
     def app; end
 
-    # pkg:gem/globalid#lib/global_id/global_id.rb:32
+    # pkg:gem/globalid#lib/global_id/global_id.rb:33
     def app=(app); end
 
-    # pkg:gem/globalid#lib/global_id/global_id.rb:12
+    # pkg:gem/globalid#lib/global_id/global_id.rb:13
     def create(model, options = T.unsafe(nil)); end
 
-    # pkg:gem/globalid#lib/global_id/global_id.rb:36
+    # pkg:gem/globalid#lib/global_id/global_id.rb:37
     def default_locator(default_locator); end
 
     # pkg:gem/globalid#lib/global_id.rb:22
@@ -75,15 +75,21 @@ class GlobalID
     # pkg:gem/globalid#lib/global_id.rb:17
     def eager_load!; end
 
-    # pkg:gem/globalid#lib/global_id/global_id.rb:22
+    # pkg:gem/globalid#lib/global_id/global_id.rb:23
     def find(gid, options = T.unsafe(nil)); end
 
-    # pkg:gem/globalid#lib/global_id/global_id.rb:26
+    # pkg:gem/globalid#lib/global_id/global_id.rb:27
     def parse(gid, options = T.unsafe(nil)); end
+
+    # pkg:gem/globalid#lib/global_id/global_id.rb:11
+    def use_polymorphic_name; end
+
+    # pkg:gem/globalid#lib/global_id/global_id.rb:11
+    def use_polymorphic_name=(_arg0); end
 
     private
 
-    # pkg:gem/globalid#lib/global_id/global_id.rb:41
+    # pkg:gem/globalid#lib/global_id/global_id.rb:42
     def parse_encoded_gid(gid, options); end
   end
 end
@@ -115,18 +121,26 @@ end
 #   GlobalID::Locator.locate person_gid
 #   # => #<Person:0x007fae94bf6298 @id="1">
 #
-# pkg:gem/globalid#lib/global_id/identification.rb:29
+# pkg:gem/globalid#lib/global_id/identification.rb:32
 module GlobalID::Identification
-  # pkg:gem/globalid#lib/global_id/identification.rb:41
-  def to_gid(options = T.unsafe(nil)); end
+  extend ::ActiveSupport::Concern
+  include GeneratedInstanceMethods
+
+  mixes_in_class_methods GeneratedClassMethods
+  mixes_in_class_methods ::GlobalID::Identification::ClassMethods
+
+  # Returns the Global ID of the model. Shortcut for `#to_global_id`.
+  #
+  # pkg:gem/globalid#lib/global_id/identification.rb:63
+  def to_gid(*, **, &); end
 
   # Returns the Global ID parameter of the model.
   #
   #   model = Person.new id: 1
   #   model.to_gid_param # => ""Z2lkOi8vYm9yZGZvbGlvL1BlcnNvbi8x"
   #
-  # pkg:gem/globalid#lib/global_id/identification.rb:47
-  def to_gid_param(options = T.unsafe(nil)); end
+  # pkg:gem/globalid#lib/global_id/identification.rb:71
+  def to_gid_param(*, **, &); end
 
   # Returns the Global ID of the model.
   #
@@ -136,19 +150,21 @@ module GlobalID::Identification
   #   global_id.model_id # => "1"
   #   global_id.to_param # => "Z2lkOi8vYm9yZGZvbGlvL1BlcnNvbi8x"
   #
-  # pkg:gem/globalid#lib/global_id/identification.rb:38
+  # pkg:gem/globalid#lib/global_id/identification.rb:58
   def to_global_id(options = T.unsafe(nil)); end
 
-  # pkg:gem/globalid#lib/global_id/identification.rb:111
-  def to_sgid(options = T.unsafe(nil)); end
+  # Returns the Signed Global ID of the model. Shortcut for `#to_signed_global_id`.
+  #
+  # pkg:gem/globalid#lib/global_id/identification.rb:137
+  def to_sgid(*, **, &); end
 
   # Returns the Signed Global ID parameter.
   #
   #   model = Person.new id: 1
   #   model.to_sgid_param # => "BAh7CEkiCGdpZAY6BkVUSSIiZ2..."
   #
-  # pkg:gem/globalid#lib/global_id/identification.rb:117
-  def to_sgid_param(options = T.unsafe(nil)); end
+  # pkg:gem/globalid#lib/global_id/identification.rb:145
+  def to_sgid_param(*, **, &); end
 
   # Returns the Signed Global ID of the model.
   # Signed Global IDs ensure that the data hasn't been tampered with.
@@ -208,8 +224,30 @@ module GlobalID::Identification
   #   GlobalID::Locator.locate_signed(signup_person_sgid.to_s, for: 'signup_form')
   #   => #<Person:0x007fae94bf6298 @id="1">
   #
-  # pkg:gem/globalid#lib/global_id/identification.rb:108
+  # pkg:gem/globalid#lib/global_id/identification.rb:132
   def to_signed_global_id(options = T.unsafe(nil)); end
+
+  private
+
+  # pkg:gem/globalid#lib/global_id/identification.rb:150
+  def global_id_options(options); end
+
+  module GeneratedClassMethods
+    def _global_id_app; end
+    def _global_id_app=(value); end
+    def _global_id_app?; end
+  end
+
+  module GeneratedInstanceMethods; end
+end
+
+# pkg:gem/globalid#lib/global_id/identification.rb:39
+module GlobalID::Identification::ClassMethods
+  # pkg:gem/globalid#lib/global_id/identification.rb:41
+  def global_id_app; end
+
+  # pkg:gem/globalid#lib/global_id/identification.rb:46
+  def global_id_app=(app); end
 end
 
 # pkg:gem/globalid#lib/global_id/locator.rb:5
@@ -462,10 +500,10 @@ class GlobalID::Verifier < ::ActiveSupport::MessageVerifier
   private
 
   # pkg:gem/globalid#lib/global_id/verifier.rb:11
-  def decode(data, **_arg1); end
+  def decode(data, **); end
 
   # pkg:gem/globalid#lib/global_id/verifier.rb:7
-  def encode(data, **_arg1); end
+  def encode(data, **); end
 end
 
 # pkg:gem/globalid#lib/global_id/signed_global_id.rb:5
@@ -543,7 +581,7 @@ end
 # pkg:gem/globalid#lib/global_id/signed_global_id.rb:6
 class SignedGlobalID::ExpiredMessage < ::StandardError; end
 
-# pkg:gem/globalid#lib/global_id/uri/gid.rb:8
+# pkg:gem/globalid#lib/global_id/uri/gid.rb:9
 class URI::GID < ::URI::Generic
   # URI::GID encodes an app unique reference to a specific model as an URI.
   # It has the components: app name, model class name, model id and params.
@@ -566,66 +604,66 @@ class URI::GID < ::URI::Generic
   #
   # Read the documentation for +parse+, +create+ and +build+ for more.
   #
-  # pkg:gem/globalid#lib/global_id/uri/gid.rb:29
+  # pkg:gem/globalid#lib/global_id/uri/gid.rb:30
   def app; end
 
-  # pkg:gem/globalid#lib/global_id/uri/gid.rb:111
+  # pkg:gem/globalid#lib/global_id/uri/gid.rb:126
   def deconstruct_keys(_keys); end
 
-  # pkg:gem/globalid#lib/global_id/uri/gid.rb:30
+  # pkg:gem/globalid#lib/global_id/uri/gid.rb:31
   def model_id; end
 
-  # pkg:gem/globalid#lib/global_id/uri/gid.rb:30
+  # pkg:gem/globalid#lib/global_id/uri/gid.rb:31
   def model_name; end
 
-  # pkg:gem/globalid#lib/global_id/uri/gid.rb:30
+  # pkg:gem/globalid#lib/global_id/uri/gid.rb:31
   def params; end
 
-  # pkg:gem/globalid#lib/global_id/uri/gid.rb:106
+  # pkg:gem/globalid#lib/global_id/uri/gid.rb:121
   def to_s; end
 
   protected
 
   # Ruby 2.2 uses #query= instead of #set_query
   #
-  # pkg:gem/globalid#lib/global_id/uri/gid.rb:122
+  # pkg:gem/globalid#lib/global_id/uri/gid.rb:137
   def query=(query); end
 
-  # pkg:gem/globalid#lib/global_id/uri/gid.rb:133
+  # pkg:gem/globalid#lib/global_id/uri/gid.rb:148
   def set_params(params); end
 
-  # pkg:gem/globalid#lib/global_id/uri/gid.rb:116
+  # pkg:gem/globalid#lib/global_id/uri/gid.rb:131
   def set_path(path); end
 
   # Ruby 2.1 or less uses #set_query to assign the query
   #
-  # pkg:gem/globalid#lib/global_id/uri/gid.rb:128
+  # pkg:gem/globalid#lib/global_id/uri/gid.rb:143
   def set_query(query); end
 
   private
 
-  # pkg:gem/globalid#lib/global_id/uri/gid.rb:140
+  # pkg:gem/globalid#lib/global_id/uri/gid.rb:155
   def check_host(host); end
 
-  # pkg:gem/globalid#lib/global_id/uri/gid.rb:145
+  # pkg:gem/globalid#lib/global_id/uri/gid.rb:160
   def check_path(path); end
 
-  # pkg:gem/globalid#lib/global_id/uri/gid.rb:150
+  # pkg:gem/globalid#lib/global_id/uri/gid.rb:165
   def check_scheme(scheme); end
 
-  # pkg:gem/globalid#lib/global_id/uri/gid.rb:199
+  # pkg:gem/globalid#lib/global_id/uri/gid.rb:214
   def parse_query_params(query); end
 
-  # pkg:gem/globalid#lib/global_id/uri/gid.rb:158
+  # pkg:gem/globalid#lib/global_id/uri/gid.rb:173
   def set_model_components(path, validate = T.unsafe(nil)); end
 
-  # pkg:gem/globalid#lib/global_id/uri/gid.rb:178
+  # pkg:gem/globalid#lib/global_id/uri/gid.rb:193
   def validate_component(component); end
 
-  # pkg:gem/globalid#lib/global_id/uri/gid.rb:192
+  # pkg:gem/globalid#lib/global_id/uri/gid.rb:207
   def validate_model_id(model_id_part); end
 
-  # pkg:gem/globalid#lib/global_id/uri/gid.rb:185
+  # pkg:gem/globalid#lib/global_id/uri/gid.rb:200
   def validate_model_id_section(model_id, model_name); end
 
   class << self
@@ -642,15 +680,20 @@ class URI::GID < ::URI::Generic
     #
     #   URI::GID.build(['bcx', 'Person', '1', key: 'value'])
     #
-    # pkg:gem/globalid#lib/global_id/uri/gid.rb:92
+    # pkg:gem/globalid#lib/global_id/uri/gid.rb:102
     def build(args); end
 
     # Shorthand to build a URI::GID from an app, a model and optional params.
     #
     #   URI::GID.create('bcx', Person.find(5), database: 'superhumans')
     #
-    # pkg:gem/globalid#lib/global_id/uri/gid.rb:76
+    # pkg:gem/globalid#lib/global_id/uri/gid.rb:77
     def create(app, model, params = T.unsafe(nil)); end
+
+    # Subclasses keep their class name, since their +polymorphic_name+ is the base class's.
+    #
+    # pkg:gem/globalid#lib/global_id/uri/gid.rb:82
+    def model_name_for(model_class); end
 
     # Create a new URI::GID by parsing a gid string with argument check.
     #
@@ -662,7 +705,7 @@ class URI::GID < ::URI::Generic
     #   URI.parse('gid://bcx')       # => URI::GID instance
     #   URI::GID.parse('gid://bcx/') # => raises URI::InvalidComponentError
     #
-    # pkg:gem/globalid#lib/global_id/uri/gid.rb:68
+    # pkg:gem/globalid#lib/global_id/uri/gid.rb:69
     def parse(uri); end
 
     # Validates +app+'s as URI hostnames containing only alphanumeric characters,
@@ -675,29 +718,34 @@ class URI::GID < ::URI::Generic
     #   URI::GID.validate_app(nil)       # => ArgumentError
     #   URI::GID.validate_app('foo/bar') # => ArgumentError
     #
-    # pkg:gem/globalid#lib/global_id/uri/gid.rb:52
+    # pkg:gem/globalid#lib/global_id/uri/gid.rb:53
     def validate_app(app); end
+
+    private
+
+    # pkg:gem/globalid#lib/global_id/uri/gid.rb:116
+    def base_class?(model_class); end
   end
 end
 
-# pkg:gem/globalid#lib/global_id/uri/gid.rb:138
+# pkg:gem/globalid#lib/global_id/uri/gid.rb:153
 URI::GID::COMPONENT = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/globalid#lib/global_id/uri/gid.rb:38
+# pkg:gem/globalid#lib/global_id/uri/gid.rb:39
 URI::GID::COMPOSITE_MODEL_ID_DELIMITER = T.let(T.unsafe(nil), String)
 
 # Maximum size of a model id segment
 #
-# pkg:gem/globalid#lib/global_id/uri/gid.rb:37
+# pkg:gem/globalid#lib/global_id/uri/gid.rb:38
 URI::GID::COMPOSITE_MODEL_ID_MAX_SIZE = T.let(T.unsafe(nil), Integer)
 
-# pkg:gem/globalid#lib/global_id/uri/gid.rb:34
+# pkg:gem/globalid#lib/global_id/uri/gid.rb:35
 class URI::GID::InvalidModelIdError < ::URI::InvalidComponentError; end
 
 # Raised when creating a Global ID for a model without an id
 #
-# pkg:gem/globalid#lib/global_id/uri/gid.rb:33
+# pkg:gem/globalid#lib/global_id/uri/gid.rb:34
 class URI::GID::MissingModelIdError < ::URI::InvalidComponentError; end
 
-# pkg:gem/globalid#lib/global_id/uri/gid.rb:40
+# pkg:gem/globalid#lib/global_id/uri/gid.rb:41
 URI::GID::URI_PARSER = T.let(T.unsafe(nil), URI::RFC3986_Parser)

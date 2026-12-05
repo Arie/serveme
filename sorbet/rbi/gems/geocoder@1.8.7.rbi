@@ -67,45 +67,45 @@ class Geocoder::Cache
 
   # Read from the Cache.
   #
-  # pkg:gem/geocoder#lib/geocoder/cache.rb:14
+  # pkg:gem/geocoder#lib/geocoder/cache.rb:18
   def [](url); end
 
   # Write to the Cache.
   #
-  # pkg:gem/geocoder#lib/geocoder/cache.rb:23
+  # pkg:gem/geocoder#lib/geocoder/cache.rb:27
   def []=(url, value); end
 
   # Delete cache entry for given URL,
   # or pass <tt>:all</tt> to clear all URLs.
   #
-  # pkg:gem/geocoder#lib/geocoder/cache.rb:33
+  # pkg:gem/geocoder#lib/geocoder/cache.rb:37
   def expire(url); end
 
   private
 
-  # pkg:gem/geocoder#lib/geocoder/cache.rb:73
+  # pkg:gem/geocoder#lib/geocoder/cache.rb:77
   def expire_single_url(url); end
 
   # Clean up value before returning. Namely, convert empty string to nil.
   # (Some key/value stores return empty string instead of nil.)
   #
-  # pkg:gem/geocoder#lib/geocoder/cache.rb:69
+  # pkg:gem/geocoder#lib/geocoder/cache.rb:73
   def interpret(value); end
 
   # Array of keys with the currently configured prefix
   # that have non-nil values.
   #
-  # pkg:gem/geocoder#lib/geocoder/cache.rb:54
+  # pkg:gem/geocoder#lib/geocoder/cache.rb:58
   def keys; end
 
   # ----------------------------------------------------------------
   #
-  # pkg:gem/geocoder#lib/geocoder/cache.rb:48
+  # pkg:gem/geocoder#lib/geocoder/cache.rb:52
   def store_service; end
 
   # Array of cached URLs.
   #
-  # pkg:gem/geocoder#lib/geocoder/cache.rb:61
+  # pkg:gem/geocoder#lib/geocoder/cache.rb:65
   def urls; end
 end
 
@@ -543,115 +543,115 @@ class Geocoder::Configuration
   def use_https=(value); end
 
   class << self
-    # pkg:gem/geocoder#lib/geocoder/configuration.rb:138
+    # pkg:gem/geocoder#lib/geocoder/configuration.rb:141
     def always_raise; end
 
-    # pkg:gem/geocoder#lib/geocoder/configuration.rb:138
+    # pkg:gem/geocoder#lib/geocoder/configuration.rb:141
     def always_raise=(value); end
 
-    # pkg:gem/geocoder#lib/geocoder/configuration.rb:138
+    # pkg:gem/geocoder#lib/geocoder/configuration.rb:141
     def api_key; end
 
-    # pkg:gem/geocoder#lib/geocoder/configuration.rb:138
+    # pkg:gem/geocoder#lib/geocoder/configuration.rb:141
     def api_key=(value); end
 
-    # pkg:gem/geocoder#lib/geocoder/configuration.rb:138
+    # pkg:gem/geocoder#lib/geocoder/configuration.rb:141
     def basic_auth; end
 
-    # pkg:gem/geocoder#lib/geocoder/configuration.rb:138
+    # pkg:gem/geocoder#lib/geocoder/configuration.rb:141
     def basic_auth=(value); end
 
-    # pkg:gem/geocoder#lib/geocoder/configuration.rb:138
+    # pkg:gem/geocoder#lib/geocoder/configuration.rb:141
     def cache; end
 
-    # pkg:gem/geocoder#lib/geocoder/configuration.rb:138
+    # pkg:gem/geocoder#lib/geocoder/configuration.rb:141
     def cache=(value); end
 
-    # pkg:gem/geocoder#lib/geocoder/configuration.rb:138
+    # pkg:gem/geocoder#lib/geocoder/configuration.rb:141
     def cache_options; end
 
-    # pkg:gem/geocoder#lib/geocoder/configuration.rb:138
+    # pkg:gem/geocoder#lib/geocoder/configuration.rb:141
     def cache_options=(value); end
 
-    # pkg:gem/geocoder#lib/geocoder/configuration.rb:138
+    # pkg:gem/geocoder#lib/geocoder/configuration.rb:141
     def distances; end
 
-    # pkg:gem/geocoder#lib/geocoder/configuration.rb:138
+    # pkg:gem/geocoder#lib/geocoder/configuration.rb:141
     def distances=(value); end
 
-    # pkg:gem/geocoder#lib/geocoder/configuration.rb:138
+    # pkg:gem/geocoder#lib/geocoder/configuration.rb:141
     def host; end
 
-    # pkg:gem/geocoder#lib/geocoder/configuration.rb:138
+    # pkg:gem/geocoder#lib/geocoder/configuration.rb:141
     def host=(value); end
 
-    # pkg:gem/geocoder#lib/geocoder/configuration.rb:138
+    # pkg:gem/geocoder#lib/geocoder/configuration.rb:141
     def http_headers; end
 
-    # pkg:gem/geocoder#lib/geocoder/configuration.rb:138
+    # pkg:gem/geocoder#lib/geocoder/configuration.rb:141
     def http_headers=(value); end
 
-    # pkg:gem/geocoder#lib/geocoder/configuration.rb:138
+    # pkg:gem/geocoder#lib/geocoder/configuration.rb:141
     def http_proxy; end
 
-    # pkg:gem/geocoder#lib/geocoder/configuration.rb:138
+    # pkg:gem/geocoder#lib/geocoder/configuration.rb:141
     def http_proxy=(value); end
 
-    # pkg:gem/geocoder#lib/geocoder/configuration.rb:138
+    # pkg:gem/geocoder#lib/geocoder/configuration.rb:141
     def https_proxy; end
 
-    # pkg:gem/geocoder#lib/geocoder/configuration.rb:138
+    # pkg:gem/geocoder#lib/geocoder/configuration.rb:141
     def https_proxy=(value); end
 
-    # pkg:gem/geocoder#lib/geocoder/configuration.rb:138
+    # pkg:gem/geocoder#lib/geocoder/configuration.rb:141
     def ip_lookup; end
 
-    # pkg:gem/geocoder#lib/geocoder/configuration.rb:138
+    # pkg:gem/geocoder#lib/geocoder/configuration.rb:141
     def ip_lookup=(value); end
 
-    # pkg:gem/geocoder#lib/geocoder/configuration.rb:138
+    # pkg:gem/geocoder#lib/geocoder/configuration.rb:141
     def kernel_logger_level; end
 
-    # pkg:gem/geocoder#lib/geocoder/configuration.rb:138
+    # pkg:gem/geocoder#lib/geocoder/configuration.rb:141
     def kernel_logger_level=(value); end
 
-    # pkg:gem/geocoder#lib/geocoder/configuration.rb:138
+    # pkg:gem/geocoder#lib/geocoder/configuration.rb:141
     def language; end
 
-    # pkg:gem/geocoder#lib/geocoder/configuration.rb:138
+    # pkg:gem/geocoder#lib/geocoder/configuration.rb:141
     def language=(value); end
 
-    # pkg:gem/geocoder#lib/geocoder/configuration.rb:138
+    # pkg:gem/geocoder#lib/geocoder/configuration.rb:141
     def logger; end
 
-    # pkg:gem/geocoder#lib/geocoder/configuration.rb:138
+    # pkg:gem/geocoder#lib/geocoder/configuration.rb:141
     def logger=(value); end
 
-    # pkg:gem/geocoder#lib/geocoder/configuration.rb:138
+    # pkg:gem/geocoder#lib/geocoder/configuration.rb:141
     def lookup; end
 
-    # pkg:gem/geocoder#lib/geocoder/configuration.rb:138
+    # pkg:gem/geocoder#lib/geocoder/configuration.rb:141
     def lookup=(value); end
 
     # pkg:gem/geocoder#lib/geocoder/configuration.rb:76
     def set_defaults; end
 
-    # pkg:gem/geocoder#lib/geocoder/configuration.rb:138
+    # pkg:gem/geocoder#lib/geocoder/configuration.rb:141
     def timeout; end
 
-    # pkg:gem/geocoder#lib/geocoder/configuration.rb:138
+    # pkg:gem/geocoder#lib/geocoder/configuration.rb:141
     def timeout=(value); end
 
-    # pkg:gem/geocoder#lib/geocoder/configuration.rb:138
+    # pkg:gem/geocoder#lib/geocoder/configuration.rb:141
     def units; end
 
-    # pkg:gem/geocoder#lib/geocoder/configuration.rb:138
+    # pkg:gem/geocoder#lib/geocoder/configuration.rb:141
     def units=(value); end
 
-    # pkg:gem/geocoder#lib/geocoder/configuration.rb:138
+    # pkg:gem/geocoder#lib/geocoder/configuration.rb:141
     def use_https; end
 
-    # pkg:gem/geocoder#lib/geocoder/configuration.rb:138
+    # pkg:gem/geocoder#lib/geocoder/configuration.rb:141
     def use_https=(value); end
 
     private
@@ -795,7 +795,7 @@ module Geocoder::Lookup
   # Use this instead of Geocoder::Lookup::X.new to get an
   # already-configured Lookup object.
   #
-  # pkg:gem/geocoder#lib/geocoder/lookup.rb:112
+  # pkg:gem/geocoder#lib/geocoder/lookup.rb:114
   def get(name); end
 
   # All IP address lookup services, default first.
@@ -805,7 +805,7 @@ module Geocoder::Lookup
 
   # All IP address lookup services, default first.
   #
-  # pkg:gem/geocoder#lib/geocoder/lookup.rb:105
+  # pkg:gem/geocoder#lib/geocoder/lookup.rb:107
   def ip_services=(_arg0); end
 
   # All street address lookup services, default first.
@@ -815,24 +815,24 @@ module Geocoder::Lookup
 
   # All street address lookup services, default first.
   #
-  # pkg:gem/geocoder#lib/geocoder/lookup.rb:105
+  # pkg:gem/geocoder#lib/geocoder/lookup.rb:107
   def street_services=(_arg0); end
 
   private
 
   # Convert an "underscore" version of a name into a "class" version.
   #
-  # pkg:gem/geocoder#lib/geocoder/lookup.rb:138
+  # pkg:gem/geocoder#lib/geocoder/lookup.rb:140
   def classify_name(filename); end
 
   # Safely instantiate Lookup
   #
-  # pkg:gem/geocoder#lib/geocoder/lookup.rb:145
+  # pkg:gem/geocoder#lib/geocoder/lookup.rb:147
   def instantiate_lookup(name); end
 
   # Spawn a Lookup of the given name.
   #
-  # pkg:gem/geocoder#lib/geocoder/lookup.rb:124
+  # pkg:gem/geocoder#lib/geocoder/lookup.rb:126
   def spawn(name); end
 end
 
@@ -1034,9 +1034,6 @@ end
 # pkg:gem/geocoder#lib/geocoder/exceptions.rb:34
 class Geocoder::LookupTimeout < ::Timeout::Error; end
 
-# Methods for invoking Geocoder in a model.
-#
-#
 # Methods for invoking Geocoder in a model.
 #
 # pkg:gem/geocoder#lib/geocoder/models/base.rb:6

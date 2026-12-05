@@ -110,44 +110,44 @@ end
 
 # Calendar class, subclass of Hash
 #
-# pkg:gem/pagy#lib/pagy/classes/calendar/calendar.rb:11
+# pkg:gem/pagy#lib/pagy/classes/calendar/calendar.rb:13
 class Pagy::Calendar < ::Hash
   # The current time of the smallest time unit shown
   #
-  # pkg:gem/pagy#lib/pagy/classes/calendar/calendar.rb:42
+  # pkg:gem/pagy#lib/pagy/classes/calendar/calendar.rb:44
   def showtime; end
 
   # The url for the calendar (shortest unit) page at time
   #
-  # pkg:gem/pagy#lib/pagy/classes/calendar/calendar.rb:45
+  # pkg:gem/pagy#lib/pagy/classes/calendar/calendar.rb:47
   def url_at(time, **); end
 
   private
 
   # Create an instance of a Unit subclass by using its name (internal use)
   #
-  # pkg:gem/pagy#lib/pagy/classes/calendar/calendar.rb:107
+  # pkg:gem/pagy#lib/pagy/classes/calendar/calendar.rb:109
   def create(unit, **); end
 
   # Delete the offset page param from the params of a calendar link, wherever the offset paginator puts it
   #
-  # pkg:gem/pagy#lib/pagy/classes/calendar/calendar.rb:95
+  # pkg:gem/pagy#lib/pagy/classes/calendar/calendar.rb:97
   def delete_offset_page(params); end
 
   # Create the calendar
   #
-  # pkg:gem/pagy#lib/pagy/classes/calendar/calendar.rb:63
+  # pkg:gem/pagy#lib/pagy/classes/calendar/calendar.rb:65
   def init(conf, period); end
 
   class << self
-    # pkg:gem/pagy#lib/pagy/classes/calendar/calendar.rb:24
+    # pkg:gem/pagy#lib/pagy/classes/calendar/calendar.rb:26
     def localize_with_rails_i18n_gem(*locales); end
 
     private
 
     # Return calendar, from, to
     #
-    # pkg:gem/pagy#lib/pagy/classes/calendar/calendar.rb:38
+    # pkg:gem/pagy#lib/pagy/classes/calendar/calendar.rb:40
     def init(*, **, &); end
   end
 end
@@ -225,7 +225,7 @@ Pagy::Calendar::Quarter::DEFAULT = T.let(T.unsafe(nil), Hash)
 
 # List of units in desc order of duration. It can be used for custom units.
 #
-# pkg:gem/pagy#lib/pagy/classes/calendar/calendar.rb:21
+# pkg:gem/pagy#lib/pagy/classes/calendar/calendar.rb:23
 Pagy::Calendar::UNITS = T.let(T.unsafe(nil), Array)
 
 # Base class for time units subclasses (Year, Quarter, Month, Week, Day).

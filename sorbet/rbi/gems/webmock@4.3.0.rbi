@@ -271,16 +271,16 @@ module WebMock
     # pkg:gem/webmock#lib/webmock/webmock.rb:30
     def disable!(options = T.unsafe(nil)); end
 
-    # pkg:gem/webmock#lib/webmock/webmock.rb:53
+    # pkg:gem/webmock#lib/webmock/webmock.rb:54
     def disable_net_connect!(options = T.unsafe(nil), &block); end
 
-    # pkg:gem/webmock#lib/webmock/webmock.rb:81
+    # pkg:gem/webmock#lib/webmock/webmock.rb:83
     def disallow_net_connect!(options = T.unsafe(nil), &block); end
 
     # pkg:gem/webmock#lib/webmock/webmock.rb:38
     def enable!(options = T.unsafe(nil)); end
 
-    # pkg:gem/webmock#lib/webmock/webmock.rb:80
+    # pkg:gem/webmock#lib/webmock/webmock.rb:82
     def enable_net_connect!(options = T.unsafe(nil), &block); end
 
     # pkg:gem/webmock#lib/webmock/webmock.rb:206
@@ -295,7 +295,7 @@ module WebMock
     # pkg:gem/webmock#lib/webmock/webmock.rb:5
     def included(clazz); end
 
-    # pkg:gem/webmock#lib/webmock/webmock.rb:84
+    # pkg:gem/webmock#lib/webmock/webmock.rb:86
     def net_connect_allowed?(uri = T.unsafe(nil)); end
 
     # Whether WebMock's own settings allow a real connection. VCR, for one,
@@ -303,13 +303,13 @@ module WebMock
     # one in a global stub, so a connection that no stub sees, such as one
     # taken from an async-http connection pool, is checked with this.
     #
-    # pkg:gem/webmock#lib/webmock/webmock.rb:92
+    # pkg:gem/webmock#lib/webmock/webmock.rb:94
     def net_connect_allowed_by_settings?(uri = T.unsafe(nil)); end
 
     # pkg:gem/webmock#lib/webmock/webmock.rb:114
     def net_connect_explicit_allowed?(allowed, uri = T.unsafe(nil)); end
 
-    # pkg:gem/webmock#lib/webmock/webmock.rb:104
+    # pkg:gem/webmock#lib/webmock/webmock.rb:107
     def net_http_connect_on_start?(uri); end
 
     # pkg:gem/webmock#lib/webmock/webmock.rb:202
@@ -355,7 +355,7 @@ module WebMock
     # An allow list changed in place stays changed, and blocks overlapping in
     # different threads can restore each other's settings in the wrong order.
     #
-    # pkg:gem/webmock#lib/webmock/webmock.rb:69
+    # pkg:gem/webmock#lib/webmock/webmock.rb:71
     def restoring_net_connect_settings; end
   end
 end
@@ -610,27 +610,33 @@ class WebMock::Config
   def allow_net_connect=(_arg0); end
 
   # pkg:gem/webmock#lib/webmock/config.rb:15
-  def net_http_connect_on_start; end
+  def disallow; end
 
   # pkg:gem/webmock#lib/webmock/config.rb:15
+  def disallow=(_arg0); end
+
+  # pkg:gem/webmock#lib/webmock/config.rb:16
+  def net_http_connect_on_start; end
+
+  # pkg:gem/webmock#lib/webmock/config.rb:16
   def net_http_connect_on_start=(_arg0); end
 
-  # pkg:gem/webmock#lib/webmock/config.rb:17
+  # pkg:gem/webmock#lib/webmock/config.rb:18
   def query_values_notation; end
 
-  # pkg:gem/webmock#lib/webmock/config.rb:17
+  # pkg:gem/webmock#lib/webmock/config.rb:18
   def query_values_notation=(_arg0); end
 
-  # pkg:gem/webmock#lib/webmock/config.rb:18
+  # pkg:gem/webmock#lib/webmock/config.rb:19
   def show_body_diff; end
 
-  # pkg:gem/webmock#lib/webmock/config.rb:18
+  # pkg:gem/webmock#lib/webmock/config.rb:19
   def show_body_diff=(_arg0); end
 
-  # pkg:gem/webmock#lib/webmock/config.rb:16
+  # pkg:gem/webmock#lib/webmock/config.rb:17
   def show_stubbing_instructions; end
 
-  # pkg:gem/webmock#lib/webmock/config.rb:16
+  # pkg:gem/webmock#lib/webmock/config.rb:17
   def show_stubbing_instructions=(_arg0); end
 
   class << self
@@ -1021,7 +1027,7 @@ class WebMock::MethodPattern
   def to_s; end
 end
 
-# pkg:gem/webmock#lib/webmock/webmock.rb:62
+# pkg:gem/webmock#lib/webmock/webmock.rb:64
 WebMock::NET_CONNECT_SETTINGS = T.let(T.unsafe(nil), Array)
 
 # pkg:gem/webmock#lib/webmock/errors.rb:5
@@ -2022,32 +2028,25 @@ end
 # pkg:gem/webmock#lib/webmock/util/headers.rb:7
 class WebMock::Util::Headers
   class << self
-    # pkg:gem/webmock#lib/webmock/util/headers.rb:76
+    # pkg:gem/webmock#lib/webmock/util/headers.rb:78
     def basic_auth_header(*credentials); end
 
-    # pkg:gem/webmock#lib/webmock/util/headers.rb:72
+    # pkg:gem/webmock#lib/webmock/util/headers.rb:74
     def decode_userinfo_from_header(header); end
 
     # pkg:gem/webmock#lib/webmock/util/headers.rb:13
     def normalize_headers(headers); end
 
-    # pkg:gem/webmock#lib/webmock/util/headers.rb:81
+    # pkg:gem/webmock#lib/webmock/util/headers.rb:83
     def normalize_name(name); end
 
-    # The headers of a response. normalize_headers sorts repeated values, so
-    # the order they are given in doesn't matter for matching, but of two
-    # cookies with the same name a client keeps the last one, so Set-Cookie
-    # values are put back in the order given. normalize_headers is called
-    # with the headers alone, as before, since some test suites replace it
-    # with a method that takes one argument.
-    #
     # pkg:gem/webmock#lib/webmock/util/headers.rb:32
     def normalize_response_headers(headers); end
 
-    # pkg:gem/webmock#lib/webmock/util/headers.rb:57
+    # pkg:gem/webmock#lib/webmock/util/headers.rb:59
     def pp_headers_string(headers); end
 
-    # pkg:gem/webmock#lib/webmock/util/headers.rb:43
+    # pkg:gem/webmock#lib/webmock/util/headers.rb:45
     def sorted_headers_string(headers); end
   end
 end
@@ -2057,6 +2056,13 @@ WebMock::Util::Headers::JOIN = T.let(T.unsafe(nil), String)
 
 # pkg:gem/webmock#lib/webmock/util/headers.rb:10
 WebMock::Util::Headers::NONSTANDARD_HEADER_DELIMITER = T.let(T.unsafe(nil), String)
+
+# Request matching sorts repeated values. In responses the last cookie
+# of the same name wins, and transfer codings apply in the order given.
+# Some suites replace normalize_headers with a one-argument method.
+#
+# pkg:gem/webmock#lib/webmock/util/headers.rb:29
+WebMock::Util::Headers::ORDERED_RESPONSE_HEADERS = T.let(T.unsafe(nil), Array)
 
 # pkg:gem/webmock#lib/webmock/util/headers.rb:9
 WebMock::Util::Headers::STANDARD_HEADER_DELIMITER = T.let(T.unsafe(nil), String)

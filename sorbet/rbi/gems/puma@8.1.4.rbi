@@ -455,10 +455,13 @@ class Puma::Client
 
   private
 
-  # pkg:gem/puma#lib/puma/client.rb:697
+  # pkg:gem/puma#lib/puma/client.rb:740
+  def check_chunk_ending(str, left); end
+
+  # pkg:gem/puma#lib/puma/client.rb:702
   def check_deadline; end
 
-  # pkg:gem/puma#lib/puma/client.rb:735
+  # pkg:gem/puma#lib/puma/client.rb:750
   def decode_chunk(chunk); end
 
   # Consume the terminator that ends a chunked body. Per RFC 9112 §7.1.2
@@ -466,25 +469,25 @@ class Puma::Client
   # CRLF*2. Puma does not surface trailers, so we skip past them. Bytes
   # past the terminator belong to the next pipelined request.
   #
-  # pkg:gem/puma#lib/puma/client.rb:844
+  # pkg:gem/puma#lib/puma/client.rb:862
   def finish_last_chunk(rest); end
 
   # pkg:gem/puma#lib/puma/client.rb:441
   def flush_pending_write; end
 
-  # pkg:gem/puma#lib/puma/client.rb:881
+  # pkg:gem/puma#lib/puma/client.rb:899
   def raise_above_http_content_limit; end
 
-  # pkg:gem/puma#lib/puma/client.rb:627
+  # pkg:gem/puma#lib/puma/client.rb:632
   def read_body(&deadline); end
 
-  # pkg:gem/puma#lib/puma/client.rb:669
+  # pkg:gem/puma#lib/puma/client.rb:674
   def read_chunked_body(&deadline); end
 
-  # pkg:gem/puma#lib/puma/client.rb:874
+  # pkg:gem/puma#lib/puma/client.rb:892
   def reject_continue(response); end
 
-  # pkg:gem/puma#lib/puma/client.rb:866
+  # pkg:gem/puma#lib/puma/client.rb:884
   def set_ready; end
 
   # Checks the request `Transfer-Encoding` and/or `Content-Length` to see if
@@ -494,7 +497,7 @@ class Puma::Client
   # pkg:gem/puma#lib/puma/client.rb:516
   def setup_body; end
 
-  # pkg:gem/puma#lib/puma/client.rb:708
+  # pkg:gem/puma#lib/puma/client.rb:713
   def setup_chunked_body(body); end
 
   # pkg:gem/puma#lib/puma/client.rb:501
@@ -512,7 +515,7 @@ class Puma::Client
 
   # @version 5.0.0
   #
-  # pkg:gem/puma#lib/puma/client.rb:727
+  # pkg:gem/puma#lib/puma/client.rb:732
   def write_chunk(str); end
 
   # pkg:gem/puma#lib/puma/client.rb:424
@@ -3295,164 +3298,167 @@ class Puma::Launcher
   #   end
   #   Puma::Launcher.new(conf, log_writer: Puma::LogWriter.stdio).run
   #
-  # pkg:gem/puma#lib/puma/launcher.rb:44
+  # pkg:gem/puma#lib/puma/launcher.rb:47
   def initialize(conf, launcher_args = T.unsafe(nil)); end
 
-  # pkg:gem/puma#lib/puma/launcher.rb:116
+  # pkg:gem/puma#lib/puma/launcher.rb:119
   def binder; end
 
-  # pkg:gem/puma#lib/puma/launcher.rb:232
+  # pkg:gem/puma#lib/puma/launcher.rb:236
   def close_binder_listeners; end
 
-  # pkg:gem/puma#lib/puma/launcher.rb:116
+  # pkg:gem/puma#lib/puma/launcher.rb:119
   def config; end
 
   # Return all tcp ports the launcher may be using, TCP or SSL
   # @!attribute [r] connected_ports
   # @version 5.0.0
   #
-  # pkg:gem/puma#lib/puma/launcher.rb:218
+  # pkg:gem/puma#lib/puma/launcher.rb:222
   def connected_ports; end
 
-  # pkg:gem/puma#lib/puma/launcher.rb:116
+  # pkg:gem/puma#lib/puma/launcher.rb:119
   def control_activated_socket; end
 
   # Delete the configured pidfile
   #
-  # pkg:gem/puma#lib/puma/launcher.rb:144
+  # pkg:gem/puma#lib/puma/launcher.rb:147
   def delete_pidfile; end
 
-  # pkg:gem/puma#lib/puma/launcher.rb:116
+  # pkg:gem/puma#lib/puma/launcher.rb:119
   def events; end
 
   # Begin async shutdown of the server
   #
-  # pkg:gem/puma#lib/puma/launcher.rb:153
+  # pkg:gem/puma#lib/puma/launcher.rb:156
   def halt; end
 
-  # pkg:gem/puma#lib/puma/launcher.rb:116
+  # pkg:gem/puma#lib/puma/launcher.rb:119
   def log_writer; end
 
-  # pkg:gem/puma#lib/puma/launcher.rb:116
+  # pkg:gem/puma#lib/puma/launcher.rb:119
   def options; end
 
   # Begin a phased restart if supported
   #
-  # pkg:gem/puma#lib/puma/launcher.rb:171
+  # pkg:gem/puma#lib/puma/launcher.rb:174
   def phased_restart; end
 
   # Begin a refork if supported
   #
-  # pkg:gem/puma#lib/puma/launcher.rb:187
+  # pkg:gem/puma#lib/puma/launcher.rb:190
   def refork; end
 
   # Begin async restart of the server
   #
-  # pkg:gem/puma#lib/puma/launcher.rb:165
+  # pkg:gem/puma#lib/puma/launcher.rb:168
   def restart; end
 
   # @!attribute [r] restart_args
   #
-  # pkg:gem/puma#lib/puma/launcher.rb:223
+  # pkg:gem/puma#lib/puma/launcher.rb:227
   def restart_args; end
 
-  # pkg:gem/puma#lib/puma/launcher.rb:116
+  # pkg:gem/puma#lib/puma/launcher.rb:119
   def restart_dir; end
 
   # Run the server. This blocks until the server is stopped
   #
-  # pkg:gem/puma#lib/puma/launcher.rb:201
+  # pkg:gem/puma#lib/puma/launcher.rb:204
   def run; end
 
   # Return stats about the server
   #
-  # pkg:gem/puma#lib/puma/launcher.rb:119
+  # pkg:gem/puma#lib/puma/launcher.rb:122
   def stats; end
 
   # Begin async shutdown of the server gracefully
   #
-  # pkg:gem/puma#lib/puma/launcher.rb:159
+  # pkg:gem/puma#lib/puma/launcher.rb:162
   def stop; end
 
   # @!attribute [r] thread_status
   # @version 5.0.0
   #
-  # pkg:gem/puma#lib/puma/launcher.rb:243
+  # pkg:gem/puma#lib/puma/launcher.rb:247
   def thread_status; end
 
   # Write a state file that can be used by pumactl to control
   # the server
   #
-  # pkg:gem/puma#lib/puma/launcher.rb:125
+  # pkg:gem/puma#lib/puma/launcher.rb:128
   def write_state; end
 
   private
 
-  # pkg:gem/puma#lib/puma/launcher.rb:344
+  # pkg:gem/puma#lib/puma/launcher.rb:362
   def clustered?; end
 
-  # pkg:gem/puma#lib/puma/launcher.rb:281
+  # pkg:gem/puma#lib/puma/launcher.rb:299
   def do_forceful_stop; end
 
-  # pkg:gem/puma#lib/puma/launcher.rb:286
+  # pkg:gem/puma#lib/puma/launcher.rb:304
   def do_graceful_stop; end
 
-  # pkg:gem/puma#lib/puma/launcher.rb:291
+  # pkg:gem/puma#lib/puma/launcher.rb:309
   def do_restart(previous_env); end
 
-  # pkg:gem/puma#lib/puma/launcher.rb:268
+  # pkg:gem/puma#lib/puma/launcher.rb:286
   def do_run_finished(previous_env); end
 
   # @!attribute [r] environment
   #
-  # pkg:gem/puma#lib/puma/launcher.rb:370
+  # pkg:gem/puma#lib/puma/launcher.rb:388
   def environment; end
 
-  # pkg:gem/puma#lib/puma/launcher.rb:383
+  # pkg:gem/puma#lib/puma/launcher.rb:401
   def generate_restart_data; end
 
-  # pkg:gem/puma#lib/puma/launcher.rb:256
+  # pkg:gem/puma#lib/puma/launcher.rb:274
   def get_env; end
 
-  # pkg:gem/puma#lib/puma/launcher.rb:340
+  # pkg:gem/puma#lib/puma/launcher.rb:358
   def log(str); end
 
-  # pkg:gem/puma#lib/puma/launcher.rb:494
+  # pkg:gem/puma#lib/puma/launcher.rb:516
   def log_config; end
 
-  # pkg:gem/puma#lib/puma/launcher.rb:378
+  # pkg:gem/puma#lib/puma/launcher.rb:396
   def prune_bundler!; end
 
-  # pkg:gem/puma#lib/puma/launcher.rb:374
+  # pkg:gem/puma#lib/puma/launcher.rb:392
   def prune_bundler?; end
 
-  # pkg:gem/puma#lib/puma/launcher.rb:336
+  # pkg:gem/puma#lib/puma/launcher.rb:354
   def reload_worker_directory; end
 
-  # pkg:gem/puma#lib/puma/launcher.rb:298
+  # pkg:gem/puma#lib/puma/launcher.rb:316
   def restart!; end
 
-  # pkg:gem/puma#lib/puma/launcher.rb:353
+  # pkg:gem/puma#lib/puma/launcher.rb:260
+  def run_server(jruby_sigterm: T.unsafe(nil)); end
+
+  # pkg:gem/puma#lib/puma/launcher.rb:371
   def set_process_title; end
 
-  # pkg:gem/puma#lib/puma/launcher.rb:364
+  # pkg:gem/puma#lib/puma/launcher.rb:382
   def set_rack_environment; end
 
-  # pkg:gem/puma#lib/puma/launcher.rb:428
-  def setup_signals; end
+  # pkg:gem/puma#lib/puma/launcher.rb:446
+  def setup_signals(jruby_sigterm); end
 
   # @!attribute [r] title
   #
-  # pkg:gem/puma#lib/puma/launcher.rb:358
+  # pkg:gem/puma#lib/puma/launcher.rb:376
   def title; end
 
-  # pkg:gem/puma#lib/puma/launcher.rb:348
+  # pkg:gem/puma#lib/puma/launcher.rb:366
   def unsupported(str); end
 
   # If configured, write the pid of the current process out
   # to a file.
   #
-  # pkg:gem/puma#lib/puma/launcher.rb:326
+  # pkg:gem/puma#lib/puma/launcher.rb:344
   def write_pid; end
 end
 
@@ -3496,6 +3502,9 @@ class Puma::Launcher::BundlePruner
   # pkg:gem/puma#lib/puma/launcher/bundle_pruner.rb:60
   def with_unbundled_env; end
 end
+
+# pkg:gem/puma#lib/puma/launcher.rb:21
+class Puma::Launcher::JRubySigterm < ::SignalException; end
 
 # Handles logging concerns for both standard messages
 # (+stdout+) and errors (+stderr+).
@@ -3630,79 +3639,79 @@ module Puma::MiniSSL
   end
 end
 
-# pkg:gem/puma#lib/puma/minissl.rb:249
+# pkg:gem/puma#lib/puma/minissl.rb:254
 class Puma::MiniSSL::Context
-  # pkg:gem/puma#lib/puma/minissl.rb:253
+  # pkg:gem/puma#lib/puma/minissl.rb:258
   def initialize; end
 
-  # pkg:gem/puma#lib/puma/minissl.rb:329
+  # pkg:gem/puma#lib/puma/minissl.rb:334
   def ca; end
 
-  # pkg:gem/puma#lib/puma/minissl.rb:352
+  # pkg:gem/puma#lib/puma/minissl.rb:357
   def ca=(ca); end
 
-  # pkg:gem/puma#lib/puma/minissl.rb:328
+  # pkg:gem/puma#lib/puma/minissl.rb:333
   def cert; end
 
-  # pkg:gem/puma#lib/puma/minissl.rb:347
+  # pkg:gem/puma#lib/puma/minissl.rb:352
   def cert=(cert); end
 
-  # pkg:gem/puma#lib/puma/minissl.rb:330
+  # pkg:gem/puma#lib/puma/minissl.rb:335
   def cert_pem; end
 
-  # pkg:gem/puma#lib/puma/minissl.rb:357
+  # pkg:gem/puma#lib/puma/minissl.rb:362
   def cert_pem=(cert_pem); end
 
-  # pkg:gem/puma#lib/puma/minissl.rb:367
+  # pkg:gem/puma#lib/puma/minissl.rb:372
   def check; end
 
-  # pkg:gem/puma#lib/puma/minissl.rb:265
+  # pkg:gem/puma#lib/puma/minissl.rb:270
   def check_file(file, desc); end
 
   # non-jruby Context properties
   #
-  # pkg:gem/puma#lib/puma/minissl.rb:326
+  # pkg:gem/puma#lib/puma/minissl.rb:331
   def key; end
 
-  # pkg:gem/puma#lib/puma/minissl.rb:338
+  # pkg:gem/puma#lib/puma/minissl.rb:343
   def key=(key); end
 
   # Executes the command to return the password needed to decrypt the key.
   #
-  # pkg:gem/puma#lib/puma/minissl.rb:373
+  # pkg:gem/puma#lib/puma/minissl.rb:378
   def key_password; end
 
-  # pkg:gem/puma#lib/puma/minissl.rb:327
+  # pkg:gem/puma#lib/puma/minissl.rb:332
   def key_password_command; end
 
-  # pkg:gem/puma#lib/puma/minissl.rb:343
+  # pkg:gem/puma#lib/puma/minissl.rb:348
   def key_password_command=(key_password_command); end
 
-  # pkg:gem/puma#lib/puma/minissl.rb:331
+  # pkg:gem/puma#lib/puma/minissl.rb:336
   def key_pem; end
 
-  # pkg:gem/puma#lib/puma/minissl.rb:362
+  # pkg:gem/puma#lib/puma/minissl.rb:367
   def key_pem=(key_pem); end
 
-  # pkg:gem/puma#lib/puma/minissl.rb:251
+  # pkg:gem/puma#lib/puma/minissl.rb:256
   def no_tlsv1; end
 
   # disables TLSv1
   # @!attribute [w] no_tlsv1=
   #
-  # pkg:gem/puma#lib/puma/minissl.rb:415
+  # pkg:gem/puma#lib/puma/minissl.rb:420
   def no_tlsv1=(tlsv1); end
 
-  # pkg:gem/puma#lib/puma/minissl.rb:251
+  # pkg:gem/puma#lib/puma/minissl.rb:256
   def no_tlsv1_1; end
 
   # disables TLSv1 and TLSv1.1.  Overrides `#no_tlsv1=`
   # @!attribute [w] no_tlsv1_1=
   #
-  # pkg:gem/puma#lib/puma/minissl.rb:422
+  # pkg:gem/puma#lib/puma/minissl.rb:427
   def no_tlsv1_1=(tlsv1_1); end
 
-  # pkg:gem/puma#lib/puma/minissl.rb:336
+  # pkg:gem/puma#lib/puma/minissl.rb:341
   def reuse; end
 
   # Controls session reuse.  Allowed values are as follows:
@@ -3714,37 +3723,37 @@ class Puma::MiniSSL::Context
   # * 's' - where s is an integer strings for size.
   # * ',t' - where t is an integer strings for timeout.
   #
-  # pkg:gem/puma#lib/puma/minissl.rb:392
+  # pkg:gem/puma#lib/puma/minissl.rb:397
   def reuse=(reuse_str); end
 
-  # pkg:gem/puma#lib/puma/minissl.rb:336
+  # pkg:gem/puma#lib/puma/minissl.rb:341
   def reuse_cache_size; end
 
-  # pkg:gem/puma#lib/puma/minissl.rb:336
+  # pkg:gem/puma#lib/puma/minissl.rb:341
   def reuse_timeout; end
 
-  # pkg:gem/puma#lib/puma/minissl.rb:332
+  # pkg:gem/puma#lib/puma/minissl.rb:337
   def ssl_cipher_filter; end
 
-  # pkg:gem/puma#lib/puma/minissl.rb:332
+  # pkg:gem/puma#lib/puma/minissl.rb:337
   def ssl_cipher_filter=(_arg0); end
 
-  # pkg:gem/puma#lib/puma/minissl.rb:333
+  # pkg:gem/puma#lib/puma/minissl.rb:338
   def ssl_ciphersuites; end
 
-  # pkg:gem/puma#lib/puma/minissl.rb:333
+  # pkg:gem/puma#lib/puma/minissl.rb:338
   def ssl_ciphersuites=(_arg0); end
 
-  # pkg:gem/puma#lib/puma/minissl.rb:334
+  # pkg:gem/puma#lib/puma/minissl.rb:339
   def verification_flags; end
 
-  # pkg:gem/puma#lib/puma/minissl.rb:334
+  # pkg:gem/puma#lib/puma/minissl.rb:339
   def verification_flags=(_arg0); end
 
-  # pkg:gem/puma#lib/puma/minissl.rb:250
+  # pkg:gem/puma#lib/puma/minissl.rb:255
   def verify_mode; end
 
-  # pkg:gem/puma#lib/puma/minissl.rb:250
+  # pkg:gem/puma#lib/puma/minissl.rb:255
   def verify_mode=(_arg0); end
 end
 
@@ -3825,32 +3834,32 @@ end
 # pkg:gem/puma#lib/puma.rb:12
 class Puma::MiniSSL::SSLError < ::StandardError; end
 
-# pkg:gem/puma#lib/puma/minissl.rb:459
+# pkg:gem/puma#lib/puma/minissl.rb:464
 class Puma::MiniSSL::Server
-  # pkg:gem/puma#lib/puma/minissl.rb:460
+  # pkg:gem/puma#lib/puma/minissl.rb:465
   def initialize(socket, ctx); end
 
-  # pkg:gem/puma#lib/puma/minissl.rb:466
+  # pkg:gem/puma#lib/puma/minissl.rb:471
   def accept; end
 
-  # pkg:gem/puma#lib/puma/minissl.rb:473
+  # pkg:gem/puma#lib/puma/minissl.rb:478
   def accept_nonblock; end
 
   # @!attribute [r] addr
   # @version 5.0.0
   #
-  # pkg:gem/puma#lib/puma/minissl.rb:487
+  # pkg:gem/puma#lib/puma/minissl.rb:492
   def addr; end
 
-  # pkg:gem/puma#lib/puma/minissl.rb:491
+  # pkg:gem/puma#lib/puma/minissl.rb:496
   def close; end
 
-  # pkg:gem/puma#lib/puma/minissl.rb:495
+  # pkg:gem/puma#lib/puma/minissl.rb:500
   def closed?; end
 
   # @!attribute [r] to_io
   #
-  # pkg:gem/puma#lib/puma/minissl.rb:481
+  # pkg:gem/puma#lib/puma/minissl.rb:486
   def to_io; end
 end
 
@@ -3859,10 +3868,10 @@ class Puma::MiniSSL::Socket
   # pkg:gem/puma#lib/puma/minissl.rb:23
   def initialize(socket, engine); end
 
-  # pkg:gem/puma#lib/puma/minissl.rb:154
+  # pkg:gem/puma#lib/puma/minissl.rb:159
   def <<(data); end
 
-  # pkg:gem/puma#lib/puma/minissl.rb:189
+  # pkg:gem/puma#lib/puma/minissl.rb:194
   def close; end
 
   # pkg:gem/puma#lib/puma/minissl.rb:38
@@ -3871,12 +3880,12 @@ class Puma::MiniSSL::Socket
   # pkg:gem/puma#lib/puma/minissl.rb:79
   def engine_read_all; end
 
-  # pkg:gem/puma#lib/puma/minissl.rb:184
+  # pkg:gem/puma#lib/puma/minissl.rb:189
   def flush; end
 
   # @!attribute [r] peeraddr
   #
-  # pkg:gem/puma#lib/puma/minissl.rb:224
+  # pkg:gem/puma#lib/puma/minissl.rb:229
   def peeraddr; end
 
   # OpenSSL is loaded in `MiniSSL::ContextBuilder` when
@@ -3886,11 +3895,11 @@ class Puma::MiniSSL::Socket
   # @return [OpenSSL::X509::Certificate, nil]
   # @!attribute [r] peercert
   #
-  # pkg:gem/puma#lib/puma/minissl.rb:234
+  # pkg:gem/puma#lib/puma/minissl.rb:239
   def peercert; end
 
   # pkg:gem/puma#lib/puma/minissl.rb:87
-  def read_nonblock(size, *_); end
+  def read_nonblock(size, *_, exception: T.unsafe(nil)); end
 
   # pkg:gem/puma#lib/puma/minissl.rb:63
   def readpartial(size); end
@@ -3907,7 +3916,7 @@ class Puma::MiniSSL::Socket
   # pkg:gem/puma#lib/puma/minissl.rb:51
   def ssl_version_state; end
 
-  # pkg:gem/puma#lib/puma/minissl.rb:153
+  # pkg:gem/puma#lib/puma/minissl.rb:158
   def syswrite(data); end
 
   # @!attribute [r] to_io
@@ -3915,18 +3924,18 @@ class Puma::MiniSSL::Socket
   # pkg:gem/puma#lib/puma/minissl.rb:34
   def to_io; end
 
-  # pkg:gem/puma#lib/puma/minissl.rb:180
+  # pkg:gem/puma#lib/puma/minissl.rb:185
   def wait_writable(timeout = T.unsafe(nil)); end
 
-  # pkg:gem/puma#lib/puma/minissl.rb:125
+  # pkg:gem/puma#lib/puma/minissl.rb:130
   def write(data); end
 
   # As with SSL_write, retry with the same data after IO::EAGAINWaitWritable
   #
-  # pkg:gem/puma#lib/puma/minissl.rb:157
+  # pkg:gem/puma#lib/puma/minissl.rb:162
   def write_nonblock(data, exception: T.unsafe(nil)); end
 
-  # pkg:gem/puma#lib/puma/minissl.rb:121
+  # pkg:gem/puma#lib/puma/minissl.rb:126
   def write_pending?; end
 
   private
@@ -3938,29 +3947,29 @@ class Puma::MiniSSL::Socket
   # pkg:gem/puma#lib/puma/minissl.rb:58
   def bad_tlsv1_3?; end
 
-  # pkg:gem/puma#lib/puma/minissl.rb:207
+  # pkg:gem/puma#lib/puma/minissl.rb:212
   def flush_write_buffer; end
 
-  # pkg:gem/puma#lib/puma/minissl.rb:212
+  # pkg:gem/puma#lib/puma/minissl.rb:217
   def flush_write_buffer_nonblock; end
 
-  # pkg:gem/puma#lib/puma/minissl.rb:200
+  # pkg:gem/puma#lib/puma/minissl.rb:205
   def queue_ciphertext; end
 end
 
 # https://github.com/openssl/openssl/blob/master/include/openssl/x509_vfy.h.in
 # /* Certificate verify flags */
 #
-# pkg:gem/puma#lib/puma/minissl.rb:435
+# pkg:gem/puma#lib/puma/minissl.rb:440
 Puma::MiniSSL::VERIFICATION_FLAGS = T.let(T.unsafe(nil), Hash)
 
-# pkg:gem/puma#lib/puma/minissl.rb:431
+# pkg:gem/puma#lib/puma/minissl.rb:436
 Puma::MiniSSL::VERIFY_FAIL_IF_NO_PEER_CERT = T.let(T.unsafe(nil), Integer)
 
-# pkg:gem/puma#lib/puma/minissl.rb:429
+# pkg:gem/puma#lib/puma/minissl.rb:434
 Puma::MiniSSL::VERIFY_NONE = T.let(T.unsafe(nil), Integer)
 
-# pkg:gem/puma#lib/puma/minissl.rb:430
+# pkg:gem/puma#lib/puma/minissl.rb:435
 Puma::MiniSSL::VERIFY_PEER = T.let(T.unsafe(nil), Integer)
 
 # Provides an IO-like object that always appears to contain no data.
@@ -4209,13 +4218,13 @@ module Puma::Response
   # @param header_key [#to_s]
   # @return [Boolean]
   #
-  # pkg:gem/puma#lib/puma/response.rb:393
+  # pkg:gem/puma#lib/puma/response.rb:402
   def illegal_header_key?(header_key); end
 
   # @param header_value [#to_s]
   # @return [Boolean]
   #
-  # pkg:gem/puma#lib/puma/response.rb:400
+  # pkg:gem/puma#lib/puma/response.rb:409
   def illegal_header_value?(header_value); end
 
   # Assembles the headers and prepares the body for actually sending the
@@ -4244,7 +4253,7 @@ module Puma::Response
   # @paramn content_length [Integer
   # @raise [ConnectionError]
   #
-  # pkg:gem/puma#lib/puma/response.rb:299
+  # pkg:gem/puma#lib/puma/response.rb:308
   def fast_write_response(socket, body, io_buffer, chunked, content_length); end
 
   # Used to write 'early hints', 'no body' responses, 'hijacked' responses,
@@ -4256,16 +4265,16 @@ module Puma::Response
   # @param str [String] the string written to the io
   # @raise [ConnectionError]
   #
-  # pkg:gem/puma#lib/puma/response.rb:272
+  # pkg:gem/puma#lib/puma/response.rb:281
   def fast_write_str(socket, str); end
 
   # @param status [Integer] status from the app
   # @return [String] the text description from Puma::HTTP_STATUS_CODES
   #
-  # pkg:gem/puma#lib/puma/response.rb:430
+  # pkg:gem/puma#lib/puma/response.rb:439
   def fetch_status_code(status); end
 
-  # pkg:gem/puma#lib/puma/response.rb:435
+  # pkg:gem/puma#lib/puma/response.rb:444
   def request_has_close?(env); end
 
   # Used in the lambda for env[ `Puma::Const::EARLY_HINTS` ]
@@ -4273,7 +4282,7 @@ module Puma::Response
   # @return [String]
   # @version 5.0.3
   #
-  # pkg:gem/puma#lib/puma/response.rb:409
+  # pkg:gem/puma#lib/puma/response.rb:418
   def str_early_hints(headers); end
 
   # Processes and write headers to the IOBuffer.
@@ -4288,10 +4297,10 @@ module Puma::Response
   # @return [Hash] resp_info
   # @version 5.0.3
   #
-  # pkg:gem/puma#lib/puma/response.rb:453
+  # pkg:gem/puma#lib/puma/response.rb:462
   def str_headers(env, status, headers, res_body, io_buffer, force_keep_alive); end
 
-  # pkg:gem/puma#lib/puma/response.rb:257
+  # pkg:gem/puma#lib/puma/response.rb:266
   def write_pending_interim(socket, client); end
 end
 
@@ -4799,10 +4808,11 @@ class Puma::ServerPluginControl
   def min_threads; end
 
   # Updates the minimum and maximum number of threads in the thread pool.
+  # Omitted arguments default to the corresponding current thread limits.
   #
   # @see Puma::Server#update_thread_pool_min_max
   #
-  # pkg:gem/puma#lib/puma/server_plugin_control.rb:28
+  # pkg:gem/puma#lib/puma/server_plugin_control.rb:29
   def update_thread_pool_min_max(min: T.unsafe(nil), max: T.unsafe(nil)); end
 end
 

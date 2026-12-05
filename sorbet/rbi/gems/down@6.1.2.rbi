@@ -46,8 +46,13 @@ class Down::Backend
   # pkg:gem/down#lib/down/backend.rb:33
   def download_result(tempfile, destination); end
 
-  # pkg:gem/down#lib/down/backend.rb:43
+  # pkg:gem/down#lib/down/backend.rb:49
   def normalize_headers(response_headers); end
+
+  # Raises an exception for exceeded maximum size.
+  #
+  # pkg:gem/down#lib/down/backend.rb:44
+  def too_large!(size, max_size); end
 
   class << self
     # pkg:gem/down#lib/down/backend.rb:19
@@ -326,7 +331,7 @@ class Down::ClientError < ::Down::ResponseError; end
 
 # raised when there was an error connecting to the server
 #
-# pkg:gem/down#lib/down/errors.rb:41
+# pkg:gem/down#lib/down/errors.rb:45
 class Down::ConnectionError < ::Down::Error; end
 
 # generic error which is a superclass to all other errors
@@ -334,30 +339,36 @@ class Down::ConnectionError < ::Down::Error; end
 # pkg:gem/down#lib/down/errors.rb:5
 class Down::Error < ::StandardError; end
 
+# raised when the :allow_private option is disabled and the URL or a redirect
+# points to a non-public IP address
+#
+# pkg:gem/down#lib/down/errors.rb:42
+class Down::ForbiddenAddress < ::Down::Error; end
+
 # raised when the given URL couldn't be parsed
 #
 # pkg:gem/down#lib/down/errors.rb:11
 class Down::InvalidUrl < ::Down::Error; end
 
-# Provides streaming downloads implemented with Net::HTTP and open-uri.
+# Provides streaming downloads implemented with Net::HTTP.
 #
-# pkg:gem/down#lib/down/net_http.rb:14
+# pkg:gem/down#lib/down/net_http.rb:13
 class Down::NetHttp < ::Down::Backend
   # Initializes the backend with common defaults.
   #
-  # pkg:gem/down#lib/down/net_http.rb:36
+  # pkg:gem/down#lib/down/net_http.rb:41
   def initialize(*, **, &); end
 
-  # Downloads a remote file to disk using open-uri. Accepts any open-uri
-  # options, and a few more.
+  # Downloads a remote file to disk using Net::HTTP. Accepts the same
+  # request options as #open, and a few more.
   #
-  # pkg:gem/down#lib/down/net_http.rb:44
+  # pkg:gem/down#lib/down/net_http.rb:49
   def download(url, *, **, &); end
 
   # Starts retrieving the remote file using Net::HTTP and returns an IO-like
   # object which downloads the response body on-demand.
   #
-  # pkg:gem/down#lib/down/net_http.rb:119
+  # pkg:gem/down#lib/down/net_http.rb:104
   def open(url, *, **, &); end
 
   private
@@ -366,126 +377,207 @@ class Down::NetHttp < ::Down::Backend
   # Net::HTTP will decode the body, in which case it doesn't reflect the
   # number of bytes read. Decoding conditions mirror Net::HTTPResponse#inflater.
   #
-  # pkg:gem/down#lib/down/net_http.rb:398
+  # pkg:gem/down#lib/down/net_http.rb:429
   def content_length(response); end
 
   # Returns the Cookie request header value from the given headers.
   #
-  # pkg:gem/down#lib/down/net_http.rb:246
+  # pkg:gem/down#lib/down/net_http.rb:328
   def cookie_header(headers); end
 
   # Returns whether the given header name is the Cookie header.
   #
-  # pkg:gem/down#lib/down/net_http.rb:260
+  # pkg:gem/down#lib/down/net_http.rb:342
   def cookie_header?(name); end
 
   # Build a Net::HTTP object for making a request.
   #
-  # pkg:gem/down#lib/down/net_http.rb:350
-  def create_net_http(uri, proxy: T.unsafe(nil), ssl_verify_mode: T.unsafe(nil), ssl_ca_cert: T.unsafe(nil), read_timeout: T.unsafe(nil), open_timeout: T.unsafe(nil), headers: T.unsafe(nil), http_basic_authentication: T.unsafe(nil), **); end
+  # pkg:gem/down#lib/down/net_http.rb:369
+  def create_net_http(uri, proxy: T.unsafe(nil), proxy_http_basic_authentication: T.unsafe(nil), ssl_verify_mode: T.unsafe(nil), ssl_ca_cert: T.unsafe(nil), ssl_min_version: T.unsafe(nil), ssl_max_version: T.unsafe(nil), read_timeout: T.unsafe(nil), open_timeout: T.unsafe(nil), headers: T.unsafe(nil), http_basic_authentication: T.unsafe(nil)); end
 
-  # Converts the given IO into a Tempfile if it isn't one already (open-uri
-  # returns a StringIO when there is less than 10KB of content), and gives
-  # it the specified file extension.
+  # Removes the given header from the headers, matching names the way
+  # Net::HTTP does, case-insensitively and regardless of String or Symbol.
   #
-  # pkg:gem/down#lib/down/net_http.rb:276
-  def ensure_tempfile(io, extension, tempfile_name = T.unsafe(nil)); end
+  # pkg:gem/down#lib/down/net_http.rb:349
+  def delete_header(headers, name); end
 
   # Checks that the url is a valid URI and that its scheme is http or https.
   #
-  # pkg:gem/down#lib/down/net_http.rb:412
+  # pkg:gem/down#lib/down/net_http.rb:443
   def ensure_uri(url, allow_relative: T.unsafe(nil)); end
+
+  # Returns the encoding with the given name, if it exists.
+  #
+  # pkg:gem/down#lib/down/net_http.rb:511
+  def find_encoding(name); end
 
   # Adds name/value pairs from the given Set-Cookie header values to the
   # Cookie request header, ignoring any cookie attributes.
   #
-  # pkg:gem/down#lib/down/net_http.rb:216
+  # pkg:gem/down#lib/down/net_http.rb:298
   def forward_cookies(headers, set_cookies); end
+
+  # Returns whether the given header key refers to the given header name.
+  #
+  # pkg:gem/down#lib/down/net_http.rb:355
+  def header_name?(key, name); end
 
   # Merge default and ad-hoc options, merging nested headers.
   #
-  # pkg:gem/down#lib/down/net_http.rb:491
+  # pkg:gem/down#lib/down/net_http.rb:501
   def merge_options(options, **new_options); end
 
-  # Makes a Net::HTTP request and follows redirects.
+  # pkg:gem/down#lib/down/net_http.rb:280
+  def monotonic_time; end
+
+  # Makes a Net::HTTP request and follows redirects. Yields the final
+  # response before its body is read, which can also be a non-successful one.
   #
-  # pkg:gem/down#lib/down/net_http.rb:295
-  def net_http_request(uri, max_redirects:, auth_on_redirect: T.unsafe(nil), **options, &); end
+  # pkg:gem/down#lib/down/net_http.rb:148
+  def net_http_request(uri, max_redirects:, auth_on_redirect: T.unsafe(nil), **options, &block); end
+
+  # Makes a single Net::HTTP request. Yields the response before its body is
+  # read, unless it's a redirect that should be followed.
+  #
+  # pkg:gem/down#lib/down/net_http.rb:208
+  def net_http_response(uri, allow_private: T.unsafe(nil), **options); end
 
   # Makes sure that the URL is properly encoded.
   #
-  # pkg:gem/down#lib/down/net_http.rb:428
+  # pkg:gem/down#lib/down/net_http.rb:459
   def normalize_uri(url, uri_normalizer:); end
-
-  # Calls open-uri's URI::HTTP#open method. Additionally handles redirects.
-  # Receives String-keyed header kwargs alongside the options, which RBS keyword types can't express.
-  #
-  # pkg:gem/down#lib/down/net_http.rb:158
-  def open_uri(uri, max_redirects:, auth_on_redirect: T.unsafe(nil), **options); end
 
   # Parses the Cookie request header value into a hash.
   #
-  # pkg:gem/down#lib/down/net_http.rb:233
+  # pkg:gem/down#lib/down/net_http.rb:315
   def parse_cookie_header(value); end
 
-  # When open-uri raises an exception, it doesn't expose the response object.
-  # Fortunately, the exception object holds response data that can be used to
-  # rebuild the Net::HTTP response object.
+  # Returns whether the response is a redirect that can be followed. The
+  # Location of a 305 response is a proxy to repeat the request through,
+  # which clients shouldn't follow for security reasons (RFC 9110).
   #
-  # pkg:gem/down#lib/down/net_http.rb:438
-  def rebuild_response_from_open_uri_exception(exception); end
+  # pkg:gem/down#lib/down/net_http.rb:288
+  def redirect?(response); end
 
   # Re-raise Net::HTTP exceptions as Down::Error exceptions.
   #
-  # pkg:gem/down#lib/down/net_http.rb:474
+  # pkg:gem/down#lib/down/net_http.rb:484
   def request_error!(exception); end
 
   # Raises non-sucessful response as a Down::ResponseError.
   #
-  # pkg:gem/down#lib/down/net_http.rb:458
+  # pkg:gem/down#lib/down/net_http.rb:467
   def response_error!(response); end
 
   # Returns whether the given URIs have the same scheme, host and port.
   #
-  # pkg:gem/down#lib/down/net_http.rb:266
+  # pkg:gem/down#lib/down/net_http.rb:361
   def same_origin?(uri, other_uri); end
 
   # Sets the Cookie request header value in the given headers, removing it
   # if the value is nil or empty.
   #
-  # pkg:gem/down#lib/down/net_http.rb:253
+  # pkg:gem/down#lib/down/net_http.rb:335
   def set_cookie_header(headers, value); end
+
+  # Opens the connection. When private addresses aren't allowed, we connect
+  # to an address we've checked, so that the host cannot resolve to a
+  # different one when connecting. If it cannot be reached, the next one is
+  # tried, like Net::HTTP does when it resolves the host itself. The open
+  # timeout applies to resolving the host and trying all of its addresses
+  # together, as the host decides how many of them there are. The remaining
+  # time is divided between addresses that are left, so that one unreachable
+  # address doesn't use all of it.
+  #
+  # pkg:gem/down#lib/down/net_http.rb:251
+  def start_connection(http, allow_private:); end
 
   # Yields chunks of the response body to the block.
   #
-  # pkg:gem/down#lib/down/net_http.rb:388
+  # pkg:gem/down#lib/down/net_http.rb:419
   def stream_body(response, &); end
 end
 
 # Content encodings that Net::HTTP transparently decodes.
 #
-# pkg:gem/down#lib/down/net_http.rb:23
+# pkg:gem/down#lib/down/net_http.rb:22
 Down::NetHttp::DECODED_ENCODINGS = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/down#lib/down/net_http.rb:26
+# pkg:gem/down#lib/down/net_http.rb:31
 Down::NetHttp::DEFAULT_OPTIONS = T.let(T.unsafe(nil), Hash)
 
-# Defines some additional attributes for the returned Tempfile (on top of what
-# OpenURI::Meta already defines).
-# @rbs module-self OpenURI::Meta
+# Options that only #download accepts.
 #
-# pkg:gem/down#lib/down/net_http.rb:502
+# pkg:gem/down#lib/down/net_http.rb:26
+Down::NetHttp::DOWNLOAD_OPTIONS = T.let(T.unsafe(nil), Array)
+
+# Defines some additional attributes for the returned Tempfile.
+#
+# pkg:gem/down#lib/down/net_http.rb:518
 module Down::NetHttp::DownloadedFile
-  # pkg:gem/down#lib/down/net_http.rb:510
+  # Deprecated, use #url instead.
+  #
+  # pkg:gem/down#lib/down/net_http.rb:564
+  def base_uri; end
+
+  # Returns the charset from the Content-Type header, defaulting to UTF-8
+  # for text types (RFC 6838, section 4.2.1).
+  #
+  # pkg:gem/down#lib/down/net_http.rb:537
+  def charset; end
+
+  # Deprecated, use #headers instead.
+  #
+  # pkg:gem/down#lib/down/net_http.rb:586
+  def content_encoding; end
+
+  # pkg:gem/down#lib/down/net_http.rb:529
   def content_type; end
 
-  # pkg:gem/down#lib/down/net_http.rb:504
+  # pkg:gem/down#lib/down/net_http.rb:520
+  def headers; end
+
+  # pkg:gem/down#lib/down/net_http.rb:520
+  def headers=(_arg0); end
+
+  # Deprecated, use #headers instead.
+  #
+  # pkg:gem/down#lib/down/net_http.rb:578
+  def last_modified; end
+
+  # Deprecated, use #headers instead.
+  #
+  # pkg:gem/down#lib/down/net_http.rb:550
+  def meta; end
+
+  # Deprecated, use #headers instead.
+  #
+  # pkg:gem/down#lib/down/net_http.rb:557
+  def metas; end
+
+  # pkg:gem/down#lib/down/net_http.rb:523
   def original_filename; end
+
+  # Deprecated, #download only returns files for successful responses.
+  #
+  # pkg:gem/down#lib/down/net_http.rb:571
+  def status; end
+
+  # pkg:gem/down#lib/down/net_http.rb:519
+  def url; end
+
+  # pkg:gem/down#lib/down/net_http.rb:519
+  def url=(_arg0); end
+
+  private
+
+  # pkg:gem/down#lib/down/net_http.rb:594
+  def deprecation_warning(name, replacement = T.unsafe(nil)); end
 end
 
 # @rbs @options: Hash[Symbol, untyped]
 #
-# pkg:gem/down#lib/down/net_http.rb:17
+# pkg:gem/down#lib/down/net_http.rb:16
 Down::NetHttp::URI_NORMALIZER = T.let(T.unsafe(nil), Proc)
 
 # raised when response returned 404 response
@@ -493,27 +585,27 @@ Down::NetHttp::URI_NORMALIZER = T.let(T.unsafe(nil), Proc)
 # pkg:gem/down#lib/down/errors.rb:35
 class Down::NotFound < ::Down::ClientError; end
 
-# raised when the requested resource has not been modified
+# raised when response returned 304 response to a conditional request
 #
-# pkg:gem/down#lib/down/errors.rb:17
-class Down::NotModified < ::Down::Error; end
+# pkg:gem/down#lib/down/errors.rb:29
+class Down::NotModified < ::Down::ResponseError; end
 
 # raised when response returned 4xx or 5xx response
 #
-# pkg:gem/down#lib/down/errors.rb:20
+# pkg:gem/down#lib/down/errors.rb:17
 class Down::ResponseError < ::Down::Error
-  # pkg:gem/down#lib/down/errors.rb:25
+  # pkg:gem/down#lib/down/errors.rb:22
   def initialize(message, response = T.unsafe(nil)); end
 
   # The backend-specific response object (e.g. Net::HTTPResponse, HTTP::Response, HTTPX::Response).
   #
-  # pkg:gem/down#lib/down/errors.rb:22
+  # pkg:gem/down#lib/down/errors.rb:19
   def response; end
 end
 
 # raised when an SSL error was raised
 #
-# pkg:gem/down#lib/down/errors.rb:47
+# pkg:gem/down#lib/down/errors.rb:51
 class Down::SSLError < ::Down::Error; end
 
 # raised when response returned 5xx response
@@ -523,7 +615,7 @@ class Down::ServerError < ::Down::ResponseError; end
 
 # raised when connecting to the server too longer than the specified timeout
 #
-# pkg:gem/down#lib/down/errors.rb:44
+# pkg:gem/down#lib/down/errors.rb:48
 class Down::TimeoutError < ::Down::ConnectionError; end
 
 # raised when the file is larger than the specified maximum size
@@ -536,32 +628,71 @@ class Down::TooLarge < ::Down::Error; end
 # pkg:gem/down#lib/down/errors.rb:14
 class Down::TooManyRedirects < ::Down::Error; end
 
-# pkg:gem/down#lib/down/utils.rb:8
+# pkg:gem/down#lib/down/utils.rb:14
 module Down::Utils
   private
 
   # Retrieves potential filename from the "Content-Disposition" header.
   #
-  # pkg:gem/down#lib/down/utils.rb:13
+  # pkg:gem/down#lib/down/utils.rb:70
   def filename_from_content_disposition(content_disposition); end
 
   # Retrieves potential filename from the URL path.
   #
-  # pkg:gem/down#lib/down/utils.rb:28
+  # pkg:gem/down#lib/down/utils.rb:85
   def filename_from_path(path); end
+
+  # Returns whether the IP address is publicly routable, as opposed to
+  # loopback, private, link-local and other special-purpose addresses.
+  #
+  # pkg:gem/down#lib/down/utils.rb:107
+  def public_address?(address); end
+
+  # Resolves the host and returns its IP addresses that are publicly
+  # routable, raising an exception if there are none.
+  #
+  # pkg:gem/down#lib/down/utils.rb:93
+  def public_addresses(host, timeout: T.unsafe(nil)); end
 
   class << self
     # Retrieves potential filename from the "Content-Disposition" header.
     #
-    # pkg:gem/down#lib/down/utils.rb:13
+    # pkg:gem/down#lib/down/utils.rb:70
     def filename_from_content_disposition(content_disposition); end
 
     # Retrieves potential filename from the URL path.
     #
-    # pkg:gem/down#lib/down/utils.rb:28
+    # pkg:gem/down#lib/down/utils.rb:85
     def filename_from_path(path); end
+
+    # Returns whether the IP address is publicly routable, as opposed to
+    # loopback, private, link-local and other special-purpose addresses.
+    #
+    # pkg:gem/down#lib/down/utils.rb:107
+    def public_address?(address); end
+
+    # Resolves the host and returns its IP addresses that are publicly
+    # routable, raising an exception if there are none.
+    #
+    # pkg:gem/down#lib/down/utils.rb:93
+    def public_addresses(host, timeout: T.unsafe(nil)); end
   end
 end
+
+# IPv6 ranges that embed an IPv4 address, which is the one that gets
+# checked. Values are positions of the IPv4 address from the right.
+#
+# pkg:gem/down#lib/down/utils.rb:57
+Down::Utils::EMBEDDED_IPV4_RANGES = T.let(T.unsafe(nil), Hash)
+
+# Special-purpose address ranges that aren't publicly routable, which are
+# refused when the :allow_private option is disabled.
+#
+# https://www.iana.org/assignments/iana-ipv4-special-registry/iana-ipv4-special-registry.xhtml
+# https://www.iana.org/assignments/iana-ipv6-special-registry/iana-ipv6-special-registry.xhtml
+#
+# pkg:gem/down#lib/down/utils.rb:20
+Down::Utils::NON_PUBLIC_RANGES = T.let(T.unsafe(nil), Array)
 
 # pkg:gem/down#lib/down/version.rb:4
 Down::VERSION = T.let(T.unsafe(nil), String)

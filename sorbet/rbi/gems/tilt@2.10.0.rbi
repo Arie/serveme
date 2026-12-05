@@ -278,39 +278,39 @@ end
 # Private internal class for finalized mappings, which are frozen and
 # cannot be modified.
 #
-# pkg:gem/tilt#lib/tilt/mapping.rb:370
+# pkg:gem/tilt#lib/tilt/mapping.rb:381
 class Tilt::FinalizedMapping < ::Tilt::BaseMapping
   # Set the template map to use.  The template map should already
   # be frozen, but this is an internal class, so it does not
   # explicitly check for that.
   #
-  # pkg:gem/tilt#lib/tilt/mapping.rb:374
+  # pkg:gem/tilt#lib/tilt/mapping.rb:385
   def initialize(template_map); end
 
   # Returns receiver, since instances are always frozen.
   #
-  # pkg:gem/tilt#lib/tilt/mapping.rb:385
+  # pkg:gem/tilt#lib/tilt/mapping.rb:396
   def clone(freeze: T.unsafe(nil)); end
 
   # Returns receiver, since instances are always frozen.
   #
-  # pkg:gem/tilt#lib/tilt/mapping.rb:380
+  # pkg:gem/tilt#lib/tilt/mapping.rb:391
   def dup; end
 
   # Returns an aarry of all extensions the template class will
   # be used for.
   #
-  # pkg:gem/tilt#lib/tilt/mapping.rb:396
+  # pkg:gem/tilt#lib/tilt/mapping.rb:407
   def extensions_for(template_class); end
 
   # Return whether the given file extension has been registered.
   #
-  # pkg:gem/tilt#lib/tilt/mapping.rb:390
+  # pkg:gem/tilt#lib/tilt/mapping.rb:401
   def registered?(ext); end
 
   private
 
-  # pkg:gem/tilt#lib/tilt/mapping.rb:407
+  # pkg:gem/tilt#lib/tilt/mapping.rb:418
   def lookup(ext); end
 end
 
@@ -379,7 +379,7 @@ class Tilt::Mapping < ::Tilt::BaseMapping
   # Finds the extensions the template class has been registered under.
   # @param [template class] template_class
   #
-  # pkg:gem/tilt#lib/tilt/mapping.rb:287
+  # pkg:gem/tilt#lib/tilt/mapping.rb:283
   def extensions_for(template_class); end
 
   # Return a finalized mapping. A finalized mapping will only include
@@ -390,7 +390,7 @@ class Tilt::Mapping < ::Tilt::BaseMapping
   # not attempt to load additional files (useful when restricting
   # file system access after template libraries in use are loaded).
   #
-  # pkg:gem/tilt#lib/tilt/mapping.rb:151
+  # pkg:gem/tilt#lib/tilt/mapping.rb:152
   def finalized; end
 
   # @private
@@ -410,7 +410,7 @@ class Tilt::Mapping < ::Tilt::BaseMapping
   #   mapping.register MyEngine::Template, 'mt'
   #   mapping['index.mt'] # => MyEngine::Template
   #
-  # pkg:gem/tilt#lib/tilt/mapping.rb:200
+  # pkg:gem/tilt#lib/tilt/mapping.rb:196
   def register(template_class, *extensions); end
 
   # Registers a lazy template implementation by file extension. You
@@ -430,7 +430,7 @@ class Tilt::Mapping < ::Tilt::BaseMapping
   #   mapping['index.mt'] # => MyEngine::Template
   #   defined?(MyEngine::Template) # => true
   #
-  # pkg:gem/tilt#lib/tilt/mapping.rb:176
+  # pkg:gem/tilt#lib/tilt/mapping.rb:172
   def register_lazy(class_name, file, *extensions); end
 
   # Register a new template class using the given extension that
@@ -458,7 +458,7 @@ class Tilt::Mapping < ::Tilt::BaseMapping
   #   mapping.register_pipeline('scsserb', :extra_exts => 'scss.erb',
   #                             :templates=>['erb', 'scss'])
   #
-  # pkg:gem/tilt#lib/tilt/mapping.rb:238
+  # pkg:gem/tilt#lib/tilt/mapping.rb:234
   def register_pipeline(ext, options = T.unsafe(nil)); end
 
   # Checks if a file extension is registered (either eagerly or
@@ -470,7 +470,7 @@ class Tilt::Mapping < ::Tilt::BaseMapping
   #   mapping.registered?('erb')  # => true
   #   mapping.registered?('nope') # => false
   #
-  # pkg:gem/tilt#lib/tilt/mapping.rb:280
+  # pkg:gem/tilt#lib/tilt/mapping.rb:276
   def registered?(ext); end
 
   # @private
@@ -490,8 +490,15 @@ class Tilt::Mapping < ::Tilt::BaseMapping
   #   mapping.unregister('mt')
   #   mapping['index.mt'] # => nil
   #
-  # pkg:gem/tilt#lib/tilt/mapping.rb:260
+  # pkg:gem/tilt#lib/tilt/mapping.rb:256
   def unregister(*extensions); end
+
+  protected
+
+  # Internals of finalized
+  #
+  # pkg:gem/tilt#lib/tilt/mapping.rb:298
+  def finalized!; end
 
   private
 
@@ -507,7 +514,7 @@ class Tilt::Mapping < ::Tilt::BaseMapping
   #
   # We use the second bug in order to resolve the first bug.
   #
-  # pkg:gem/tilt#lib/tilt/mapping.rb:360
+  # pkg:gem/tilt#lib/tilt/mapping.rb:369
   def constant_defined?(name); end
 
   # @private
@@ -515,16 +522,16 @@ class Tilt::Mapping < ::Tilt::BaseMapping
   # pkg:gem/tilt#lib/tilt/mapping.rb:137
   def initialize_copy(other); end
 
-  # pkg:gem/tilt#lib/tilt/mapping.rb:301
+  # pkg:gem/tilt#lib/tilt/mapping.rb:310
   def lazy?(ext); end
 
-  # pkg:gem/tilt#lib/tilt/mapping.rb:320
+  # pkg:gem/tilt#lib/tilt/mapping.rb:329
   def lazy_load(pattern); end
 
-  # pkg:gem/tilt#lib/tilt/mapping.rb:306
+  # pkg:gem/tilt#lib/tilt/mapping.rb:315
   def lookup(ext); end
 
-  # pkg:gem/tilt#lib/tilt/mapping.rb:310
+  # pkg:gem/tilt#lib/tilt/mapping.rb:319
   def register_defined_classes(class_names, pattern); end
 end
 
@@ -609,56 +616,56 @@ end
 #     @data.upcase
 #   end
 #
-# pkg:gem/tilt#lib/tilt/template.rb:568
+# pkg:gem/tilt#lib/tilt/template.rb:569
 class Tilt::StaticTemplate < ::Tilt::Template
   # Static templates never allow script.
   #
-  # pkg:gem/tilt#lib/tilt/template.rb:591
+  # pkg:gem/tilt#lib/tilt/template.rb:592
   def allows_script?; end
 
   # Raise NotImplementedError, since static templates
   # do not support compiled methods.
   #
-  # pkg:gem/tilt#lib/tilt/template.rb:586
+  # pkg:gem/tilt#lib/tilt/template.rb:587
   def compiled_method(locals_keys, scope_class = T.unsafe(nil)); end
 
   # Static templates always return the prepared output.
   #
-  # pkg:gem/tilt#lib/tilt/template.rb:580
+  # pkg:gem/tilt#lib/tilt/template.rb:581
   def render(scope = T.unsafe(nil), locals = T.unsafe(nil)); end
 
   protected
 
-  # pkg:gem/tilt#lib/tilt/template.rb:597
+  # pkg:gem/tilt#lib/tilt/template.rb:598
   def prepare; end
 
   private
 
   # Do nothing, since compiled method cache is not used.
   #
-  # pkg:gem/tilt#lib/tilt/template.rb:604
+  # pkg:gem/tilt#lib/tilt/template.rb:605
   def set_compiled_method_cache; end
 
   # Do nothing, since fixed locals are not used.
   #
-  # pkg:gem/tilt#lib/tilt/template.rb:608
+  # pkg:gem/tilt#lib/tilt/template.rb:609
   def set_fixed_locals; end
 
   class << self
-    # pkg:gem/tilt#lib/tilt/template.rb:569
+    # pkg:gem/tilt#lib/tilt/template.rb:570
     def subclass(mime_type: T.unsafe(nil), &block); end
   end
 end
 
 # pkg:gem/tilt#lib/tilt/string.rb:15
 class Tilt::StringTemplate < ::Tilt::Template
-  # pkg:gem/tilt#lib/tilt/string.rb:31
+  # pkg:gem/tilt#lib/tilt/string.rb:32
   def freeze_string_literals?; end
 
-  # pkg:gem/tilt#lib/tilt/string.rb:26
+  # pkg:gem/tilt#lib/tilt/string.rb:27
   def precompiled(locals); end
 
-  # pkg:gem/tilt#lib/tilt/string.rb:22
+  # pkg:gem/tilt#lib/tilt/string.rb:23
   def precompiled_template(locals); end
 
   # pkg:gem/tilt#lib/tilt/string.rb:16
@@ -704,12 +711,12 @@ class Tilt::Template
   # :scope_class :: Force the scope class used for the method.  By default,
   #                 uses the class of the scope provided to render.
   #
-  # pkg:gem/tilt#lib/tilt/template.rb:82
+  # pkg:gem/tilt#lib/tilt/template.rb:83
   def initialize(file = T.unsafe(nil), line = T.unsafe(nil), options = T.unsafe(nil)); end
 
   # The basename of the template file.
   #
-  # pkg:gem/tilt#lib/tilt/template.rb:138
+  # pkg:gem/tilt#lib/tilt/template.rb:139
   def basename(suffix = T.unsafe(nil)); end
 
   # The compiled method for the locals keys and scope_class provided.
@@ -717,15 +724,16 @@ class Tilt::Template
   # directly on the scope class, which are much faster to call than
   # Tilt's normal rendering.
   #
-  # pkg:gem/tilt#lib/tilt/template.rb:191
+  # pkg:gem/tilt#lib/tilt/template.rb:192
   def compiled_method(locals_keys, scope_class = T.unsafe(nil)); end
 
   # A path ending in .rb that the template code will be written to, then
   # required, instead of being evaled.  This is useful for determining
   # coverage of compiled template code, or to use static analysis tools
-  # on the compiled template code.
+  # on the compiled template code. The directory containing the path must
+  # not be writable by untrusted users.
   #
-  # pkg:gem/tilt#lib/tilt/template.rb:35
+  # pkg:gem/tilt#lib/tilt/template.rb:36
   def compiled_path; end
 
   # Set the prefix to use for compiled paths, similar to using the
@@ -737,7 +745,7 @@ class Tilt::Template
   # is recommended to use the :compiled_path template option
   # instead of this method in new code.
   #
-  # pkg:gem/tilt#lib/tilt/template.rb:177
+  # pkg:gem/tilt#lib/tilt/template.rb:178
   def compiled_path=(path); end
 
   # Template source; loaded from a file or given directly.
@@ -747,7 +755,7 @@ class Tilt::Template
 
   # The filename used in backtraces to describe the template.
   #
-  # pkg:gem/tilt#lib/tilt/template.rb:150
+  # pkg:gem/tilt#lib/tilt/template.rb:151
   def eval_file; end
 
   # The name of the file where the template data was loaded from.
@@ -757,7 +765,7 @@ class Tilt::Template
 
   # Whether the template uses fixed locals.
   #
-  # pkg:gem/tilt#lib/tilt/template.rb:155
+  # pkg:gem/tilt#lib/tilt/template.rb:156
   def fixed_locals?; end
 
   # The line number in #file where template data was loaded from.
@@ -768,12 +776,12 @@ class Tilt::Template
   # An empty Hash that the template engine can populate with various
   # metadata.
   #
-  # pkg:gem/tilt#lib/tilt/template.rb:161
+  # pkg:gem/tilt#lib/tilt/template.rb:162
   def metadata; end
 
   # The template file's basename with all extensions chomped off.
   #
-  # pkg:gem/tilt#lib/tilt/template.rb:143
+  # pkg:gem/tilt#lib/tilt/template.rb:144
   def name; end
 
   # A Hash of template engine specific options. This is passed directly
@@ -787,7 +795,7 @@ class Tilt::Template
   # block is given, it is typically available within the template via
   # +yield+.
   #
-  # pkg:gem/tilt#lib/tilt/template.rb:133
+  # pkg:gem/tilt#lib/tilt/template.rb:134
   def render(scope = T.unsafe(nil), locals = T.unsafe(nil), &block); end
 
   protected
@@ -797,7 +805,7 @@ class Tilt::Template
   # in your template class if you have a better hint of the data's
   # encoding.
   #
-  # pkg:gem/tilt#lib/tilt/template.rb:224
+  # pkg:gem/tilt#lib/tilt/template.rb:236
   def default_encoding; end
 
   # Execute the compiled template and return the result string. Template
@@ -807,7 +815,7 @@ class Tilt::Template
   # This method is only used by source generating templates. Subclasses that
   # override render() may not support all features.
   #
-  # pkg:gem/tilt#lib/tilt/template.rb:247
+  # pkg:gem/tilt#lib/tilt/template.rb:259
   def evaluate(scope, locals, &block); end
 
   # Generates all template source by combining the preamble, template, and
@@ -820,13 +828,13 @@ class Tilt::Template
   # offset. In most cases, overriding the #precompiled_template method is
   # easier and more appropriate.
   #
-  # pkg:gem/tilt#lib/tilt/template.rb:278
+  # pkg:gem/tilt#lib/tilt/template.rb:290
   def precompiled(local_keys); end
 
-  # pkg:gem/tilt#lib/tilt/template.rb:316
+  # pkg:gem/tilt#lib/tilt/template.rb:328
   def precompiled_postamble(local_keys); end
 
-  # pkg:gem/tilt#lib/tilt/template.rb:312
+  # pkg:gem/tilt#lib/tilt/template.rb:324
   def precompiled_preamble(local_keys); end
 
   # A string containing the (Ruby) source code for the template. The
@@ -836,7 +844,7 @@ class Tilt::Template
   # support, custom scopes, proper encoding, and support for template
   # compilation.
   #
-  # pkg:gem/tilt#lib/tilt/template.rb:308
+  # pkg:gem/tilt#lib/tilt/template.rb:320
   def precompiled_template(local_keys); end
 
   # Do whatever preparation is necessary to setup the underlying template
@@ -845,35 +853,32 @@ class Tilt::Template
   #
   # Empty by default as some subclasses do not need separate preparation.
   #
-  # pkg:gem/tilt#lib/tilt/template.rb:235
+  # pkg:gem/tilt#lib/tilt/template.rb:247
   def prepare; end
 
-  # pkg:gem/tilt#lib/tilt/template.rb:226
+  # pkg:gem/tilt#lib/tilt/template.rb:238
   def skip_compiled_encoding_detection?; end
 
   private
 
-  # pkg:gem/tilt#lib/tilt/template.rb:325
+  # pkg:gem/tilt#lib/tilt/template.rb:337
   def _dup_string_if_frozen(string); end
 
-  # pkg:gem/tilt#lib/tilt/template.rb:549
-  def binary(string); end
-
-  # pkg:gem/tilt#lib/tilt/template.rb:442
+  # pkg:gem/tilt#lib/tilt/template.rb:453
   def bind_compiled_method(method_source, offset, scope_class); end
 
-  # :nocov:
+  # simplecov:enable
   #
-  # pkg:gem/tilt#lib/tilt/template.rb:414
+  # pkg:gem/tilt#lib/tilt/template.rb:425
   def compile_template_method(local_keys, scope_class = T.unsafe(nil)); end
 
-  # pkg:gem/tilt#lib/tilt/template.rb:471
+  # pkg:gem/tilt#lib/tilt/template.rb:482
   def eval_compiled_method(method_source, offset, scope_class); end
 
-  # pkg:gem/tilt#lib/tilt/template.rb:390
+  # pkg:gem/tilt#lib/tilt/template.rb:401
   def evaluate_method(method, scope, locals, &block); end
 
-  # pkg:gem/tilt#lib/tilt/template.rb:528
+  # pkg:gem/tilt#lib/tilt/template.rb:539
   def extract_encoding(script, &block); end
 
   # Extract fixed locals from the template code string. Should return nil
@@ -881,64 +886,64 @@ class Tilt::Template
   # surrounded by parentheses if there are fixed locals.  The method
   # argument string will be used when defining the template method if given.
   #
-  # pkg:gem/tilt#lib/tilt/template.rb:522
+  # pkg:gem/tilt#lib/tilt/template.rb:533
   def extract_fixed_locals; end
 
-  # pkg:gem/tilt#lib/tilt/template.rb:532
+  # pkg:gem/tilt#lib/tilt/template.rb:543
   def extract_magic_comment(script); end
 
-  # pkg:gem/tilt#lib/tilt/template.rb:545
+  # pkg:gem/tilt#lib/tilt/template.rb:554
   def freeze_string_literals?; end
 
-  # pkg:gem/tilt#lib/tilt/template.rb:475
+  # pkg:gem/tilt#lib/tilt/template.rb:486
   def load_compiled_method(path, method_source); end
 
-  # pkg:gem/tilt#lib/tilt/template.rb:368
+  # pkg:gem/tilt#lib/tilt/template.rb:380
   def local_extraction(local_keys); end
 
-  # :nocov:
+  # simplecov:enable
   #
-  # pkg:gem/tilt#lib/tilt/template.rb:336
+  # pkg:gem/tilt#lib/tilt/template.rb:348
   def process_arg(arg); end
 
-  # pkg:gem/tilt#lib/tilt/template.rb:350
+  # pkg:gem/tilt#lib/tilt/template.rb:362
   def read_template_file; end
 
-  # pkg:gem/tilt#lib/tilt/template.rb:359
+  # pkg:gem/tilt#lib/tilt/template.rb:371
   def set_compiled_method_cache; end
 
   # Set the fixed locals for the template, which may be nil if no fixed locals can
   # be determined.
   #
-  # pkg:gem/tilt#lib/tilt/template.rb:496
+  # pkg:gem/tilt#lib/tilt/template.rb:507
   def set_fixed_locals; end
 
-  # pkg:gem/tilt#lib/tilt/template.rb:488
+  # pkg:gem/tilt#lib/tilt/template.rb:499
   def unbind_compiled_method(method_name); end
 
   class << self
     # Use <tt>.metadata[:mime_type]</tt> instead.
     #
-    # pkg:gem/tilt#lib/tilt/template.rb:45
+    # pkg:gem/tilt#lib/tilt/template.rb:46
     def default_mime_type; end
 
     # Use <tt>.metadata[:mime_type] = val</tt> instead.
     #
-    # pkg:gem/tilt#lib/tilt/template.rb:50
+    # pkg:gem/tilt#lib/tilt/template.rb:51
     def default_mime_type=(value); end
 
     # An empty Hash that the template engine can populate with various
     # metadata.
     #
-    # pkg:gem/tilt#lib/tilt/template.rb:40
+    # pkg:gem/tilt#lib/tilt/template.rb:41
     def metadata; end
   end
 end
 
-# pkg:gem/tilt#lib/tilt/template.rb:238
+# pkg:gem/tilt#lib/tilt/template.rb:250
 Tilt::Template::CLASS_METHOD = T.let(T.unsafe(nil), UnboundMethod)
 
-# pkg:gem/tilt#lib/tilt/template.rb:239
+# pkg:gem/tilt#lib/tilt/template.rb:251
 Tilt::Template::USE_BIND_CALL = T.let(T.unsafe(nil), TrueClass)
 
 # Current version.

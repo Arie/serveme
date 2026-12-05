@@ -9,21 +9,21 @@
 #
 # SPDX-License-Identifier: Apache-2.0
 #
-# pkg:gem/opentelemetry-exporter-otlp-common#lib/opentelemetry/exporter/otlp/common/utilities.rb:9
+# pkg:gem/opentelemetry-exporter-otlp-common#lib/opentelemetry/exporter/otlp/common/utilities.rb:10
 module OpenTelemetry
   extend ::OpenTelemetry::Logs::LegacyGlobalCompat
   extend ::OpenTelemetry::Metrics::LegacyGlobalCompat
 end
 
-# pkg:gem/opentelemetry-exporter-otlp-common#lib/opentelemetry/exporter/otlp/common/utilities.rb:10
+# pkg:gem/opentelemetry-exporter-otlp-common#lib/opentelemetry/exporter/otlp/common/utilities.rb:11
 module OpenTelemetry::Exporter; end
 
-# pkg:gem/opentelemetry-exporter-otlp-common#lib/opentelemetry/exporter/otlp/common/utilities.rb:11
+# pkg:gem/opentelemetry-exporter-otlp-common#lib/opentelemetry/exporter/otlp/common/utilities.rb:12
 module OpenTelemetry::Exporter::OTLP; end
 
 # Contains common functionality between the different OTLP export protocols
 #
-# pkg:gem/opentelemetry-exporter-otlp-common#lib/opentelemetry/exporter/otlp/common/utilities.rb:12
+# pkg:gem/opentelemetry-exporter-otlp-common#lib/opentelemetry/exporter/otlp/common/utilities.rb:13
 module OpenTelemetry::Exporter::OTLP::Common
   extend ::OpenTelemetry::Exporter::OTLP::Common
 
@@ -178,13 +178,13 @@ end
 
 # Contains common utilities used by the otlp exporters
 #
-# pkg:gem/opentelemetry-exporter-otlp-common#lib/opentelemetry/exporter/otlp/common/utilities.rb:14
+# pkg:gem/opentelemetry-exporter-otlp-common#lib/opentelemetry/exporter/otlp/common/utilities.rb:15
 module OpenTelemetry::Exporter::OTLP::Common::Utilities
   extend ::OpenTelemetry::Exporter::OTLP::Common::Utilities
 
   # Builds a url using the endpoint defined and if not present uses the configured sources
   #
-  # pkg:gem/opentelemetry-exporter-otlp-common#lib/opentelemetry/exporter/otlp/common/utilities.rb:18
+  # pkg:gem/opentelemetry-exporter-otlp-common#lib/opentelemetry/exporter/otlp/common/utilities.rb:19
   def build_uri(endpoint, path = T.unsafe(nil), primary_src = T.unsafe(nil), secondary_src = T.unsafe(nil), default = T.unsafe(nil)); end
 end
 

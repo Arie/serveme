@@ -40,17 +40,23 @@ module Zip
   def force_entry_names_encoding=(_arg0); end
 
   # pkg:gem/rubyzip#lib/zip.rb:48
+  def inflater_chunk_size; end
+
+  # pkg:gem/rubyzip#lib/zip.rb:48
+  def inflater_chunk_size=(_arg0); end
+
+  # pkg:gem/rubyzip#lib/zip.rb:48
   def on_exists_proc; end
 
   # pkg:gem/rubyzip#lib/zip.rb:48
   def on_exists_proc=(_arg0); end
 
-  # pkg:gem/rubyzip#lib/zip.rb:70
+  # pkg:gem/rubyzip#lib/zip.rb:71
   def reset!; end
 
   # Set options for RubyZip in one block.
   #
-  # pkg:gem/rubyzip#lib/zip.rb:86
+  # pkg:gem/rubyzip#lib/zip.rb:88
   def setup; end
 
   # pkg:gem/rubyzip#lib/zip.rb:48
@@ -343,16 +349,27 @@ class Zip::CentralDirectory
 
   private
 
-  # pkg:gem/rubyzip#lib/zip/central_directory.rb:258
+  # pkg:gem/rubyzip#lib/zip/central_directory.rb:221
+  def consume_local_header_budget(length); end
+
+  # pkg:gem/rubyzip#lib/zip/central_directory.rb:281
   def eocd_data(io); end
+
+  # In a well-formed archive local headers do not overlap, so the total
+  # size of all of the local headers cannot be more than the size of the
+  # archive itself. Track this while reading local headers so that a small
+  # archive cannot cause the same data to be read and stored repeatedly.
+  #
+  # pkg:gem/rubyzip#lib/zip/central_directory.rb:214
+  def init_local_header_budget(io); end
 
   # pkg:gem/rubyzip#lib/zip/central_directory.rb:175
   def read_central_directory_entries(io); end
 
-  # pkg:gem/rubyzip#lib/zip/central_directory.rb:219
+  # pkg:gem/rubyzip#lib/zip/central_directory.rb:242
   def read_eocds(io); end
 
-  # pkg:gem/rubyzip#lib/zip/central_directory.rb:208
+  # pkg:gem/rubyzip#lib/zip/central_directory.rb:228
   def read_local_extra_field(io); end
 
   # pkg:gem/rubyzip#lib/zip/central_directory.rb:115
@@ -367,7 +384,7 @@ class Zip::CentralDirectory
   # pkg:gem/rubyzip#lib/zip/central_directory.rb:150
   def unpack_e_o_c_d(buffer); end
 
-  # pkg:gem/rubyzip#lib/zip/central_directory.rb:268
+  # pkg:gem/rubyzip#lib/zip/central_directory.rb:291
   def validate_size!(size, size_in_bytes); end
 
   # pkg:gem/rubyzip#lib/zip/central_directory.rb:89
@@ -431,7 +448,7 @@ class Zip::Compressor
   def finish; end
 end
 
-# pkg:gem/rubyzip#lib/zip.rb:60
+# pkg:gem/rubyzip#lib/zip.rb:61
 Zip::DEFAULT_RESTORE_OPTIONS = T.let(T.unsafe(nil), Hash)
 
 # pkg:gem/rubyzip#lib/zip/dos_time.rb:6
@@ -573,18 +590,33 @@ class Zip::DecryptedIo
   # pkg:gem/rubyzip#lib/zip/crypto/decrypted_io.rb:7
   def initialize(io, decrypter, compressed_size); end
 
+  # Consume any remaining encrypted data, without decrypting it for output,
+  # and then verify the integrity of the whole entry. This must be called
+  # once the consumer of this IO has decided that it has reached the end
+  # of the entry (e.g. a decompressor has seen the end of its stream),
+  # because that decision is based on data that is not covered by the
+  # integrity check.
+  #
+  # Note that, when streaming, data from earlier reads will already have
+  # been released before the integrity check is performed. Callers can
+  # only rely on the integrity of the data once the end of the entry has
+  # been reached without an error being raised.
+  #
+  # pkg:gem/rubyzip#lib/zip/crypto/decrypted_io.rb:45
+  def finish!; end
+
   # pkg:gem/rubyzip#lib/zip/crypto/decrypted_io.rb:17
   def read(maxlen = T.unsafe(nil)); end
 
   private
 
-  # pkg:gem/rubyzip#lib/zip/crypto/decrypted_io.rb:36
+  # pkg:gem/rubyzip#lib/zip/crypto/decrypted_io.rb:55
   def eof?; end
 
-  # pkg:gem/rubyzip#lib/zip/crypto/decrypted_io.rb:40
+  # pkg:gem/rubyzip#lib/zip/crypto/decrypted_io.rb:59
   def input_finished?; end
 
-  # pkg:gem/rubyzip#lib/zip/crypto/decrypted_io.rb:44
+  # pkg:gem/rubyzip#lib/zip/crypto/decrypted_io.rb:63
   def produce_input; end
 end
 
@@ -2444,23 +2476,43 @@ class Zip::InputStream
   # pkg:gem/rubyzip#lib/zip/input_stream.rb:169
   def assemble_io; end
 
-  # pkg:gem/rubyzip#lib/zip/input_stream.rb:201
+  # pkg:gem/rubyzip#lib/zip/input_stream.rb:216
+  def decompressed_size; end
+
+  # pkg:gem/rubyzip#lib/zip/input_stream.rb:203
   def get_decompressor(io); end
 
-  # pkg:gem/rubyzip#lib/zip/input_stream.rb:181
+  # pkg:gem/rubyzip#lib/zip/input_stream.rb:182
   def get_decrypted_io; end
 
   # pkg:gem/rubyzip#lib/zip/input_stream.rb:144
   def get_io(io_or_file, offset = T.unsafe(nil)); end
 
-  # pkg:gem/rubyzip#lib/zip/input_stream.rb:226
+  # pkg:gem/rubyzip#lib/zip/input_stream.rb:231
   def input_finished?; end
 
   # pkg:gem/rubyzip#lib/zip/input_stream.rb:156
   def open_entry; end
 
-  # pkg:gem/rubyzip#lib/zip/input_stream.rb:222
+  # pkg:gem/rubyzip#lib/zip/input_stream.rb:225
   def produce_input(maxlen = T.unsafe(nil)); end
+
+  private
+
+  # The sizes in the entry headers are not covered by the AES
+  # authentication code, so make sure that they are consistent with each
+  # other before trusting them.
+  #
+  # pkg:gem/rubyzip#lib/zip/input_stream.rb:241
+  def check_aes_sizes(payload_size); end
+
+  # The decompressor decides when it has reached the end of an entry, based
+  # on data that is not covered by any integrity check, so once it has
+  # finished, make sure that all of the encrypted data has been consumed
+  # and verified.
+  #
+  # pkg:gem/rubyzip#lib/zip/input_stream.rb:253
+  def verify_entry_integrity; end
 
   class << self
     # Same as #initialize but if a block is passed the opened
@@ -2843,5 +2895,5 @@ Zip::VERSION_NEEDED_TO_EXTRACT_ZIP64 = T.let(T.unsafe(nil), Integer)
 
 # Remove this when JRuby#3962 is fixed.
 #
-# pkg:gem/rubyzip#lib/zip.rb:68
+# pkg:gem/rubyzip#lib/zip.rb:69
 Zip::ZLIB_FLUSHING_STRATEGY = T.let(T.unsafe(nil), Integer)

@@ -3843,6 +3843,14 @@ class Aws::Log::ParamFilter
   # pkg:gem/aws-sdk-core#lib/aws-sdk-core/log/param_filter.rb:69
   def filter_map(values, shape); end
 
+  # Filter lists hold Symbols, but members may also be passed with String
+  # keys, which the SDK otherwise accepts. Compare both as Symbols.
+  # A String that is not validly encoded cannot become a Symbol and cannot
+  # match a member name, so it is compared as-is.
+  #
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/log/param_filter.rb:136
+  def filter_name(key); end
+
   # pkg:gem/aws-sdk-core#lib/aws-sdk-core/log/param_filter.rb:44
   def filter_ref(value, ref, root: T.unsafe(nil)); end
 
@@ -13086,7 +13094,7 @@ class Aws::STS::Client < ::Seahorse::Client::Base
   # @param params ({})
   # @api private
   #
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client.rb:2914
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client.rb:3354
   def build_request(operation_name, params = T.unsafe(nil)); end
 
   # Decodes additional information about the authorization status of a
@@ -13312,6 +13320,125 @@ class Aws::STS::Client < ::Seahorse::Client::Base
   # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client.rb:2082
   def get_caller_identity(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
+  # Returns an X.509 SPIFFE Verifiable Identity Document (X509-SVID) for
+  # the workload identity of the calling session. Your workload can use
+  # the certificate to prove its identity to peers, for example in mutual
+  # TLS (mTLS). The X.509 signer of the workload identity provider that
+  # issued the workload identity of the session signs the certificate in
+  # the Amazon Web Services Region that you send the request to.
+  #
+  # You can call `GetCertificate` only with temporary credentials for a
+  # role session that has a workload identity, and the workload identity
+  # provider must use the SPIFFE naming scheme. You can't call it with
+  # long-term IAM user credentials or with federated user credentials from
+  # GetFederationToken. Amazon Web Services STS denies the request if the
+  # calling session doesn't have a workload identity. Amazon Web Services
+  # STS also denies the request if the workload identity template or
+  # provider of the session no longer exists.
+  #
+  # Amazon Web Services STS takes the identity in the certificate from the
+  # calling session, not from the request. Amazon Web Services STS uses
+  # only the public key from the certificate signing request (CSR) that
+  # you provide. The certificate chain in the response can include the
+  # root certificate authority (CA) certificate, so don't use it as a
+  # source of trust anchors. To verify certificates that Amazon Web
+  # Services STS issues, get trust anchors only from GetTrustBundles.
+  #
+  # To call `GetCertificate`, you must have permission for the
+  # `sts:GetCertificate` action. Because Amazon Web Services STS issues
+  # the certificate on your behalf, you must also have permission for the
+  # `acm-pca:IssueCertificate` and `acm-pca:GetCertificate` actions on the
+  # certificate authority (CA) that the signer of the workload identity
+  # provider uses.
+  #
+  # Amazon Web Services STS returns some errors from Amazon Web Services
+  # Private CA to you. If Amazon Web Services Private CA denies the
+  # request, the request fails with an access denied error. Check your
+  # permissions on the CA. If the account that owns the CA has exceeded
+  # its Amazon Web Services Private CA quota for issuing certificates, the
+  # request fails with a throttling error. Check the quotas for Amazon Web
+  # Services Private CA in that account.
+  #
+  # <note markdown="1"> The `GetCertificate` API is not available on the STS global endpoint.
+  # Send requests to an STS endpoint in an Amazon Web Services Region.
+  #
+  #  </note>
+  #
+  # @option params [required, String] :certificate_signing_request
+  #   A PEM-encoded PKCS #10 certificate signing request (CSR) that contains
+  #   the public key for the certificate. The CSR must be signed with the
+  #   matching private key.
+  #
+  #   Amazon Web Services STS uses only the public key from the CSR. Amazon
+  #   Web Services STS ignores the subject, subject alternative names
+  #   (SANs), and requested extensions in the CSR. The signing algorithm of
+  #   the certificate is set by the signer of the workload identity
+  #   provider, not by the CSR.
+  #
+  #   The CSR can be up to 32,768 characters long. If the CSR is blank,
+  #   can't be parsed, has a signature that doesn't verify, or uses a key
+  #   type or key size that the signer doesn't support, the request fails
+  #   with `MalformedCertificateSigningRequestException`.
+  #
+  # @option params [Integer] :max_duration_seconds
+  #   The time, in seconds, that the certificate is valid. The value can
+  #   range from 3,600 seconds (1 hour) to 43,200 seconds (12 hours). If you
+  #   don't specify a value, the certificate is valid for 43,200 seconds
+  #   (12 hours).
+  #
+  #   The expiration of the calling session doesn't limit this value. The
+  #   certificate can remain valid after the session that requested it
+  #   expires. This differs from `GetWebIdentityToken`, which rejects a
+  #   token duration that ends after the calling session expires.
+  #
+  # @return [Types::GetCertificateResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+  #
+  #   * {Types::GetCertificateResponse#certificate #certificate} => String
+  #   * {Types::GetCertificateResponse#certificate_chain #certificate_chain} => String
+  #   * {Types::GetCertificateResponse#not_before #not_before} => Time
+  #   * {Types::GetCertificateResponse#not_after #not_after} => Time
+  #   * {Types::GetCertificateResponse#subject #subject} => String
+  #
+  #
+  # @example Example: To get an X.509 certificate for the workload identity of the calling session
+  #
+  #   resp = client.get_certificate({
+  #     certificate_signing_request: "-----BEGIN CERTIFICATE REQUEST-----\nMIIBETCBuAIBADAAMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEXAMPLE...\n-----END CERTIFICATE REQUEST-----",
+  #     max_duration_seconds: 3600,
+  #   })
+  #
+  #   resp.to_h outputs the following:
+  #   {
+  #     certificate: "-----BEGIN CERTIFICATE-----\nMIICxzCCAk2gAwIBAgIQEXAMPLE...\n-----END CERTIFICATE-----",
+  #     certificate_chain: "-----BEGIN CERTIFICATE-----\nMIICIjCCAaigAwIBAgIQEXAMPLE...\n-----END CERTIFICATE-----",
+  #     not_after: Time.parse("2026-11-12T18:00:00Z"),
+  #     not_before: Time.parse("2026-11-12T16:55:00Z"),
+  #     subject: "spiffe://example.org/payments/checkout",
+  #   }
+  #
+  # @example Request syntax with placeholder values
+  #
+  #   resp = client.get_certificate({
+  #     certificate_signing_request: "certificateSigningRequestType", # required
+  #     max_duration_seconds: 1,
+  #   })
+  #
+  # @example Response structure
+  #
+  #   resp.certificate #=> String
+  #   resp.certificate_chain #=> String
+  #   resp.not_before #=> Time
+  #   resp.not_after #=> Time
+  #   resp.subject #=> String
+  #
+  # @see http://docs.aws.amazon.com/goto/WebAPI/sts-2011-06-15/GetCertificate AWS API Documentation
+  #
+  # @overload get_certificate(params = {})
+  # @param [Hash] params ({})
+  #
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client.rb:2202
+  def get_certificate(params = T.unsafe(nil), options = T.unsafe(nil)); end
+
   # Exchanges a trade-in token for temporary Amazon Web Services
   # credentials with the permissions associated with the assumed
   # principal. This operation allows you to obtain credentials for a
@@ -13348,7 +13475,7 @@ class Aws::STS::Client < ::Seahorse::Client::Base
   # @overload get_delegated_access_token(params = {})
   # @param [Hash] params ({})
   #
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client.rb:2122
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client.rb:2242
   def get_delegated_access_token(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
   # Returns a set of temporary security credentials (consisting of an
@@ -13681,7 +13808,7 @@ class Aws::STS::Client < ::Seahorse::Client::Base
   # @overload get_federation_token(params = {})
   # @param [Hash] params ({})
   #
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client.rb:2456
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client.rb:2576
   def get_federation_token(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
   # Returns a set of temporary security credentials that are scoped down
@@ -13733,12 +13860,13 @@ class Aws::STS::Client < ::Seahorse::Client::Base
   #   \\u00FF). It can also include the tab (\\u0009), linefeed (\\u000A),
   #   and carriage return (\\u000D) characters.
   #
-  #   <note markdown="1"> An internal conversion compresses the inline scope down policy into a
-  #   packed binary format that has a separate limit. If the packed policy
-  #   exceeds this limit, the request fails with `PackedPolicyTooLarge`.
+  #   <note markdown="1"> If the session token exceeds the maximum allowed size,
+  #   `GetScopedCredentials` returns a `PackedPolicyTooLarge` error. Reduce
+  #   the size of the scope down policy and try again.
   #
-  #    If the document is not valid IAM policy JSON, the request fails with
-  #   `MalformedPolicyDocument`.
+  #    If the document is not valid IAM policy JSON, `GetScopedCredentials`
+  #   returns a `MalformedPolicyDocument` error. Correct the policy document
+  #   and try again.
   #
   #    </note>
   #
@@ -13822,7 +13950,7 @@ class Aws::STS::Client < ::Seahorse::Client::Base
   # @overload get_scoped_credentials(params = {})
   # @param [Hash] params ({})
   #
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client.rb:2598
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client.rb:2719
   def get_scoped_credentials(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
   # Returns a set of temporary credentials for an Amazon Web Services
@@ -13991,8 +14119,91 @@ class Aws::STS::Client < ::Seahorse::Client::Base
   # @overload get_session_token(params = {})
   # @param [Hash] params ({})
   #
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client.rb:2768
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client.rb:2889
   def get_session_token(params = T.unsafe(nil), options = T.unsafe(nil)); end
+
+  # Returns the trust bundles for a workload identity provider. Relying
+  # parties use a trust bundle to verify the X509-SVIDs and JWT-SVIDs of
+  # the workloads of that provider. For more information, see
+  # GetCertificate and GetWebIdentityToken.
+  #
+  # A trust bundle contains the public keys that the provider currently
+  # publishes. Amazon Web Services STS publishes the key of a new signer
+  # before the signer starts signing. After a signer stops signing, Amazon
+  # Web Services STS continues to publish its key for at least as long as
+  # any certificate or token that it signed is valid. Get the trust bundle
+  # again at the interval in its `spiffe_refresh_hint` value, and trust
+  # every key that it contains. If the provider has no signers, the trust
+  # bundle contains no keys.
+  #
+  # You can get the trust bundles for a provider that your account owns.
+  # For a provider that an organization owns, you can get its trust
+  # bundles from any account in that organization. If you specify a
+  # provider that doesn't exist or that is outside that scope, the
+  # request fails with `ResourceNotFoundException`.
+  #
+  # You can call `GetTrustBundles` with long-term or temporary
+  # credentials. You must have permission for the `sts:GetTrustBundles`
+  # action. The action doesn't support resource-level permissions.
+  #
+  # <note markdown="1"> The `GetTrustBundles` API is not available on the STS global endpoint.
+  # Send requests to an STS endpoint in an Amazon Web Services Region.
+  #
+  #  </note>
+  #
+  # @option params [required, String] :provider_arn
+  #   The Amazon Resource Name (ARN) of the workload identity provider. The
+  #   ARN of a provider that an account owns contains the account ID, and
+  #   the ARN of a provider that an organization owns contains the
+  #   organization ID in place of the account ID. For example:
+  #
+  #   * `arn:aws:iam::444455556666:workload-identity-provider/provider-id`
+  #
+  #   * `arn:aws:iam::o-a1b2c3d4e5:workload-identity-provider/provider-id`
+  #
+  #   If the value isn't a valid workload identity provider ARN, the
+  #   request fails with a validation error.
+  #
+  # @return [Types::GetTrustBundlesResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+  #
+  #   * {Types::GetTrustBundlesResponse#trust_bundles #trust_bundles} => Array&lt;Types::TrustBundleEntry&gt;
+  #
+  #
+  # @example Example: To get the trust bundles for a workload identity provider
+  #
+  #   resp = client.get_trust_bundles({
+  #     provider_arn: "arn:aws:iam::444455556666:workload-identity-provider/provider-id",
+  #   })
+  #
+  #   resp.to_h outputs the following:
+  #   {
+  #     trust_bundles: [
+  #       {
+  #         bundle: "{\"spiffe_refresh_hint\":300,\"keys\":[{\"use\":\"x509-svid\",\"kty\":\"EC\",\"crv\":\"P-256\",\"x\":\"EXAMPLE...\",\"y\":\"EXAMPLE...\",\"x5c\":[\"MIICIjCCAaigAwIBAgIQEXAMPLE...\"]},{\"use\":\"jwt-svid\",\"kty\":\"EC\",\"crv\":\"P-384\",\"x\":\"EXAMPLE...\",\"y\":\"EXAMPLE...\",\"kid\":\"EXAMPLEKEYID\"}]}",
+  #         trust_domain: "example.org",
+  #       },
+  #     ],
+  #   }
+  #
+  # @example Request syntax with placeholder values
+  #
+  #   resp = client.get_trust_bundles({
+  #     provider_arn: "arnType", # required
+  #   })
+  #
+  # @example Response structure
+  #
+  #   resp.trust_bundles #=> Array
+  #   resp.trust_bundles[0].trust_domain #=> String
+  #   resp.trust_bundles[0].bundle #=> String
+  #
+  # @see http://docs.aws.amazon.com/goto/WebAPI/sts-2011-06-15/GetTrustBundles AWS API Documentation
+  #
+  # @overload get_trust_bundles(params = {})
+  # @param [Hash] params ({})
+  #
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client.rb:2973
+  def get_trust_bundles(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
   # Returns a signed JSON Web Token (JWT) that represents the calling
   # Amazon Web Services identity or, if you set `SubjectMode` to
@@ -14002,11 +14213,38 @@ class Aws::STS::Client < ::Seahorse::Client::Base
   # signed by Amazon Web Services STS and can be publicly verified using
   # the verification keys published at the issuer's JWKS endpoint.
   #
-  # The `sub` (subject) claim contains the identity that `SubjectMode`
-  # selects. Whichever subject mode you use, the `principal_id` claim
-  # under the `https://sts.amazonaws.com/` namespace contains the ARN of
-  # the principal that requested the token, when that principal has an
-  # ARN. For a role session, this is the ARN of the role.
+  # For a token of type `AWSIdentity` (the default), the `sub` (subject)
+  # claim contains the identity that `SubjectMode` selects. Whichever
+  # subject mode you use, the `principal_id` claim under the
+  # `https://sts.amazonaws.com/` namespace contains the ARN of the
+  # principal that requested the token, when that principal has an ARN.
+  # For a role session, this is the ARN of the role.
+  #
+  # If you set `TokenType` to `JWT_SVID`, Amazon Web Services STS instead
+  # returns a JWT SPIFFE Verifiable Identity Document (JWT-SVID) for the
+  # workload identity of the calling session. You can request a JWT-SVID
+  # only with temporary credentials for a role session that has a workload
+  # identity, and the workload identity provider must use the SPIFFE
+  # naming scheme. Amazon Web Services STS sets the `sub` claim to the
+  # SPIFFE ID of the workload and the `iss` claim from the workload
+  # identity provider, and signs the token with the JWT signer of the
+  # provider.
+  #
+  # A JWT-SVID contains only the `sub`, `aud`, `iss`, `iat`, `exp`, and
+  # `jti` claims. You must specify exactly one audience for a JWT-SVID,
+  # and you can't specify `Tags`.
+  #
+  # The `iss` claim of a JWT-SVID identifies a public issuer endpoint that
+  # publishes OpenID Connect (OIDC) discovery metadata and a JSON Web Key
+  # Set (JWKS) for the provider. Services that verify the token (relying
+  # parties) can verify a JWT-SVID through standard OIDC discovery from
+  # the `iss` value, in the same way as a token of type `AWSIdentity`.
+  # They can also verify it with the trust bundle that GetTrustBundles
+  # returns.
+  #
+  # `TokenType` is mutually exclusive with `SubjectMode` and `Scope`. If
+  # you specify `TokenType`, with either value, you can't also specify
+  # `SubjectMode` or `Scope`.
   #
   # <note markdown="1"> The `GetWebIdentityToken` API is not available on the STS Global
   # endpoint.
@@ -14020,6 +14258,9 @@ class Aws::STS::Client < ::Seahorse::Client::Base
   #   should verify this claim to ensure the token was intended for their
   #   use.
   #
+  #   If you set `TokenType` to `JWT_SVID`, you must specify exactly one
+  #   audience.
+  #
   # @option params [Integer] :duration_seconds
   #   The duration, in seconds, for which the JSON Web Token (JWT) will
   #   remain valid. The value can range from 60 seconds (1 minute) to 3600
@@ -14028,10 +14269,18 @@ class Aws::STS::Client < ::Seahorse::Client::Base
   #   should be used for proof of identity, then exchanged for credentials
   #   or short-lived tokens in the external service.
   #
+  #   The token can't remain valid after the calling session expires. If
+  #   the requested duration ends after the calling session expires, Amazon
+  #   Web Services STS rejects the request with
+  #   `SessionDurationEscalationException`. This applies to both token
+  #   types. A certificate from GetCertificate, in contrast, can remain
+  #   valid after the session that requested it expires.
+  #
   # @option params [required, String] :signing_algorithm
   #   The cryptographic algorithm to use for signing the JSON Web Token
   #   (JWT). Valid values are RS256 (RSA with SHA-256) and ES384 (ECDSA
-  #   using P-384 curve with SHA-384).
+  #   using P-384 curve with SHA-384). You can use either algorithm with
+  #   both token types, `AWSIdentity` and `JWT_SVID`.
   #
   # @option params [String] :scope
   #   One or more OAuth 2.0 scope values to include in the JSON Web Token
@@ -14047,6 +14296,10 @@ class Aws::STS::Client < ::Seahorse::Client::Base
   #
   #   You can't repeat a scope value. Scope values are case sensitive. This
   #   means that `read` and `READ` are separate values.
+  #
+  #   `Scope` and `TokenType` are mutually exclusive. If you specify both,
+  #   Amazon Web Services STS rejects the request with a validation error,
+  #   whichever value of `TokenType` you specify.
   #
   #   You can specify `Scope` only when `SubjectMode` is `OriginIdentity`
   #   and you request exactly one audience. To specify `Scope`, the calling
@@ -14064,6 +14317,10 @@ class Aws::STS::Client < ::Seahorse::Client::Base
   #   JSON Web Token (JWT). Valid values are `AWSIdentity` and
   #   `OriginIdentity`. If you don't specify a value, Amazon Web Services
   #   STS uses `AWSIdentity`.
+  #
+  #   `SubjectMode` and `TokenType` are mutually exclusive. If you specify
+  #   both, Amazon Web Services STS rejects the request with a validation
+  #   error, whichever value of `TokenType` you specify.
   #
   #   * `AWSIdentity` – The `sub` claim contains the ARN of the calling
   #     Amazon Web Services principal.
@@ -14096,6 +14353,43 @@ class Aws::STS::Client < ::Seahorse::Client::Base
   #   tags are added as custom claims to the JWT and can be used by the
   #   downstream service for authorization decisions.
   #
+  #   You can't specify `Tags` if you set `TokenType` to `JWT_SVID`.
+  #
+  # @option params [String] :token_type
+  #   The type of token to return. Valid values are `AWSIdentity` and
+  #   `JWT_SVID`. If you don't specify a value, Amazon Web Services STS
+  #   uses `AWSIdentity`. Each value returns the following type of token:
+  #
+  #   AWSIdentity
+  #
+  #   : A JSON Web Token (JWT) that represents the calling Amazon Web
+  #     Services identity. You can verify it with the keys at the issuer's
+  #     JSON Web Key Set (JWKS) endpoint.
+  #
+  #   JWT\_SVID
+  #
+  #   : A JWT SPIFFE Verifiable Identity Document (JWT-SVID) for the
+  #     workload identity of the calling session. You can request a JWT-SVID
+  #     only with temporary credentials for a role session that has a
+  #     workload identity, and the workload identity provider must use the
+  #     SPIFFE naming scheme. Amazon Web Services STS sets the `sub` claim
+  #     to the SPIFFE ID of the workload and the `iss` claim from the
+  #     workload identity provider. You can't set either value in the
+  #     request. You can verify a JWT-SVID through OIDC discovery from its
+  #     `iss` claim, or with the trust bundle that `GetTrustBundles`
+  #     returns.
+  #
+  #     With `JWT_SVID`, you must specify exactly one audience, and you
+  #     can't specify `Tags`.
+  #
+  #   `TokenType` is mutually exclusive with `SubjectMode` and `Scope`. If
+  #   you specify `TokenType`, with either value, and also specify
+  #   `SubjectMode` or `Scope`, Amazon Web Services STS rejects the request
+  #   with a validation error.
+  #
+  #   You can use the `sts:TokenType` condition key in a policy to control
+  #   which token types a principal can request.
+  #
   # @return [Types::GetWebIdentityTokenResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
   #
   #   * {Types::GetWebIdentityTokenResponse#web_identity_token #web_identity_token} => String
@@ -14115,6 +14409,7 @@ class Aws::STS::Client < ::Seahorse::Client::Base
   #         value: "tagValueType", # required
   #       },
   #     ],
+  #     token_type: "AWSIdentity", # accepts AWSIdentity, JWT_SVID
   #   })
   #
   # @example Response structure
@@ -14127,24 +14422,174 @@ class Aws::STS::Client < ::Seahorse::Client::Base
   # @overload get_web_identity_token(params = {})
   # @param [Hash] params ({})
   #
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client.rb:2905
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client.rb:3194
   def get_web_identity_token(params = T.unsafe(nil), options = T.unsafe(nil)); end
+
+  # Issues a workload identity context for a workload that an Amazon Web
+  # Services service runs for you. The service passes the context to
+  # AssumeRole in `ProvidedContexts` to get temporary security credentials
+  # for the workload. The resulting role session has the workload
+  # identity. If the workload identity provider uses the SPIFFE naming
+  # scheme, your workload can then call GetCertificate, or
+  # GetWebIdentityToken with a `TokenType` of `JWT_SVID`.
+  #
+  # Amazon Web Services services that run workloads call this operation
+  # with their own service credentials. You don't call it yourself. The
+  # service describes the workload in an attestation document, and names a
+  # workload identity template in `WorkloadIdentityTemplateArn`. Amazon
+  # Web Services STS builds the identity of the workload from the template
+  # and the attested values.
+  #
+  # The service must also name the account and the resource that it acts
+  # for, which Amazon Web Services STS makes available as the
+  # `aws:SourceAccount` and `aws:SourceArn` condition keys. For a template
+  # that an account owns, the source account must be that account. For one
+  # that an organization owns, the source account must be a member of that
+  # organization.
+  #
+  # Amazon Web Services STS issues the context only if the template has an
+  # attestation policy, and that policy allows the calling service to
+  # issue it for the attested values. The attestation policy sees each
+  # attested value as a condition key whose name begins with
+  # `aws:WorkloadAttestation/aws/`. If the policy doesn't allow the
+  # request, or the template doesn't exist, the request fails with
+  # `AccessDenied`.
+  #
+  # A context can be redeemed only by the service that requested it, with
+  # the same source account and source ARN, only for the role in
+  # `TargetRoleArn`, and only until `Expiration`. The role session that
+  # `AssumeRole` returns ends no later than `SessionExpiration`. The trust
+  # policy of the role must allow the `sts:AssumeRole` action for the
+  # calling service.
+  #
+  # <note markdown="1"> The `IssueWorkloadIdentityContext` API is not available on the STS
+  # global endpoint or in every partition. Send requests to an STS
+  # endpoint in an Amazon Web Services Region where the API is available.
+  #
+  #  </note>
+  #
+  # @option params [String] :workload_identity_template_arn
+  #   The Amazon Resource Name (ARN) of the workload identity template that
+  #   Amazon Web Services STS uses to build the identity of the workload
+  #   from the attested values. The ARN of a template that an organization
+  #   owns contains the organization ID in place of the account ID.
+  #
+  #   If you don't specify a template, the request fails with a validation
+  #   error.
+  #
+  # @option params [required, String] :attestation_document
+  #   The facts that the calling service attests about the workload, as a
+  #   JSON object. The keys and value types that the document can contain
+  #   are set for each calling service. The document must be a single JSON
+  #   object of up to 2,048 characters, with at least one key. Each value is
+  #   a non-empty string of printable characters.
+  #
+  #   Amazon Web Services STS records the attestation document in the
+  #   CloudTrail event for the request, so don't put secrets in it. If the
+  #   document isn't valid, the request fails with
+  #   `InvalidAttestationDocumentException`.
+  #
+  # @option params [String] :target_role_arn
+  #   The Amazon Resource Name (ARN) of the role that the calling service
+  #   assumes with the context. The role must be in the account that owns
+  #   the template. For a template that an organization owns, the role must
+  #   be in the source account. If the role doesn't exist or is in another
+  #   account, the request fails with `AccessDenied`.
+  #
+  #   If you don't specify a role, the response contains only the `Subject`
+  #   and the `ProviderArn`, with no context assertion to pass to
+  #   `AssumeRole`.
+  #
+  # @option params [Integer] :duration_seconds
+  #   The time, in seconds, during which the calling service can pass the
+  #   context to `AssumeRole`. The value can range from 60 seconds (1
+  #   minute) to 300 seconds (5 minutes). If you don't specify a value, the
+  #   value is 60 seconds.
+  #
+  # @option params [Integer] :session_duration_seconds
+  #   The longest time, in seconds, that a role session from this context
+  #   can last, counted from when Amazon Web Services STS issues the
+  #   context. The value can range from 900 seconds (15 minutes) to 43,200
+  #   seconds (12 hours). The role session that `AssumeRole` returns ends at
+  #   the earlier of this time and the session duration that the
+  #   `AssumeRole` request sets.
+  #
+  #   If you don't specify a value, the context doesn't limit the session
+  #   duration.
+  #
+  # @return [Types::IssueWorkloadIdentityContextResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+  #
+  #   * {Types::IssueWorkloadIdentityContextResponse#provided_context #provided_context} => Types::ProvidedContext
+  #   * {Types::IssueWorkloadIdentityContextResponse#subject #subject} => String
+  #   * {Types::IssueWorkloadIdentityContextResponse#audience #audience} => String
+  #   * {Types::IssueWorkloadIdentityContextResponse#expiration #expiration} => Time
+  #   * {Types::IssueWorkloadIdentityContextResponse#session_expiration #session_expiration} => Time
+  #
+  #
+  # @example Example: To issue a workload identity context for a workload
+  #
+  #   resp = client.issue_workload_identity_context({
+  #     attestation_document: "{\"ClusterName\":\"prod-cluster\",\"Namespace\":\"payments\",\"ServiceAccount\":\"checkout\"}",
+  #     duration_seconds: 60,
+  #     session_duration_seconds: 3600,
+  #     target_role_arn: "arn:aws:iam::444455556666:role/checkout-role",
+  #     workload_identity_template_arn: "arn:aws:iam::444455556666:workload-identity-template/checkout",
+  #   })
+  #
+  #   resp.to_h outputs the following:
+  #   {
+  #     audience: "eks.amazonaws.com",
+  #     expiration: Time.parse("2026-11-27T18:01:00Z"),
+  #     provided_context: {
+  #       context_assertion: "AQoDYXdzEXAMPLE...",
+  #       provider_arn: "arn:aws:iam::444455556666:workload-identity-provider/provider-id",
+  #     },
+  #     session_expiration: Time.parse("2026-11-27T19:00:00Z"),
+  #     subject: "spiffe://example.org/payments/checkout",
+  #   }
+  #
+  # @example Request syntax with placeholder values
+  #
+  #   resp = client.issue_workload_identity_context({
+  #     workload_identity_template_arn: "workloadIdentityTemplateArnType",
+  #     attestation_document: "attestationDocumentType", # required
+  #     target_role_arn: "arnType",
+  #     duration_seconds: 1,
+  #     session_duration_seconds: 1,
+  #   })
+  #
+  # @example Response structure
+  #
+  #   resp.provided_context.provider_arn #=> String
+  #   resp.provided_context.context_assertion #=> String
+  #   resp.subject #=> String
+  #   resp.audience #=> String
+  #   resp.expiration #=> Time
+  #   resp.session_expiration #=> Time
+  #
+  # @see http://docs.aws.amazon.com/goto/WebAPI/sts-2011-06-15/IssueWorkloadIdentityContext AWS API Documentation
+  #
+  # @overload issue_workload_identity_context(params = {})
+  # @param [Hash] params ({})
+  #
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client.rb:3345
+  def issue_workload_identity_context(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
   # @api private
   # @deprecated
   #
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client.rb:2934
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client.rb:3374
   def waiter_names; end
 
   class << self
     # @api private
     #
-    # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client.rb:2944
+    # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client.rb:3384
     def errors_module; end
 
     # @api private
     #
-    # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client.rb:2941
+    # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client.rb:3381
     def identifier; end
   end
 end
@@ -14158,7 +14603,7 @@ end
 
 # @api private
 #
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client_api.rb:404
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client_api.rb:500
 Aws::STS::ClientApi::API = T.let(T.unsafe(nil), Seahorse::Model::Api)
 
 # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client_api.rb:17
@@ -14222,123 +14667,162 @@ Aws::STS::ClientApi::GetCallerIdentityRequest = T.let(T.unsafe(nil), Seahorse::M
 Aws::STS::ClientApi::GetCallerIdentityResponse = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client_api.rb:37
-Aws::STS::ClientApi::GetDelegatedAccessTokenRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::STS::ClientApi::GetCertificateRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client_api.rb:38
-Aws::STS::ClientApi::GetDelegatedAccessTokenResponse = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::STS::ClientApi::GetCertificateResponse = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client_api.rb:39
-Aws::STS::ClientApi::GetFederationTokenRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::STS::ClientApi::GetDelegatedAccessTokenRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client_api.rb:40
-Aws::STS::ClientApi::GetFederationTokenResponse = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::STS::ClientApi::GetDelegatedAccessTokenResponse = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client_api.rb:41
-Aws::STS::ClientApi::GetScopedCredentialsRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::STS::ClientApi::GetFederationTokenRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client_api.rb:42
-Aws::STS::ClientApi::GetScopedCredentialsResponse = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::STS::ClientApi::GetFederationTokenResponse = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client_api.rb:43
-Aws::STS::ClientApi::GetSessionTokenRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::STS::ClientApi::GetScopedCredentialsRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client_api.rb:44
-Aws::STS::ClientApi::GetSessionTokenResponse = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::STS::ClientApi::GetScopedCredentialsResponse = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client_api.rb:45
-Aws::STS::ClientApi::GetWebIdentityTokenRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::STS::ClientApi::GetSessionTokenRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client_api.rb:46
-Aws::STS::ClientApi::GetWebIdentityTokenResponse = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::STS::ClientApi::GetSessionTokenResponse = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client_api.rb:47
-Aws::STS::ClientApi::IDPCommunicationErrorException = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::STS::ClientApi::GetTrustBundlesRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client_api.rb:48
-Aws::STS::ClientApi::IDPRejectedClaimException = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::STS::ClientApi::GetTrustBundlesResponse = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client_api.rb:49
-Aws::STS::ClientApi::InsufficientSessionLifetimeException = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::STS::ClientApi::GetWebIdentityTokenRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client_api.rb:50
-Aws::STS::ClientApi::InvalidAuthorizationMessageException = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::STS::ClientApi::GetWebIdentityTokenResponse = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client_api.rb:51
-Aws::STS::ClientApi::InvalidContextAssertionException = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::STS::ClientApi::IDPCommunicationErrorException = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client_api.rb:52
-Aws::STS::ClientApi::InvalidContextAssertionMessage = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::STS::ClientApi::IDPRejectedClaimException = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client_api.rb:53
-Aws::STS::ClientApi::InvalidIdentityTokenException = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::STS::ClientApi::InsufficientSessionLifetimeException = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client_api.rb:54
-Aws::STS::ClientApi::InvalidSubjectCredentialsException = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::STS::ClientApi::InvalidAttestationDocumentException = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client_api.rb:55
-Aws::STS::ClientApi::InvalidSubjectCredentialsMessage = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::STS::ClientApi::InvalidAuthorizationMessageException = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client_api.rb:56
-Aws::STS::ClientApi::Issuer = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::STS::ClientApi::InvalidContextAssertionException = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client_api.rb:57
-Aws::STS::ClientApi::JWTPayloadSizeExceededException = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::STS::ClientApi::InvalidContextAssertionMessage = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client_api.rb:58
-Aws::STS::ClientApi::MalformedPolicyDocumentException = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::STS::ClientApi::InvalidIdentityTokenException = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client_api.rb:59
-Aws::STS::ClientApi::NameQualifier = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::STS::ClientApi::InvalidSubjectCredentialsException = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client_api.rb:60
-Aws::STS::ClientApi::OriginIdentity = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::STS::ClientApi::InvalidSubjectCredentialsMessage = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client_api.rb:61
-Aws::STS::ClientApi::OutboundWebIdentityFederationDisabledException = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::STS::ClientApi::InvalidWorkloadIdentityConfigurationException = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client_api.rb:62
-Aws::STS::ClientApi::PackedPolicyTooLargeException = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::STS::ClientApi::IssueWorkloadIdentityContextRequest = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client_api.rb:63
-Aws::STS::ClientApi::PolicyDescriptorType = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::STS::ClientApi::IssueWorkloadIdentityContextResponse = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client_api.rb:64
-Aws::STS::ClientApi::ProvidedContext = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::STS::ClientApi::Issuer = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client_api.rb:65
-Aws::STS::ClientApi::ProvidedContextsListType = T.let(T.unsafe(nil), Seahorse::Model::Shapes::ListShape)
+Aws::STS::ClientApi::JWTPayloadSizeExceededException = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client_api.rb:66
-Aws::STS::ClientApi::RegionDisabledException = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::STS::ClientApi::MalformedCertificateSigningRequestException = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client_api.rb:67
-Aws::STS::ClientApi::RootDurationSecondsType = T.let(T.unsafe(nil), Seahorse::Model::Shapes::IntegerShape)
+Aws::STS::ClientApi::MalformedPolicyDocumentException = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client_api.rb:68
-Aws::STS::ClientApi::SAMLAssertionType = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::STS::ClientApi::NameQualifier = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
 
 # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client_api.rb:69
-Aws::STS::ClientApi::ScopedSession = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::STS::ClientApi::OriginIdentity = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client_api.rb:70
-Aws::STS::ClientApi::SessionDurationEscalationException = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::STS::ClientApi::OutboundWebIdentityFederationDisabledException = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client_api.rb:71
-Aws::STS::ClientApi::Subject = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::STS::ClientApi::PackedPolicyTooLargeException = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client_api.rb:72
-Aws::STS::ClientApi::SubjectType = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::STS::ClientApi::PolicyDescriptorType = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client_api.rb:73
-Aws::STS::ClientApi::Tag = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::STS::ClientApi::ProvidedContext = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client_api.rb:74
-Aws::STS::ClientApi::TargetPrincipalType = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+Aws::STS::ClientApi::ProvidedContextsListType = T.let(T.unsafe(nil), Seahorse::Model::Shapes::ListShape)
 
 # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client_api.rb:75
-Aws::STS::ClientApi::TransactionContext = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+Aws::STS::ClientApi::RegionDisabledException = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client_api.rb:76
+Aws::STS::ClientApi::RegionalSignerUnavailableException = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client_api.rb:77
+Aws::STS::ClientApi::ResourceNotFoundException = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client_api.rb:78
+Aws::STS::ClientApi::RootDurationSecondsType = T.let(T.unsafe(nil), Seahorse::Model::Shapes::IntegerShape)
+
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client_api.rb:79
+Aws::STS::ClientApi::SAMLAssertionType = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client_api.rb:80
+Aws::STS::ClientApi::ScopedSession = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client_api.rb:81
+Aws::STS::ClientApi::SessionDurationEscalationException = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client_api.rb:82
+Aws::STS::ClientApi::SignerNotConfiguredException = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client_api.rb:83
+Aws::STS::ClientApi::Subject = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client_api.rb:84
+Aws::STS::ClientApi::SubjectType = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client_api.rb:85
+Aws::STS::ClientApi::Tag = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client_api.rb:86
+Aws::STS::ClientApi::TargetPrincipalType = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StringShape)
+
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client_api.rb:87
+Aws::STS::ClientApi::TransactionContext = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client_api.rb:88
+Aws::STS::ClientApi::TrustBundleEntry = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
+
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/client_api.rb:89
 Aws::STS::ClientApi::TrustedIdentityPropagationContext = T.let(T.unsafe(nil), Seahorse::Model::Shapes::StructureShape)
 
 # Endpoint parameters used to influence endpoints per request.
@@ -14468,6 +14952,8 @@ end
 #    * This error class is not used. `IDPRejectedClaim` is used during parsing instead.
 # * {InsufficientSessionLifetimeException}
 #    * This error class is not used. `InsufficientSessionLifetime` is used during parsing instead.
+# * {InvalidAttestationDocumentException}
+#    * This error class is not used. `InvalidAttestationDocument` is used during parsing instead.
 # * {InvalidAuthorizationMessageException}
 # * {InvalidContextAssertionException}
 #    * This error class is not used. `InvalidContextAssertion` is used during parsing instead.
@@ -14475,214 +14961,213 @@ end
 #    * This error class is not used. `InvalidIdentityToken` is used during parsing instead.
 # * {InvalidSubjectCredentialsException}
 #    * This error class is not used. `InvalidSubjectCredentials` is used during parsing instead.
+# * {InvalidWorkloadIdentityConfigurationException}
+#    * This error class is not used. `InvalidWorkloadIdentityConfiguration` is used during parsing instead.
 # * {JWTPayloadSizeExceededException}
+# * {MalformedCertificateSigningRequestException}
 # * {MalformedPolicyDocumentException}
 #    * This error class is not used. `MalformedPolicyDocument` is used during parsing instead.
 # * {OutboundWebIdentityFederationDisabledException}
 # * {PackedPolicyTooLargeException}
 #    * This error class is not used. `PackedPolicyTooLarge` is used during parsing instead.
 # * {RegionDisabledException}
+# * {RegionalSignerUnavailableException}
+# * {ResourceNotFoundException}
 # * {SessionDurationEscalationException}
+# * {SignerNotConfiguredException}
 #
 # Additionally, error classes are dynamically generated for service errors based on the error code
 # if they are not defined above.
 #
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:56
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:64
 module Aws::STS::Errors
   extend ::Aws::Errors::DynamicErrors
 end
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:60
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:68
 class Aws::STS::Errors::ExpiredTokenException < ::Aws::STS::Errors::ServiceError
   # @param [Seahorse::Client::RequestContext] context
   # @param [String] message
   # @param [Aws::STS::Types::ExpiredTokenException] data
   #
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:65
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:73
   def initialize(context, message, data = T.unsafe(nil)); end
 
   # @return [String]
   #
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:70
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:78
   def message; end
 end
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:75
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:83
 class Aws::STS::Errors::ExpiredTradeInTokenException < ::Aws::STS::Errors::ServiceError
   # @param [Seahorse::Client::RequestContext] context
   # @param [String] message
   # @param [Aws::STS::Types::ExpiredTradeInTokenException] data
   #
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:80
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:88
   def initialize(context, message, data = T.unsafe(nil)); end
 
   # @return [String]
   #
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:85
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:93
   def message; end
 end
 
 # @deprecated This error class is not used during parsing.
 #   Please use `IDPCommunicationError` instead.
 #
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:92
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:100
 class Aws::STS::Errors::IDPCommunicationErrorException < ::Aws::STS::Errors::ServiceError
   # @param [Seahorse::Client::RequestContext] context
   # @param [String] message
   # @param [Aws::STS::Types::IDPCommunicationErrorException] data
   #
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:97
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:105
   def initialize(context, message, data = T.unsafe(nil)); end
 
   # @return [String]
   #
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:102
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:110
   def message; end
 end
 
 # @deprecated This error class is not used during parsing.
 #   Please use `IDPRejectedClaim` instead.
 #
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:109
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:117
 class Aws::STS::Errors::IDPRejectedClaimException < ::Aws::STS::Errors::ServiceError
   # @param [Seahorse::Client::RequestContext] context
   # @param [String] message
   # @param [Aws::STS::Types::IDPRejectedClaimException] data
   #
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:114
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:122
   def initialize(context, message, data = T.unsafe(nil)); end
 
   # @return [String]
   #
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:119
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:127
   def message; end
 end
 
 # @deprecated This error class is not used during parsing.
 #   Please use `InsufficientSessionLifetime` instead.
 #
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:126
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:134
 class Aws::STS::Errors::InsufficientSessionLifetimeException < ::Aws::STS::Errors::ServiceError
   # @param [Seahorse::Client::RequestContext] context
   # @param [String] message
   # @param [Aws::STS::Types::InsufficientSessionLifetimeException] data
   #
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:131
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:139
   def initialize(context, message, data = T.unsafe(nil)); end
 
   # @return [String]
   #
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:136
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:144
   def message; end
 end
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:141
+# @deprecated This error class is not used during parsing.
+#   Please use `InvalidAttestationDocument` instead.
+#
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:151
+class Aws::STS::Errors::InvalidAttestationDocumentException < ::Aws::STS::Errors::ServiceError
+  # @param [Seahorse::Client::RequestContext] context
+  # @param [String] message
+  # @param [Aws::STS::Types::InvalidAttestationDocumentException] data
+  #
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:156
+  def initialize(context, message, data = T.unsafe(nil)); end
+
+  # @return [String]
+  #
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:161
+  def message; end
+
+  # @return [String]
+  #
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:166
+  def reason; end
+end
+
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:171
 class Aws::STS::Errors::InvalidAuthorizationMessageException < ::Aws::STS::Errors::ServiceError
   # @param [Seahorse::Client::RequestContext] context
   # @param [String] message
   # @param [Aws::STS::Types::InvalidAuthorizationMessageException] data
   #
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:146
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:176
   def initialize(context, message, data = T.unsafe(nil)); end
 
   # @return [String]
   #
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:151
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:181
   def message; end
 end
 
 # @deprecated This error class is not used during parsing.
 #   Please use `InvalidContextAssertion` instead.
 #
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:158
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:188
 class Aws::STS::Errors::InvalidContextAssertionException < ::Aws::STS::Errors::ServiceError
   # @param [Seahorse::Client::RequestContext] context
   # @param [String] message
   # @param [Aws::STS::Types::InvalidContextAssertionException] data
   #
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:163
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:193
   def initialize(context, message, data = T.unsafe(nil)); end
 
   # @return [String]
   #
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:168
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:198
   def message; end
 end
 
 # @deprecated This error class is not used during parsing.
 #   Please use `InvalidIdentityToken` instead.
 #
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:175
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:205
 class Aws::STS::Errors::InvalidIdentityTokenException < ::Aws::STS::Errors::ServiceError
   # @param [Seahorse::Client::RequestContext] context
   # @param [String] message
   # @param [Aws::STS::Types::InvalidIdentityTokenException] data
   #
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:180
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:210
   def initialize(context, message, data = T.unsafe(nil)); end
 
   # @return [String]
   #
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:185
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:215
   def message; end
 end
 
 # @deprecated This error class is not used during parsing.
 #   Please use `InvalidSubjectCredentials` instead.
 #
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:192
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:222
 class Aws::STS::Errors::InvalidSubjectCredentialsException < ::Aws::STS::Errors::ServiceError
   # @param [Seahorse::Client::RequestContext] context
   # @param [String] message
   # @param [Aws::STS::Types::InvalidSubjectCredentialsException] data
   #
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:197
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:227
   def initialize(context, message, data = T.unsafe(nil)); end
 
   # @return [String]
   #
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:202
-  def message; end
-end
-
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:207
-class Aws::STS::Errors::JWTPayloadSizeExceededException < ::Aws::STS::Errors::ServiceError
-  # @param [Seahorse::Client::RequestContext] context
-  # @param [String] message
-  # @param [Aws::STS::Types::JWTPayloadSizeExceededException] data
-  #
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:212
-  def initialize(context, message, data = T.unsafe(nil)); end
-
-  # @return [String]
-  #
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:217
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:232
   def message; end
 end
 
 # @deprecated This error class is not used during parsing.
-#   Please use `MalformedPolicyDocument` instead.
+#   Please use `InvalidWorkloadIdentityConfiguration` instead.
 #
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:224
-class Aws::STS::Errors::MalformedPolicyDocumentException < ::Aws::STS::Errors::ServiceError
-  # @param [Seahorse::Client::RequestContext] context
-  # @param [String] message
-  # @param [Aws::STS::Types::MalformedPolicyDocumentException] data
-  #
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:229
-  def initialize(context, message, data = T.unsafe(nil)); end
-
-  # @return [String]
-  #
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:234
-  def message; end
-end
-
 # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:239
-class Aws::STS::Errors::OutboundWebIdentityFederationDisabledException < ::Aws::STS::Errors::ServiceError
+class Aws::STS::Errors::InvalidWorkloadIdentityConfigurationException < ::Aws::STS::Errors::ServiceError
   # @param [Seahorse::Client::RequestContext] context
   # @param [String] message
-  # @param [Aws::STS::Types::OutboundWebIdentityFederationDisabledException] data
+  # @param [Aws::STS::Types::InvalidWorkloadIdentityConfigurationException] data
   #
   # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:244
   def initialize(context, message, data = T.unsafe(nil)); end
@@ -14691,56 +15176,179 @@ class Aws::STS::Errors::OutboundWebIdentityFederationDisabledException < ::Aws::
   #
   # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:249
   def message; end
+
+  # @return [String]
+  #
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:254
+  def reason; end
+end
+
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:259
+class Aws::STS::Errors::JWTPayloadSizeExceededException < ::Aws::STS::Errors::ServiceError
+  # @param [Seahorse::Client::RequestContext] context
+  # @param [String] message
+  # @param [Aws::STS::Types::JWTPayloadSizeExceededException] data
+  #
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:264
+  def initialize(context, message, data = T.unsafe(nil)); end
+
+  # @return [String]
+  #
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:269
+  def message; end
+end
+
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:274
+class Aws::STS::Errors::MalformedCertificateSigningRequestException < ::Aws::STS::Errors::ServiceError
+  # @param [Seahorse::Client::RequestContext] context
+  # @param [String] message
+  # @param [Aws::STS::Types::MalformedCertificateSigningRequestException] data
+  #
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:279
+  def initialize(context, message, data = T.unsafe(nil)); end
+
+  # @return [String]
+  #
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:284
+  def message; end
+end
+
+# @deprecated This error class is not used during parsing.
+#   Please use `MalformedPolicyDocument` instead.
+#
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:291
+class Aws::STS::Errors::MalformedPolicyDocumentException < ::Aws::STS::Errors::ServiceError
+  # @param [Seahorse::Client::RequestContext] context
+  # @param [String] message
+  # @param [Aws::STS::Types::MalformedPolicyDocumentException] data
+  #
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:296
+  def initialize(context, message, data = T.unsafe(nil)); end
+
+  # @return [String]
+  #
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:301
+  def message; end
+end
+
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:306
+class Aws::STS::Errors::OutboundWebIdentityFederationDisabledException < ::Aws::STS::Errors::ServiceError
+  # @param [Seahorse::Client::RequestContext] context
+  # @param [String] message
+  # @param [Aws::STS::Types::OutboundWebIdentityFederationDisabledException] data
+  #
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:311
+  def initialize(context, message, data = T.unsafe(nil)); end
+
+  # @return [String]
+  #
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:316
+  def message; end
 end
 
 # @deprecated This error class is not used during parsing.
 #   Please use `PackedPolicyTooLarge` instead.
 #
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:256
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:323
 class Aws::STS::Errors::PackedPolicyTooLargeException < ::Aws::STS::Errors::ServiceError
   # @param [Seahorse::Client::RequestContext] context
   # @param [String] message
   # @param [Aws::STS::Types::PackedPolicyTooLargeException] data
   #
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:261
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:328
   def initialize(context, message, data = T.unsafe(nil)); end
 
   # @return [String]
   #
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:266
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:333
   def message; end
 end
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:271
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:338
 class Aws::STS::Errors::RegionDisabledException < ::Aws::STS::Errors::ServiceError
   # @param [Seahorse::Client::RequestContext] context
   # @param [String] message
   # @param [Aws::STS::Types::RegionDisabledException] data
   #
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:276
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:343
   def initialize(context, message, data = T.unsafe(nil)); end
 
   # @return [String]
   #
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:281
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:348
   def message; end
 end
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:58
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:353
+class Aws::STS::Errors::RegionalSignerUnavailableException < ::Aws::STS::Errors::ServiceError
+  # @param [Seahorse::Client::RequestContext] context
+  # @param [String] message
+  # @param [Aws::STS::Types::RegionalSignerUnavailableException] data
+  #
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:358
+  def initialize(context, message, data = T.unsafe(nil)); end
+
+  # @return [String]
+  #
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:363
+  def message; end
+end
+
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:368
+class Aws::STS::Errors::ResourceNotFoundException < ::Aws::STS::Errors::ServiceError
+  # @param [Seahorse::Client::RequestContext] context
+  # @param [String] message
+  # @param [Aws::STS::Types::ResourceNotFoundException] data
+  #
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:373
+  def initialize(context, message, data = T.unsafe(nil)); end
+
+  # @return [String]
+  #
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:378
+  def message; end
+
+  # @return [String]
+  #
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:383
+  def resource_id; end
+
+  # @return [String]
+  #
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:388
+  def resource_type; end
+end
+
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:66
 class Aws::STS::Errors::ServiceError < ::Aws::Errors::ServiceError; end
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:286
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:393
 class Aws::STS::Errors::SessionDurationEscalationException < ::Aws::STS::Errors::ServiceError
   # @param [Seahorse::Client::RequestContext] context
   # @param [String] message
   # @param [Aws::STS::Types::SessionDurationEscalationException] data
   #
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:291
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:398
   def initialize(context, message, data = T.unsafe(nil)); end
 
   # @return [String]
   #
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:296
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:403
+  def message; end
+end
+
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:408
+class Aws::STS::Errors::SignerNotConfiguredException < ::Aws::STS::Errors::ServiceError
+  # @param [Seahorse::Client::RequestContext] context
+  # @param [String] message
+  # @param [Aws::STS::Types::SignerNotConfiguredException] data
+  #
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:413
+  def initialize(context, message, data = T.unsafe(nil)); end
+
+  # @return [String]
+  #
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/errors.rb:418
   def message; end
 end
 
@@ -16128,6 +16736,93 @@ end
 # pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1326
 Aws::STS::Types::GetCallerIdentityResponse::SENSITIVE = T.let(T.unsafe(nil), Array)
 
+# @!attribute [rw] certificate_signing_request
+#   A PEM-encoded PKCS #10 certificate signing request (CSR) that
+#   contains the public key for the certificate. The CSR must be signed
+#   with the matching private key.
+#
+#   Amazon Web Services STS uses only the public key from the CSR.
+#   Amazon Web Services STS ignores the subject, subject alternative
+#   names (SANs), and requested extensions in the CSR. The signing
+#   algorithm of the certificate is set by the signer of the workload
+#   identity provider, not by the CSR.
+#
+#   The CSR can be up to 32,768 characters long. If the CSR is blank,
+#   can't be parsed, has a signature that doesn't verify, or uses a
+#   key type or key size that the signer doesn't support, the request
+#   fails with `MalformedCertificateSigningRequestException`.
+#   @return [String]
+#
+# @!attribute [rw] max_duration_seconds
+#   The time, in seconds, that the certificate is valid. The value can
+#   range from 3,600 seconds (1 hour) to 43,200 seconds (12 hours). If
+#   you don't specify a value, the certificate is valid for 43,200
+#   seconds (12 hours).
+#
+#   The expiration of the calling session doesn't limit this value. The
+#   certificate can remain valid after the session that requested it
+#   expires. This differs from `GetWebIdentityToken`, which rejects a
+#   token duration that ends after the calling session expires.
+#   @return [Integer]
+#
+# @see http://docs.aws.amazon.com/goto/WebAPI/sts-2011-06-15/GetCertificateRequest AWS API Documentation
+#
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1361
+class Aws::STS::Types::GetCertificateRequest < ::Struct
+  include ::Aws::Structure
+end
+
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1364
+Aws::STS::Types::GetCertificateRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
+
+# Contains the response to a successful GetCertificate request.
+#
+# @!attribute [rw] certificate
+#   The issued X.509 certificate (X509-SVID), PEM-encoded. The
+#   certificate has an empty subject distinguished name (DN) and one URI
+#   subject alternative name (SAN) that contains the SPIFFE ID of the
+#   workload. You can use the certificate for both client and server
+#   authentication.
+#   @return [String]
+#
+# @!attribute [rw] certificate_chain
+#   The PEM-encoded certificate chain that links the certificate to the
+#   root certificate authority (CA), in the same format that Amazon Web
+#   Services Private CA returns. The chain can include the root CA
+#   certificate. Don't use the chain as a source of trust anchors. To
+#   get the trust anchors for the provider, call GetTrustBundles.
+#   @return [String]
+#
+# @!attribute [rw] not_before
+#   The date and time, in UTC, when the certificate becomes valid. To
+#   allow for differences between clocks, Amazon Web Services STS sets
+#   this to five minutes before it issues the certificate.
+#   @return [Time]
+#
+# @!attribute [rw] not_after
+#   The date and time, in UTC, when the certificate expires. This is
+#   `MaxDurationSeconds` after Amazon Web Services STS issued the
+#   certificate, or 12 hours if you didn't specify
+#   `MaxDurationSeconds`.
+#   @return [Time]
+#
+# @!attribute [rw] subject
+#   The SPIFFE ID of the workload, for example
+#   `spiffe://example.org/payments/checkout`. This is the same value as
+#   the URI subject alternative name (SAN) of the certificate, and comes
+#   from the calling session.
+#   @return [String]
+#
+# @see http://docs.aws.amazon.com/goto/WebAPI/sts-2011-06-15/GetCertificateResponse AWS API Documentation
+#
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1408
+class Aws::STS::Types::GetCertificateResponse < ::Struct
+  include ::Aws::Structure
+end
+
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1414
+Aws::STS::Types::GetCertificateResponse::SENSITIVE = T.let(T.unsafe(nil), Array)
+
 # @!attribute [rw] trade_in_token
 #   The token to exchange for temporary Amazon Web Services credentials.
 #   This token must be valid and unexpired at the time of the request.
@@ -16135,12 +16830,12 @@ Aws::STS::Types::GetCallerIdentityResponse::SENSITIVE = T.let(T.unsafe(nil), Arr
 #
 # @see http://docs.aws.amazon.com/goto/WebAPI/sts-2011-06-15/GetDelegatedAccessTokenRequest AWS API Documentation
 #
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1337
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1425
 class Aws::STS::Types::GetDelegatedAccessTokenRequest < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1339
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1427
 Aws::STS::Types::GetDelegatedAccessTokenRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 
 # @!attribute [rw] credentials
@@ -16161,12 +16856,12 @@ Aws::STS::Types::GetDelegatedAccessTokenRequest::SENSITIVE = T.let(T.unsafe(nil)
 #
 # @see http://docs.aws.amazon.com/goto/WebAPI/sts-2011-06-15/GetDelegatedAccessTokenResponse AWS API Documentation
 #
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1361
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1449
 class Aws::STS::Types::GetDelegatedAccessTokenResponse < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1365
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1453
 Aws::STS::Types::GetDelegatedAccessTokenResponse::SENSITIVE = T.let(T.unsafe(nil), Array)
 
 # @!attribute [rw] name
@@ -16310,12 +17005,12 @@ Aws::STS::Types::GetDelegatedAccessTokenResponse::SENSITIVE = T.let(T.unsafe(nil
 #
 # @see http://docs.aws.amazon.com/goto/WebAPI/sts-2011-06-15/GetFederationTokenRequest AWS API Documentation
 #
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1510
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1598
 class Aws::STS::Types::GetFederationTokenRequest < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1517
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1605
 Aws::STS::Types::GetFederationTokenRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 
 # Contains the response to a successful GetFederationToken request,
@@ -16359,12 +17054,12 @@ Aws::STS::Types::GetFederationTokenRequest::SENSITIVE = T.let(T.unsafe(nil), Arr
 #
 # @see http://docs.aws.amazon.com/goto/WebAPI/sts-2011-06-15/GetFederationTokenResponse AWS API Documentation
 #
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1562
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1650
 class Aws::STS::Types::GetFederationTokenResponse < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1568
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1656
 Aws::STS::Types::GetFederationTokenResponse::SENSITIVE = T.let(T.unsafe(nil), Array)
 
 # @!attribute [rw] policy
@@ -16386,13 +17081,13 @@ Aws::STS::Types::GetFederationTokenResponse::SENSITIVE = T.let(T.unsafe(nil), Ar
 #   (\\u0020 through \\u00FF). It can also include the tab (\\u0009),
 #   linefeed (\\u000A), and carriage return (\\u000D) characters.
 #
-#   <note markdown="1"> An internal conversion compresses the inline scope down policy into
-#   a packed binary format that has a separate limit. If the packed
-#   policy exceeds this limit, the request fails with
-#   `PackedPolicyTooLarge`.
+#   <note markdown="1"> If the session token exceeds the maximum allowed size,
+#   `GetScopedCredentials` returns a `PackedPolicyTooLarge` error.
+#   Reduce the size of the scope down policy and try again.
 #
-#    If the document is not valid IAM policy JSON, the request fails with
-#   `MalformedPolicyDocument`.
+#    If the document is not valid IAM policy JSON, `GetScopedCredentials`
+#   returns a `MalformedPolicyDocument` error. Correct the policy
+#   document and try again.
 #
 #    </note>
 #   @return [String]
@@ -16422,12 +17117,12 @@ Aws::STS::Types::GetFederationTokenResponse::SENSITIVE = T.let(T.unsafe(nil), Ar
 #
 # @see http://docs.aws.amazon.com/goto/WebAPI/sts-2011-06-15/GetScopedCredentialsRequest AWS API Documentation
 #
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1627
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1715
 class Aws::STS::Types::GetScopedCredentialsRequest < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1632
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1720
 Aws::STS::Types::GetScopedCredentialsRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 
 # Contains the response to a successful GetScopedCredentials request,
@@ -16488,12 +17183,12 @@ Aws::STS::Types::GetScopedCredentialsRequest::SENSITIVE = T.let(T.unsafe(nil), A
 #
 # @see http://docs.aws.amazon.com/goto/WebAPI/sts-2011-06-15/GetScopedCredentialsResponse AWS API Documentation
 #
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1694
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1782
 class Aws::STS::Types::GetScopedCredentialsResponse < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1701
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1789
 Aws::STS::Types::GetScopedCredentialsResponse::SENSITIVE = T.let(T.unsafe(nil), Array)
 
 # @!attribute [rw] duration_seconds
@@ -16544,12 +17239,12 @@ Aws::STS::Types::GetScopedCredentialsResponse::SENSITIVE = T.let(T.unsafe(nil), 
 #
 # @see http://docs.aws.amazon.com/goto/WebAPI/sts-2011-06-15/GetSessionTokenRequest AWS API Documentation
 #
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1753
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1841
 class Aws::STS::Types::GetSessionTokenRequest < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1758
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1846
 Aws::STS::Types::GetSessionTokenRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 
 # Contains the response to a successful GetSessionToken request,
@@ -16579,13 +17274,55 @@ Aws::STS::Types::GetSessionTokenRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 #
 # @see http://docs.aws.amazon.com/goto/WebAPI/sts-2011-06-15/GetSessionTokenResponse AWS API Documentation
 #
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1789
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1877
 class Aws::STS::Types::GetSessionTokenResponse < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1793
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1881
 Aws::STS::Types::GetSessionTokenResponse::SENSITIVE = T.let(T.unsafe(nil), Array)
+
+# @!attribute [rw] provider_arn
+#   The Amazon Resource Name (ARN) of the workload identity provider.
+#   The ARN of a provider that an account owns contains the account ID,
+#   and the ARN of a provider that an organization owns contains the
+#   organization ID in place of the account ID. For example:
+#
+#   * `arn:aws:iam::444455556666:workload-identity-provider/provider-id`
+#
+#   * `arn:aws:iam::o-a1b2c3d4e5:workload-identity-provider/provider-id`
+#
+#   If the value isn't a valid workload identity provider ARN, the
+#   request fails with a validation error.
+#   @return [String]
+#
+# @see http://docs.aws.amazon.com/goto/WebAPI/sts-2011-06-15/GetTrustBundlesRequest AWS API Documentation
+#
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1901
+class Aws::STS::Types::GetTrustBundlesRequest < ::Struct
+  include ::Aws::Structure
+end
+
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1903
+Aws::STS::Types::GetTrustBundlesRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
+
+# Contains the response to a successful GetTrustBundles request.
+#
+# @!attribute [rw] trust_bundles
+#   The trust bundles for the provider, one for each trust domain.
+#   Currently, this list contains one trust bundle, for the trust domain
+#   of the provider.
+#   @return [Array<Types::TrustBundleEntry>]
+#
+# @see http://docs.aws.amazon.com/goto/WebAPI/sts-2011-06-15/GetTrustBundlesResponse AWS API Documentation
+#
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1917
+class Aws::STS::Types::GetTrustBundlesResponse < ::Struct
+  include ::Aws::Structure
+end
+
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1919
+Aws::STS::Types::GetTrustBundlesResponse::SENSITIVE = T.let(T.unsafe(nil), Array)
 
 # @!attribute [rw] audience
 #   The intended recipient of the web identity token. This value
@@ -16593,6 +17330,9 @@ Aws::STS::Types::GetSessionTokenResponse::SENSITIVE = T.let(T.unsafe(nil), Array
 #   or application that will validate and use the token. The external
 #   service should verify this claim to ensure the token was intended
 #   for their use.
+#
+#   If you set `TokenType` to `JWT_SVID`, you must specify exactly one
+#   audience.
 #   @return [Array<String>]
 #
 # @!attribute [rw] duration_seconds
@@ -16602,12 +17342,20 @@ Aws::STS::Types::GetSessionTokenResponse::SENSITIVE = T.let(T.unsafe(nil), Array
 #   seconds (5 minutes). The token is designed to be short-lived and
 #   should be used for proof of identity, then exchanged for credentials
 #   or short-lived tokens in the external service.
+#
+#   The token can't remain valid after the calling session expires. If
+#   the requested duration ends after the calling session expires,
+#   Amazon Web Services STS rejects the request with
+#   `SessionDurationEscalationException`. This applies to both token
+#   types. A certificate from GetCertificate, in contrast, can remain
+#   valid after the session that requested it expires.
 #   @return [Integer]
 #
 # @!attribute [rw] signing_algorithm
 #   The cryptographic algorithm to use for signing the JSON Web Token
 #   (JWT). Valid values are RS256 (RSA with SHA-256) and ES384 (ECDSA
-#   using P-384 curve with SHA-384).
+#   using P-384 curve with SHA-384). You can use either algorithm with
+#   both token types, `AWSIdentity` and `JWT_SVID`.
 #   @return [String]
 #
 # @!attribute [rw] scope
@@ -16624,6 +17372,10 @@ Aws::STS::Types::GetSessionTokenResponse::SENSITIVE = T.let(T.unsafe(nil), Array
 #
 #   You can't repeat a scope value. Scope values are case sensitive.
 #   This means that `read` and `READ` are separate values.
+#
+#   `Scope` and `TokenType` are mutually exclusive. If you specify both,
+#   Amazon Web Services STS rejects the request with a validation error,
+#   whichever value of `TokenType` you specify.
 #
 #   You can specify `Scope` only when `SubjectMode` is `OriginIdentity`
 #   and you request exactly one audience. To specify `Scope`, the
@@ -16643,6 +17395,10 @@ Aws::STS::Types::GetSessionTokenResponse::SENSITIVE = T.let(T.unsafe(nil), Array
 #   the JSON Web Token (JWT). Valid values are `AWSIdentity` and
 #   `OriginIdentity`. If you don't specify a value, Amazon Web Services
 #   STS uses `AWSIdentity`.
+#
+#   `SubjectMode` and `TokenType` are mutually exclusive. If you specify
+#   both, Amazon Web Services STS rejects the request with a validation
+#   error, whichever value of `TokenType` you specify.
 #
 #   * `AWSIdentity` – The `sub` claim contains the ARN of the calling
 #     Amazon Web Services principal.
@@ -16676,16 +17432,54 @@ Aws::STS::Types::GetSessionTokenResponse::SENSITIVE = T.let(T.unsafe(nil), Array
 #   An optional list of tags to include in the JSON Web Token (JWT).
 #   These tags are added as custom claims to the JWT and can be used by
 #   the downstream service for authorization decisions.
+#
+#   You can't specify `Tags` if you set `TokenType` to `JWT_SVID`.
 #   @return [Array<Types::Tag>]
+#
+# @!attribute [rw] token_type
+#   The type of token to return. Valid values are `AWSIdentity` and
+#   `JWT_SVID`. If you don't specify a value, Amazon Web Services STS
+#   uses `AWSIdentity`. Each value returns the following type of token:
+#
+#   AWSIdentity
+#
+#   : A JSON Web Token (JWT) that represents the calling Amazon Web
+#     Services identity. You can verify it with the keys at the
+#     issuer's JSON Web Key Set (JWKS) endpoint.
+#
+#   JWT\_SVID
+#
+#   : A JWT SPIFFE Verifiable Identity Document (JWT-SVID) for the
+#     workload identity of the calling session. You can request a
+#     JWT-SVID only with temporary credentials for a role session that
+#     has a workload identity, and the workload identity provider must
+#     use the SPIFFE naming scheme. Amazon Web Services STS sets the
+#     `sub` claim to the SPIFFE ID of the workload and the `iss` claim
+#     from the workload identity provider. You can't set either value
+#     in the request. You can verify a JWT-SVID through OIDC discovery
+#     from its `iss` claim, or with the trust bundle that
+#     `GetTrustBundles` returns.
+#
+#     With `JWT_SVID`, you must specify exactly one audience, and you
+#     can't specify `Tags`.
+#
+#   `TokenType` is mutually exclusive with `SubjectMode` and `Scope`. If
+#   you specify `TokenType`, with either value, and also specify
+#   `SubjectMode` or `Scope`, Amazon Web Services STS rejects the
+#   request with a validation error.
+#
+#   You can use the `sts:TokenType` condition key in a policy to control
+#   which token types a principal can request.
+#   @return [String]
 #
 # @see http://docs.aws.amazon.com/goto/WebAPI/sts-2011-06-15/GetWebIdentityTokenRequest AWS API Documentation
 #
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1890
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2073
 class Aws::STS::Types::GetWebIdentityTokenRequest < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1897
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2081
 Aws::STS::Types::GetWebIdentityTokenRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 
 # @!attribute [rw] web_identity_token
@@ -16701,6 +17495,12 @@ Aws::STS::Types::GetWebIdentityTokenRequest::SENSITIVE = T.let(T.unsafe(nil), Ar
 #   parameters to the `GetWebIdentityToken` API. The token is signed
 #   using the specified signing algorithm and can be verified using the
 #   verification keys available at the issuer's JWKS endpoint.
+#
+#   If you set `TokenType` to `JWT_SVID`, the token is a SPIFFE JWT-SVID
+#   instead. A JWT-SVID contains only the `sub` (the SPIFFE ID of the
+#   workload), `aud`, `iss`, `iat`, `exp`, and `jti` claims. You can
+#   verify it through OIDC discovery from its `iss` claim, or with the
+#   trust bundle that `GetTrustBundles` returns.
 #   @return [String]
 #
 # @!attribute [rw] expiration
@@ -16712,12 +17512,12 @@ Aws::STS::Types::GetWebIdentityTokenRequest::SENSITIVE = T.let(T.unsafe(nil), Ar
 #
 # @see http://docs.aws.amazon.com/goto/WebAPI/sts-2011-06-15/GetWebIdentityTokenResponse AWS API Documentation
 #
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1925
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2115
 class Aws::STS::Types::GetWebIdentityTokenResponse < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1928
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2118
 Aws::STS::Types::GetWebIdentityTokenResponse::SENSITIVE = T.let(T.unsafe(nil), Array)
 
 # The request could not be fulfilled because the identity provider (IDP)
@@ -16732,12 +17532,12 @@ Aws::STS::Types::GetWebIdentityTokenResponse::SENSITIVE = T.let(T.unsafe(nil), A
 #
 # @see http://docs.aws.amazon.com/goto/WebAPI/sts-2011-06-15/IDPCommunicationErrorException AWS API Documentation
 #
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1944
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2134
 class Aws::STS::Types::IDPCommunicationErrorException < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1946
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2136
 Aws::STS::Types::IDPCommunicationErrorException::SENSITIVE = T.let(T.unsafe(nil), Array)
 
 # The identity provider (IdP) reported that authentication failed. This
@@ -16752,12 +17552,12 @@ Aws::STS::Types::IDPCommunicationErrorException::SENSITIVE = T.let(T.unsafe(nil)
 #
 # @see http://docs.aws.amazon.com/goto/WebAPI/sts-2011-06-15/IDPRejectedClaimException AWS API Documentation
 #
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1962
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2152
 class Aws::STS::Types::IDPRejectedClaimException < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1964
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2154
 Aws::STS::Types::IDPRejectedClaimException::SENSITIVE = T.let(T.unsafe(nil), Array)
 
 # The request was rejected because the requested `DurationSeconds` is
@@ -16772,13 +17572,62 @@ Aws::STS::Types::IDPRejectedClaimException::SENSITIVE = T.let(T.unsafe(nil), Arr
 #
 # @see http://docs.aws.amazon.com/goto/WebAPI/sts-2011-06-15/InsufficientSessionLifetimeException AWS API Documentation
 #
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1980
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2170
 class Aws::STS::Types::InsufficientSessionLifetimeException < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1982
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2172
 Aws::STS::Types::InsufficientSessionLifetimeException::SENSITIVE = T.let(T.unsafe(nil), Array)
+
+# Amazon Web Services STS can't use the attestation document in the
+# request. The `reason` member says why. Correct the attestation
+# document and then retry the request.
+#
+# @!attribute [rw] message
+#   @return [String]
+#
+# @!attribute [rw] reason
+#   Why Amazon Web Services STS can't use the attestation document. The
+#   value is one of the following:
+#
+#   * `providerNotFound` – Amazon Web Services STS has no attestation
+#     rules for the calling service, so the calling service can't
+#     attest workloads.
+#
+#   * `cannotParse` – The document is empty or isn't a single JSON
+#     object.
+#
+#   * `tooLarge` – The document is longer than 2,048 characters. This
+#     reason is also returned when the context assertion built from the
+#     document is too large to pass to `AssumeRole`.
+#
+#   * `invalidKey` – A key isn't in a valid format.
+#
+#   * `unexpectedAttestation` – The document contains a key that the
+#     calling service can't attest.
+#
+#   * `invalidValue` – The document has no keys, or a value is empty,
+#     isn't of the type that the key expects, or contains characters
+#     that aren't allowed.
+#
+#   * `duplicateKey` – Two keys are the same when you ignore case. This
+#     reason is also returned when the document repeats a key that the
+#     workload identity template uses.
+#
+#   * `unresolvedTemplateVariable` – The workload identity template uses
+#     an attested value that the document doesn't contain.
+#   @return [String]
+#
+# @see http://docs.aws.amazon.com/goto/WebAPI/sts-2011-06-15/InvalidAttestationDocumentException AWS API Documentation
+#
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2217
+class Aws::STS::Types::InvalidAttestationDocumentException < ::Struct
+  include ::Aws::Structure
+end
+
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2220
+Aws::STS::Types::InvalidAttestationDocumentException::SENSITIVE = T.let(T.unsafe(nil), Array)
 
 # The error returned if the message passed to
 # `DecodeAuthorizationMessage` was invalid. This can happen if the token
@@ -16790,12 +17639,12 @@ Aws::STS::Types::InsufficientSessionLifetimeException::SENSITIVE = T.let(T.unsaf
 #
 # @see http://docs.aws.amazon.com/goto/WebAPI/sts-2011-06-15/InvalidAuthorizationMessageException AWS API Documentation
 #
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1996
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2234
 class Aws::STS::Types::InvalidAuthorizationMessageException < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:1998
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2236
 Aws::STS::Types::InvalidAuthorizationMessageException::SENSITIVE = T.let(T.unsafe(nil), Array)
 
 # The request was rejected because the context assertion that was
@@ -16808,12 +17657,12 @@ Aws::STS::Types::InvalidAuthorizationMessageException::SENSITIVE = T.let(T.unsaf
 #
 # @see http://docs.aws.amazon.com/goto/WebAPI/sts-2011-06-15/InvalidContextAssertionException AWS API Documentation
 #
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2012
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2250
 class Aws::STS::Types::InvalidContextAssertionException < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2014
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2252
 Aws::STS::Types::InvalidContextAssertionException::SENSITIVE = T.let(T.unsafe(nil), Array)
 
 # The web identity token that was passed could not be validated by
@@ -16825,12 +17674,12 @@ Aws::STS::Types::InvalidContextAssertionException::SENSITIVE = T.let(T.unsafe(ni
 #
 # @see http://docs.aws.amazon.com/goto/WebAPI/sts-2011-06-15/InvalidIdentityTokenException AWS API Documentation
 #
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2027
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2265
 class Aws::STS::Types::InvalidIdentityTokenException < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2029
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2267
 Aws::STS::Types::InvalidIdentityTokenException::SENSITIVE = T.let(T.unsafe(nil), Array)
 
 # The request was rejected because the session used to call
@@ -16842,13 +17691,169 @@ Aws::STS::Types::InvalidIdentityTokenException::SENSITIVE = T.let(T.unsafe(nil),
 #
 # @see http://docs.aws.amazon.com/goto/WebAPI/sts-2011-06-15/InvalidSubjectCredentialsException AWS API Documentation
 #
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2042
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2280
 class Aws::STS::Types::InvalidSubjectCredentialsException < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2044
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2282
 Aws::STS::Types::InvalidSubjectCredentialsException::SENSITIVE = T.let(T.unsafe(nil), Array)
+
+# Amazon Web Services STS can't issue a workload identity context
+# because the workload identity template or workload identity provider
+# has a configuration that Amazon Web Services STS can't use, or that
+# doesn't work with the values in the request. The `reason` member says
+# why. Ask the administrator of the resource to correct it, and then
+# retry the request.
+#
+# @!attribute [rw] message
+#   @return [String]
+#
+# @!attribute [rw] reason
+#   Why Amazon Web Services STS can't issue the context. The value is
+#   one of the following:
+#
+#   * `unrenderableTemplate` – Amazon Web Services STS can't build a
+#     valid workload identifier. For example, the template uses a
+#     condition key that isn't available for the request or that has
+#     more than one value, a value isn't a valid path segment, or the
+#     domain of the workload identity provider isn't a valid trust
+#     domain.
+#
+#   * `identifierTooLarge` – The workload identifier is longer than 256
+#     characters.
+#
+#   * `caseOnlyDuplicateTagKeys` – The template has tag keys that differ
+#     only in case.
+#
+#   * `unsupportedTagKeyCharacters` – A tag key on the template contains
+#     a character that Amazon Web Services STS doesn't support.
+#   @return [String]
+#
+# @see http://docs.aws.amazon.com/goto/WebAPI/sts-2011-06-15/InvalidWorkloadIdentityConfigurationException AWS API Documentation
+#
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2319
+class Aws::STS::Types::InvalidWorkloadIdentityConfigurationException < ::Struct
+  include ::Aws::Structure
+end
+
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2322
+Aws::STS::Types::InvalidWorkloadIdentityConfigurationException::SENSITIVE = T.let(T.unsafe(nil), Array)
+
+# @!attribute [rw] workload_identity_template_arn
+#   The Amazon Resource Name (ARN) of the workload identity template
+#   that Amazon Web Services STS uses to build the identity of the
+#   workload from the attested values. The ARN of a template that an
+#   organization owns contains the organization ID in place of the
+#   account ID.
+#
+#   If you don't specify a template, the request fails with a
+#   validation error.
+#   @return [String]
+#
+# @!attribute [rw] attestation_document
+#   The facts that the calling service attests about the workload, as a
+#   JSON object. The keys and value types that the document can contain
+#   are set for each calling service. The document must be a single JSON
+#   object of up to 2,048 characters, with at least one key. Each value
+#   is a non-empty string of printable characters.
+#
+#   Amazon Web Services STS records the attestation document in the
+#   CloudTrail event for the request, so don't put secrets in it. If
+#   the document isn't valid, the request fails with
+#   `InvalidAttestationDocumentException`.
+#   @return [String]
+#
+# @!attribute [rw] target_role_arn
+#   The Amazon Resource Name (ARN) of the role that the calling service
+#   assumes with the context. The role must be in the account that owns
+#   the template. For a template that an organization owns, the role
+#   must be in the source account. If the role doesn't exist or is in
+#   another account, the request fails with `AccessDenied`.
+#
+#   If you don't specify a role, the response contains only the
+#   `Subject` and the `ProviderArn`, with no context assertion to pass
+#   to `AssumeRole`.
+#   @return [String]
+#
+# @!attribute [rw] duration_seconds
+#   The time, in seconds, during which the calling service can pass the
+#   context to `AssumeRole`. The value can range from 60 seconds (1
+#   minute) to 300 seconds (5 minutes). If you don't specify a value,
+#   the value is 60 seconds.
+#   @return [Integer]
+#
+# @!attribute [rw] session_duration_seconds
+#   The longest time, in seconds, that a role session from this context
+#   can last, counted from when Amazon Web Services STS issues the
+#   context. The value can range from 900 seconds (15 minutes) to 43,200
+#   seconds (12 hours). The role session that `AssumeRole` returns ends
+#   at the earlier of this time and the session duration that the
+#   `AssumeRole` request sets.
+#
+#   If you don't specify a value, the context doesn't limit the
+#   session duration.
+#   @return [Integer]
+#
+# @see http://docs.aws.amazon.com/goto/WebAPI/sts-2011-06-15/IssueWorkloadIdentityContextRequest AWS API Documentation
+#
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2383
+class Aws::STS::Types::IssueWorkloadIdentityContextRequest < ::Struct
+  include ::Aws::Structure
+end
+
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2389
+Aws::STS::Types::IssueWorkloadIdentityContextRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
+
+# Contains the response to a successful IssueWorkloadIdentityContext
+# request.
+#
+# @!attribute [rw] provided_context
+#   The context to pass to AssumeRole in `ProvidedContexts`.
+#   `ProviderArn` is the ARN of the workload identity provider that
+#   issued the context. `ContextAssertion` is the signed and encrypted
+#   context. It is present only if the request specified
+#   `TargetRoleArn`.
+#
+#   Pass the context as the only entry in `ProvidedContexts`. Treat the
+#   context assertion like a credential until it expires.
+#   @return [Types::ProvidedContext]
+#
+# @!attribute [rw] subject
+#   The identifier of the workload, up to 256 characters. For a workload
+#   identity provider that uses the SPIFFE naming scheme, this is the
+#   SPIFFE ID of the workload, for example
+#   `spiffe://example.org/payments/checkout`. A role session from this
+#   context carries this value as the identity of the workload.
+#   @return [String]
+#
+# @!attribute [rw] audience
+#   The Amazon Web Services service principal that can pass the context
+#   to `AssumeRole`. This is the service principal of the caller.
+#   Present only if the request specified `TargetRoleArn`.
+#   @return [String]
+#
+# @!attribute [rw] expiration
+#   The date and time, in UTC, after which `AssumeRole` no longer
+#   accepts the context. Present only if the request specified
+#   `TargetRoleArn`.
+#   @return [Time]
+#
+# @!attribute [rw] session_expiration
+#   The latest date and time, in UTC, at which a role session from this
+#   context can end. Present only if the request specified both
+#   `TargetRoleArn` and `SessionDurationSeconds`.
+#   @return [Time]
+#
+# @see http://docs.aws.amazon.com/goto/WebAPI/sts-2011-06-15/IssueWorkloadIdentityContextResponse AWS API Documentation
+#
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2435
+class Aws::STS::Types::IssueWorkloadIdentityContextResponse < ::Struct
+  include ::Aws::Structure
+end
+
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2441
+Aws::STS::Types::IssueWorkloadIdentityContextResponse::SENSITIVE = T.let(T.unsafe(nil), Array)
 
 # The requested token payload size exceeds the maximum allowed size.
 # Reduce the number of request tags included in the
@@ -16859,13 +17864,31 @@ Aws::STS::Types::InvalidSubjectCredentialsException::SENSITIVE = T.let(T.unsafe(
 #
 # @see http://docs.aws.amazon.com/goto/WebAPI/sts-2011-06-15/JWTPayloadSizeExceededException AWS API Documentation
 #
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2057
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2454
 class Aws::STS::Types::JWTPayloadSizeExceededException < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2059
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2456
 Aws::STS::Types::JWTPayloadSizeExceededException::SENSITIVE = T.let(T.unsafe(nil), Array)
+
+# The certificate signing request (CSR) isn't valid. The CSR is blank,
+# isn't a valid PEM-encoded PKCS #10 request, has a signature that
+# doesn't verify, or uses a key type or key size that the signer
+# doesn't support. Correct the CSR and then retry the request.
+#
+# @!attribute [rw] message
+#   @return [String]
+#
+# @see http://docs.aws.amazon.com/goto/WebAPI/sts-2011-06-15/MalformedCertificateSigningRequestException AWS API Documentation
+#
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2470
+class Aws::STS::Types::MalformedCertificateSigningRequestException < ::Struct
+  include ::Aws::Structure
+end
+
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2472
+Aws::STS::Types::MalformedCertificateSigningRequestException::SENSITIVE = T.let(T.unsafe(nil), Array)
 
 # The request was rejected because the policy document was malformed.
 # The error message describes the specific error.
@@ -16875,12 +17898,12 @@ Aws::STS::Types::JWTPayloadSizeExceededException::SENSITIVE = T.let(T.unsafe(nil
 #
 # @see http://docs.aws.amazon.com/goto/WebAPI/sts-2011-06-15/MalformedPolicyDocumentException AWS API Documentation
 #
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2071
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2484
 class Aws::STS::Types::MalformedPolicyDocumentException < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2073
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2486
 Aws::STS::Types::MalformedPolicyDocumentException::SENSITIVE = T.let(T.unsafe(nil), Array)
 
 # The session's `aws:OriginIdentity/Subject`,
@@ -16915,12 +17938,12 @@ Aws::STS::Types::MalformedPolicyDocumentException::SENSITIVE = T.let(T.unsafe(ni
 #
 # @see http://docs.aws.amazon.com/goto/WebAPI/sts-2011-06-15/OriginIdentity AWS API Documentation
 #
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2109
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2522
 class Aws::STS::Types::OriginIdentity < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2114
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2527
 Aws::STS::Types::OriginIdentity::SENSITIVE = T.let(T.unsafe(nil), Array)
 
 # The outbound web identity federation feature is not enabled for this
@@ -16932,12 +17955,12 @@ Aws::STS::Types::OriginIdentity::SENSITIVE = T.let(T.unsafe(nil), Array)
 #
 # @see http://docs.aws.amazon.com/goto/WebAPI/sts-2011-06-15/OutboundWebIdentityFederationDisabledException AWS API Documentation
 #
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2127
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2540
 class Aws::STS::Types::OutboundWebIdentityFederationDisabledException < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2129
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2542
 Aws::STS::Types::OutboundWebIdentityFederationDisabledException::SENSITIVE = T.let(T.unsafe(nil), Array)
 
 # The request was rejected because the session token exceeded the
@@ -16962,12 +17985,12 @@ Aws::STS::Types::OutboundWebIdentityFederationDisabledException::SENSITIVE = T.l
 #
 # @see http://docs.aws.amazon.com/goto/WebAPI/sts-2011-06-15/PackedPolicyTooLargeException AWS API Documentation
 #
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2155
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2568
 class Aws::STS::Types::PackedPolicyTooLargeException < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2157
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2570
 Aws::STS::Types::PackedPolicyTooLargeException::SENSITIVE = T.let(T.unsafe(nil), Array)
 
 # A reference to the IAM managed policy that is passed as a session
@@ -16986,12 +18009,12 @@ Aws::STS::Types::PackedPolicyTooLargeException::SENSITIVE = T.let(T.unsafe(nil),
 #
 # @see http://docs.aws.amazon.com/goto/WebAPI/sts-2011-06-15/PolicyDescriptorType AWS API Documentation
 #
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2177
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2590
 class Aws::STS::Types::PolicyDescriptorType < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2179
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2592
 Aws::STS::Types::PolicyDescriptorType::SENSITIVE = T.let(T.unsafe(nil), Array)
 
 # Contains information about the provided context. This includes the
@@ -17011,12 +18034,12 @@ Aws::STS::Types::PolicyDescriptorType::SENSITIVE = T.let(T.unsafe(nil), Array)
 #
 # @see http://docs.aws.amazon.com/goto/WebAPI/sts-2011-06-15/ProvidedContext AWS API Documentation
 #
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2200
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2613
 class Aws::STS::Types::ProvidedContext < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2203
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2616
 Aws::STS::Types::ProvidedContext::SENSITIVE = T.let(T.unsafe(nil), Array)
 
 # STS is not activated in the requested region for the account that is
@@ -17034,13 +18057,70 @@ Aws::STS::Types::ProvidedContext::SENSITIVE = T.let(T.unsafe(nil), Array)
 #
 # @see http://docs.aws.amazon.com/goto/WebAPI/sts-2011-06-15/RegionDisabledException AWS API Documentation
 #
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2222
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2635
 class Aws::STS::Types::RegionDisabledException < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2224
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2637
 Aws::STS::Types::RegionDisabledException::SENSITIVE = T.let(T.unsafe(nil), Array)
+
+# The workload identity provider has a signer of the requested type, but
+# no signer in the Amazon Web Services Region that you sent the request
+# to can sign it right now. This can happen for the following reasons:
+#
+# * The signer isn't active yet. A newly added signer doesn't start
+#   signing until its scheduled start time. Retry the request after that
+#   time.
+#
+# * The certificate authority (CA) that the signer uses for
+#   `GetCertificate` can't issue certificates in this Region, for
+#   example because you disabled the CA, it expired, or it doesn't
+#   exist in this Region. Make sure that the signing CA is active and
+#   properly configured, or ask your administrator to check its status.
+#
+# * The account that owns the workload identity provider for
+#   `GetCertificate` isn't active. For example, the account is
+#   suspended or closed.
+#
+# @!attribute [rw] message
+#   @return [String]
+#
+# @see http://docs.aws.amazon.com/goto/WebAPI/sts-2011-06-15/RegionalSignerUnavailableException AWS API Documentation
+#
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2664
+class Aws::STS::Types::RegionalSignerUnavailableException < ::Struct
+  include ::Aws::Structure
+end
+
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2666
+Aws::STS::Types::RegionalSignerUnavailableException::SENSITIVE = T.let(T.unsafe(nil), Array)
+
+# The specified resource doesn't exist, or you don't have access to
+# it. Verify that the resource identifier is correct and that you have
+# permission to access the resource.
+#
+# @!attribute [rw] message
+#   @return [String]
+#
+# @!attribute [rw] resource_id
+#   The identifier of the resource that wasn't found, as you specified
+#   it in the request.
+#   @return [String]
+#
+# @!attribute [rw] resource_type
+#   The type of the resource that wasn't found.
+#   @return [String]
+#
+# @see http://docs.aws.amazon.com/goto/WebAPI/sts-2011-06-15/ResourceNotFoundException AWS API Documentation
+#
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2688
+class Aws::STS::Types::ResourceNotFoundException < ::Struct
+  include ::Aws::Structure
+end
+
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2692
+Aws::STS::Types::ResourceNotFoundException::SENSITIVE = T.let(T.unsafe(nil), Array)
 
 # Identifiers for the scoped session that `GetScopedCredentials`
 # returns. The underlying identity and session name do not change from
@@ -17064,12 +18144,12 @@ Aws::STS::Types::RegionDisabledException::SENSITIVE = T.let(T.unsafe(nil), Array
 #
 # @see http://docs.aws.amazon.com/goto/WebAPI/sts-2011-06-15/ScopedSession AWS API Documentation
 #
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2250
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2718
 class Aws::STS::Types::ScopedSession < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2253
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2721
 Aws::STS::Types::ScopedSession::SENSITIVE = T.let(T.unsafe(nil), Array)
 
 # The requested token duration would extend the session beyond its
@@ -17082,13 +18162,33 @@ Aws::STS::Types::ScopedSession::SENSITIVE = T.let(T.unsafe(nil), Array)
 #
 # @see http://docs.aws.amazon.com/goto/WebAPI/sts-2011-06-15/SessionDurationEscalationException AWS API Documentation
 #
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2267
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2735
 class Aws::STS::Types::SessionDurationEscalationException < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2269
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2737
 Aws::STS::Types::SessionDurationEscalationException::SENSITIVE = T.let(T.unsafe(nil), Array)
+
+# The workload identity provider for the calling session doesn't have a
+# signer for the type of credential that you requested. To call
+# `GetCertificate`, the provider must have an X.509 signer. To call
+# `GetWebIdentityToken` with a `TokenType` of `JWT_SVID`, the provider
+# must have a JWT signer. Add a signer of that type to the provider, or
+# ask your administrator to add one, and then retry the request.
+#
+# @!attribute [rw] message
+#   @return [String]
+#
+# @see http://docs.aws.amazon.com/goto/WebAPI/sts-2011-06-15/SignerNotConfiguredException AWS API Documentation
+#
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2753
+class Aws::STS::Types::SignerNotConfiguredException < ::Struct
+  include ::Aws::Structure
+end
+
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2755
+Aws::STS::Types::SignerNotConfiguredException::SENSITIVE = T.let(T.unsafe(nil), Array)
 
 # You can pass custom key-value pair attributes when you assume a role
 # or federate a user. These are called session tags. You can then use
@@ -17126,12 +18226,12 @@ Aws::STS::Types::SessionDurationEscalationException::SENSITIVE = T.let(T.unsafe(
 #
 # @see http://docs.aws.amazon.com/goto/WebAPI/sts-2011-06-15/Tag AWS API Documentation
 #
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2309
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2795
 class Aws::STS::Types::Tag < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2312
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2798
 Aws::STS::Types::Tag::SENSITIVE = T.let(T.unsafe(nil), Array)
 
 # The session's `aws:TransactionContext/IdentityProvider/*` keys.
@@ -17150,13 +18250,53 @@ Aws::STS::Types::Tag::SENSITIVE = T.let(T.unsafe(nil), Array)
 #
 # @see http://docs.aws.amazon.com/goto/WebAPI/sts-2011-06-15/TransactionContext AWS API Documentation
 #
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2332
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2818
 class Aws::STS::Types::TransactionContext < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2334
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2820
 Aws::STS::Types::TransactionContext::SENSITIVE = T.let(T.unsafe(nil), Array)
+
+# A SPIFFE trust bundle and the trust domain that it belongs to.
+#
+# @!attribute [rw] trust_domain
+#   The SPIFFE trust domain that the trust bundle is for, for example
+#   `example.org`. The SPIFFE IDs of workloads in this trust domain
+#   begin with `spiffe://` followed by the trust domain.
+#   @return [String]
+#
+# @!attribute [rw] bundle
+#   The SPIFFE trust bundle for the trust domain, as a JSON document.
+#   The document is a JSON Web Key (JWK) Set, as defined in [RFC
+#   7517][1], with the following members:
+#
+#   * `spiffe_refresh_hint` – How often, in seconds, to get the trust
+#     bundle again.
+#
+#   * `keys` – The public keys for the trust domain. A key with a `use`
+#     value of `x509-svid` verifies X509-SVIDs, and its `x5c` member
+#     contains the root certificate authority (CA) certificate. A key
+#     with a `use` value of `jwt-svid` verifies JWT-SVIDs, and its `kid`
+#     member matches the `kid` header of the JWT-SVIDs that it signs.
+#
+#   For more information, see [SPIFFE Trust Domain and Bundle][2].
+#
+#
+#
+#   [1]: https://tools.ietf.org/html/rfc7517
+#   [2]: https://github.com/spiffe/spiffe/blob/main/standards/SPIFFE_Trust_Domain_and_Bundle.md
+#   @return [String]
+#
+# @see http://docs.aws.amazon.com/goto/WebAPI/sts-2011-06-15/TrustBundleEntry AWS API Documentation
+#
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2856
+class Aws::STS::Types::TrustBundleEntry < ::Struct
+  include ::Aws::Structure
+end
+
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2859
+Aws::STS::Types::TrustBundleEntry::SENSITIVE = T.let(T.unsafe(nil), Array)
 
 # The trusted identity propagation context that Amazon Web Services STS
 # set in a session from the identity provider's token. A member is
@@ -17173,12 +18313,12 @@ Aws::STS::Types::TransactionContext::SENSITIVE = T.let(T.unsafe(nil), Array)
 #
 # @see http://docs.aws.amazon.com/goto/WebAPI/sts-2011-06-15/TrustedIdentityPropagationContext AWS API Documentation
 #
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2353
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2878
 class Aws::STS::Types::TrustedIdentityPropagationContext < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2356
+# pkg:gem/aws-sdk-core#lib/aws-sdk-sts/types.rb:2881
 Aws::STS::Types::TrustedIdentityPropagationContext::SENSITIVE = T.let(T.unsafe(nil), Array)
 
 # @api private

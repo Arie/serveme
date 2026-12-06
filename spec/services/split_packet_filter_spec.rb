@@ -7,9 +7,17 @@ RSpec.describe SplitPacketFilter do
   it "inserts the DROP rule into raw PREROUTING unless it is already there" do
     script = described_class.script
 
-    match = %(-p udp --dport 27000:29999 -m u32 --u32 "0>>22&0x3C@8=0xFEFFFFFF" -j DROP)
+    match = %(-p udp --dport 27000:29999 -m u32 --u32 "0>>22&0x3C@8=0xFEFFFFFF && 0>>22&0x3C@14&0xff=0x80:0xff" -j DROP)
     expect(script).to include("iptables -w 5 -t raw -C PREROUTING #{match}")
     expect(script).to include("iptables -w 5 -t raw -I PREROUTING #{match}")
+  end
+
+  it "inserts the egress DROP rule into raw OUTPUT unless it is already there" do
+    script = described_class.script
+
+    egress = %(-p udp --sport 27000:29999 -m u32 --u32 "0>>22&0x3C@8=0xFEFFFFFF && 0>>22&0x3C@14&0xff=0x80:0xff" -j DROP)
+    expect(script).to include("iptables -w 5 -t raw -C OUTPUT #{egress}")
+    expect(script).to include("iptables -w 5 -t raw -I OUTPUT #{egress}")
   end
 
   it "installs the script as a boot-time unit" do

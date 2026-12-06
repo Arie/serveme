@@ -309,6 +309,7 @@ class DockerHostSetupService
     check_b64 = Base64.strict_encode64(<<~SH)
       #!/bin/sh
       iptables -w 5 -t raw -C #{notrack_rule} 2>/dev/null || systemctl restart serveme-notrack.service
+      #{SplitPacketFilter::SCRIPT_PATH}
       #{GameContainerEgressFilter::SCRIPT_PATH} check || systemctl restart #{GameContainerEgressFilter::UNIT}
     SH
     check_unit_b64 = Base64.strict_encode64(<<~UNIT)
@@ -330,21 +331,6 @@ class DockerHostSetupService
       [Install]
       WantedBy=timers.target
     UNIT
-    filter_b64 = Base64.strict_encode64(SplitPacketFilter.script)
-    filter_unit_b64 = Base64.strict_encode64(<<~UNIT)
-      [Unit]
-      Description=serveme drop malformed Source split packets
-      After=network-online.target docker.service
-      Wants=network-online.target
-
-      [Service]
-      Type=oneshot
-      RemainAfterExit=yes
-      ExecStart=/usr/local/sbin/serveme-splitpacket-filter
-
-      [Install]
-      WantedBy=multi-user.target
-    UNIT
     <<~BASH
       set -e
       echo '#{sysctl_b64}' | base64 -d > /etc/sysctl.d/99-serveme-conntrack.conf
@@ -358,12 +344,7 @@ class DockerHostSetupService
       # new range immediately — "start" on an already-active oneshot is a
       # no-op. The -C || -A inside ExecStart keeps the rule itself idempotent.
       systemctl restart serveme-notrack.service
-      echo '#{filter_b64}' | base64 -d > /usr/local/sbin/serveme-splitpacket-filter
-      chmod 755 /usr/local/sbin/serveme-splitpacket-filter
-      echo '#{filter_unit_b64}' | base64 -d > /etc/systemd/system/serveme-splitpacket-filter.service
-      systemctl daemon-reload
-      systemctl enable serveme-splitpacket-filter.service
-      systemctl restart serveme-splitpacket-filter.service
+      #{SplitPacketFilter.install_script.strip}
       echo '#{slice_b64}' | base64 -d > /etc/systemd/system/#{GameContainerEgressFilter::SLICE}
       echo '#{egress_b64}' | base64 -d > #{GameContainerEgressFilter::SCRIPT_PATH}
       chmod 755 #{GameContainerEgressFilter::SCRIPT_PATH}

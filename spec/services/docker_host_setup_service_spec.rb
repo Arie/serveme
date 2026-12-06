@@ -294,6 +294,7 @@ describe DockerHostSetupService do
       check = Base64.decode64(check_b64)
       start = docker_host.start_port
       expect(check).to include("-t raw -C PREROUTING -p udp --dport #{start}:#{start + 100} -j NOTRACK 2>/dev/null || systemctl restart serveme-notrack.service")
+      expect(check).to include("/usr/local/sbin/serveme-splitpacket-filter\n")
       expect(check).to include("/usr/local/sbin/serveme-game-egress-filter check || systemctl restart serveme-game-egress-filter.service")
       timer_b64 = script.scan(%r{echo '([^']+)' \| base64 -d > /etc/systemd/system/serveme-firewall-check\.timer}).flatten.first
       expect(Base64.decode64(timer_b64)).to include("OnUnitActiveSec=5min")

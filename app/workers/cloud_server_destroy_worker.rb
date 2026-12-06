@@ -23,7 +23,8 @@ class CloudServerDestroyWorker
     if cloud_server.cloud_provider == "remote_docker" && provider_id.present?
       docker_host_id, = provider_id.split(":", 2)
       docker_host = DockerHost.find_by(id: docker_host_id)
-      if docker_host.nil? || !docker_host.active?
+      unless docker_host&.active?
+        remove_from_inactive_host(provider, provider_id) if docker_host
         cloud_server.update!(cloud_status: "destroyed", cloud_destroyed_at: Time.current, active: false)
         return
       end
@@ -46,5 +47,14 @@ class CloudServerDestroyWorker
     provider.destroy_servers_by_label(provider.cloud_server_name(cloud_server))
 
     cloud_server.update!(cloud_status: "destroyed", cloud_destroyed_at: Time.current, active: false)
+  end
+
+  private
+
+  # One attempt, no retries: a decommissioned host never answers.
+  def remove_from_inactive_host(provider, provider_id)
+    provider.destroy_server(provider_id)
+  rescue StandardError => e
+    Rails.logger.warn "CloudServerDestroyWorker: Could not remove #{provider_id} from inactive docker host: #{e.class}: #{e.message}"
   end
 end

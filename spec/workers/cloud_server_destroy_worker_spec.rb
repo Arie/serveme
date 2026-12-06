@@ -98,8 +98,8 @@ describe CloudServerDestroyWorker do
         allow(CloudProvider).to receive(:for).with("remote_docker").and_return(provider)
       end
 
-      it "marks the server as destroyed without attempting SSH" do
-        expect(provider).not_to receive(:destroy_server)
+      it "removes the container and marks the server as destroyed" do
+        expect(provider).to receive(:destroy_server).with(cloud_server.cloud_provider_id).once.and_return(true)
 
         described_class.new.perform(cloud_server.id)
 
@@ -107,6 +107,14 @@ describe CloudServerDestroyWorker do
         expect(cloud_server.cloud_status).to eq("destroyed")
         expect(cloud_server.cloud_destroyed_at).to be_present
         expect(cloud_server.active).to be false
+      end
+
+      it "still marks the server as destroyed when the host is unreachable" do
+        expect(provider).to receive(:destroy_server).once.and_raise(Net::SSH::ConnectionTimeout)
+
+        described_class.new.perform(cloud_server.id)
+
+        expect(cloud_server.reload.cloud_status).to eq("destroyed")
       end
     end
 

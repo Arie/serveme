@@ -28,6 +28,8 @@ module CloudProvider
     def docker_run_argv(cloud_server)
       [
         "docker", "run", "-d", "--net=host",
+        "--cap-drop=ALL", "--security-opt", "no-new-privileges",
+        "--cgroup-parent=#{GameContainerEgressFilter::SLICE}",
         "--security-opt", "seccomp=/etc/docker/seccomp-tf2.json",
         "--name", container_name(cloud_server),
         *ContainerEnv.to_argv_pairs(env_hash(cloud_server)),
@@ -41,6 +43,8 @@ module CloudProvider
     def docker_run_command(cloud_server)
       parts = [
         "docker run -d --net=host",
+        "--cap-drop=ALL --security-opt no-new-privileges",
+        "--cgroup-parent=#{GameContainerEgressFilter::SLICE}",
         "--security-opt seccomp=/etc/docker/seccomp-tf2.json",
         "--name #{Shellwords.shellescape(container_name(cloud_server))}",
         *ContainerEnv.to_shell_args(env_hash(cloud_server)),

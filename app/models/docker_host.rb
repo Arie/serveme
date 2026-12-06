@@ -34,6 +34,12 @@ class DockerHost < ActiveRecord::Base
   scope :active, -> { where(active: true) }
   scope :ordered, -> { eager_load(:location).order("locations.name", :city, :hostname) }
 
+  sig { returns(Integer) }
+  def port_range_end
+    span = ((max_containers || 4) + 1) * 10
+    T.must(start_port) + [ span, 100 ].max
+  end
+
   sig { returns(T::Boolean) }
   def provider?
     provider.present?

@@ -8,7 +8,21 @@ if [ -n "$SSH_AUTHORIZED_KEYS" ]; then
     chmod 600 ~/.ssh/authorized_keys
 fi
 SSH_PORT="${SSH_PORT:-22}"
-sudo /usr/sbin/sshd -p "$SSH_PORT"
+SSHD_DIR="$HOME/.sshd"
+mkdir -p "$SSHD_DIR" && chmod 700 "$SSHD_DIR"
+[ -f "$SSHD_DIR/host_key" ] || ssh-keygen -q -t ed25519 -N "" -f "$SSHD_DIR/host_key"
+cat > "$SSHD_DIR/sshd_config" <<SSHDCFG
+Port $SSH_PORT
+HostKey $SSHD_DIR/host_key
+PidFile $SSHD_DIR/sshd.pid
+AuthorizedKeysFile .ssh/authorized_keys
+PasswordAuthentication no
+KbdInteractiveAuthentication no
+UsePAM no
+Subsystem sftp internal-sftp
+SSHDCFG
+# sshd runs as tf2: the container has no root and no capabilities.
+/usr/sbin/sshd -f "$SSHD_DIR/sshd_config"
 
 # Supervise sshd: restart it if it dies (check every 30s)
 (
@@ -16,7 +30,7 @@ sudo /usr/sbin/sshd -p "$SSH_PORT"
         sleep 30
         if ! ss -tln | grep -q ":${SSH_PORT}[[:space:]]"; then
             echo "sshd on port $SSH_PORT is down, restarting..."
-            sudo /usr/sbin/sshd -p "$SSH_PORT"
+            /usr/sbin/sshd -f "$SSHD_DIR/sshd_config"
         fi
     done
 ) &

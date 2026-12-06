@@ -41,7 +41,7 @@ RUN echo steam steam/question select "I AGREE" | debconf-set-selections \
     && su tf2 -c '/usr/games/steamcmd +quit' \
     && mkdir -p /run/sshd \
     && ssh-keygen -A \
-    && echo "tf2 ALL=(ALL) NOPASSWD: /sbin/iptables, /usr/sbin/iptables, /usr/sbin/sshd" > /etc/sudoers.d/tf2 \
+    && echo "tf2 ALL=(ALL) NOPASSWD: /sbin/iptables, /usr/sbin/iptables" > /etc/sudoers.d/tf2 \
     && chmod 0440 /etc/sudoers.d/tf2
 
 ENV HOME=/home/tf2

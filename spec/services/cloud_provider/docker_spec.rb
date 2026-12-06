@@ -25,6 +25,7 @@ RSpec.describe CloudProvider::Docker do
       expect(provider).to have_received(:system) do |*args|
         expect(args).to include("docker", "run", "-d", "--net=host")
         expect(args).to include("--security-opt", "seccomp=/etc/docker/seccomp-tf2.json")
+        expect(args).to include("--cap-drop=ALL", "--security-opt", "no-new-privileges", "--cgroup-parent=tf2.slice")
         expect(args).to include("--name", "res-#{cloud_server.cloud_reservation_id}-cloud-#{cloud_server.id}")
         expect(args).to include("-e", "CALLBACK_URL=https://localhost/api/cloud_servers/#{cloud_server.id}/ready")
         expect(args).to include("-e", "CALLBACK_TOKEN=test-token")

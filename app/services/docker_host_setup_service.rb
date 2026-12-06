@@ -218,16 +218,10 @@ class DockerHostSetupService
     [ output, exit_status ]
   end
 
-  sig { returns(Integer) }
-  def reservation_port_range_end
-    span = (T.must(docker_host.max_containers || 4) + 1) * 10
-    T.must(docker_host.start_port) + [ span, 100 ].max
-  end
-
   sig { returns(String) }
   def install_prerequisites_script
     start_port = T.must(docker_host.start_port)
-    end_port = reservation_port_range_end
+    end_port = docker_host.port_range_end
     <<~BASH
       set -e
       export DEBIAN_FRONTEND=noninteractive
@@ -250,8 +244,7 @@ class DockerHostSetupService
 
   sig { returns(String) }
   def harden_network_script
-    start_port = T.must(docker_host.start_port)
-    end_port = reservation_port_range_end
+    notrack_rule = "PREROUTING -p udp --dport #{T.must(docker_host.start_port)}:#{docker_host.port_range_end} -j NOTRACK"
     sysctl_b64 = Base64.strict_encode64(<<~CONF)
       net.netfilter.nf_conntrack_max = 1048576
       net.netfilter.nf_conntrack_udp_timeout = 20
@@ -265,10 +258,52 @@ class DockerHostSetupService
       [Service]
       Type=oneshot
       RemainAfterExit=yes
-      ExecStart=/bin/sh -c 'iptables -w 5 -t raw -C PREROUTING -p udp --dport #{start_port}:#{end_port} -j NOTRACK 2>/dev/null || iptables -w 5 -t raw -A PREROUTING -p udp --dport #{start_port}:#{end_port} -j NOTRACK'
+      ExecStart=/bin/sh -c 'iptables -w 5 -t raw -C #{notrack_rule} 2>/dev/null || iptables -w 5 -t raw -A #{notrack_rule}'
 
       [Install]
       WantedBy=multi-user.target
+    UNIT
+    slice_b64 = Base64.strict_encode64(GameContainerEgressFilter.slice_unit)
+    egress_b64 = Base64.strict_encode64(GameContainerEgressFilter.script)
+    egress_unit_b64 = Base64.strict_encode64(<<~UNIT)
+      [Unit]
+      Description=serveme game container egress filter
+      Requires=#{GameContainerEgressFilter::SLICE}
+      After=network-online.target docker.service #{GameContainerEgressFilter::SLICE}
+      Wants=network-online.target
+
+      [Service]
+      Type=oneshot
+      RemainAfterExit=yes
+      ExecStart=#{GameContainerEgressFilter::SCRIPT_PATH}
+
+      [Install]
+      WantedBy=multi-user.target
+    UNIT
+    # Firewall reloads drop the rules; the units stay active.
+    check_b64 = Base64.strict_encode64(<<~SH)
+      #!/bin/sh
+      iptables -w 5 -t raw -C #{notrack_rule} 2>/dev/null || systemctl restart serveme-notrack.service
+      #{GameContainerEgressFilter::SCRIPT_PATH} check || systemctl restart #{GameContainerEgressFilter::UNIT}
+    SH
+    check_unit_b64 = Base64.strict_encode64(<<~UNIT)
+      [Unit]
+      Description=serveme re-apply missing firewall rules
+
+      [Service]
+      Type=oneshot
+      ExecStart=/usr/local/sbin/serveme-firewall-check
+    UNIT
+    check_timer_b64 = Base64.strict_encode64(<<~UNIT)
+      [Unit]
+      Description=serveme re-apply missing firewall rules
+
+      [Timer]
+      OnBootSec=2min
+      OnUnitActiveSec=5min
+
+      [Install]
+      WantedBy=timers.target
     UNIT
     <<~BASH
       set -e
@@ -283,6 +318,19 @@ class DockerHostSetupService
       # new range immediately — "start" on an already-active oneshot is a
       # no-op. The -C || -A inside ExecStart keeps the rule itself idempotent.
       systemctl restart serveme-notrack.service
+      echo '#{slice_b64}' | base64 -d > /etc/systemd/system/#{GameContainerEgressFilter::SLICE}
+      echo '#{egress_b64}' | base64 -d > #{GameContainerEgressFilter::SCRIPT_PATH}
+      chmod 755 #{GameContainerEgressFilter::SCRIPT_PATH}
+      echo '#{egress_unit_b64}' | base64 -d > /etc/systemd/system/#{GameContainerEgressFilter::UNIT}
+      systemctl daemon-reload
+      systemctl enable #{GameContainerEgressFilter::UNIT}
+      systemctl restart #{GameContainerEgressFilter::UNIT}
+      echo '#{check_b64}' | base64 -d > /usr/local/sbin/serveme-firewall-check
+      chmod 755 /usr/local/sbin/serveme-firewall-check
+      echo '#{check_unit_b64}' | base64 -d > /etc/systemd/system/serveme-firewall-check.service
+      echo '#{check_timer_b64}' | base64 -d > /etc/systemd/system/serveme-firewall-check.timer
+      systemctl daemon-reload
+      systemctl enable --now serveme-firewall-check.timer
     BASH
   end
 

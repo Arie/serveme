@@ -257,6 +257,32 @@ describe DockerHostSetupService do
       expect(script).to include("systemctl restart serveme-notrack.service")
     end
 
+    it "installs the game container slice and egress filter as a boot-time unit" do
+      script = subject.send(:harden_network_script)
+      slice_b64 = script.scan(%r{echo '([^']+)' \| base64 -d > /etc/systemd/system/tf2\.slice}).flatten.first
+      expect(Base64.decode64(slice_b64)).to eq(GameContainerEgressFilter.slice_unit)
+      filter_b64 = script.scan(%r{echo '([^']+)' \| base64 -d > /usr/local/sbin/serveme-game-egress-filter}).flatten.first
+      expect(Base64.decode64(filter_b64)).to eq(GameContainerEgressFilter.script)
+      unit_b64 = script.scan(%r{echo '([^']+)' \| base64 -d > /etc/systemd/system/serveme-game-egress-filter\.service}).flatten.first
+      unit = Base64.decode64(unit_b64)
+      expect(unit).to include("Requires=tf2.slice")
+      expect(unit).to include("ExecStart=/usr/local/sbin/serveme-game-egress-filter")
+      expect(script).to include("systemctl enable serveme-game-egress-filter.service")
+      expect(script).to include("systemctl restart serveme-game-egress-filter.service")
+    end
+
+    it "re-applies firewall rules that a firewall reload dropped" do
+      script = subject.send(:harden_network_script)
+      check_b64 = script.scan(%r{echo '([^']+)' \| base64 -d > /usr/local/sbin/serveme-firewall-check}).flatten.first
+      check = Base64.decode64(check_b64)
+      start = docker_host.start_port
+      expect(check).to include("-t raw -C PREROUTING -p udp --dport #{start}:#{start + 100} -j NOTRACK 2>/dev/null || systemctl restart serveme-notrack.service")
+      expect(check).to include("/usr/local/sbin/serveme-game-egress-filter check || systemctl restart serveme-game-egress-filter.service")
+      timer_b64 = script.scan(%r{echo '([^']+)' \| base64 -d > /etc/systemd/system/serveme-firewall-check\.timer}).flatten.first
+      expect(Base64.decode64(timer_b64)).to include("OnUnitActiveSec=5min")
+      expect(script).to include("systemctl enable --now serveme-firewall-check.timer")
+    end
+
     context "on a host that runs many containers (more than 10)" do
       let(:docker_host) { create(:docker_host, hostname: "big1.serveme.tf", ip: "1.2.3.4", start_port: 27015, max_containers: 20) }
 

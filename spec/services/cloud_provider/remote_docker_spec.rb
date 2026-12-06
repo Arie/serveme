@@ -84,6 +84,13 @@ RSpec.describe CloudProvider::RemoteDocker do
       ))
     end
 
+    it "drops all privileges and places the container in the game slice" do
+      provider.create_server(cloud_server)
+      expect(ssh_session).to have_received(:exec!).with(a_string_matching(
+        /--cap-drop=ALL --security-opt no-new-privileges --cgroup-parent=tf2\.slice/
+      ))
+    end
+
     it "passes callback URL using SITE_HOST" do
       provider.create_server(cloud_server)
       expect(ssh_session).to have_received(:exec!).with(a_string_matching(

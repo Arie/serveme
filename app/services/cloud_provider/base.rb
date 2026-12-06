@@ -196,7 +196,7 @@ module CloudProvider
       image = cloud_init_docker_image(cloud_server)
       env = ContainerEnv.build(
         cloud_server,
-        ssh_public_key: Rails.application.credentials.dig(:cloud_servers, :ssh_public_key),
+        ssh_public_key: cloud_server.cloud_ssh_public_key,
         mode: :vm
       )
       env_lines = ContainerEnv.to_shell_args(env).map { |arg| "  #{arg} \\" }.join("\n")

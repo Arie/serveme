@@ -8,9 +8,13 @@ class CloudServer < RemoteServer
   include SshExecution
 
   CLOUD_STATUSES = %w[provisioning ssh_ready ready destroyed].freeze
+  SSH_KEY_BITS = 4096
+  SSH_HOST_KEY_FORMAT = %r{\Assh-rsa [A-Za-z0-9+/]+=*\z}
   validates :cloud_status, inclusion: { in: CLOUD_STATUSES }, allow_nil: true
 
   belongs_to :cloud_reservation, class_name: "Reservation", optional: true
+
+  serialize :cloud_ssh_key, coder: CloudSshKeyCoder
 
   sig { returns(T.nilable(DockerHost)) }
   def docker_host
@@ -47,7 +51,7 @@ class CloudServer < RemoteServer
       key_data: cloud_ssh_private_keys,
       keys_only: true,
       non_interactive: true,
-      verify_host_key: :never,
+      verify_host_key: cloud_host_key_verifier,
       timeout: 5,
       keepalive: true,
       keepalive_interval: 5,
@@ -259,6 +263,7 @@ class CloudServer < RemoteServer
       cloud_location: location_code,
       cloud_ssh_port: ssh_port,
       cloud_callback_token: SecureRandom.hex(32),
+      cloud_ssh_key: OpenSSL::PKey::RSA.new(SSH_KEY_BITS).to_pem,
       location: location
     }
 
@@ -277,7 +282,7 @@ class CloudServer < RemoteServer
 
   sig { returns(String) }
   def cloud_ssh_public_key
-    key = Net::SSH::KeyFactory.load_data_private_key(cloud_ssh_private_key)
+    key = Net::SSH::KeyFactory.load_data_private_key(cloud_ssh_key.presence || cloud_ssh_private_key)
     "#{key.ssh_type} #{[ key.to_blob ].pack('m0')}"
   end
 
@@ -309,6 +314,8 @@ class CloudServer < RemoteServer
 
   sig { returns(T::Array[String]) }
   def cloud_ssh_private_keys
+    return [ T.must(cloud_ssh_key) ] if cloud_ssh_key.present?
+
     [ cloud_ssh_private_key, Rails.application.credentials.dig(:cloud_servers, :ssh_private_key_previous) ].compact_blank
   end
 
@@ -328,7 +335,7 @@ class CloudServer < RemoteServer
   def scp_command
     key_flags = cloud_ssh_key_files.map { |f| "-i #{f}" }.join(" ")
     ssh_port = cloud_ssh_port || 22
-    "scp -4 -O -T -P #{ssh_port} -l 200000 #{key_flags} -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o BatchMode=yes -o ConnectTimeout=5 -o ServerAliveInterval=5 -o ServerAliveCountMax=2"
+    "scp -4 -O -T -P #{ssh_port} -l 200000 #{key_flags} #{scp_host_key_flags} -o BatchMode=yes -o ConnectTimeout=5 -o ServerAliveInterval=5 -o ServerAliveCountMax=2"
   end
 
   sig { override.returns(String) }
@@ -340,7 +347,24 @@ class CloudServer < RemoteServer
   def sftp_start(&block)
     raise "Cannot SFTP to cloud server #{id}: no IP assigned yet (#{ip})" if ip.blank? || ip == "0.0.0.0"
 
-    Net::SFTP.start(ip, "tf2", port: cloud_ssh_port || 22, key_data: cloud_ssh_private_keys, keys_only: true, non_interactive: true, verify_host_key: :never, timeout: 5, bind_address: "0.0.0.0", config: false, &block)
+    Net::SFTP.start(ip, "tf2", port: cloud_ssh_port || 22, key_data: cloud_ssh_private_keys, keys_only: true, non_interactive: true, verify_host_key: cloud_host_key_verifier, timeout: 5, bind_address: "0.0.0.0", config: false, &block)
+  end
+
+  sig { returns(T.any(Symbol, PinnedHostKeyVerifier)) }
+  def cloud_host_key_verifier
+    cloud_ssh_host_key.present? ? PinnedHostKeyVerifier.new(T.must(cloud_ssh_host_key)) : :never
+  end
+
+  sig { returns(String) }
+  def scp_host_key_flags
+    return "-o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null" if cloud_ssh_host_key.blank?
+
+    @cloud_known_hosts_file ||= Tempfile.new("cloud_known_hosts").tap do |f|
+      ssh_port = cloud_ssh_port || 22
+      f.write("#{ssh_port == 22 ? ip : "[#{ip}]:#{ssh_port}"} #{cloud_ssh_host_key}\n")
+      f.close
+    end
+    "-o StrictHostKeyChecking=yes -o UserKnownHostsFile=#{@cloud_known_hosts_file.path} -o GlobalKnownHostsFile=/dev/null"
   end
 
   sig { returns(String) }

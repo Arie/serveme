@@ -112,6 +112,57 @@ describe CloudServer do
     end
   end
 
+  describe 'per-reservation ssh key' do
+    let(:pem) { OpenSSL::PKey::RSA.new(1024).to_pem }
+
+    it 'generates an RSA key when building for a location' do
+      stub_const('CloudServer::SSH_KEY_BITS', 1024)
+      server = described_class.build_for_location('hetzner', CloudProvider::Hetzner.locations.keys.first, rcon: 'secret')
+
+      expect(server.cloud_ssh_key).to start_with('-----BEGIN RSA PRIVATE KEY-----')
+      expect(server.cloud_ssh_public_key).to start_with('ssh-rsa ')
+    end
+
+    it 'stores the key encrypted' do
+      server = create(:cloud_server, cloud_ssh_key: pem)
+
+      expect(server.reload.cloud_ssh_key).to eq(pem)
+      expect(server.read_attribute_before_type_cast(:cloud_ssh_key)).not_to include('PRIVATE KEY')
+    end
+
+    it 'connects with only its own key' do
+      subject.stub(ip: '1.2.3.4', cloud_ssh_key: pem)
+      Net::SSH.should_receive(:start).with('1.2.3.4', 'tf2', hash_including(key_data: [ pem ]))
+      subject.ssh
+    end
+  end
+
+  describe 'host key pinning' do
+    let(:host_key) { OpenSSL::PKey::RSA.new(1024) }
+    let(:public_key) { "ssh-rsa #{[ host_key.to_blob ].pack('m0')}" }
+
+    it 'does not verify when no host key was reported' do
+      subject.stub(ip: '1.2.3.4')
+      Net::SSH.should_receive(:start).with('1.2.3.4', 'tf2', hash_including(verify_host_key: :never))
+      subject.ssh
+    end
+
+    it 'verifies against the reported host key' do
+      subject.stub(ip: '1.2.3.4', cloud_ssh_host_key: public_key)
+      Net::SSH.should_receive(:start).with('1.2.3.4', 'tf2', hash_including(verify_host_key: an_instance_of(PinnedHostKeyVerifier)))
+      subject.ssh
+    end
+
+    it 'makes scp check the reported host key' do
+      subject.stub(ip: '1.2.3.4', cloud_ssh_port: 22003, cloud_ssh_host_key: public_key)
+      allow(subject).to receive(:cloud_ssh_private_keys).and_return(%w[key])
+      command = subject.send(:scp_command)
+
+      expect(command).to include('-o StrictHostKeyChecking=yes')
+      expect(File.read(command[/UserKnownHostsFile=(\S+)/, 1])).to eq("[1.2.3.4]:22003 #{public_key}\n")
+    end
+  end
+
   describe 'cloud key rotation' do
     before do
       allow(Rails.application.credentials).to receive(:dig).and_call_original

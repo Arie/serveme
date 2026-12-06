@@ -18,6 +18,31 @@ describe Api::CloudServersController do
         expect(response).to have_http_status(:ok)
         expect(cloud_server.reload.cloud_status).to eq('ssh_ready')
       end
+
+      it 'stores the reported ssh host key' do
+        allow(ReservationWorker).to receive(:perform_async)
+        request.headers['X-Callback-Token'] = callback_token
+        post :ready, params: { id: cloud_server.id, status: 'ssh_ready', ssh_host_key: 'ssh-rsa AAAAB3Nza+/x==' }
+
+        expect(cloud_server.reload.cloud_ssh_host_key).to eq('ssh-rsa AAAAB3Nza+/x==')
+      end
+
+      it 'ignores a host key that is not an RSA public key' do
+        allow(ReservationWorker).to receive(:perform_async)
+        request.headers['X-Callback-Token'] = callback_token
+        post :ready, params: { id: cloud_server.id, status: 'ssh_ready', ssh_host_key: "ssh-ed25519 AAAA\n1.2.3.4 ssh-rsa AAAA" }
+
+        expect(cloud_server.reload.cloud_status).to eq('ssh_ready')
+        expect(cloud_server.cloud_ssh_host_key).to be_nil
+      end
+
+      it 'does not replace the host key on a repeated callback' do
+        cloud_server.update_columns(cloud_status: 'ssh_ready', cloud_ssh_host_key: 'ssh-rsa AAAAfirst')
+        request.headers['X-Callback-Token'] = callback_token
+        post :ready, params: { id: cloud_server.id, status: 'ssh_ready', ssh_host_key: 'ssh-rsa AAAAsecond' }
+
+        expect(cloud_server.reload.cloud_ssh_host_key).to eq('ssh-rsa AAAAfirst')
+      end
     end
 
     context 'with tf2_ready status' do

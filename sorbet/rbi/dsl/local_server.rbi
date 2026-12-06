@@ -1114,6 +1114,96 @@ class LocalServer
     sig { void }
     def cloud_reservation_id_will_change!; end
 
+    sig { returns(T.nilable(::String)) }
+    def cloud_ssh_host_key; end
+
+    sig { params(value: T.nilable(::String)).returns(T.nilable(::String)) }
+    def cloud_ssh_host_key=(value); end
+
+    sig { returns(T::Boolean) }
+    def cloud_ssh_host_key?; end
+
+    sig { returns(T.nilable(::String)) }
+    def cloud_ssh_host_key_before_last_save; end
+
+    sig { returns(T.untyped) }
+    def cloud_ssh_host_key_before_type_cast; end
+
+    sig { returns(T::Boolean) }
+    def cloud_ssh_host_key_came_from_user?; end
+
+    sig { returns(T.nilable([T.nilable(::String), T.nilable(::String)])) }
+    def cloud_ssh_host_key_change; end
+
+    sig { returns(T.nilable([T.nilable(::String), T.nilable(::String)])) }
+    def cloud_ssh_host_key_change_to_be_saved; end
+
+    sig { params(from: T.untyped, to: T.untyped).returns(T::Boolean) }
+    def cloud_ssh_host_key_changed?(from: T.unsafe(nil), to: T.unsafe(nil)); end
+
+    sig { returns(T.nilable(::String)) }
+    def cloud_ssh_host_key_in_database; end
+
+    sig { returns(T.nilable([T.nilable(::String), T.nilable(::String)])) }
+    def cloud_ssh_host_key_previous_change; end
+
+    sig { params(from: T.untyped, to: T.untyped).returns(T::Boolean) }
+    def cloud_ssh_host_key_previously_changed?(from: T.unsafe(nil), to: T.unsafe(nil)); end
+
+    sig { returns(T.nilable(::String)) }
+    def cloud_ssh_host_key_previously_was; end
+
+    sig { returns(T.nilable(::String)) }
+    def cloud_ssh_host_key_was; end
+
+    sig { void }
+    def cloud_ssh_host_key_will_change!; end
+
+    sig { returns(T.nilable(::String)) }
+    def cloud_ssh_key; end
+
+    sig { params(value: T.nilable(::String)).returns(T.nilable(::String)) }
+    def cloud_ssh_key=(value); end
+
+    sig { returns(T::Boolean) }
+    def cloud_ssh_key?; end
+
+    sig { returns(T.nilable(::String)) }
+    def cloud_ssh_key_before_last_save; end
+
+    sig { returns(T.untyped) }
+    def cloud_ssh_key_before_type_cast; end
+
+    sig { returns(T::Boolean) }
+    def cloud_ssh_key_came_from_user?; end
+
+    sig { returns(T.nilable([T.nilable(::String), T.nilable(::String)])) }
+    def cloud_ssh_key_change; end
+
+    sig { returns(T.nilable([T.nilable(::String), T.nilable(::String)])) }
+    def cloud_ssh_key_change_to_be_saved; end
+
+    sig { params(from: T.untyped, to: T.untyped).returns(T::Boolean) }
+    def cloud_ssh_key_changed?(from: T.unsafe(nil), to: T.unsafe(nil)); end
+
+    sig { returns(T.nilable(::String)) }
+    def cloud_ssh_key_in_database; end
+
+    sig { returns(T.nilable([T.nilable(::String), T.nilable(::String)])) }
+    def cloud_ssh_key_previous_change; end
+
+    sig { params(from: T.untyped, to: T.untyped).returns(T::Boolean) }
+    def cloud_ssh_key_previously_changed?(from: T.unsafe(nil), to: T.unsafe(nil)); end
+
+    sig { returns(T.nilable(::String)) }
+    def cloud_ssh_key_previously_was; end
+
+    sig { returns(T.nilable(::String)) }
+    def cloud_ssh_key_was; end
+
+    sig { void }
+    def cloud_ssh_key_will_change!; end
+
     sig { returns(T.nilable(::Integer)) }
     def cloud_ssh_port; end
 
@@ -2312,6 +2402,12 @@ class LocalServer
     def restore_cloud_reservation_id!; end
 
     sig { void }
+    def restore_cloud_ssh_host_key!; end
+
+    sig { void }
+    def restore_cloud_ssh_key!; end
+
+    sig { void }
     def restore_cloud_ssh_port!; end
 
     sig { void }
@@ -2460,6 +2556,18 @@ class LocalServer
 
     sig { params(from: T.untyped, to: T.untyped).returns(T::Boolean) }
     def saved_change_to_cloud_reservation_id?(from: T.unsafe(nil), to: T.unsafe(nil)); end
+
+    sig { returns(T.nilable([T.nilable(::String), T.nilable(::String)])) }
+    def saved_change_to_cloud_ssh_host_key; end
+
+    sig { params(from: T.untyped, to: T.untyped).returns(T::Boolean) }
+    def saved_change_to_cloud_ssh_host_key?(from: T.unsafe(nil), to: T.unsafe(nil)); end
+
+    sig { returns(T.nilable([T.nilable(::String), T.nilable(::String)])) }
+    def saved_change_to_cloud_ssh_key; end
+
+    sig { params(from: T.untyped, to: T.untyped).returns(T::Boolean) }
+    def saved_change_to_cloud_ssh_key?(from: T.unsafe(nil), to: T.unsafe(nil)); end
 
     sig { returns(T.nilable([T.nilable(::Integer), T.nilable(::Integer)])) }
     def saved_change_to_cloud_ssh_port; end
@@ -2949,6 +3057,12 @@ class LocalServer
 
     sig { params(from: T.untyped, to: T.untyped).returns(T::Boolean) }
     def will_save_change_to_cloud_reservation_id?(from: T.unsafe(nil), to: T.unsafe(nil)); end
+
+    sig { params(from: T.untyped, to: T.untyped).returns(T::Boolean) }
+    def will_save_change_to_cloud_ssh_host_key?(from: T.unsafe(nil), to: T.unsafe(nil)); end
+
+    sig { params(from: T.untyped, to: T.untyped).returns(T::Boolean) }
+    def will_save_change_to_cloud_ssh_key?(from: T.unsafe(nil), to: T.unsafe(nil)); end
 
     sig { params(from: T.untyped, to: T.untyped).returns(T::Boolean) }
     def will_save_change_to_cloud_ssh_port?(from: T.unsafe(nil), to: T.unsafe(nil)); end

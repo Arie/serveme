@@ -10,7 +10,8 @@ fi
 SSH_PORT="${SSH_PORT:-22}"
 SSHD_DIR="$HOME/.sshd"
 mkdir -p "$SSHD_DIR" && chmod 700 "$SSHD_DIR"
-[ -f "$SSHD_DIR/host_key" ] || ssh-keygen -q -t ed25519 -N "" -f "$SSHD_DIR/host_key"
+[ -f "$SSHD_DIR/host_key" ] || ssh-keygen -q -t rsa -b 4096 -N "" -f "$SSHD_DIR/host_key"
+SSH_HOST_KEY="$(cut -d' ' -f1,2 "$SSHD_DIR/host_key.pub")"
 cat > "$SSHD_DIR/sshd_config" <<SSHDCFG
 Port $SSH_PORT
 HostKey $SSHD_DIR/host_key
@@ -97,7 +98,7 @@ if [ -n "$CALLBACK_URL" ]; then
         if curl -sf --connect-timeout 5 --max-time 10 -X POST "$CALLBACK_URL" \
             -H "X-Callback-Token: ${CALLBACK_TOKEN}" \
             -H "Content-Type: application/json" \
-            -d "{\"status\":\"ssh_ready\"}"; then
+            -d "{\"status\":\"ssh_ready\",\"ssh_host_key\":\"$SSH_HOST_KEY\"}"; then
             echo "SSH ready callback successful"
             break
         else

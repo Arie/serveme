@@ -42,10 +42,7 @@ RSpec.describe CloudProvider::Base do
     let(:cloud_server) { create(:cloud_server, rcon: rcon_password, cloud_callback_token: "vm-callback-token") }
 
     before do
-      allow(Rails.application.credentials).to receive(:dig).and_call_original
-      allow(Rails.application.credentials).to receive(:dig)
-        .with(:cloud_servers, :ssh_public_key)
-        .and_return("ssh-ed25519 AAAA test@serveme")
+      allow(cloud_server).to receive(:cloud_ssh_public_key).and_return("ssh-rsa AAAA test@serveme")
     end
 
     context "when RCON password contains shell metacharacters" do
@@ -80,7 +77,7 @@ RSpec.describe CloudProvider::Base do
         aggregate_failures do
           expect(script).to match(%r{-e CALLBACK_URL=https://#{Regexp.escape(SITE_HOST)}/api/cloud_servers/#{cloud_server.id}/ready})
           expect(script).to match(/-e CALLBACK_TOKEN=vm-callback-token\b/)
-          expect(script).to match(/-e SSH_AUTHORIZED_KEYS=(?:"ssh-ed25519 AAAA test@serveme"|ssh-ed25519\\ AAAA\\ test@serveme|'ssh-ed25519 AAAA test@serveme')/)
+          expect(script).to match(/-e SSH_AUTHORIZED_KEYS=(?:"ssh-rsa AAAA test@serveme"|ssh-rsa\\ AAAA\\ test@serveme|'ssh-rsa AAAA test@serveme')/)
           expect(script).to match(/-e SSH_PORT=2222\b/)
           expect(script).to match(/-e ENABLE_FAKEIP=1\b/)
           expect(script).to match(/-e EXPECTED_TF2_VERSION=9876543\b/)

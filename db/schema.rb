@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_02_150000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_06_120000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "btree_gist"
   enable_extension "pg_catalog.plpgsql"
@@ -447,6 +447,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_02_150000) do
     t.string "cloud_provider"
     t.string "cloud_provider_id"
     t.bigint "cloud_reservation_id"
+    t.text "cloud_ssh_host_key"
+    t.text "cloud_ssh_key"
     t.integer "cloud_ssh_port", default: 22
     t.datetime "cloud_ssh_ready_at"
     t.string "cloud_status"

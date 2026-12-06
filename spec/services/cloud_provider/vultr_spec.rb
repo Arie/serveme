@@ -29,9 +29,6 @@ RSpec.describe CloudProvider::Vultr do
       allow(Rails.application.credentials).to receive(:dig)
         .with(:cloud_servers, :callback_token)
         .and_return("test-callback-token")
-      allow(Rails.application.credentials).to receive(:dig)
-        .with(:cloud_servers, :ssh_public_key)
-        .and_return("ssh-ed25519 AAAA test@serveme")
 
       stub_request(:post, "https://api.vultr.com/v2/instances")
         .with(headers: { "Authorization" => "Bearer #{api_token}" })

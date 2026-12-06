@@ -56,6 +56,18 @@ RSpec.describe CloudProvider::Base do
       end
     end
 
+    context "split-packet filter" do
+      let(:rcon_password) { "rcon" }
+
+      it "installs the filter before starting the container" do
+        script = provider.send(:cloud_init_script, cloud_server)
+        filter = "echo '#{Base64.strict_encode64(SplitPacketFilter.script)}' | base64 -d | sh"
+
+        expect(script).to include(filter)
+        expect(script.index(filter)).to be < script.index("docker run")
+      end
+    end
+
     context "seccomp profile" do
       let(:rcon_password) { "rcon" }
 

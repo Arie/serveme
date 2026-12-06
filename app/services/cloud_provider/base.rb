@@ -204,6 +204,7 @@ module CloudProvider
       <<~CLOUD_INIT
         #!/bin/bash
         #{cloud_init_pre_docker}
+        #{cloud_init_split_packet_filter}
         #{cloud_init_seccomp_profile}
         #{cloud_init_docker_pull(cloud_server, image)}
         docker run -d --restart unless-stopped --cap-add=NET_ADMIN --network host \\
@@ -211,6 +212,11 @@ module CloudProvider
         #{env_lines}
           #{image}
       CLOUD_INIT
+    end
+
+    sig { returns(String) }
+    def cloud_init_split_packet_filter
+      "echo '#{Base64.strict_encode64(SplitPacketFilter.script)}' | base64 -d | sh"
     end
 
     sig { returns(String) }

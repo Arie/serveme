@@ -264,6 +264,16 @@ describe DockerHostSetupService do
       expect(script).to include("systemctl restart serveme-notrack.service")
     end
 
+    it "installs the split-packet filter as a boot-time unit" do
+      script = subject.send(:harden_network_script)
+      filter_b64 = script.scan(%r{echo '([^']+)' \| base64 -d > /usr/local/sbin/serveme-splitpacket-filter}).flatten.first
+      expect(Base64.decode64(filter_b64)).to eq(SplitPacketFilter.script)
+      unit_b64 = script.scan(%r{echo '([^']+)' \| base64 -d > /etc/systemd/system/serveme-splitpacket-filter\.service}).flatten.first
+      expect(Base64.decode64(unit_b64)).to include("ExecStart=/usr/local/sbin/serveme-splitpacket-filter")
+      expect(script).to include("systemctl enable serveme-splitpacket-filter.service")
+      expect(script).to include("systemctl restart serveme-splitpacket-filter.service")
+    end
+
     it "installs the game container slice and egress filter as a boot-time unit" do
       script = subject.send(:harden_network_script)
       slice_b64 = script.scan(%r{echo '([^']+)' \| base64 -d > /etc/systemd/system/tf2\.slice}).flatten.first

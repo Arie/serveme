@@ -30,12 +30,14 @@ class DockerHostSetupService
     raise "VM already created" if docker_host.provider_server_id.present?
 
     provider = cloud_provider
+    host_key = OpenSSL::PKey::RSA.new(CloudServer::SSH_KEY_BITS)
     server_id, ip = provider.create_bare_server(
       name: "docker-host-#{docker_host.hostname.tr('.', '-')}",
-      location: T.must(docker_host.provider_location)
+      location: T.must(docker_host.provider_location),
+      user_data: host_key_cloud_config(host_key)
     )
 
-    docker_host.update!(provider_server_id: server_id, ip: ip)
+    docker_host.update!(provider_server_id: server_id, ip: ip, ssh_host_key: "ssh-rsa #{[ host_key.to_blob ].pack('m0')}")
     wait_for_ssh(ip)
     docker_host.update!(setup_status: "vm_created")
     { success: true, message: "#{T.must(docker_host.provider).capitalize} VM created (#{ip}) in #{docker_host.provider_location}" }
@@ -154,6 +156,17 @@ class DockerHostSetupService
     { success: false, message: "DNS for #{docker_host.hostname} does not resolve. Please create an A record pointing to #{docker_host.ip}" }
   end
 
+  sig { params(host_key: OpenSSL::PKey::RSA).returns(String) }
+  def host_key_cloud_config(host_key)
+    "#cloud-config\n" + {
+      "ssh_deletekeys" => true,
+      "ssh_keys" => {
+        "rsa_private" => host_key.to_pem,
+        "rsa_public" => "ssh-rsa #{[ host_key.to_blob ].pack('m0')}"
+      }
+    }.to_yaml.delete_prefix("---\n")
+  end
+
   sig { params(ip: String, attempts: Integer, delay: Integer).void }
   def wait_for_ssh(ip, attempts: 30, delay: 5)
     attempts.times do
@@ -167,25 +180,13 @@ class DockerHostSetupService
 
   sig { params(block: T.proc.params(ssh: T.untyped).returns(T.untyped)).returns(T.untyped) }
   def ssh_to_host(&block)
-    opts = { timeout: 5, keepalive: true, keepalive_interval: 5, keepalive_maxcount: 2, bind_address: "0.0.0.0", port: docker_host.ssh_port }
-
     if docker_host.provider?
       # Hetzner pre-installs the cloud key on root only; docker_host.ssh_user
       # doesn't exist until provision_host runs setup_app_user.
-      host = docker_host.ip
-      user = "root"
-      key_data = CloudServer.ssh_private_keys
-      if key_data.any?
-        opts[:key_data] = key_data
-        opts[:keys_only] = true
-      end
-      opts[:verify_host_key] = :never
+      docker_host.with_ssh(user: "root", host: docker_host.ip, &block)
     else
-      host = docker_host.hostname
-      user = docker_host.ssh_user
+      docker_host.with_ssh(&block)
     end
-
-    Net::SSH.start(host, user, **opts, &block)
   end
 
   # Raises on non-zero exit so a failed step doesn't silently let the next

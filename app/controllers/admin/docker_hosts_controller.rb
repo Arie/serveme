@@ -75,7 +75,7 @@ module Admin
     end
 
     def docker_host_params
-      params.require(:docker_host).permit(:location_id, :city, :ip, :hostname, :start_port, :max_containers, :active, :provider, :provider_location, :ssh_user, :ssh_port, :latitude, :longitude, :runs_caddy)
+      params.require(:docker_host).permit(:location_id, :city, :ip, :hostname, :start_port, :max_containers, :active, :provider, :provider_location, :ssh_user, :ssh_port, :ssh_host_key, :latitude, :longitude, :runs_caddy)
     end
   end
 end

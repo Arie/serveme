@@ -12,6 +12,7 @@
   = f.input :ip, label: "IP Address", placeholder: "1.2.3.4", hint: "Leave blank for cloud providers (assigned automatically)"
   = f.input :ssh_user, placeholder: "tf2"
   = f.input :ssh_port, placeholder: "22"
+  = f.input :ssh_host_key, as: :string, label: "SSH host key", placeholder: "ssh-rsa AAAA...", hint: "The host's RSA key (ssh-keyscan -t rsa). Cloud provider hosts get one generated."
   = f.input :start_port
   = f.input :max_containers
   = f.input :latitude, input_html: { step: "any" }

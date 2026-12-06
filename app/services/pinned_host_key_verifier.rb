@@ -4,6 +4,9 @@
 class PinnedHostKeyVerifier
   extend T::Sig
 
+  RSA_PUBLIC_KEY = %r{\Assh-rsa [A-Za-z0-9+/]+=*\z}
+  RSA_ALGORITHMS = %w[rsa-sha2-512 rsa-sha2-256].freeze
+
   sig { params(public_key: String).void }
   def initialize(public_key)
     @type, @blob = public_key.split(" ", 2)

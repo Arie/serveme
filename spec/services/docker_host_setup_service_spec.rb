@@ -15,7 +15,7 @@ describe DockerHostSetupService do
       hetzner = instance_double(CloudProvider::Hetzner)
       allow(CloudProvider::Hetzner).to receive(:new).and_return(hetzner)
       allow(hetzner).to receive(:create_bare_server)
-        .with(name: "docker-host-de1-serveme-tf", location: "fsn1")
+        .with(name: "docker-host-de1-serveme-tf", location: "fsn1", user_data: a_string_starting_with("#cloud-config\n"))
         .and_return([ "12345", "5.6.7.8" ])
 
       tcp_socket = instance_double(TCPSocket)
@@ -25,6 +25,13 @@ describe DockerHostSetupService do
       result = subject.create_vm
 
       expect(result).to eq({ success: true, message: "Hetzner VM created (5.6.7.8) in fsn1" })
+      expect(hetzner).to have_received(:create_bare_server) do |user_data:, **|
+        config = YAML.safe_load(user_data)
+        host_key = OpenSSL::PKey::RSA.new(config.dig("ssh_keys", "rsa_private"))
+        expect(config["ssh_deletekeys"]).to be true
+        expect(docker_host.reload.ssh_host_key).to eq("ssh-rsa #{[ host_key.to_blob ].pack('m0')}")
+        expect(config.dig("ssh_keys", "rsa_public")).to eq(docker_host.ssh_host_key)
+      end
       expect(docker_host.reload.ip).to eq("5.6.7.8")
       expect(docker_host.provider_server_id).to eq("12345")
       expect(docker_host.setup_status).to eq("vm_created")

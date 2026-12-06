@@ -156,4 +156,48 @@ describe DockerHost do
       expect(described_class.available_during(*window)).to be_empty
     end
   end
+
+  describe '#with_ssh' do
+    let(:rsa_key) { "ssh-rsa #{[ OpenSSL::PKey::RSA.new(1024).to_blob ].pack('m0')}" }
+    let(:ssh) { double }
+
+    it 'only accepts the pinned RSA host key' do
+      host = create(:docker_host, ssh_host_key: "#{rsa_key} root@host")
+      expect(host.ssh_host_key).to eq(rsa_key)
+      expect(Net::SSH).to receive(:start)
+        .with(host.hostname, 'tf2', hash_including(verify_host_key: an_instance_of(PinnedHostKeyVerifier), host_key: %w[rsa-sha2-512 rsa-sha2-256]))
+        .and_yield(ssh)
+
+      expect(host.with_ssh { |session| session }).to eq(ssh)
+    end
+
+    it 'rejects a host key that is not RSA' do
+      expect(build(:docker_host, ssh_host_key: 'ssh-ed25519 AAAAC3Nza')).not_to be_valid
+    end
+
+    context 'without a pinned key' do
+      let(:host) { create(:docker_host, ssh_host_key: nil) }
+
+      it 'requires a known_hosts entry and pins the RSA key the host presents' do
+        expect(Net::SSH).to receive(:start).with(host.hostname, 'tf2', hash_including(verify_host_key: :always)).ordered.and_yield(ssh)
+        expect(ssh).to receive(:exec!).with('cat /etc/ssh/ssh_host_rsa_key.pub').and_return("#{rsa_key} root@host\n")
+        expect(Net::SSH).to receive(:start).with(host.hostname, 'tf2', hash_including(verify_host_key: an_instance_of(PinnedHostKeyVerifier))).ordered
+
+        host.with_ssh { }
+
+        expect(host.reload.ssh_host_key).to eq(rsa_key)
+      end
+
+      it 'stays unpinned when the host does not present that key' do
+        expect(Net::SSH).to receive(:start).with(host.hostname, 'tf2', hash_including(verify_host_key: :always)).ordered.and_yield(ssh)
+        allow(ssh).to receive(:exec!).and_return(rsa_key)
+        expect(Net::SSH).to receive(:start).ordered.and_raise(Net::SSH::HostKeyMismatch)
+
+        expect(host.with_ssh { :done }).to eq(:done)
+
+        expect(host.ssh_host_key).to be_nil
+        expect(host.reload.ssh_host_key).to be_nil
+      end
+    end
+  end
 end

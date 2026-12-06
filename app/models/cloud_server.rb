@@ -9,7 +9,6 @@ class CloudServer < RemoteServer
 
   CLOUD_STATUSES = %w[provisioning ssh_ready ready destroyed].freeze
   SSH_KEY_BITS = 4096
-  SSH_HOST_KEY_FORMAT = %r{\Assh-rsa [A-Za-z0-9+/]+=*\z}
   validates :cloud_status, inclusion: { in: CLOUD_STATUSES }, allow_nil: true
 
   belongs_to :cloud_reservation, class_name: "Reservation", optional: true
@@ -84,19 +83,9 @@ class CloudServer < RemoteServer
       logger.info "STDERR while executing #{command}:\n#{err}" if log_stderr && err.present?
       out
     when "remote_docker"
-      docker_host = DockerHost.find(T.must(cloud_location))
       out = []
       err = []
-      opts = { timeout: 5, keepalive: true, keepalive_interval: 5, keepalive_maxcount: 2, bind_address: "0.0.0.0", port: docker_host.ssh_port }
-      if docker_host.provider?
-        key_data = CloudServer.ssh_private_keys
-        if key_data.any?
-          opts[:key_data] = key_data
-          opts[:keys_only] = true
-        end
-        opts[:verify_host_key] = :never
-      end
-      Net::SSH.start(docker_host.hostname, docker_host.ssh_user, **opts) do |ssh|
+      DockerHost.find(T.must(cloud_location)).with_ssh do |ssh|
         ssh.exec!(command) do |_channel, stream, data|
           out << data if stream == :stdout
           err << data if stream == :stderr

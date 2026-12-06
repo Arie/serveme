@@ -26,6 +26,8 @@ class DockerHost < ActiveRecord::Base
   # Both end up in root shell scripts and the Caddyfile during setup
   validates :hostname, format: { with: /\A[a-z0-9]([a-z0-9-]*[a-z0-9])?(\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)+\z/i }
   validates :ssh_user, format: { with: /\A[a-z_][a-z0-9_-]{0,31}\z/ }, allow_nil: true
+  normalizes :ssh_host_key, with: ->(v) { v.split.first(2).join(" ").presence }
+  validates :ssh_host_key, format: { with: PinnedHostKeyVerifier::RSA_PUBLIC_KEY }, allow_nil: true
   validates :start_port, numericality: { greater_than_or_equal_to: 27015 }
   validates :setup_status, inclusion: { in: SETUP_STATUSES }
   normalizes :provider, with: ->(v) { v.presence }
@@ -55,20 +57,12 @@ class DockerHost < ActiveRecord::Base
     hostname.to_s.end_with?(".serveme.tf")
   end
 
-  sig { params(block: T.proc.params(ssh: T.untyped).returns(T.untyped)).returns(T.untyped) }
-  def with_ssh(&block)
-    opts = { timeout: 5, keepalive: true, keepalive_interval: 5, keepalive_maxcount: 2, bind_address: "0.0.0.0", port: ssh_port }
-
-    if provider?
-      key_data = CloudServer.ssh_private_keys
-      if key_data.any?
-        opts[:key_data] = key_data
-        opts[:keys_only] = true
-      end
-      opts[:verify_host_key] = :never
+  sig { params(user: T.nilable(String), host: T.nilable(String), block: T.proc.params(ssh: T.untyped).returns(T.untyped)).returns(T.untyped) }
+  def with_ssh(user: ssh_user, host: hostname, &block)
+    Net::SSH.start(host, user, **ssh_options) do |ssh|
+      pin_ssh_host_key(ssh, user, host) if ssh_host_key.blank?
+      yield ssh
     end
-
-    Net::SSH.start(hostname, ssh_user, **opts, &block)
   end
 
   sig { returns(Integer) }
@@ -128,6 +122,42 @@ class DockerHost < ActiveRecord::Base
   end
 
   private
+
+  sig { returns(T::Hash[Symbol, T.untyped]) }
+  def ssh_options
+    opts = { timeout: 5, keepalive: true, keepalive_interval: 5, keepalive_maxcount: 2, bind_address: "0.0.0.0", port: ssh_port }
+
+    if provider?
+      key_data = CloudServer.ssh_private_keys
+      if key_data.any?
+        opts[:key_data] = key_data
+        opts[:keys_only] = true
+      end
+    end
+
+    if ssh_host_key.present?
+      opts[:verify_host_key] = PinnedHostKeyVerifier.new(T.must(ssh_host_key))
+      opts[:host_key] = PinnedHostKeyVerifier::RSA_ALGORITHMS
+    else
+      opts[:verify_host_key] = :always
+    end
+    opts
+  end
+
+  # A host without a pin is only reachable through known_hosts; its RSA key
+  # is pinned once it has been checked to be the one sshd presents.
+  sig { params(ssh: T.untyped, user: T.nilable(String), host: T.nilable(String)).void }
+  def pin_ssh_host_key(ssh, user, host)
+    key = ssh.exec!("cat /etc/ssh/ssh_host_rsa_key.pub").to_s.split.first(2).join(" ")
+    return unless key.match?(PinnedHostKeyVerifier::RSA_PUBLIC_KEY)
+
+    self.ssh_host_key = key
+    Net::SSH.start(host, user, **ssh_options) { }
+    update_column(:ssh_host_key, key)
+  rescue StandardError => e
+    self.ssh_host_key = nil
+    Rails.logger.warn "DockerHost #{hostname}: could not pin the ssh host key: #{e.class}: #{e.message}"
+  end
 
   sig { returns(T::Boolean) }
   def should_geocode?

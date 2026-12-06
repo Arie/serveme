@@ -172,6 +172,7 @@ FactoryBot.define do
     city { 'Amsterdam' }
     ip { '10.0.0.1' }
     sequence(:hostname) { |n| "ams#{n}.serveme.tf" }
+    ssh_host_key { 'ssh-rsa AAAAB3NzaC1yc2E=' }
     start_port { 27015 }
     max_containers { 4 }
     active { true }

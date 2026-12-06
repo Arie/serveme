@@ -40,6 +40,14 @@ describe DockerHost do
       expect(host.errors[:provider]).to be_present
     end
 
+    it 'requires the port range to stay inside the firewalled ports' do
+      expect(build(:docker_host, start_port: 29899, max_containers: 4)).to be_valid
+      host = build(:docker_host, start_port: 29900, max_containers: 4)
+      expect(host).not_to be_valid
+      expect(host.errors[:start_port]).to be_present
+      expect(build(:docker_host, start_port: 29700, max_containers: 30)).not_to be_valid
+    end
+
     it 'requires start_port >= 27015' do
       host = build(:docker_host, start_port: 27014)
       expect(host).not_to be_valid

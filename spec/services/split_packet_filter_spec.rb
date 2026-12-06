@@ -12,6 +12,14 @@ RSpec.describe SplitPacketFilter do
     expect(script).to include("iptables -w 5 -t raw -I PREROUTING #{match}")
   end
 
+  it "installs the script as a boot-time unit" do
+    install = described_class.install_script
+    expect(install).to include("echo '#{Base64.strict_encode64(described_class.script)}' | base64 -d > /usr/local/sbin/serveme-splitpacket-filter")
+    expect(install).to include("echo '#{Base64.strict_encode64(described_class.unit)}' | base64 -d > /etc/systemd/system/serveme-splitpacket-filter.service")
+    expect(install).to include("systemctl enable serveme-splitpacket-filter.service")
+    expect(described_class.unit).to include("ExecStart=/usr/local/sbin/serveme-splitpacket-filter")
+  end
+
   it "is valid shell" do
     expect(system("sh", "-n", "-c", described_class.script)).to be true
   end

@@ -4,8 +4,11 @@
 module SplitPacketFilter
   extend T::Sig
 
-  PORT_RANGE = "27000:29999"
+  LAST_PORT = 29_999
+  PORT_RANGE = T.let("27000:#{LAST_PORT}".freeze, String)
   U32_RULE = "0>>22&0x3C@8=0xFEFFFFFF"
+  SCRIPT_PATH = "/usr/local/sbin/serveme-splitpacket-filter"
+  UNIT = "serveme-splitpacket-filter.service"
 
   sig { returns(String) }
   def self.script
@@ -15,5 +18,35 @@ module SplitPacketFilter
       iptables -w 5 -t raw -C PREROUTING #{match} 2>/dev/null ||
         iptables -w 5 -t raw -I PREROUTING #{match}
     SH
+  end
+
+  sig { returns(String) }
+  def self.unit
+    <<~UNIT
+      [Unit]
+      Description=serveme drop malformed Source split packets
+      After=network-online.target docker.service
+      Wants=network-online.target
+
+      [Service]
+      Type=oneshot
+      RemainAfterExit=yes
+      ExecStart=#{SCRIPT_PATH}
+
+      [Install]
+      WantedBy=multi-user.target
+    UNIT
+  end
+
+  sig { returns(String) }
+  def self.install_script
+    <<~BASH
+      echo '#{Base64.strict_encode64(script)}' | base64 -d > #{SCRIPT_PATH}
+      chmod 755 #{SCRIPT_PATH}
+      echo '#{Base64.strict_encode64(unit)}' | base64 -d > /etc/systemd/system/#{UNIT}
+      systemctl daemon-reload
+      systemctl enable #{UNIT}
+      systemctl restart #{UNIT}
+    BASH
   end
 end

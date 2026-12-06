@@ -29,6 +29,7 @@ class DockerHost < ActiveRecord::Base
   normalizes :ssh_host_key, with: ->(v) { v[/ssh-rsa \S+/] || v.split.first(2).join(" ").presence }
   validates :ssh_host_key, format: { with: PinnedHostKeyVerifier::RSA_PUBLIC_KEY }, allow_nil: true
   validates :start_port, numericality: { greater_than_or_equal_to: 27015 }
+  validate :port_range_within_filtered_ports
   validates :setup_status, inclusion: { in: SETUP_STATUSES }
   normalizes :provider, with: ->(v) { v.presence }
   validates :provider, inclusion: { in: PROVIDERS }, allow_nil: true
@@ -157,6 +158,14 @@ class DockerHost < ActiveRecord::Base
   rescue StandardError => e
     self.ssh_host_key = nil
     Rails.logger.warn "DockerHost #{hostname}: could not pin the ssh host key: #{e.class}: #{e.message}"
+  end
+
+  sig { void }
+  def port_range_within_filtered_ports
+    return unless start_port.is_a?(Integer)
+    return if port_range_end <= SplitPacketFilter::LAST_PORT
+
+    errors.add(:start_port, "puts the port range past #{SplitPacketFilter::LAST_PORT}, outside the firewall rules")
   end
 
   sig { returns(T::Boolean) }

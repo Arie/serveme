@@ -216,7 +216,12 @@ module CloudProvider
 
     sig { returns(String) }
     def cloud_init_split_packet_filter
-      "echo '#{Base64.strict_encode64(SplitPacketFilter.script)}' | base64 -d | sh"
+      <<~BASH.strip
+        (
+        set -e
+        #{SplitPacketFilter.install_script.strip}
+        ) || echo "serveme: split-packet filter not installed"
+      BASH
     end
 
     sig { returns(String) }

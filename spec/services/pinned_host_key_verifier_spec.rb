@@ -18,4 +18,22 @@ describe PinnedHostKeyVerifier do
   it "leaves the signature check to net-ssh" do
     expect(verifier.verify_signature { :checked }).to eq(:checked)
   end
+
+  describe ".cloud_config" do
+    it "installs the host key" do
+      config = YAML.safe_load(described_class.cloud_config(host_key).delete_prefix("#cloud-config\n"))
+
+      expect(config).to eq(
+        "ssh_deletekeys" => true,
+        "ssh_keys" => { "rsa_private" => host_key.to_pem, "rsa_public" => described_class.public_key(host_key) }
+      )
+    end
+
+    it "adds commands to run on first boot" do
+      config = described_class.cloud_config(host_key, runcmd: [ "touch /tmp/done" ])
+
+      expect(config).to start_with("#cloud-config\n")
+      expect(YAML.safe_load(config)["runcmd"]).to eq([ "touch /tmp/done" ])
+    end
+  end
 end

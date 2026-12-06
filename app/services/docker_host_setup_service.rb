@@ -34,10 +34,10 @@ class DockerHostSetupService
     server_id, ip = provider.create_bare_server(
       name: "docker-host-#{docker_host.hostname.tr('.', '-')}",
       location: T.must(docker_host.provider_location),
-      user_data: host_key_cloud_config(host_key)
+      user_data: PinnedHostKeyVerifier.cloud_config(host_key)
     )
 
-    docker_host.update!(provider_server_id: server_id, ip: ip, ssh_host_key: "ssh-rsa #{[ host_key.to_blob ].pack('m0')}")
+    docker_host.update!(provider_server_id: server_id, ip: ip, ssh_host_key: PinnedHostKeyVerifier.public_key(host_key))
     wait_for_ssh(ip)
     docker_host.update!(setup_status: "vm_created")
     { success: true, message: "#{T.must(docker_host.provider).capitalize} VM created (#{ip}) in #{docker_host.provider_location}" }
@@ -154,17 +154,6 @@ class DockerHostSetupService
     end
   rescue Resolv::ResolvError
     { success: false, message: "DNS for #{docker_host.hostname} does not resolve. Please create an A record pointing to #{docker_host.ip}" }
-  end
-
-  sig { params(host_key: OpenSSL::PKey::RSA).returns(String) }
-  def host_key_cloud_config(host_key)
-    "#cloud-config\n" + {
-      "ssh_deletekeys" => true,
-      "ssh_keys" => {
-        "rsa_private" => host_key.to_pem,
-        "rsa_public" => "ssh-rsa #{[ host_key.to_blob ].pack('m0')}"
-      }
-    }.to_yaml.delete_prefix("---\n")
   end
 
   sig { params(ip: String, attempts: Integer, delay: Integer).void }

@@ -413,24 +413,18 @@ namespace :cloud do
     provider_name = args[:provider] || "hetzner"
     location = args[:location] || (provider_name == "hetzner" ? "fsn1" : "ewr")
     provider = CloudProvider.for(provider_name)
-    setup_script = <<~BASH
-      #!/bin/bash
-      docker pull serveme/tf2-cloud-server:latest
-      touch /tmp/image-ready
-    BASH
 
     # 1. Create temp VM
     puts "Creating temporary VM in #{location}..."
-    server_id, ip = provider.create_snapshot_server(location, setup_script)
-    puts "  VM running at #{ip}"
+    vm = CloudSnapshotVm.create(provider, location)
+    server_id = vm.server_id
+    puts "  VM running at #{vm.ip}"
 
-    # 2. Wait for Docker image pull (SSH check for /tmp/image-ready)
-    ssh_key_file = CloudServer.new.send(:cloud_ssh_key_file)
+    # 2. Wait for Docker image pull
     print "  Waiting for docker pull to complete..."
     image_ready = false
     180.times do
-      result = `ssh -o StrictHostKeyChecking=no -o ConnectTimeout=5 -i #{ssh_key_file} root@#{ip} 'test -f /tmp/image-ready && echo READY' 2>/dev/null`.strip
-      if result == "READY"
+      if vm.image_ready?
         puts " done!"
         image_ready = true
         break
@@ -441,8 +435,7 @@ namespace :cloud do
     abort "\n  ERROR: Docker image pull did not complete in time. Destroy the VM manually." unless image_ready
 
     # 3. Verify image
-    images = `ssh -o StrictHostKeyChecking=no -i #{ssh_key_file} root@#{ip} 'docker images serveme/tf2-cloud-server --format "{{.Size}}"' 2>/dev/null`.strip
-    puts "  Image size: #{images}"
+    puts "  Image size: #{vm.exec('docker images serveme/tf2-cloud-server --format "{{.Size}}"').to_s.strip}"
 
     # 4. Halt, snapshot, wait, destroy
     puts "  Powering off VM..."

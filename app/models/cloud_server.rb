@@ -394,11 +394,6 @@ class CloudServer < RemoteServer
     @cloud_known_hosts_file = nil
   end
 
-  sig { returns(String) }
-  def cloud_ssh_key_file
-    T.must(cloud_ssh_key_files.first)
-  end
-
   sig { returns(T::Array[String]) }
   def cloud_ssh_key_files
     @cloud_ssh_key_tempfiles ||= cloud_ssh_private_keys.map do |key|

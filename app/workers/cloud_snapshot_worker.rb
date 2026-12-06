@@ -1,8 +1,6 @@
 # typed: true
 # frozen_string_literal: true
 
-require "shellwords"
-
 class CloudSnapshotWorker
   include Sidekiq::Worker
   sidekiq_options retry: false, queue: "low"
@@ -17,22 +15,15 @@ class CloudSnapshotWorker
 
     Rails.logger.info "CloudSnapshotWorker: Creating snapshot for #{provider_name} in #{location}"
 
-    setup_script = <<~BASH
-      #!/bin/bash
-      docker pull serveme/tf2-cloud-server:latest
-      touch /tmp/image-ready
-    BASH
-
     # 1. Create temp VM
-    server_id, ip = provider.create_snapshot_server(location, setup_script)
-    Rails.logger.info "CloudSnapshotWorker: VM running at #{ip}"
+    vm = CloudSnapshotVm.create(provider, location)
+    server_id = vm.server_id
+    Rails.logger.info "CloudSnapshotWorker: VM running at #{vm.ip}"
 
     # 2. Wait for Docker image pull
-    ssh_key_file = CloudServer.new.send(:cloud_ssh_key_file)
     image_ready = T.let(false, T::Boolean)
     180.times do
-      result = `ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=5 -i #{ssh_key_file.shellescape} root@#{ip.shellescape} 'test -f /tmp/image-ready && echo READY' 2>/dev/null`.strip
-      if result == "READY"
+      if vm.image_ready?
         image_ready = true
         break
       end

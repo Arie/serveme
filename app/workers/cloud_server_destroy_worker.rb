@@ -25,7 +25,7 @@ class CloudServerDestroyWorker
       docker_host = DockerHost.find_by(id: docker_host_id)
       unless docker_host&.active?
         remove_from_inactive_host(provider, provider_id) if docker_host
-        cloud_server.update!(cloud_status: "destroyed", cloud_destroyed_at: Time.current, active: false)
+        cloud_server.mark_destroyed!
         return
       end
     end
@@ -35,7 +35,7 @@ class CloudServerDestroyWorker
         raise "Failed to destroy #{cloud_server.cloud_provider} server #{provider_id} for cloud_server #{cloud_server.id}"
       end
     elsif cloud_server.cloud_status == "provisioning"
-      cloud_server.update!(cloud_status: "destroyed", cloud_destroyed_at: Time.current, active: false)
+      cloud_server.mark_destroyed!
       if cloud_server.cloud_created_at.present? && Time.current - cloud_server.cloud_created_at < MAX_PROVISION_WAIT
         CloudServerDestroyWorker.perform_in(30.seconds, cloud_server_id)
       end
@@ -46,7 +46,7 @@ class CloudServerDestroyWorker
     # Catches duplicates created by retries before cloud_provider_id was saved.
     provider.destroy_servers_by_label(provider.cloud_server_name(cloud_server))
 
-    cloud_server.update!(cloud_status: "destroyed", cloud_destroyed_at: Time.current, active: false)
+    cloud_server.mark_destroyed!
   end
 
   private

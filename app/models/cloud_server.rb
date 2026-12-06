@@ -139,6 +139,25 @@ class CloudServer < RemoteServer
   end
 
   sig { void }
+  def mark_destroyed!
+    update!(cloud_status: "destroyed", cloud_destroyed_at: Time.current, active: false, cloud_ssh_key: nil)
+  end
+
+  sig { params(files: T::Array[String], destination: String).returns(T.nilable(T::Boolean)) }
+  def copy_to_server(files, destination)
+    super
+  ensure
+    remove_scp_files
+  end
+
+  sig { params(files: T::Array[String], destination: String).returns(T.nilable(T::Boolean)) }
+  def copy_from_server(files, destination)
+    super
+  ensure
+    remove_scp_files
+  end
+
+  sig { void }
   def mark_ready!
     updated = self.class.where(id: id).where.not(cloud_status: "destroyed").update_all(cloud_status: "ready", active: true)
     return unless updated > 0
@@ -341,12 +360,18 @@ class CloudServer < RemoteServer
 
   sig { returns(T.any(Symbol, PinnedHostKeyVerifier)) }
   def cloud_host_key_verifier
-    cloud_ssh_host_key.present? ? PinnedHostKeyVerifier.new(T.must(cloud_ssh_host_key)) : :never
+    return PinnedHostKeyVerifier.new(T.must(cloud_ssh_host_key)) if cloud_ssh_host_key.present?
+
+    refuse_unknown_host_key! if cloud_ssh_key.present?
+    :never
   end
 
   sig { returns(String) }
   def scp_host_key_flags
-    return "-o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null" if cloud_ssh_host_key.blank?
+    if cloud_ssh_host_key.blank?
+      refuse_unknown_host_key! if cloud_ssh_key.present?
+      return "-o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null"
+    end
 
     @cloud_known_hosts_file ||= Tempfile.new("cloud_known_hosts").tap do |f|
       ssh_port = cloud_ssh_port || 22
@@ -354,6 +379,19 @@ class CloudServer < RemoteServer
       f.close
     end
     "-o StrictHostKeyChecking=yes -o UserKnownHostsFile=#{@cloud_known_hosts_file.path} -o GlobalKnownHostsFile=/dev/null"
+  end
+
+  sig { returns(T.noreturn) }
+  def refuse_unknown_host_key!
+    raise Net::SSH::HostKeyUnknown, "cloud server #{id} has not reported its ssh host key"
+  end
+
+  sig { void }
+  def remove_scp_files
+    Array(@cloud_ssh_key_tempfiles).each(&:close!)
+    @cloud_known_hosts_file&.close!
+    @cloud_ssh_key_tempfiles = nil
+    @cloud_known_hosts_file = nil
   end
 
   sig { returns(String) }

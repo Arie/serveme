@@ -8,7 +8,7 @@ class CloudServerProvisionWorker
 
   sidekiq_retries_exhausted do |msg, _exception|
     cloud_server = CloudServer.find_by(id: msg["args"][0])
-    cloud_server&.update!(cloud_status: "destroyed", cloud_destroyed_at: Time.current, active: false)
+    cloud_server&.mark_destroyed!
   end
 
   def perform(cloud_server_id)
@@ -23,7 +23,7 @@ class CloudServerProvisionWorker
 
       reservation = Reservation.find_by(id: cloud_server.cloud_reservation_id)
       unless reservation
-        cloud_server.update!(cloud_status: "destroyed", cloud_destroyed_at: Time.current, active: false)
+        cloud_server.mark_destroyed!
         return
       end
 

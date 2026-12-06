@@ -131,9 +131,46 @@ describe CloudServer do
     end
 
     it 'connects with only its own key' do
-      subject.stub(ip: '1.2.3.4', cloud_ssh_key: pem)
+      subject.stub(ip: '1.2.3.4', cloud_ssh_key: pem, cloud_ssh_host_key: "ssh-rsa #{[ OpenSSL::PKey::RSA.new(1024).to_blob ].pack('m0')}")
       Net::SSH.should_receive(:start).with('1.2.3.4', 'tf2', hash_including(key_data: [ pem ]))
       subject.ssh
+    end
+  end
+
+  describe '#mark_destroyed!' do
+    it 'marks the server destroyed and wipes its private key' do
+      server = create(:cloud_server, cloud_status: 'ready', active: true, cloud_ssh_key: OpenSSL::PKey::RSA.new(1024).to_pem, cloud_ssh_host_key: 'ssh-rsa AAAA')
+
+      server.mark_destroyed!
+      server.reload
+
+      expect(server.cloud_status).to eq('destroyed')
+      expect(server.cloud_destroyed_at).to be_present
+      expect(server.active).to be false
+      expect(server.read_attribute_before_type_cast(:cloud_ssh_key)).to be_nil
+      expect(server.cloud_ssh_host_key).to eq('ssh-rsa AAAA')
+    end
+  end
+
+  it 'keeps the private key out of inspect' do
+    server = build(:cloud_server, cloud_ssh_key: OpenSSL::PKey::RSA.new(1024).to_pem)
+    expect(server.inspect).not_to include('PRIVATE KEY')
+  end
+
+  describe 'scp key files' do
+    let(:server) { build(:cloud_server, ip: '1.2.3.4', cloud_ssh_port: 22003, cloud_ssh_key: OpenSSL::PKey::RSA.new(1024).to_pem, cloud_ssh_host_key: 'ssh-rsa AAAA') }
+
+    it 'removes the key and known_hosts files after a copy, also when it fails' do
+      paths = []
+      allow(Kernel).to receive(:system) do |*argv|
+        paths = [ argv[argv.index('-i') + 1], argv.find { |a| a.start_with?('UserKnownHostsFile=') }.split('=', 2).last ]
+        expect(paths).to all(satisfy { |path| File.exist?(path) })
+        false
+      end
+
+      expect(server.copy_from_server([ '/remote/file' ], '/tmp')).to be false
+      expect(paths.size).to eq(2)
+      expect(paths).to all(satisfy { |path| !File.exist?(path) })
     end
   end
 
@@ -141,7 +178,15 @@ describe CloudServer do
     let(:host_key) { OpenSSL::PKey::RSA.new(1024) }
     let(:public_key) { "ssh-rsa #{[ host_key.to_blob ].pack('m0')}" }
 
-    it 'does not verify when no host key was reported' do
+    it 'refuses a server with its own key that never reported a host key' do
+      subject.stub(ip: '1.2.3.4', cloud_ssh_key: OpenSSL::PKey::RSA.new(1024).to_pem, cloud_ssh_host_key: nil)
+      expect(Net::SSH).not_to receive(:start)
+
+      expect { subject.ssh }.to raise_error(Net::SSH::HostKeyUnknown)
+      expect { subject.send(:scp_command) }.to raise_error(Net::SSH::HostKeyUnknown)
+    end
+
+    it 'does not verify servers from before per-reservation keys' do
       subject.stub(ip: '1.2.3.4')
       Net::SSH.should_receive(:start).with('1.2.3.4', 'tf2', hash_including(verify_host_key: :never))
       subject.ssh

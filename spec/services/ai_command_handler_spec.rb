@@ -1057,6 +1057,16 @@ RSpec.describe AiCommandHandler do
       expect(prompt).not_to include('sm_rename @red "Boys in Red"')
     end
 
+    it 'documents the rules for teleports, respawns, item lookups, map words and passwords' do
+      expect(prompt).to include("TELEPORTS")
+      expect(prompt).to include("never sm_bring a player to themselves")
+      expect(prompt).to include("RESPAWNS")
+      expect(prompt).to include('"respawn red" is sm_respawn @red')
+      expect(prompt).to include("ITEM LOOKUPS")
+      expect(prompt).to include("MAP WORDS")
+      expect(prompt).to include("PASSWORD")
+    end
+
     it 'throws away a command the model sent with success false' do
       allow(reservation.server).to receive(:rcon_say)
       expect(reservation.server).not_to receive(:rcon_exec)

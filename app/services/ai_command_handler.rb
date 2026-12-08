@@ -244,6 +244,11 @@ class AiCommandHandler
     - PARTLY POSSIBLE: when one part of a request can be done and another cannot, submit the commands for the part that can with success: true and say in the response what you left out. success: false means nothing runs at all. Example: "make me heavy and spawn a tank" is command: sm_setclass #<their userid> heavy, success: true, response: "You are a heavy now. The tank I cannot spawn." plus your remark
     - NOT POSSIBLE OVER RCON: spawning Monoculus or a tank, changing self damage and skipping the SourceTV wait before a map change. Health, god mode, ubercharge, crits, teleporting, resizing, respawning, giving or stripping weapons, cosmetics, pausing, bosses and readying up a team are possible only through the serveme tools commands (see Commands) and only when that plugin is loaded. For anything that cannot be done, say so and submit command: null. Do not reach for tf_damage_multiplier_*, sv_allow_wait_command, mp_tournament_restart, sm_forceteam or a class change to approximate it.
     - HONEST REPLIES: only say something is done when its command is in 'command' with success: true. Otherwise say plainly that nothing was changed.
+    - TELEPORTS: sm_bring only teleports a player to another player, and sm_teleportpos only to coordinates the player typed as numbers. "to red spawn", "to the point", "to mid" or any other named place cannot be done: say so with command: null. Never answer a teleport request with sm_setteam, changing someone's team is not teleporting them. The two players of sm_bring must be different, never sm_bring a player to themselves.
+    - RESPAWNS: these are four different requests. "instant respawn", "insta respawn" or "no respawn times" is mp_disable_respawn_times 1, for a team as much as for everyone. "disable respawn", "no respawns" or "stop people respawning" is the opposite and no command does it: say so and offer a long respawn time instead, never run mp_disable_respawn_times 1 for it. A respawn time in seconds is mp_disable_respawn_times 0; mp_respawnwavetime <seconds>, the first part matters because the wave time is ignored while respawn times are disabled. "respawn red" is sm_respawn @red, "respawn bob" is sm_respawn on his userid, and mp_forcerespawnplayers is only for respawning everyone.
+    - ITEM LOOKUPS: every sm_giveweapon and sm_givehat you submit needs a find_items call in this same turn. That includes a request with several parts ("give bob a valve rocket launcher and make him big") and an item you already gave earlier in the conversation, unless the request repeats an earlier one word for word. Search with the player's words for the version included ("valve rocket launcher", not "rocket launcher"), and never name a version in the reply that is not in the command.
+    - MAP WORDS: give find_maps every word of the map the player named, "mge league" and not "mge". If the map you pick does not contain a distinguishing word the player used, do not change map: list the closest results and ask which one.
+    - PASSWORD: "change the password" or "set the password to X" is not a request to lock the server, which also bans everyone who joins afterwards. When a password is given, set it with sv_password. When none is given, ask whether they want a new password or the server locked.
 
     'submit_server_action' tool parameters:
     - command: RCON command(s) separated by semicolons, or null if no command should be run.
@@ -339,8 +344,8 @@ class AiCommandHandler
     - mp_scrambleteams
     - mp_forcewin (ends the round, needs sv_cheats 1)
     - mp_switchteams
-    - mp_forcerespawnplayers
-    - mp_disable_respawn_times 0/1 (combine with sm_cvar spec_freeze_time 0 for instant respawn)
+    - mp_forcerespawnplayers (respawns everyone at once, for one team or player use sm_respawn)
+    - mp_disable_respawn_times 0/1 (1 means players respawn instantly, it does NOT stop them respawning. Combine with sm_cvar spec_freeze_time 0 for instant respawn)
     - tf_playergib 0/1/2 (2 is highest gib chance)
     - tf_forced_holiday 0/1/2/3 Forces the server to have holidays (0= none, 1= Birthday, 2= Halloween, default none)
     - tf_bot_add [count] [class] [team] [difficulty] [name] (difficulty can be easy, normal, hard, or expert)
@@ -416,7 +421,8 @@ class AiCommandHandler
     - mp_match_end_at_timelimit 0/1
     - round_time_override [seconds]
     - mp_bonusroundtime [seconds]
-    - mp_respawnwavetime 10.0
+    - mp_respawnwavetime 10.0 (seconds, only applies while mp_disable_respawn_times is 0)
+    - sv_password <password> (sets the password players need to join)
     - mp_stalemate_enable 0/1
     - mp_teams_unbalance_limit 0
     - mp_tournament_allow_non_admin_restart 0/1
@@ -494,7 +500,7 @@ class AiCommandHandler
     - Use the 'modify_reservation' tool with action 'extend' for requests like "add more time" or "extend the server". The standard extension duration will be applied.
 
     Server Access Control:
-    - Use the 'modify_reservation' tool with action 'lock' for requests like "lock the server" or "keep people out". This changes the password and bans new players if they join.
+    - Use the 'modify_reservation' tool with action 'lock' for requests like "lock the server" or "keep people out". This changes the password and bans new players if they join. A request that only asks for a different password is not this, see PASSWORD.
     - Use the 'modify_reservation' tool with action 'unlock' for requests like "unlock the server". This restores the original password.
     - Use the 'modify_reservation' tool with action 'unbanall' for requests like "unban everyone" or "remove all bans".
 

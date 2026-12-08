@@ -37,13 +37,13 @@ module CloudProvider
       run_cmd = helper_command(
         [ "start", name ],
         fallback: docker_run_command(cloud_server),
-        stdin_lines: env_hash(cloud_server).map { |key, value| "#{key}=#{value.to_s.strip}" }
+        stdin_lines: env_hash(cloud_server).map { |key, value| "#{key}=#{value.to_s.chomp}" }
       )
 
       ssh_to_host(docker_host) do |ssh|
         ssh.exec!(pull_cmd)
-        output = ssh.exec!(run_cmd)
-        raise "RemoteDocker container failed to start on #{docker_host.ip}: #{output}" if output.nil? || output.strip.empty? || HostHelper.refused?(output)
+        output = HostHelper.without_warnings(ssh.exec!(run_cmd).to_s)
+        raise "RemoteDocker container failed to start on #{docker_host.ip}: #{output}" if output.strip.empty? || HostHelper.refused?(output)
 
         Rails.logger.info "RemoteDocker: Created container #{name} on #{docker_host.ip}"
       end
@@ -79,7 +79,7 @@ module CloudProvider
 
       return "provisioning" if output.nil?
 
-      parse_docker_state(output)
+      parse_docker_state(HostHelper.without_warnings(output))
     end
 
     sig { override.params(provider_id: String).returns(T.nilable(String)) }
@@ -98,7 +98,8 @@ module CloudProvider
       output = ssh_to_host(docker_host) do |ssh|
         ssh.exec!(command)
       end
-      result = output.present? && !HostHelper.refused?(output.to_s) ? true : false
+      reply = HostHelper.without_warnings(output.to_s)
+      result = reply.present? && !HostHelper.refused?(reply)
       Rails.logger.info "RemoteDocker: Destroy container #{name} result: #{result}"
       result
     end

@@ -36,6 +36,16 @@ describe HostHelper do
       expect(HostHelper.refused?("ok\nserveme-container: invalid port\n")).to be true
       expect(HostHelper.refused?("serveme-firewall: invalid ip\n")).to be true
       expect(HostHelper.refused?("running\n")).to be false
+      expect(HostHelper.refused?("Sorry, user tf2 is not allowed to execute '/usr/local/sbin/serveme-container pull' as root.\n")).to be true
+    end
+
+    it 'ignores only the unresolved host warning from sudo' do
+      warning = "sudo: unable to resolve host tf2box: Name or service not known\n"
+
+      expect(HostHelper.refused?(warning)).to be false
+      expect(HostHelper.refused?("#{warning}4f2a9c\n")).to be false
+      expect(HostHelper.refused?("#{warning}sudo: a password is required\n")).to be true
+      expect(HostHelper.refused?("sudo: unable to execute /usr/local/sbin/serveme-container\n")).to be true
     end
   end
 end

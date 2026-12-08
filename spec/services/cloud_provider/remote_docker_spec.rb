@@ -109,14 +109,20 @@ RSpec.describe CloudProvider::RemoteDocker do
         end
       end
 
-      it "delivers values byte for byte, without surrounding whitespace" do
-        cloud_server.rcon = %q( a b$(id)"'\\\\ %s é `id` )
+      it "delivers values byte for byte" do
+        cloud_server.rcon = %q(a b$(id)"'\\\\ %s é `id`)
 
         expect(received_by_helper).to include(
           "RCON_PASSWORD=#{%q(a b$(id)"'\\\\ %s é `id`)}",
           "SSH_AUTHORIZED_KEYS=ssh-ed25519 AAAA test@cloud",
           "PORT=27015"
         )
+      end
+
+      it "keeps surrounding spaces and drops a trailing newline" do
+        cloud_server.rcon = "  secret  \n"
+
+        expect(received_by_helper).to include("RCON_PASSWORD=  secret  ")
       end
 
       it "sends lines the real helper accepts, empty values included" do
@@ -149,6 +155,18 @@ RSpec.describe CloudProvider::RemoteDocker do
 
     it "does not report success when the helper is refused" do
       allow(ssh_session).to receive(:exec!).and_return("serveme-container: invalid port\n")
+
+      expect { provider.create_server(cloud_server) }.to raise_error(/failed to start/)
+    end
+
+    it "succeeds when sudo warns that it cannot resolve the host" do
+      allow(ssh_session).to receive(:exec!).and_return("sudo: unable to resolve host tf2box: Name or service not known\ncontainer_id_abc123\n")
+
+      expect(provider.create_server(cloud_server)).to start_with("#{docker_host.id}:res-")
+    end
+
+    it "fails when the sudo warning is all the output" do
+      allow(ssh_session).to receive(:exec!).and_return("sudo: unable to resolve host tf2box: Name or service not known\n")
 
       expect { provider.create_server(cloud_server) }.to raise_error(/failed to start/)
     end
@@ -281,6 +299,11 @@ RSpec.describe CloudProvider::RemoteDocker do
       expect(provider.server_status("#{docker_host.id}:cloud-1")).to eq("stopped")
     end
 
+    it "reads the status past a sudo warning" do
+      allow(ssh_session).to receive(:exec!).and_return("sudo: unable to resolve host tf2box: Name or service not known\nrunning\n")
+      expect(provider.server_status("#{docker_host.id}:res-1-cloud-1")).to eq("running")
+    end
+
     it "returns 'provisioning' when SSH returns nil" do
       allow(ssh_session).to receive(:exec!).and_return(nil)
       expect(provider.server_status("#{docker_host.id}:cloud-1")).to eq("provisioning")
@@ -311,6 +334,11 @@ RSpec.describe CloudProvider::RemoteDocker do
     it "runs docker rm -f on the remote host" do
       expect(provider.destroy_server("#{docker_host.id}:cloud-1")).to be true
       expect(ssh_session).to have_received(:exec!).with(a_string_including("else docker rm -f cloud-1"))
+    end
+
+    it "succeeds when sudo warns that it cannot resolve the host" do
+      allow(ssh_session).to receive(:exec!).and_return("sudo: unable to resolve host tf2box: Name or service not known\nres-1-cloud-1\n")
+      expect(provider.destroy_server("#{docker_host.id}:res-1-cloud-1")).to be true
     end
 
     it "removes through the helper" do

@@ -8,6 +8,8 @@ module HostHelper
 
   CONTAINER = "/usr/local/sbin/serveme-container"
   FIREWALL = "/usr/local/sbin/serveme-firewall"
+  # sudo prints this and runs the command anyway
+  HARMLESS_SUDO_WARNING = "sudo: unable to resolve host"
 
   # No args means there is nothing for the helper to do.
   sig { params(helper: String, args: T::Array[String], fallback: String, stdin_lines: T::Array[String]).returns(String) }
@@ -22,6 +24,11 @@ module HostHelper
 
   sig { params(output: String).returns(T::Boolean) }
   def self.refused?(output)
-    output.each_line.any? { |line| line.start_with?("sudo:", "serveme-container:", "serveme-firewall:") }
+    without_warnings(output).each_line.any? { |line| line.start_with?("sudo:", "Sorry, user ", "serveme-container:", "serveme-firewall:") }
+  end
+
+  sig { params(output: String).returns(String) }
+  def self.without_warnings(output)
+    output.each_line.reject { |line| line.start_with?(HARMLESS_SUDO_WARNING) }.join
   end
 end

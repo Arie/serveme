@@ -1,0 +1,72 @@
+#!/bin/bash
+set -euo pipefail
+export LC_ALL=C
+PATH=/usr/sbin:/usr/bin:/sbin:/bin
+
+port_pattern='^2[7-9][0-9]{3}$'
+uid_pattern='^[0-9]{1,20}$'
+octet='(25[0-5]|2[0-4][0-9]|1[0-9][0-9]|[1-9]?[0-9])'
+ipv4_pattern="^$octet(\\.$octet){3}\$"
+# The last label starts with a letter, so no numeric form of an address passes as a name
+hostname_pattern='^([A-Za-z0-9]([A-Za-z0-9-]*[A-Za-z0-9])?\.)*[A-Za-z]([A-Za-z0-9-]*[A-Za-z0-9])?$'
+
+refuse() {
+  echo "serveme-firewall: $1" >&2
+  exit 2
+}
+
+raw() {
+  iptables -w 5 -t raw "$@"
+}
+
+check_port() {
+  [[ $1 =~ $port_pattern ]] || refuse "invalid port"
+}
+
+open_port() {
+  (($# == 2 || $# == 3)) || refuse "usage: open <port> <system_host> [sdr]"
+  local port=$1 system_host=$2 chain="serveme-$1" protocol
+  check_port "$port"
+  [[ $system_host =~ $ipv4_pattern ]] ||
+    [[ ${#system_host} -le 253 && $system_host =~ $hostname_pattern ]] ||
+    refuse "invalid system host"
+  (($# == 2)) || [[ $3 == sdr ]] || refuse "invalid option"
+
+  local notrack=(PREROUTING -p udp -m udp --dport "$port" -j NOTRACK)
+  raw -C "${notrack[@]}" 2>/dev/null || raw -I "${notrack[@]}"
+  raw -N "$chain" 2>/dev/null || raw -F "$chain"
+  raw -A "$chain" -p tcp -m limit --limit 100/s --limit-burst 100 -j ACCEPT
+  (($# == 3)) || raw -A "$chain" -p udp -m limit --limit 300/s --limit-burst 300 -j ACCEPT
+  raw -A "$chain" -j DROP
+  for protocol in udp tcp; do
+    local jump=(PREROUTING -p "$protocol" --destination-port "$port" -j "$chain")
+    raw -C "${jump[@]}" 2>/dev/null || raw -A "${jump[@]}"
+  done
+  raw -I "$chain" 1 -s "$system_host" -j ACCEPT -m comment --comment "$chain-system"
+  raw -I "$chain" 1 -i br-+ -j ACCEPT -m comment --comment "$chain-local"
+}
+
+allow_players() {
+  (($# >= 3 && $# % 2 == 1)) || refuse "usage: allow <port> <steam_uid> <ipv4> [<steam_uid> <ipv4>]..."
+  local port=$1 chain="serveme-$1"
+  check_port "$port"
+  shift
+
+  local players=("$@") i
+  for ((i = 0; i < ${#players[@]}; i += 2)); do
+    [[ ${players[i]} =~ $uid_pattern ]] || refuse "invalid steam uid"
+    [[ ${players[i + 1]} =~ $ipv4_pattern ]] || refuse "invalid ip"
+  done
+
+  for ((i = 0; i < ${#players[@]}; i += 2)); do
+    raw -I "$chain" 1 -s "${players[i + 1]}" -j ACCEPT -m comment --comment "$chain-${players[i]}"
+  done
+}
+
+verb=${1:-}
+(($# == 0)) || shift
+case $verb in
+  open) open_port "$@" ;;
+  allow) allow_players "$@" ;;
+  *) refuse "unknown verb" ;;
+esac

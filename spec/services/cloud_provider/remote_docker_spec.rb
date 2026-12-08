@@ -1,6 +1,7 @@
 # typed: false
 
 require "spec_helper"
+require "open3"
 
 RSpec.describe CloudProvider::RemoteDocker do
   subject(:provider) { described_class.new }
@@ -58,7 +59,7 @@ RSpec.describe CloudProvider::RemoteDocker do
 
     it "pulls the image first" do
       provider.create_server(cloud_server)
-      expect(ssh_session).to have_received(:exec!).with("timeout 600 docker pull serveme/tf2-cloud-server:latest")
+      expect(ssh_session).to have_received(:exec!).with(a_string_including("else timeout 600 docker pull serveme/tf2-cloud-server:latest"))
     end
 
     it "pulls and runs :latest even when an image version has been recorded" do
@@ -66,8 +67,90 @@ RSpec.describe CloudProvider::RemoteDocker do
 
       provider.create_server(cloud_server)
 
-      expect(ssh_session).to have_received(:exec!).with("timeout 600 docker pull serveme/tf2-cloud-server:latest")
-      expect(ssh_session).to have_received(:exec!).with(a_string_matching(%r{docker run .* serveme/tf2-cloud-server:latest\z}))
+      expect(ssh_session).to have_received(:exec!).with(a_string_including("else timeout 600 docker pull serveme/tf2-cloud-server:latest"))
+      expect(ssh_session).to have_received(:exec!).with(a_string_matching(%r{else docker run .* serveme/tf2-cloud-server:latest}))
+    end
+
+    it "pulls through the helper" do
+      provider.create_server(cloud_server)
+      expect(ssh_session).to have_received(:exec!).with(a_string_including("then sudo -n /usr/local/sbin/serveme-container pull; else "))
+    end
+
+    it "starts through the helper with the env on stdin" do
+      provider.create_server(cloud_server)
+      expect(ssh_session).to have_received(:exec!).with(a_string_matching(
+        /printf '%s\\n' .*PORT\\=27015.* \| sudo -n \/usr\/local\/sbin\/serveme-container start res-\d*-cloud-#{cloud_server.id}; else docker run -d --net=host/
+      ))
+    end
+
+    context "running the start command in a shell" do
+      let(:start_commands) { [] }
+
+      before do
+        allow(ssh_session).to receive(:exec!) do |command|
+          start_commands << command if command.include?("serveme-container start")
+          "container_id_abc123\n"
+        end
+      end
+
+      define_method(:received_by_helper) do
+        Dir.mktmpdir do |dir|
+          helper = File.join(dir, "serveme-container")
+          File.write(helper, "#!/bin/sh\ncat\n")
+          File.write(File.join(dir, "sudo"), "#!/bin/sh\nshift\nexec \"$@\"\n")
+          FileUtils.chmod(0o755, [ helper, File.join(dir, "sudo") ])
+          stub_const("HostHelper::CONTAINER", helper)
+
+          provider.create_server(cloud_server)
+
+          output, status = Open3.capture2({ "PATH" => "#{dir}:/usr/bin:/bin" }, "/bin/sh", "-c", start_commands.fetch(0))
+          expect(status).to be_success
+          output.split("\n")
+        end
+      end
+
+      it "delivers values byte for byte, without surrounding whitespace" do
+        cloud_server.rcon = %q( a b$(id)"'\\\\ %s é `id` )
+
+        expect(received_by_helper).to include(
+          "RCON_PASSWORD=#{%q(a b$(id)"'\\\\ %s é `id`)}",
+          "SSH_AUTHORIZED_KEYS=ssh-ed25519 AAAA test@cloud",
+          "PORT=27015"
+        )
+      end
+
+      it "sends lines the real helper accepts, empty values included" do
+        cloud_server.rcon = nil
+        cloud_server.cloud_reservation_id = 1
+        lines = received_by_helper
+
+        calls, stderr, status = HostHelperRunner.run("serveme-container", "start", provider.container_name(cloud_server), stdin: lines.map { |line| "#{line}\n" }.join)
+
+        expect(lines).to include("RCON_PASSWORD=")
+        expect([ status, stderr ]).to eq([ 0, "" ])
+        expect(calls.size).to eq(1)
+      end
+    end
+
+    it "shell-escapes the password in the helper input" do
+      cloud_server.rcon = "a b$(id)"
+
+      provider.create_server(cloud_server)
+
+      expect(ssh_session).to have_received(:exec!).with(a_string_including("RCON_PASSWORD\\=a\\ b\\$\\(id\\) "))
+    end
+
+    it "does not run docker with a password containing a newline" do
+      cloud_server.rcon = "a\nb"
+
+      expect { provider.create_server(cloud_server) }.to raise_error(ArgumentError)
+      expect(ssh_session).not_to have_received(:exec!)
+    end
+
+    it "does not report success when the helper is refused" do
+      allow(ssh_session).to receive(:exec!).and_return("serveme-container: invalid port\n")
+
+      expect { provider.create_server(cloud_server) }.to raise_error(/failed to start/)
     end
 
     it "runs docker with host networking and port env vars" do
@@ -206,7 +289,8 @@ RSpec.describe CloudProvider::RemoteDocker do
     it "shell-escapes the container name in docker inspect" do
       allow(ssh_session).to receive(:exec!).and_return("running\n")
       provider.server_status("#{docker_host.id}:evil; rm -rf /")
-      expect(ssh_session).to have_received(:exec!).with("docker inspect -f '{{.State.Status}}' evil\\;\\ rm\\ -rf\\ /")
+      expect(ssh_session).to have_received(:exec!).with(a_string_including("else docker inspect -f '{{.State.Status}}' evil\\;\\ rm\\ -rf\\ /\n"))
+      expect(ssh_session).to have_received(:exec!).with(a_string_including("sudo -n /usr/local/sbin/serveme-container status evil\\;\\ rm\\ -rf\\ /; else "))
     end
   end
 
@@ -225,8 +309,18 @@ RSpec.describe CloudProvider::RemoteDocker do
     end
 
     it "runs docker rm -f on the remote host" do
-      provider.destroy_server("#{docker_host.id}:cloud-1")
-      expect(ssh_session).to have_received(:exec!).with("docker rm -f cloud-1")
+      expect(provider.destroy_server("#{docker_host.id}:cloud-1")).to be true
+      expect(ssh_session).to have_received(:exec!).with(a_string_including("else docker rm -f cloud-1"))
+    end
+
+    it "removes through the helper" do
+      provider.destroy_server("#{docker_host.id}:res-1-cloud-1")
+      expect(ssh_session).to have_received(:exec!).with(a_string_including("then sudo -n /usr/local/sbin/serveme-container remove res-1-cloud-1; else "))
+    end
+
+    it "does not report success when the helper is refused" do
+      allow(ssh_session).to receive(:exec!).and_return("sudo: a password is required\n")
+      expect(provider.destroy_server("#{docker_host.id}:res-1-cloud-1")).to be false
     end
   end
 

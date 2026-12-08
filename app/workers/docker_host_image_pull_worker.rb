@@ -29,7 +29,7 @@ class DockerHostImagePullWorker
 
   def pull_image_on_host(host)
     host.with_ssh do |ssh|
-      output = ssh.exec!("docker pull #{DOCKERHUB_IMAGE}")
+      output = run_container_helper(ssh, host, "pull", fallback: "docker pull #{DOCKERHUB_IMAGE}")
       Rails.logger.info "DockerHostImagePullWorker: Pulled on #{host.hostname}: #{output&.lines&.last&.strip}"
       cleanup_images(ssh, host)
     end
@@ -37,14 +37,20 @@ class DockerHostImagePullWorker
 
   def cleanup_images(ssh, host)
     if host.build_host?
-      prune_output = ssh.exec!("docker image prune -f --filter until=#{BUILD_HOST_PRUNE_AGE}")
-      Rails.logger.info "DockerHostImagePullWorker: Pruned (age-filtered) on #{host.hostname}: #{prune_output&.strip}"
-      rmi_output = ssh.exec!(remove_superseded_tags_command)
-      Rails.logger.info "DockerHostImagePullWorker: Removed superseded tags on #{host.hostname}: #{rmi_output&.strip}"
+      fallback = "docker image prune -f --filter until=#{BUILD_HOST_PRUNE_AGE}; #{remove_superseded_tags_command}"
+      output = run_container_helper(ssh, host, "prune-build-host", fallback: fallback)
+      Rails.logger.info "DockerHostImagePullWorker: Pruned (age-filtered) and removed superseded tags on #{host.hostname}: #{output&.strip}"
     else
-      prune_output = ssh.exec!("docker image prune -f")
-      Rails.logger.info "DockerHostImagePullWorker: Pruned on #{host.hostname}: #{prune_output&.strip}"
+      output = run_container_helper(ssh, host, "prune", fallback: "docker image prune -f")
+      Rails.logger.info "DockerHostImagePullWorker: Pruned on #{host.hostname}: #{output&.strip}"
     end
+  end
+
+  def run_container_helper(ssh, host, verb, fallback:)
+    output = ssh.exec!(HostHelper.command(HostHelper::CONTAINER, [ verb ], fallback: fallback))
+    raise "DockerHostImagePullWorker: #{verb} refused on #{host.hostname}: #{output.strip}" if HostHelper.refused?(output.to_s)
+
+    output
   end
 
   # `docker images` lists newest first, so keep the head of the list and remove

@@ -33,12 +33,17 @@ module CloudProvider
       Rails.logger.info "RemoteDocker: Creating container for cloud_server #{cloud_server.id}"
       docker_host = DockerHost.find(T.must(cloud_server.cloud_location))
       name = container_name(cloud_server)
-      run_cmd = docker_run_command(cloud_server)
+      pull_cmd = helper_command([ "pull" ], fallback: "timeout 600 docker pull #{docker_image}")
+      run_cmd = helper_command(
+        [ "start", name ],
+        fallback: docker_run_command(cloud_server),
+        stdin_lines: env_hash(cloud_server).map { |key, value| "#{key}=#{value.to_s.strip}" }
+      )
 
       ssh_to_host(docker_host) do |ssh|
-        ssh.exec!("timeout 600 docker pull #{docker_image}")
+        ssh.exec!(pull_cmd)
         output = ssh.exec!(run_cmd)
-        raise "RemoteDocker container failed to start on #{docker_host.ip}: #{output}" if output.nil? || output.strip.empty?
+        raise "RemoteDocker container failed to start on #{docker_host.ip}: #{output}" if output.nil? || output.strip.empty? || HostHelper.refused?(output)
 
         Rails.logger.info "RemoteDocker: Created container #{name} on #{docker_host.ip}"
       end
@@ -66,9 +71,10 @@ module CloudProvider
     def server_status(provider_id)
       docker_host_id, name = provider_id.split(":", 2)
       docker_host = DockerHost.find(T.must(docker_host_id))
+      command = helper_command([ "status", T.must(name) ], fallback: "docker inspect -f '{{.State.Status}}' #{Shellwords.shellescape(T.must(name))}")
 
       output = ssh_to_host(docker_host) do |ssh|
-        ssh.exec!("docker inspect -f '{{.State.Status}}' #{Shellwords.shellescape(T.must(name))}")
+        ssh.exec!(command)
       end
 
       return "provisioning" if output.nil?
@@ -88,15 +94,21 @@ module CloudProvider
       docker_host = DockerHost.find(T.must(docker_host_id))
 
       Rails.logger.info "RemoteDocker: Destroying container #{name} on #{docker_host.ip}"
+      command = helper_command([ "remove", T.must(name) ], fallback: "docker rm -f #{Shellwords.shellescape(T.must(name))}")
       output = ssh_to_host(docker_host) do |ssh|
-        ssh.exec!("docker rm -f #{Shellwords.shellescape(T.must(name))}")
+        ssh.exec!(command)
       end
-      result = output.present?
+      result = output.present? && !HostHelper.refused?(output.to_s) ? true : false
       Rails.logger.info "RemoteDocker: Destroy container #{name} result: #{result}"
       result
     end
 
     private
+
+    sig { params(args: T::Array[String], fallback: String, stdin_lines: T::Array[String]).returns(String) }
+    def helper_command(args, fallback:, stdin_lines: [])
+      HostHelper.command(HostHelper::CONTAINER, args, fallback: fallback, stdin_lines: stdin_lines)
+    end
 
     sig { params(docker_host: DockerHost, block: T.proc.params(ssh: T.untyped).returns(T.untyped)).returns(T.untyped) }
     def ssh_to_host(docker_host, &block)

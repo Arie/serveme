@@ -57,7 +57,9 @@ describe DockerHostImagePullWorker do
 
         worker.perform(host.id)
 
-        expect(ssh).to have_received(:exec!).with("docker image prune -f")
+        expect(ssh).to have_received(:exec!).with(a_string_including("else docker pull serveme/tf2-cloud-server:latest\n"))
+        expect(ssh).to have_received(:exec!).with(a_string_including("then sudo -n /usr/local/sbin/serveme-container pull; else "))
+        expect(ssh).to have_received(:exec!).with(a_string_including("then sudo -n /usr/local/sbin/serveme-container prune; else docker image prune -f\n"))
       end
 
       it "keeps the recent build cache on the build host" do
@@ -69,9 +71,24 @@ describe DockerHostImagePullWorker do
 
         worker.perform(host.id)
 
-        expect(ssh).not_to have_received(:exec!).with("docker image prune -f")
-        expect(ssh).to have_received(:exec!).with("docker image prune -f --filter until=168h")
-        expect(ssh).to have_received(:exec!).with(/docker rmi serveme\/tf2-cloud-server/)
+        expect(ssh).not_to have_received(:exec!).with(a_string_including("docker image prune -f\n"))
+        expect(ssh).to have_received(:exec!).with(a_string_matching(
+          %r{then sudo -n /usr/local/sbin/serveme-container prune-build-host; else docker image prune -f --filter until=168h; docker images .*docker rmi serveme/tf2-cloud-server}
+        ))
+      end
+
+      [ "pull", "prune" ].each do |verb|
+        it "raises when the helper refuses to #{verb} so Sidekiq retries" do
+          host = create(:docker_host)
+
+          ssh = instance_double(Net::SSH::Connection::Session)
+          allow(Net::SSH).to receive(:start).and_yield(ssh)
+          allow(ssh).to receive(:exec!) do |command|
+            command.include?("serveme-container #{verb};") ? "sudo: a password is required\n" : ""
+          end
+
+          expect { worker.perform(host.id) }.to raise_error(/sudo: a password is required/)
+        end
       end
     end
   end

@@ -48,7 +48,7 @@ class CloudImageBuildOutputStreamer
     combined = @build.output + @buffer
     if combined.bytesize > MAX_BYTES
       keep_bytes = MAX_BYTES - TRUNCATION_MARKER.bytesize
-      tail = combined.byteslice(combined.bytesize - keep_bytes, keep_bytes) || ""
+      tail = combined.byteslice(combined.bytesize - keep_bytes, keep_bytes).to_s.scrub("")
       newline_idx = tail.index("\n")
       tail = tail[(newline_idx + 1)..] if newline_idx
       @build.update_column(:output, TRUNCATION_MARKER + tail.to_s)

@@ -73,6 +73,15 @@ describe CloudImageBuildOutputStreamer do
       expect(reloaded).to end_with("b" * 200)
     end
 
+    it "stays valid UTF-8 when the cut splits a character" do
+      build.update!(output: "€" * (cap / 3))
+      streamer.append("bbbb")
+      streamer.flush!
+
+      expect(build.reload.output).to end_with("€bbbb")
+      expect(build.output.bytesize).to be <= cap
+    end
+
     it "leaves output untouched when under cap" do
       build.update!(output: "a" * 100)
       streamer.append("b" * 100)

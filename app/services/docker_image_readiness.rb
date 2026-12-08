@@ -3,7 +3,7 @@
 
 # Single source of truth for "do we have a RemoteDocker image for the current
 # TF2 version?". Reads the version recorded in SiteSetting (set by
-# CloudImageBuildWorker, the cross-region notification, and DockerImagePollWorker)
+# FollowImageBuildWorker, the cross-region notification, and DockerImagePollWorker)
 # and compares it against the latest TF2 version reported by Steam.
 #
 # Fail-open by design: if either side is unknown, the image is treated as

@@ -4,45 +4,53 @@
 require "spec_helper"
 
 describe BuildCaddyCloudflareImageWorker do
+  include_context "image builder sandbox"
+
   let(:worker) { described_class.new }
-  let(:redis) { instance_double(Redis) }
-  let(:ok) { instance_double(Process::Status, success?: true, exitstatus: 0) }
 
   before do
     stub_const("SITE_HOST", "serveme.tf")
-    allow(Sidekiq).to receive(:redis).and_yield(redis)
-    allow(redis).to receive(:set).and_return(true)
-    allow(redis).to receive(:del)
-    allow(Open3).to receive(:capture2e).and_return([ "", ok ])
+    allow(FollowImageBuildWorker).to receive(:perform_async)
   end
 
-  it "builds with --pull and pushes :latest to Docker Hub" do
-    expect(Open3).to receive(:capture2e).with("docker", "build", "--pull", "-t", "serveme/caddy-cloudflare:latest", described_class::DOCKER_DIR).and_return([ "", ok ])
-    expect(Open3).to receive(:capture2e).with("docker", "push", "serveme/caddy-cloudflare:latest").and_return([ "", ok ])
-    worker.perform
+  it "requests the build and follows it, keeping the lock" do
+    freeze_time do
+      worker.perform
+
+      now = Time.current.to_i
+      expect(spool_entries).to eq([ "caddy-#{now}.request" ])
+      expect(FollowImageBuildWorker).to have_received(:perform_async).with("caddy-#{now}", now)
+      expect(lock_owner("caddy")).to eq("caddy-#{now}")
+    end
   end
 
   it "skips when not on the EU region" do
     stub_const("SITE_HOST", "na.serveme.tf")
-    expect(Open3).not_to receive(:capture2e)
+
     worker.perform
+
+    expect(spool_entries).to be_empty
   end
 
-  it "skips when the lock can't be acquired" do
-    allow(redis).to receive(:set).and_return(false)
-    expect(Open3).not_to receive(:capture2e)
+  it "skips when a build is running, leaving its lock alone" do
+    ImageBuilder.lock("caddy-1")
+
     worker.perform
+
+    expect(spool_entries).to be_empty
+    expect(lock_owner("caddy")).to eq("caddy-1")
   end
 
-  it "raises with output tail when docker build fails" do
-    fail_status = instance_double(Process::Status, success?: false, exitstatus: 1)
-    expect(Open3).to receive(:capture2e).with("docker", "build", "--pull", "-t", anything, anything).and_return([ "boom\n", fail_status ])
-    expect(Open3).not_to receive(:capture2e).with("docker", "push", anything)
-    expect { worker.perform }.to raise_error(RuntimeError, /docker build --pull failed.*boom/m)
+  it "raises and releases the lock when the builder is not installed" do
+    FileUtils.rm_rf(File.join(builder_base, "spool"))
+
+    expect { worker.perform }.to raise_error(ImageBuilder::Unavailable)
+
+    expect(lock_owner("caddy")).to be_nil
+    expect(FollowImageBuildWorker).not_to have_received(:perform_async)
   end
 
-  it "releases the lock after completion" do
-    expect(redis).to receive(:del).with(described_class::LOCK_KEY)
-    worker.perform
+  it "does not retry" do
+    expect(described_class.sidekiq_options["retry"]).to eq(false)
   end
 end

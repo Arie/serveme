@@ -31,6 +31,23 @@ class CloudImageBuild < ActiveRecord::Base
     triggered_by_user&.nickname || "automated"
   end
 
+  sig { void }
+  def broadcast_status
+    BetaBroadcast.replace(
+      self,
+      target: "build-header-#{id}",
+      partial: "admin/cloud_image_builds/header",
+      locals: { build: self }
+    )
+    BetaBroadcast.replace(
+      "cloud_image_builds_index",
+      target: "trigger-card",
+      partial: "admin/cloud_image_builds/trigger_card",
+      locals: { in_progress: self.class.in_progress.first }
+    )
+    self.class.broadcast_history
+  end
+
   class << self
     extend T::Sig
 

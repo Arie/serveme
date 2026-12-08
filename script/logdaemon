@@ -143,6 +143,9 @@ else
            s
 end
 
+# Map changes burst hundreds of lines; capped by the host's net.core.rmem_max
+socket.setsockopt(Socket::SOL_SOCKET, Socket::SO_RCVBUF, 4 * 1024 * 1024)
+
 control_port = ENV.fetch('LOGDAEMON_CONTROL_PORT', 40002).to_i
 control_server = Socket.new(:INET, :STREAM)
 control_server.setsockopt(Socket::SOL_SOCKET, Socket::SO_REUSEPORT, 1)

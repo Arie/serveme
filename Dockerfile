@@ -90,14 +90,6 @@ RUN apt-get update -qq && \
     apt-get install --no-install-recommends -y libpq5 libmaxminddb0 libyaml-0-2 openssh-client zip unzip ripgrep zstd && \
     rm -rf /var/lib/apt/lists /var/cache/apt/archives
 
-# docker CLI — CloudImageBuildWorker (EU only) shells out to `docker build`
-# and `docker push` to rebuild the tf2-cloud-server image, talking to the
-# host daemon over a bind-mounted /var/run/docker.sock. CLI binary only,
-# no daemon; pinned to the EU host's docker version.
-ARG DOCKER_CLI_VERSION=29.4.2
-RUN curl -fsSL "https://download.docker.com/linux/static/stable/x86_64/docker-${DOCKER_CLI_VERSION}.tgz" \
-    | tar -xzC /usr/local/bin --strip-components=1 docker/docker
-
 # DepotDownloader — StockMapSyncWorker (EU only) reads the stock maps straight
 # from Valve's TF2 depot to keep fastdl's copies current. Self-contained .NET
 # build, so it needs no runtime packages.

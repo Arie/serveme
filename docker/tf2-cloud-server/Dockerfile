@@ -56,7 +56,7 @@ ARG TF2_VERSION=0
 RUN echo "Building for TF2 version: ${TF2_VERSION}" \
     && (/usr/games/steamcmd +force_install_dir /home/tf2/hlserver/tf2 +login anonymous +app_update 232250 +quit || \
         /usr/games/steamcmd +force_install_dir /home/tf2/hlserver/tf2 +login anonymous +app_update 232250 +quit) \
-    && cd /home/tf2/hlserver/tf2/tf/maps && rm -f *.bsp \
+    && cd /home/tf2/hlserver/tf2/tf/maps && find . -maxdepth 1 -name '*.bsp' ! -name ctf_turbine.bsp -delete && test -f ctf_turbine.bsp \
     && rm -f /home/tf2/hlserver/tf2/tf/resource/tf_*.txt
 
 COPY --from=rcon-build /tmp/rcon/rcon /home/tf2/hlserver/rcon
@@ -246,9 +246,6 @@ COPY --chown=tf2:tf2 base-configs/ /home/tf2/hlserver/tf2/tf/
 # Final stage: serveme-specific setup
 # ============================================================
 FROM tf2-configs
-
-# Bake in ctf_turbine
-RUN wget -nv "https://fastdl.serveme.tf/maps/ctf_turbine.bsp" -O "/home/tf2/hlserver/tf2/tf/maps/ctf_turbine.bsp"
 
 # Bake in map list for maplist_override plugin (refreshed at container start)
 RUN curl -sf --max-time 30 "https://direct.serveme.tf/api/maps.txt" -o /home/tf2/hlserver/tf2/tf/cfg/maplist_full.txt

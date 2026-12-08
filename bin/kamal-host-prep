@@ -5,10 +5,9 @@
 # the dev box; SSHes into each host via an admin user.
 #
 # Steps: install Docker, create the `kamal` user (NOPASSWD sudo, docker
-# group, id_kamal authorized_keys), patch Postgres (listen_addresses +
-# pg_hba), patch Redis (bind 0.0.0.0, protected-mode no), flip otelcol's
-# bind, add iptables filter for host services reachable via the docker
-# bridge, create /etc/serveme/.
+# group, id_kamal authorized_keys), bind Postgres (plus pg_hba) and Redis to
+# loopback and the docker bridge, flip otelcol's bind, filter host service
+# ports (IPv4 and IPv6), create /etc/serveme/.
 #
 # Does NOT touch the nginx vhost — that's a manual cutover step.
 #
@@ -92,6 +91,13 @@ PREP_SCRIPT = <<~'SH'
   sudo install -m 440 -o root -g root __SUDOERS_PATH__ /etc/sudoers.d/kamal
   sudo visudo -cf /etc/sudoers.d/kamal
 
+  # 172.17.0.1 only exists once Docker is up.
+  for unit in redis-server.service postgresql@.service; do
+    sudo install -d "/etc/systemd/system/$unit.d"
+    printf '[Unit]\nAfter=docker.service\n' | sudo tee "/etc/systemd/system/$unit.d/after-docker.conf" >/dev/null
+  done
+  sudo systemctl daemon-reload
+
   echo "==> Postgres"
   PG_RUNNING=$(systemctl list-units 'postgresql@*' --state=running --no-legend 2>/dev/null | awk '{print $1}' | head -1)
   if [ -n "${PG_RUNNING:-}" ]; then
@@ -99,9 +105,9 @@ PREP_SCRIPT = <<~'SH'
     PG_CONF="/etc/postgresql/${PG_VER}/main/postgresql.conf"
     PG_HBA="/etc/postgresql/${PG_VER}/main/pg_hba.conf"
     echo "    Postgres ${PG_VER}"
-    if ! sudo grep -Eq "^[[:space:]]*listen_addresses[[:space:]]*=[[:space:]]*'\*'" "$PG_CONF"; then
+    if ! sudo grep -q "^listen_addresses = 'localhost,172\.17\.0\.1'" "$PG_CONF"; then
       sudo cp "$PG_CONF" "$PG_CONF.kamal-bak.$(date +%s)"
-      sudo sed -i -E "s|^[#[:space:]]*listen_addresses[[:space:]]*=.*$|listen_addresses = '*'|" "$PG_CONF"
+      sudo sed -i -E "s|^[#[:space:]]*listen_addresses[[:space:]]*=.*$|listen_addresses = 'localhost,172.17.0.1'|" "$PG_CONF"
     fi
     HBA_LINE="host serveme_production __PG_USER__ 172.16.0.0/12 trust"
     if ! sudo grep -qF "$HBA_LINE" "$PG_HBA"; then
@@ -119,7 +125,7 @@ PREP_SCRIPT = <<~'SH'
   REDIS_CONF=/etc/redis/redis.conf
   if sudo test -f "$REDIS_CONF"; then
     sudo cp "$REDIS_CONF" "$REDIS_CONF.kamal-bak.$(date +%s)"
-    sudo sed -i -E 's|^bind 127\.0\.0\.1.*$|bind 0.0.0.0 -::1|' "$REDIS_CONF"
+    sudo sed -i -E 's|^bind .*$|bind 127.0.0.1 172.17.0.1 -::1|' "$REDIS_CONF"
     sudo sed -i -E 's|^protected-mode yes$|protected-mode no|' "$REDIS_CONF"
     sudo systemctl restart redis-server 2>/dev/null || sudo systemctl restart redis
   else
@@ -153,6 +159,13 @@ PREP_SCRIPT = <<~'SH'
   add_rule -p tcp -m multiport --dports "$HOST_PORTS" -j DROP
   add_rule -s 172.16.0.0/12 -p tcp -m multiport --dports "$HOST_PORTS" -j ACCEPT
   add_rule -i lo -p tcp -m multiport --dports "$HOST_PORTS" -j ACCEPT
+  add_rule6() {
+    if ! sudo ip6tables -C INPUT "$@" 2>/dev/null; then
+      sudo ip6tables -I INPUT 1 "$@"
+    fi
+  }
+  add_rule6 -p tcp -m multiport --dports "$HOST_PORTS" -j DROP
+  add_rule6 -i lo -p tcp -m multiport --dports "$HOST_PORTS" -j ACCEPT
   if ! dpkg -l iptables-persistent 2>/dev/null | grep -q "^ii"; then
     DEBIAN_FRONTEND=noninteractive
     echo "iptables-persistent iptables-persistent/autosave_v4 boolean false" | sudo debconf-set-selections

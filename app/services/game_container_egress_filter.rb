@@ -55,6 +55,8 @@ module GameContainerEgressFilter
         $ipt -A $chain -p tcp -m conntrack --ctstate DNAT --ctorigdstport $port -j ACCEPT
       done
       $ipt -A $chain -m addrtype --dst-type LOCAL -j REJECT
+      # Replies to the app on this host are untracked, so not ESTABLISHED.
+      $ipt -A $chain -o br-+ -d 172.16.0.0/12 -p udp --dport 32768:60999 -m multiport --sports #{GAME_PORTS} -j ACCEPT
       for net in #{PRIVATE_NETS.join(' ')}; do
         $ipt -A $chain -d $net -j REJECT
       done

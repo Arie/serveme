@@ -39,8 +39,11 @@ RSpec.describe GameContainerEgressFilter do
     expect(script).to include("-p tcp -m conntrack --ctstate DNAT --ctorigdstport $port -j ACCEPT")
   end
 
-  it "does not accept UDP by source port" do
-    expect(script).not_to include("--sport")
+  it "accepts UDP by source port only for replies to containers on this host" do
+    rule = "$ipt -A $chain -o br-+ -d 172.16.0.0/12 -p udp --dport 32768:60999 -m multiport --sports 27000:29999 -j ACCEPT"
+    expect(script.scan("--sport").size).to eq(1)
+    expect(script.index(rule)).to be > script.index("--dst-type LOCAL -j REJECT")
+    expect(script.index(rule)).to be < script.index("for net in 10.0.0.0/8")
   end
 
   it "has a check mode that fails when the jump is missing" do

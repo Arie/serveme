@@ -216,7 +216,8 @@ RUN cd /home/tf2/hlserver/tf2/tf/cfg \
 # RGL + ozfortress configs
 RUN cd /home/tf2/hlserver/tf2/tf \
     && wget -nv "https://github.com/RGLgg/server-resources-updater/releases/latest/download/server-resources-updater.zip" -O rgl.zip \
-    && unzip -o rgl.zip \
+    # Skip RGL's 2020 SteamWorks: it would replace the 1.2.167 that StAC and tf2rue ship
+    && unzip -o rgl.zip -x 'addons/sourcemod/extensions/SteamWorks.ext.*' \
     && rm rgl.zip \
     && sed -i '/^sm_updater/d' cfg/rgl_base.cfg \
     && rm -f addons/sourcemod/plugins/rglqol.smx addons/sourcemod/plugins/rglupdater.smx \

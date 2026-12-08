@@ -1,8 +1,6 @@
 # typed: true
 # frozen_string_literal: true
 
-require "shellwords"
-
 class AllowReservationPlayersWorker
   include Sidekiq::Worker
   extend T::Sig
@@ -21,17 +19,11 @@ class AllowReservationPlayersWorker
       players_to_whitelist = reservation.reservation_players.where(whitelisted: [ false, nil ])
       return if players_to_whitelist.empty?
 
-      iptables = "sudo iptables -w 5"
-      chain_name = "serveme-#{server.port}"
-
-      commands = players_to_whitelist.filter_map do |rp|
-        if T.unsafe(rp.duplicates).whitelisted.none?
-          escaped_ip = Shellwords.shellescape(T.must(rp.ip))
-          %(#{iptables} -I #{chain_name} 1 -t raw -s #{escaped_ip} -j ACCEPT -m comment --comment "#{chain_name}-#{rp.steam_uid}")
-        end
+      players = players_to_whitelist.filter_map do |rp|
+        [ rp.steam_uid, T.must(rp.ip) ] if T.unsafe(rp.duplicates).whitelisted.none?
       end
 
-      server.mitigation_ssh_exec(commands.join("; "), log_stderr: true) if commands.any?
+      server.mitigation_ssh_exec(HostFirewall.allow_command(port: server.port.to_s, players: players), log_stderr: true) if players.any?
 
       players_to_whitelist.update_all(whitelisted: true) # rubocop:disable Rails/SkipsModelValidations
     end

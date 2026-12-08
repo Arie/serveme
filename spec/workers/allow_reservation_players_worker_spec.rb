@@ -48,6 +48,18 @@ describe AllowReservationPlayersWorker do
       expect(rp.reload.whitelisted).to be true
     end
 
+    it 'adds all players with one firewall helper call' do
+      create :reservation_player, reservation: reservation, ip: '1.2.3.4', steam_uid: 1001, whitelisted: false
+      create :reservation_player, reservation: reservation, ip: '9.8.7.6', steam_uid: 1003, whitelisted: false
+
+      expect(server).to receive(:mitigation_ssh_exec).once.with(
+        a_string_including('serveme-firewall allow 27015 ').and(a_string_including('1001 1.2.3.4')).and(a_string_including('1003 9.8.7.6')),
+        log_stderr: true
+      )
+
+      subject.perform(reservation.id)
+    end
+
     it 'only issues SSH for players that need a new iptables rule' do
       create :reservation_player, reservation: reservation, ip: '1.2.3.4', steam_uid: 1001, whitelisted: true
       create :reservation_player, reservation: reservation, ip: '1.2.3.4', steam_uid: 1001, whitelisted: false

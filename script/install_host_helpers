@@ -1,0 +1,271 @@
+#!/usr/bin/env ruby
+# typed: true
+# frozen_string_literal: true
+
+require_relative "../lib/host_helper_install"
+
+module HostHelperOperator
+  USAGE = "usage: script/install_host_helpers <install|lock|unlock|status> <admin@host> <app_user>... [--print]"
+  PHASES = %w[install lock unlock status].freeze
+
+  COMMON = <<~'SH'
+    fail() { echo "ERROR: $*" >&2; exit 1; }
+    for user in "${users[@]}"; do
+      id -u "$user" >/dev/null 2>&1 || fail "user $user does not exist on this host, nothing changed"
+    done
+  SH
+
+  # sudo skips files in sudoers.d with a dot, so .serveme-new files are inert
+  CHANGES = <<~'SH'
+    backup=/root/serveme-lock-backup
+    in_docker() { [[ " $(id -nG "$1" 2>/dev/null) " == *" docker "* ]]; }
+    put() { cp -p "$1" "$2.serveme-new" && mv -f "$2.serveme-new" "$2"; }
+    work=$(mktemp -d)
+    cleanup() { rm -rf "$work"; rm -f /etc/sudoers.serveme-new /etc/sudoers.d/*.serveme-new; }
+    trap cleanup EXIT
+  SH
+
+  LOCK = <<~'SH'
+    other_commands() {
+      local rights
+      rights=$(sudo -n -l -U "$1") || return 1
+      sed -n '/may run the following commands/,$p' <<<"$rights" |
+        sed '1d; s/([^)]*)//g; s/[A-Z_]\+://g' | tr ',' '\n' |
+        sed 's/^[[:space:]]*//; s/[[:space:]]*$//' |
+        { grep -vxF -e '' -e "${helpers[0]}" -e "${helpers[1]}" || true; }
+    }
+
+    for user in "${users[@]}"; do
+      [ "$user" != "${SUDO_USER:-}" ] || fail "$user is the login running this script, nothing changed"
+      [ -f "/etc/sudoers.d/serveme-helpers-$user" ] || fail "no helper grant for $user, run install first"
+      for helper in "${helpers[@]}"; do
+        [ -x "$helper" ] || fail "$helper is missing, run install first"
+        sudo -n -l -U "$user" "$helper" >/dev/null || fail "$user may not run $helper, run install first"
+      done
+    done
+    for member in "${users[@]}" netdata; do
+      [ "$(id -gn "$member" 2>/dev/null)" != docker ] || fail "docker is the primary group of $member, nothing changed"
+    done
+    visudo -c >/dev/null || fail "sudoers is already invalid, nothing changed"
+
+    changed=()
+    command='/(usr/)?s?bin/iptables([[:space:]]+[^,:\\]*)?'
+    for file in /etc/sudoers /etc/sudoers.d/*; do
+      name=${file##*/}
+      if [ ! -f "$file" ] || [[ $name == *.* || $name == *~ ]]; then continue; fi
+      mkdir -p "$work/new${file%/*}" "$work/removed${file%/*}"
+      cp "$file" "$work/new$file"
+      for user in "${users[@]}"; do
+        grant="^${user}[[:space:]].*NOPASSWD:.*iptables"
+        only_iptables="^${user}[[:space:]]+[A-Za-z0-9_.-]+[[:space:]]*=[[:space:]]*(\([^)]*\)[[:space:]]*)?NOPASSWD:[[:space:]]*$command([[:space:]]*,[[:space:]]*$command)*[[:space:]]*$"
+        matches=$(grep -E "$grant" "$file" || true)
+        [ -n "$matches" ] || continue
+        if grep -qvE "$only_iptables" <<<"$matches"; then
+          fail "$file grants $user more than iptables on one line, edit it by hand. Nothing changed"
+        fi
+        printf '%s\n' "$matches" >> "$work/removed$file"
+        grep -vE "$grant" "$work/new$file" > "$work/filtered" || [ $? -eq 1 ]
+        cat "$work/filtered" > "$work/new$file"
+      done
+      if [ -f "$work/removed$file" ]; then
+        changed+=("$file")
+        cp -p "$file" "$file.serveme-new"
+        cat "$work/new$file" > "$file.serveme-new"
+        visudo -cf "$file.serveme-new" >/dev/null || fail "$file would become invalid, nothing changed"
+      fi
+    done
+
+    members=()
+    for member in "${users[@]}" netdata; do
+      if in_docker "$member" && [[ " ${members[*]} " != *" $member "* ]]; then members+=("$member"); fi
+    done
+
+    applied=()
+    removed_members=()
+    had_backup=false
+    if [ -d "$backup" ]; then
+      had_backup=true
+      cp -a "$backup" "$work/backup-before"
+    fi
+    rollback() {
+      set +e
+      for file in "${applied[@]}"; do put "$work/old$file" "$file"; done
+      for member in "${removed_members[@]}"; do gpasswd -a "$member" docker; done
+      rm -rf "$backup"
+      if $had_backup; then cp -a "$work/backup-before" "$backup"; fi
+      echo "Rolled back, nothing changed" >&2
+      cleanup
+    }
+    trap rollback EXIT
+
+    if [ ${#changed[@]} -gt 0 ] || [ ${#members[@]} -gt 0 ]; then
+      install -d -m 0700 "$backup"
+      touch "$backup/groups"
+    fi
+
+    for file in "${changed[@]}"; do
+      mkdir -p "$work/old${file%/*}" "$backup/original${file%/*}" "$backup/locked${file%/*}" "$backup/removed${file%/*}"
+      cp -p "$file" "$work/old$file"
+      if [ -e "$backup/original$file" ]; then
+        # edited since the last lock: unlock must add lines back, not restore the whole file
+        rm -f "$backup/locked$file"
+      else
+        cp -p "$file" "$backup/original$file"
+        cp "$work/new$file" "$backup/locked$file"
+      fi
+      touch "$backup/removed$file"
+      while IFS= read -r line; do
+        grep -qxF -- "$line" "$backup/removed$file" || printf '%s\n' "$line" >> "$backup/removed$file"
+      done < "$work/removed$file"
+      applied+=("$file")
+      mv -f "$file.serveme-new" "$file"
+      echo "removed the iptables grant from $file"
+    done
+
+    for member in "${members[@]}"; do
+      grep -qxF "$member" "$backup/groups" || echo "$member" >> "$backup/groups"
+      removed_members+=("$member")
+      gpasswd -d "$member" docker
+    done
+
+    visudo -c
+    for user in "${users[@]}"; do
+      others=$(other_commands "$user")
+      if grep -qE 'iptables|^ALL$' <<<"$others"; then
+        fail "$user would still have: ${others//$'\n'/, }"
+      fi
+      if [ -n "$others" ]; then echo "WARNING: $user can also run: ${others//$'\n'/, }"; fi
+    done
+    trap cleanup EXIT
+    echo "Locked. Processes keep the docker group until restarted, check with status"
+  SH
+
+  UNLOCK = <<~'SH'
+    if [ ! -d "$backup" ]; then
+      echo "No backup in $backup, nothing to unlock"
+      exit 0
+    fi
+
+    saved=()
+    if [ -d "$backup/original" ]; then
+      mapfile -t saved < <(cd "$backup/original" && find . -type f | sed 's/^\.//')
+    fi
+
+    changed=()
+    for file in "${saved[@]}"; do
+      if [ ! -e "$file" ] || { [ -e "$backup/locked$file" ] && cmp -s "$file" "$backup/locked$file"; }; then
+        cp -p "$backup/original$file" "$file.serveme-new"
+      else
+        missing=$(grep -vxF -f "$file" "$backup/removed$file" || true)
+        [ -n "$missing" ] || continue
+        cp -p "$file" "$file.serveme-new"
+        if [ -n "$(tail -c1 "$file")" ]; then echo >> "$file.serveme-new"; fi
+        printf '%s\n' "$missing" >> "$file.serveme-new"
+      fi
+      visudo -cf "$file.serveme-new" >/dev/null || fail "restoring $file would be invalid, nothing changed. Backup is in $backup"
+      changed+=("$file")
+    done
+
+    applied=()
+    rollback() {
+      set +e
+      for file in "${applied[@]}"; do
+        if [ -e "$work/old$file" ]; then put "$work/old$file" "$file"; else rm -f "$file"; fi
+      done
+      echo "Rolled back the sudoers files. Backup is in $backup" >&2
+      cleanup
+    }
+    trap rollback EXIT
+
+    for file in "${changed[@]}"; do
+      mkdir -p "$work/old${file%/*}"
+      if [ -e "$file" ]; then cp -p "$file" "$work/old$file"; fi
+      applied+=("$file")
+      mv -f "$file.serveme-new" "$file"
+      echo "restored $file"
+    done
+    visudo -c
+    trap cleanup EXIT
+
+    while IFS= read -r member; do
+      if id -u "$member" >/dev/null 2>&1 && ! in_docker "$member"; then gpasswd -a "$member" docker; fi
+    done < "$backup/groups"
+
+    retired="$backup.restored-$(date +%Y%m%d%H%M%S)-$$"
+    mv "$backup" "$retired"
+    echo "Unlocked. The used backup is now $retired"
+  SH
+
+  STATUS = <<~'SH'
+    docker_gid=$(getent group docker | cut -d: -f3 || true)
+    for user in "${users[@]}"; do
+      echo "== $user"
+      echo "groups: $(id -nG "$user")"
+      rights=$(sudo -n -l -U "$user")
+      printf '%s\n' "$rights"
+      for setting in env_keep '!env_reset'; do
+        if grep -qF -- "$setting" <<<"$rights"; then echo "WARNING: $user has $setting in its sudo settings"; fi
+      done
+    done
+
+    for member in "${users[@]}" netdata; do
+      uid=$(id -u "$member" 2>/dev/null) || continue
+      echo "== processes of $member still in the docker group"
+      [ -n "$docker_gid" ] || continue
+      for status in /proc/[0-9]*/status; do
+        pid=${status%/status}
+        awk -v pid="${pid##*/}" -v uid="$uid" -v gid="$docker_gid" '
+          /^Name:/ { name = $2 }
+          /^Uid:/ { mine = ($2 == uid) }
+          /^(Gid|Groups):/ { for (i = 2; i <= NF; i++) if ($i == gid) docker = 1 }
+          END { if (mine && docker) print pid, name }
+        ' "$status" 2>/dev/null || true
+      done
+    done
+  SH
+
+  def self.script(phase, users)
+    helpers = HostHelperInstall::HELPERS.map { |name| "#{HostHelperInstall::INSTALL_DIR}/#{name}" }
+    body = case phase
+    when "install" then users.map { |user| HostHelperInstall.script(user) }.join
+    when "lock" then "helpers=(#{helpers.join(' ')})\n#{CHANGES}#{LOCK}"
+    when "unlock" then CHANGES + UNLOCK
+    else STATUS
+    end
+
+    # The braces make bash read everything before running any of it, so a dropped connection runs nothing
+    <<~SH
+      # shellcheck shell=bash disable=SC2329
+      {
+      set -euo pipefail
+      export LC_ALL=C
+      users=(#{users.join(' ')})
+      #{COMMON}#{body}exit 0
+      }
+    SH
+  end
+
+  def self.run(argv)
+    print_only = argv.include?("--print")
+    phase, target, *users = argv - [ "--print" ]
+    users.uniq!
+    abort USAGE unless PHASES.include?(phase) && target&.match?(/\A[^-\s]\S*\z/) && users.any?
+
+    users.each do |user|
+      abort "invalid app user #{user.inspect}" unless user.match?(HostHelperInstall::USERNAME) && user != "root"
+    end
+    abort "refusing to lock #{target[/\A[^@]+/]}, the login you connect with" if phase == "lock" && users.include?(target[/\A([^@]+)@/, 1])
+
+    script = script(phase, users)
+    return $stdout.write(script) if print_only
+
+    IO.popen([ "ssh", target, "sudo -n bash -s" ], "w") do |ssh|
+      ssh.write(script)
+    rescue Errno::EPIPE
+      nil
+    end
+    exit($?.exitstatus || 1)
+  end
+end
+
+HostHelperOperator.run(ARGV)

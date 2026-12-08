@@ -27,6 +27,13 @@ describe Mitigations do
       expect(command).to include(%(-I serveme-27015 1 -t raw -s #{DIRECT_HOST} -j ACCEPT -m comment --comment "serveme-27015-system"))
     end
 
+    it 'skips connection tracking for game UDP, in the raw table' do
+      reservation.enable_mitigations
+
+      rule = 'PREROUTING -p udp -m udp --dport 27015 -j NOTRACK'
+      expect(commands.join).to include("sudo iptables -w 5 -t raw -C #{rule} || sudo iptables -w 5 -t raw -I #{rule};")
+    end
+
     it 'skips the UDP allowance for SDR servers' do
       allow(server).to receive(:sdr?).and_return(true)
 

@@ -14,7 +14,7 @@ module Mitigations
     server = T.must(self.server)
     server.mitigation_ssh_exec(
       %(
-        #{iptables} -C PREROUTING -p udp -m udp --dport #{server.port} -j NOTRACK || #{iptables} -I PREROUTING -p udp -m udp --dport #{server.port} -j NOTRACK;
+        #{iptables} -t raw -C PREROUTING -p udp -m udp --dport #{server.port} -j NOTRACK || #{iptables} -t raw -I PREROUTING -p udp -m udp --dport #{server.port} -j NOTRACK;
         #{iptables} -t raw --flush #{chain_name};
         #{iptables} -N #{chain_name} -t raw;
         #{iptables} -A #{chain_name} -t raw -p tcp -m limit --limit 100/s --limit-burst 100 -j ACCEPT;

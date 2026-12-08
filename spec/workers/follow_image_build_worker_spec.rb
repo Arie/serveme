@@ -232,10 +232,19 @@ describe FollowImageBuildWorker do
 
     it "gives up on a build still running after 3 hours" do
       builder_result(name, status: "running")
+      File.utime(181.minutes.ago.to_time, 181.minutes.ago.to_time, File.join(ImageBuilder.base, "results", name, "status"))
+
+      follow(182.minutes.ago.to_i)
+
+      expect_failed("3 hours")
+    end
+
+    it "counts the 3 hours of a queued build from when it started" do
+      builder_result(name, status: "running")
 
       follow(181.minutes.ago.to_i)
 
-      expect_failed("3 hours")
+      expect(build.reload.status).to eq("running")
     end
   end
 

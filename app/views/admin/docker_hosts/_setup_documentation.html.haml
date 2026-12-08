@@ -47,6 +47,11 @@
             so provisioning doesn't touch the deploy user's home/sudoers.
           %dt.col-sm-3 SSH Port
           %dd.col-sm-9 22 unless your host runs sshd on a non-standard port.
+          %dt.col-sm-3 SSH host key
+          %dd.col-sm-9
+            Needed before the first setup of a manual host: paste the output of
+            %code ssh-keyscan -t rsa &lt;hostname&gt;
+            Without it the SSH step fails with HostKeyUnknown. Cloud provider hosts get one generated.
           %dt.col-sm-3 Start Port
           %dd.col-sm-9 Lowest TF2 game port to allocate on this host. Hosts get a 100-port range starting here.
           %dt.col-sm-3 Max Containers

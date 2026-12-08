@@ -49,7 +49,8 @@ class FollowImageBuildWorker
       drain_log
       return :succeeded if status == "succeeded"
       return "The image builder reported a failed build" if status == "failed"
-      return "The image builder did not finish within 3 hours" if age > ImageBuilder::BUILD_TIMEOUT
+      running_for = status == "running" ? ImageBuilder.running_for(@name) : age
+      return "The image builder did not finish within 3 hours" if running_for > ImageBuilder::BUILD_TIMEOUT.to_i
 
       if status.nil? && !busy && age > PICKUP_TIMEOUT
         # Twice in a row: between two builds nothing is running for a moment

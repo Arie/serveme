@@ -46,8 +46,13 @@ module ImageBuilder
   sig { returns(T::Boolean) }
   def self.busy?
     Dir.glob("*", base: File.join(base, "results")).any? do |name|
-      status(name) == "running" && File.mtime(result_path(name, "status")) > BUILD_TIMEOUT.ago
+      status(name) == "running" && running_for(name) < BUILD_TIMEOUT.to_i
     end
+  end
+
+  sig { params(name: String).returns(Integer) }
+  def self.running_for(name)
+    (Time.current - File.mtime(result_path(name, "status"))).to_i
   end
 
   sig { params(name: String).returns(T.nilable(String)) }

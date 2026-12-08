@@ -171,6 +171,10 @@ describe DockerHost do
       expect(host.with_ssh { |session| session }).to eq(ssh)
     end
 
+    it 'takes an ssh-keyscan line' do
+      expect(build(:docker_host, ssh_host_key: "host.example.com #{rsa_key}\n").ssh_host_key).to eq(rsa_key)
+    end
+
     it 'rejects a host key that is not RSA' do
       expect(build(:docker_host, ssh_host_key: 'ssh-ed25519 AAAAC3Nza')).not_to be_valid
     end

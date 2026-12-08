@@ -64,6 +64,12 @@ describe "script/install_host_helpers" do
       end
     end
 
+    it "says in its usage that unlock is not limited to the listed users" do
+      _, stderr, = installer("--help")
+
+      expect(stderr).to include("unlock restores every user any lock on that host touched")
+    end
+
     it "pipes the script to root on the host over ssh and returns its exit status" do
       Dir.mktmpdir do |dir|
         File.write("#{dir}/ssh", "#!/bin/sh\nprintf '%s\\n' \"$@\" > #{dir}/argv\ncat > #{dir}/stdin\nexit 3\n")
@@ -103,6 +109,11 @@ describe "script/install_host_helpers" do
     end
 
     after { FileUtils.remove_entry(root) }
+
+    define_method(:add_process) do |pid, uid, groups, state: "S"|
+      FileUtils.mkdir_p("#{root}/proc/#{pid}")
+      File.write("#{root}/proc/#{pid}/status", "Name:\tproc#{pid}\nState:\t#{state}\nUid:\t#{uid}\t#{uid}\t#{uid}\t#{uid}\nGid:\t1000\t1000\t1000\t1000\nGroups:\t#{groups} \n")
+    end
 
     define_method(:add_user) { |name, groups| File.write("#{root}/users/#{name}", groups) }
     define_method(:groups_of) { |name| File.read("#{root}/users/#{name}").split }
@@ -152,6 +163,7 @@ describe "script/install_host_helpers" do
         args = ARGV - [ "-n", "-l" ]
         args.shift
         user, command = args
+        exit 1 if File.exist?("#{root}/sudo-fails-#{user}")
         files = [ "#{root}/etc/sudoers", *Dir["#{root}/etc/sudoers.d/*"].reject { |f| File.basename(f).include?(".") }.sort ]
         lines = files.flat_map { |f| File.read(f).gsub("\\\n", " ").lines(chomp: true) }
         names = [ user, *File.read("#{root}/users/#{user}").split.map { |g| "%#{g}" } ]
@@ -262,7 +274,10 @@ describe "script/install_host_helpers" do
     {
       "through a group" => "%tf2 ALL=(root) NOPASSWD: /usr/sbin/iptables",
       "without NOPASSWD" => "tf2 ALL=(root) /usr/sbin/iptables",
-      "of everything" => "tf2 ALL=(ALL:ALL) ALL"
+      "of everything" => "tf2 ALL=(ALL:ALL) ALL",
+      "to docker" => "tf2 ALL=(root) NOPASSWD: /usr/bin/docker",
+      "to ip6tables" => "tf2 ALL=(root) NOPASSWD: /usr/sbin/ip6tables",
+      "to any other command" => "tf2 ALL=(root) NOPASSWD: /usr/bin/something"
     }.each do |description, line|
       it "rolls everything back when root access #{description} would remain" do
         original_files["etc/sudoers.d/other"] = "#{line}\n"
@@ -271,18 +286,57 @@ describe "script/install_host_helpers" do
         status, output = run("lock")
 
         expect(status).not_to eq(0)
-        expect(output).to include("still")
+        expect(output).to include("still", line.split.last, "by hand")
+        expect(output).not_to include("Locked")
         expect_untouched
       end
     end
 
-    it "warns about other commands the app user keeps" do
-      File.write("#{root}/etc/sudoers.d/other", "tf2 ALL=(root) NOPASSWD: /usr/bin/something\n")
+    it "names every command that has to be removed by hand" do
+      File.write("#{root}/etc/sudoers.d/other", "tf2 ALL=(root) NOPASSWD: /usr/bin/docker, /bin/sh\n")
 
       status, output = run("lock")
 
-      expect(status).to eq(0)
-      expect(output).to match(%r{WARNING.*/usr/bin/something})
+      expect(status).not_to eq(0)
+      expect(output).to include("/usr/bin/docker, /bin/sh")
+    end
+
+    it "says it is locked when no process holds the docker group" do
+      status, output = run("lock")
+
+      expect(status).to eq(0), output
+      expect(output).to include("Locked.")
+      expect(output).not_to include("not yet effective")
+    end
+
+    it "does not claim to be locked while processes still hold the docker group" do
+      add_process(11, 1000, "4242")
+
+      status, output = run("lock")
+
+      expect(status).to eq(0), output
+      expect(output).to match(/not yet effective for:\n(.*\n)*tf2: 11 proc11\n(.*\n)*netdata: 11 proc11\n/)
+      expect(output).not_to include("Locked.")
+      expect(groups_of("tf2")).to eq([ "tf2" ])
+    end
+
+    it "ignores zombies, which can no longer use the group" do
+      add_process(11, 1000, "4242", state: "Z")
+
+      _, output = run("lock")
+
+      expect(output).to include("Locked.")
+    end
+
+    it "reports the other users when sudo cannot list one" do
+      add_user("other", "other")
+      File.write("#{root}/sudo-fails-tf2", "")
+
+      status, output = run("status", "tf2", "other")
+
+      expect(status).to eq(0), output
+      expect(output).to match(/WARNING.*tf2/)
+      expect(output).to include("User other may run")
     end
 
     %w[install lock].each do |phase|
@@ -335,10 +389,9 @@ describe "script/install_host_helpers" do
 
     it "reports groups, grants, kept environment and processes still in the docker group" do
       File.write("#{root}/etc/sudoers", "Defaults env_keep += LD_PRELOAD, !env_reset\n", mode: "a")
-      { 11 => [ 1000, "4242" ], 12 => [ 1000, "50" ], 13 => [ 1, "4242" ] }.each do |pid, (uid, groups)|
-        FileUtils.mkdir_p("#{root}/proc/#{pid}")
-        File.write("#{root}/proc/#{pid}/status", "Name:\tproc#{pid}\nUid:\t#{uid}\t#{uid}\t#{uid}\t#{uid}\nGid:\t1000\t1000\t1000\t1000\nGroups:\t#{groups} \n")
-      end
+      add_process(11, 1000, "4242")
+      add_process(12, 1000, "50")
+      add_process(13, 1, "4242")
 
       status, output = run("status")
 

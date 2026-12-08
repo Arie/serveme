@@ -5,7 +5,7 @@
 require_relative "../lib/host_helper_install"
 
 module HostHelperOperator
-  USAGE = "usage: script/install_host_helpers <install|lock|unlock|status> <admin@host> <app_user>... [--print]"
+  USAGE = "usage: script/install_host_helpers <install|lock|unlock|status> <admin@host> <app_user>... [--print]\nunlock restores every user any lock on that host touched, not only the listed ones"
   PHASES = %w[install lock unlock status].freeze
 
   COMMON = <<~'SH'
@@ -23,6 +23,25 @@ module HostHelperOperator
     work=$(mktemp -d)
     cleanup() { rm -rf "$work"; rm -f /etc/sudoers.serveme-new /etc/sudoers.d/*.serveme-new; }
     trap cleanup EXIT
+  SH
+
+  PROCESSES = <<~'SH'
+    docker_processes() {
+      local uid gid status pid
+      gid=$(getent group docker | cut -d: -f3 || true)
+      uid=$(id -u "$1" 2>/dev/null) || return 0
+      [ -n "$gid" ] || return 0
+      for status in /proc/[0-9]*/status; do
+        pid=${status%/status}
+        awk -v pid="${pid##*/}" -v uid="$uid" -v gid="$gid" '
+          /^Name:/ { name = $2 }
+          /^State:/ { zombie = ($2 == "Z") }
+          /^Uid:/ { mine = ($2 == uid) }
+          /^(Gid|Groups):/ { for (i = 2; i <= NF; i++) if ($i == gid) docker = 1 }
+          END { if (mine && docker && !zombie) print pid, name }
+        ' "$status" 2>/dev/null || true
+      done
+    }
   SH
 
   LOCK = <<~'SH'
@@ -131,13 +150,18 @@ module HostHelperOperator
     visudo -c
     for user in "${users[@]}"; do
       others=$(other_commands "$user")
-      if grep -qE 'iptables|^ALL$' <<<"$others"; then
-        fail "$user would still have: ${others//$'\n'/, }"
-      fi
-      if [ -n "$others" ]; then echo "WARNING: $user can also run: ${others//$'\n'/, }"; fi
+      [ -z "$others" ] || fail "$user would still be able to run: ${others//$'\n'/, }. Remove these by hand first"
     done
     trap cleanup EXIT
-    echo "Locked. Processes keep the docker group until restarted, check with status"
+
+    remaining=$(for member in "${users[@]}" netdata; do docker_processes "$member" | sed "s/^/$member: /"; done)
+    if [ -n "$remaining" ]; then
+      echo "Sudoers and groups are changed, but the lock is not yet effective for:"
+      printf '%s\n' "$remaining"
+      echo "These keep the docker group until restarted, check with status"
+    else
+      echo "Locked."
+    fi
   SH
 
   UNLOCK = <<~'SH'
@@ -197,11 +221,13 @@ module HostHelperOperator
   SH
 
   STATUS = <<~'SH'
-    docker_gid=$(getent group docker | cut -d: -f3 || true)
     for user in "${users[@]}"; do
       echo "== $user"
       echo "groups: $(id -nG "$user")"
-      rights=$(sudo -n -l -U "$user")
+      if ! rights=$(sudo -n -l -U "$user"); then
+        echo "WARNING: could not list the sudo rights of $user"
+        continue
+      fi
       printf '%s\n' "$rights"
       for setting in env_keep '!env_reset'; do
         if grep -qF -- "$setting" <<<"$rights"; then echo "WARNING: $user has $setting in its sudo settings"; fi
@@ -209,18 +235,9 @@ module HostHelperOperator
     done
 
     for member in "${users[@]}" netdata; do
-      uid=$(id -u "$member" 2>/dev/null) || continue
+      id -u "$member" >/dev/null 2>&1 || continue
       echo "== processes of $member still in the docker group"
-      [ -n "$docker_gid" ] || continue
-      for status in /proc/[0-9]*/status; do
-        pid=${status%/status}
-        awk -v pid="${pid##*/}" -v uid="$uid" -v gid="$docker_gid" '
-          /^Name:/ { name = $2 }
-          /^Uid:/ { mine = ($2 == uid) }
-          /^(Gid|Groups):/ { for (i = 2; i <= NF; i++) if ($i == gid) docker = 1 }
-          END { if (mine && docker) print pid, name }
-        ' "$status" 2>/dev/null || true
-      done
+      docker_processes "$member"
     done
   SH
 
@@ -228,9 +245,9 @@ module HostHelperOperator
     helpers = HostHelperInstall::HELPERS.map { |name| "#{HostHelperInstall::INSTALL_DIR}/#{name}" }
     body = case phase
     when "install" then users.map { |user| HostHelperInstall.script(user) }.join
-    when "lock" then "helpers=(#{helpers.join(' ')})\n#{CHANGES}#{LOCK}"
+    when "lock" then "helpers=(#{helpers.join(' ')})\n#{CHANGES}#{PROCESSES}#{LOCK}"
     when "unlock" then CHANGES + UNLOCK
-    else STATUS
+    else PROCESSES + STATUS
     end
 
     # The braces make bash read everything before running any of it, so a dropped connection runs nothing

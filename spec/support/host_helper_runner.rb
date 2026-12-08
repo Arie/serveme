@@ -5,30 +5,42 @@ require "open3"
 require "tmpdir"
 
 module HostHelperRunner
-  STUBBED = %w[iptables docker timeout].freeze
+  STUBBED = %w[iptables docker timeout sleep].freeze
 
-  def self.run(script_name, *args, stdin: "", fail_on: nil, outputs: {})
+  # script is a helper's name or a path from the repository root
+  def self.run(script, *args, stdin: "", fail_on: nil, fail_limit: nil, outputs: {}, remove_on: {}, base: nil)
     Dir.mktmpdir do |dir|
       log = File.join(dir, "calls.log")
       stubs = File.join(dir, "stubs")
       Dir.mkdir(stubs)
-      STUBBED.each { |name| write_executable(File.join(stubs, name), stub(name, log, fail_on, outputs)) }
+      STUBBED.each { |name| write_executable(File.join(stubs, name), stub(name, log, fail_on, fail_limit, outputs, remove_on)) }
 
-      script = File.join(dir, script_name)
-      write_executable(script, sandboxed(script_name, stubs))
+      copy = File.join(dir, File.basename(script))
+      write_executable(copy, sandboxed(script, stubs, base))
 
-      stdout, stderr, status = Open3.capture3({ "PATH" => "#{stubs}:/usr/bin:/bin" }, script, *args, stdin_data: stdin, unsetenv_others: true)
+      stdout, stderr, status = Open3.capture3({ "PATH" => "#{stubs}:/usr/bin:/bin" }, copy, *args, stdin_data: stdin, unsetenv_others: true)
       calls = File.exist?(log) ? File.readlines(log, chomp: true) : []
       [ calls, stderr, status.exitstatus, stdout ]
     end
   end
 
-  # Without the PATH rewrite the script would reach the real binaries
-  def self.sandboxed(script_name, stubs)
-    source = File.read(File.expand_path("../../config/host_helpers/#{script_name}", __dir__))
-    raise "#{script_name} must set PATH exactly once" unless source.scan(/^\s*(?:export\s+)?PATH=/).size == 1 && source.match?(/^PATH=/)
+  # Without the rewrites the script would reach the real binaries and paths
+  def self.sandboxed(script, stubs, base)
+    path = script.include?("/") ? script : "config/host_helpers/#{script}"
+    source = File.read(File.expand_path("../../#{path}", __dir__))
+    require_single_assignment(script, source, "PATH")
+    source = source.sub(/^PATH=/) { "PATH=#{stubs}:" }
+    return source unless base || source.match?(/^\s*(?:export\s+)?BASE=/)
+    raise "#{script} needs a base directory" unless base
 
-    source.sub(/^PATH=/) { "PATH=#{stubs}:" }
+    require_single_assignment(script, source, "BASE")
+    source.sub(/^BASE=.*$/) { "BASE=#{base}" }
+  end
+
+  def self.require_single_assignment(script, source, variable)
+    return if source.scan(/^\s*(?:export\s+)?#{variable}=/).size == 1 && source.match?(/^#{variable}=/)
+
+    raise "#{script} must set #{variable} exactly once"
   end
 
   def self.write_executable(path, content)
@@ -36,12 +48,15 @@ module HostHelperRunner
     File.chmod(0o755, path)
   end
 
-  def self.stub(name, log, fail_on, outputs)
+  def self.stub(name, log, fail_on, fail_limit, outputs, remove_on)
     <<~RUBY
       #!#{RbConfig.ruby} --disable-gems
       line = [ #{name.inspect}, *ARGV ].join(" ")
       File.write(#{log.inspect}, line + "\\n", mode: "a")
-      exit 1 if #{fail_on ? "#{fail_on.inspect}.match?(line)" : "false"}
+      if #{fail_on ? "#{fail_on.inspect}.match?(line)" : "false"}
+        exit 1 if #{fail_limit ? "File.readlines(#{log.inspect}, chomp: true).grep(#{fail_on.inspect}).size <= #{fail_limit}" : "true"}
+      end
+      #{remove_on.inspect}.each { |pattern, path| File.delete(path) if pattern.match?(line) && File.exist?(path) }
       #{outputs.inspect}.each { |pattern, output| print output if pattern.match?(line) }
       if #{name == "timeout"}
         args = ARGV.dup
@@ -54,5 +69,5 @@ module HostHelperRunner
     RUBY
   end
 
-  private_class_method :sandboxed, :write_executable, :stub
+  private_class_method :sandboxed, :require_single_assignment, :write_executable, :stub
 end

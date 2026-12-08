@@ -1,0 +1,171 @@
+#!/bin/bash
+set -euo pipefail
+export LC_ALL=C
+export DOCKER_BUILDKIT=0
+export DOCKER_CONFIG=/etc/serveme-builder/docker
+PATH=/usr/sbin:/usr/bin:/sbin:/bin
+umask 022
+
+BASE=/var/lib/serveme-builder
+APP_IMAGE=ghcr.io/arie/serveme:latest-eu
+spool=$BASE/spool
+results=$BASE/results
+request_pattern='^(tf2|caddy|websocket-echo)-([0-9]+)\.request$'
+
+# The spool belongs to the app: never print anything taken from it
+note() {
+  echo "serveme-builder: $1" >&2
+}
+
+remove() {
+  rm -rf -- "$1" 2>/dev/null || note "could not remove a request"
+}
+
+read_request() {
+  local body line lines=()
+  version='' no_cache='' force_pull=''
+  [[ -f $1 && ! -L $1 ]] || return 1
+  body=$(dd if="$1" iflag=nofollow,nonblock bs=1k count=1 status=none 2>/dev/null | tr '\0' '?' && printf .) || return 1
+  body=${body%.}
+  ((${#body} < 1024)) || return 1
+  mapfile -t lines < <(printf '%s' "$body")
+
+  for line in "${lines[@]}"; do
+    case $line in
+      version=*)
+        [[ $image == tf2 && -z $version && ${line#*=} =~ ^[0-9]{8}$ ]] || return 1
+        version=${line#*=}
+        ;;
+      no_cache=[01])
+        [[ -z $no_cache ]] || return 1
+        no_cache=${line#*=}
+        ;;
+      force_pull=[01])
+        [[ -z $force_pull ]] || return 1
+        force_pull=${line#*=}
+        ;;
+      *) return 1 ;;
+    esac
+  done
+  [[ $image != tf2 || -n $version ]]
+}
+
+run() {
+  printf '$ %s\n' "$*"
+  "$@"
+}
+
+push() {
+  local attempt
+  for attempt in 1 2 3; do
+    run docker push "$1" && return
+    ((attempt == 3)) || sleep 15
+  done
+  return 1
+}
+
+fetch_context() {
+  local container
+  container=$(docker create --pull never "$APP_IMAGE")
+  run docker cp "$container:/rails/docker/." "$context" || {
+    docker rm "$container"
+    return 1
+  }
+  run docker rm "$container"
+}
+
+build_tf2() {
+  local repository=serveme/tf2-cloud-server dir=$context/tf2-cloud-server
+  local pull=() cachebust=() digest
+  [[ $force_pull != 1 ]] || pull=(--pull)
+  [[ $no_cache != 1 ]] || cachebust=(--build-arg "SOURCEMOD_CACHEBUST=$number")
+
+  # Tagging the stages keeps `docker image prune` from throwing away the TF2 download
+  run docker build "${pull[@]}" --target tf2-base --build-arg "TF2_VERSION=$version" \
+    -t serveme/tf2-base:latest "$dir"
+  run docker build "${pull[@]}" --target tf2-sourcemod --build-arg "TF2_VERSION=$version" "${cachebust[@]}" \
+    -t serveme/tf2-sourcemod:latest "$dir"
+  run docker build "${pull[@]}" --build-arg "TF2_VERSION=$version" --build-arg "CACHEBUST=$number" "${cachebust[@]}" \
+    -t "$repository:latest" -t "$repository:$version" "$dir"
+
+  push "$repository:latest"
+  push "$repository:$version"
+
+  digest=$(docker inspect '--format={{index .RepoDigests 0}}' "$repository:latest") || digest=''
+  digest=${digest##*@}
+  [[ $digest != sha256:* ]] || printf %s "$digest" >"$result/digest"
+}
+
+build_service() {
+  run docker build --pull -t "serveme/$1:latest" "$context/$1"
+  push "serveme/$1:latest"
+}
+
+build() {
+  context=$(mktemp -d)
+  trap 'rm -rf -- "$context"' EXIT
+  fetch_context
+  case $image in
+    tf2) build_tf2 ;;
+    caddy) build_service caddy-cloudflare ;;
+    websocket-echo) build_service websocket-echo ;;
+  esac
+}
+
+set_status() {
+  printf %s "$1" >"$result/.status"
+  mv -f -- "$result/.status" "$result/status"
+}
+
+process() {
+  local entry=$1 name valid=1 code
+  # withdrawn while an earlier request was building
+  [[ -e $entry || -L $entry ]] || return 0
+
+  name=${entry##*/}
+  if ! [[ $name =~ $request_pattern ]]; then
+    remove "$entry"
+    note "removed a request with an invalid name"
+    return 0
+  fi
+  image=${BASH_REMATCH[1]}
+  number=${BASH_REMATCH[2]}
+  result=$results/${name%.request}
+
+  read_request "$entry" || valid=0
+  remove "$entry"
+  if ! mkdir -- "$result" 2>/dev/null; then
+    note "dropped a request, could not create its result directory"
+    return 0
+  fi
+
+  if ((!valid)); then
+    echo "request refused" >"$result/log"
+    set_status failed
+    return 0
+  fi
+
+  set_status running
+  # not `if build`: that would switch errexit off inside it
+  set +e
+  (
+    set -e
+    build
+  ) >"$result/log" 2>&1
+  code=$?
+  set -e
+
+  if ((code == 0)); then
+    set_status succeeded
+  else
+    set_status failed
+  fi
+}
+
+find "$results" -mindepth 1 -maxdepth 1 -type d -mtime +30 -exec rm -rf -- {} + || note "could not delete old results"
+
+# NUL separated "mtime path", so no file name can break the ordering
+mapfile -d '' -t entries < <(find "$spool" -mindepth 1 -maxdepth 1 -name '*.request' ! -name '.*' -printf '%T@ %p\0' | sort -z -n)
+for entry in "${entries[@]}"; do
+  process "${entry#* }"
+done

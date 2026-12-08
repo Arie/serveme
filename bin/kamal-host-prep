@@ -161,6 +161,10 @@ PREP_SCRIPT = <<~'SH'
   fi
   sudo netfilter-persistent save >/dev/null
 
+  echo "==> logdaemon receive buffer"
+  echo "net.core.rmem_max = 4194304" | sudo tee /etc/sysctl.d/60-serveme-logdaemon.conf >/dev/null
+  sudo sysctl -q -p /etc/sysctl.d/60-serveme-logdaemon.conf
+
   echo "==> /etc/serveme/"
   sudo install -d -m 755 -o root -g root /etc/serveme
 

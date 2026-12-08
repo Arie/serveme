@@ -355,6 +355,13 @@ describe DockerHostSetupService do
       expect(script.index("rm -f /etc/sudoers.d/serveme-iptables")).to be > script.index(HostHelperInstall.script("tf2"))
     end
 
+    it "takes an existing app user out of the docker group once the helpers are installed" do
+      script = subject.send(:setup_app_user_script)
+      removal = "if id -nG tf2 | tr ' ' '\\n' | grep -qx docker; then gpasswd -d tf2 docker; fi"
+      expect(script).to include(removal)
+      expect(script.index(removal)).to be > script.index(HostHelperInstall.script("tf2"))
+    end
+
     it "removes the bootstrap grant when a step fails" do
       commands = []
       allow(subject).to receive(:ssh_exec_with_status) do |_, cmd|

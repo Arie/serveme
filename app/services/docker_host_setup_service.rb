@@ -432,6 +432,7 @@ class DockerHostSetupService
       chown -R #{username}:#{username} /home/#{username}/.ssh
       #{HostHelperInstall.script(username)}
       rm -f /etc/sudoers.d/serveme-iptables
+      if id -nG #{username} | tr ' ' '\\n' | grep -qx docker; then gpasswd -d #{username} docker; fi
     BASH
   end
 

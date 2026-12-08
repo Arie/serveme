@@ -1,0 +1,127 @@
+#!/usr/bin/env ruby
+# typed: true
+# frozen_string_literal: true
+
+module ImageBuilderOperator
+  USAGE = <<~TEXT
+    usage: script/install_image_builder <install|status|uninstall> <admin@host> [--print]
+    the Docker Hub credential in /etc/serveme-builder/docker/config.json (root, 0600) is placed by hand
+  TEXT
+  PHASES = %w[install status uninstall].freeze
+  SOURCE_DIR = File.expand_path("../config/image_builder", __dir__)
+  FILES = {
+    "serveme-builder" => [ "/usr/local/sbin/serveme-builder", "0755" ],
+    "serveme-builder.service" => [ "/etc/systemd/system/serveme-builder.service", "0644" ],
+    "serveme-builder.path" => [ "/etc/systemd/system/serveme-builder.path", "0644" ]
+  }.freeze
+
+  # The spool belongs to the app: never recurse into it or read from it
+  DIRECTORIES = <<~SH
+    install -d -o root -g root -m 0755 /var/lib/serveme-builder
+    install -d -o 1000 -g 1000 -m 0700 /var/lib/serveme-builder/spool
+    install -d -o root -g root -m 0755 /var/lib/serveme-builder/results
+    install -d -o root -g root -m 0755 /etc/serveme-builder
+    install -d -o root -g root -m 0700 /etc/serveme-builder/docker
+  SH
+
+  ENABLE = <<~SH
+    systemctl daemon-reload
+    systemctl enable --now serveme-builder.path
+    echo "Installed."
+  SH
+
+  UNINSTALL = <<~SH
+    if [ -e /etc/systemd/system/serveme-builder.path ]; then systemctl disable --now serveme-builder.path; fi
+    rm -f #{FILES.values.map(&:first).join(' ')}
+    systemctl daemon-reload
+    echo "Uninstalled. Results and the credential are kept"
+  SH
+
+  STATUS = <<~'SH'
+    failed=0
+    warn() { echo "WARNING: $*"; failed=1; }
+
+    for file in /usr/local/sbin/serveme-builder /etc/systemd/system/serveme-builder.{service,path}; do
+      [ -f "$file" ] || warn "$file is not installed"
+    done
+
+    enabled=$(systemctl is-enabled serveme-builder.path 2>/dev/null || true)
+    active=$(systemctl is-active serveme-builder.path 2>/dev/null || true)
+    service=$(systemctl is-active serveme-builder.service 2>/dev/null || true)
+    echo "serveme-builder.path: ${enabled:-unknown}, ${active:-unknown}"
+    echo "serveme-builder.service: ${service:-unknown}"
+    [ "$enabled" = enabled ] && [ "$active" = active ] || warn "serveme-builder.path is not watching"
+    [ "$service" != failed ] || warn "serveme-builder.service failed, see journalctl -u serveme-builder"
+
+    directory() {
+      local found
+      found=$(stat -c '%u:%g %a %F' "$1" 2>/dev/null) || found=missing
+      echo "$1: $found"
+      [ "$found" = "$2 directory" ] || warn "$1 should be a directory with $2"
+    }
+    directory /var/lib/serveme-builder "0:0 755"
+    directory /var/lib/serveme-builder/spool "1000:1000 700"
+    directory /var/lib/serveme-builder/results "0:0 755"
+
+    credential=/etc/serveme-builder/docker/config.json
+    if [ -f "$credential" ]; then
+      found=$(stat -c '%u:%g %a' "$credential")
+      echo "credential: present ($found)"
+      [ "$found" = "0:0 600" ] || warn "$credential should be 0:0 600"
+    else
+      warn "$credential is missing"
+    fi
+
+    if docker image inspect "$app_image" >/dev/null 2>&1; then
+      echo "$app_image: present"
+    else
+      warn "$app_image is not present"
+    fi
+    [ "$failed" -eq 0 ] || exit 1
+  SH
+
+  def self.install_file(name, path, mode)
+    <<~SH
+      echo '#{[ File.binread("#{SOURCE_DIR}/#{name}") ].pack('m0')}' | base64 -d > #{path}.new
+      chown root:root #{path}.new
+      chmod #{mode} #{path}.new
+      mv -f #{path}.new #{path}
+    SH
+  end
+
+  def self.script(phase)
+    body = case phase
+    when "install" then DIRECTORIES + FILES.map { |name, (path, mode)| install_file(name, path, mode) }.join + ENABLE
+    when "uninstall" then UNINSTALL
+    else "app_image=#{File.read("#{SOURCE_DIR}/serveme-builder")[/^APP_IMAGE=(\S+)$/, 1]}\n#{STATUS}"
+    end
+
+    # The braces make bash read everything before running any of it, so a dropped connection runs nothing
+    <<~SH
+      # shellcheck shell=bash
+      {
+      set -euo pipefail
+      export LC_ALL=C
+      #{body}exit 0
+      }
+    SH
+  end
+
+  def self.run(argv)
+    print_only = argv.include?("--print")
+    phase, target, *rest = argv - [ "--print" ]
+    abort USAGE unless PHASES.include?(phase) && target&.match?(/\A[^-\s]\S*\z/) && rest.empty?
+
+    script = script(phase)
+    return $stdout.write(script) if print_only
+
+    IO.popen([ "ssh", target, "sudo -n bash -s" ], "w") do |ssh|
+      ssh.write(script)
+    rescue Errno::EPIPE
+      nil
+    end
+    exit($?.exitstatus || 1)
+  end
+end
+
+ImageBuilderOperator.run(ARGV)

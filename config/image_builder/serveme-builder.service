@@ -1,0 +1,9 @@
+[Unit]
+Description=Build and push serveme images
+After=docker.service
+StartLimitIntervalSec=0
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/serveme-builder
+TimeoutStartSec=3h

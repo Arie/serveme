@@ -1,0 +1,8 @@
+[Unit]
+Description=Watch for serveme image build requests
+
+[Path]
+PathExistsGlob=/var/lib/serveme-builder/spool/*.request
+
+[Install]
+WantedBy=multi-user.target

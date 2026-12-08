@@ -10,7 +10,8 @@ BASE=/var/lib/serveme-builder
 APP_IMAGE=ghcr.io/arie/serveme:latest-eu
 spool=$BASE/spool
 results=$BASE/results
-request_pattern='^(tf2|caddy|websocket-echo)-([0-9]+)\.request$'
+request_pattern='^(tf2|caddy|websocket-echo)-[0-9]+\.request$'
+current=''
 
 # The spool belongs to the app: never print anything taken from it
 note() {
@@ -74,18 +75,26 @@ fetch_context() {
   run docker rm "$container"
 }
 
+older_than_last_build() {
+  local last=''
+  [[ ! -f $BASE/tf2_version ]] || last=$(<"$BASE/tf2_version")
+  [[ $last =~ ^[0-9]{8}$ ]] && ((10#$version < 10#$last))
+}
+
 build_tf2() {
   local repository=serveme/tf2-cloud-server dir=$context/tf2-cloud-server
-  local pull=() cachebust=() digest
+  local pull=() cachebust=() digest bust
+  # never from the request: a replayed value would hit the cache of an old build
+  bust=$(date +%s%N)
   [[ $force_pull != 1 ]] || pull=(--pull)
-  [[ $no_cache != 1 ]] || cachebust=(--build-arg "SOURCEMOD_CACHEBUST=$number")
+  [[ $no_cache != 1 ]] || cachebust=(--build-arg "SOURCEMOD_CACHEBUST=$bust")
 
   # Tagging the stages keeps `docker image prune` from throwing away the TF2 download
   run docker build "${pull[@]}" --target tf2-base --build-arg "TF2_VERSION=$version" \
     -t serveme/tf2-base:latest "$dir"
   run docker build "${pull[@]}" --target tf2-sourcemod --build-arg "TF2_VERSION=$version" "${cachebust[@]}" \
     -t serveme/tf2-sourcemod:latest "$dir"
-  run docker build "${pull[@]}" --build-arg "TF2_VERSION=$version" --build-arg "CACHEBUST=$number" "${cachebust[@]}" \
+  run docker build "${pull[@]}" --build-arg "TF2_VERSION=$version" --build-arg "CACHEBUST=$bust" "${cachebust[@]}" \
     -t "$repository:latest" -t "$repository:$version" "$dir"
 
   push "$repository:latest"
@@ -94,6 +103,9 @@ build_tf2() {
   digest=$(docker inspect '--format={{index .RepoDigests 0}}' "$repository:latest") || digest=''
   digest=${digest##*@}
   [[ $digest != sha256:* ]] || printf %s "$digest" >"$result/digest"
+
+  printf %s "$version" >"$BASE/.tf2_version"
+  mv -f -- "$BASE/.tf2_version" "$BASE/tf2_version"
 }
 
 build_service() {
@@ -102,8 +114,10 @@ build_service() {
 }
 
 build() {
-  context=$(mktemp -d)
+  context=''
   trap 'rm -rf -- "$context"' EXIT
+  trap 'exit 143' TERM INT
+  context=$(mktemp -d)
   fetch_context
   case $image in
     tf2) build_tf2 ;;
@@ -115,6 +129,24 @@ build() {
 set_status() {
   printf %s "$1" >"$result/.status"
   mv -f -- "$result/.status" "$result/status"
+}
+
+fail_interrupted() {
+  echo "build interrupted" >>"$result/log" || note "could not write a log"
+  set_status failed
+}
+
+interrupted() {
+  if [[ -n $current ]]; then
+    result=$current
+    fail_interrupted
+  fi
+  exit 143
+}
+
+refuse() {
+  echo "$1" >"$result/log"
+  set_status failed
 }
 
 process() {
@@ -129,7 +161,6 @@ process() {
     return 0
   fi
   image=${BASH_REMATCH[1]}
-  number=${BASH_REMATCH[2]}
   result=$results/${name%.request}
 
   read_request "$entry" || valid=0
@@ -140,11 +171,15 @@ process() {
   fi
 
   if ((!valid)); then
-    echo "request refused" >"$result/log"
-    set_status failed
+    refuse "request refused"
+    return 0
+  fi
+  if [[ $image == tf2 ]] && older_than_last_build; then
+    refuse "version older than last build"
     return 0
   fi
 
+  current=$result
   set_status running
   # not `if build`: that would switch errexit off inside it
   set +e
@@ -160,9 +195,17 @@ process() {
   else
     set_status failed
   fi
+  current=''
 }
 
+trap interrupted TERM INT
+
 find "$results" -mindepth 1 -maxdepth 1 -type d -mtime +30 -exec rm -rf -- {} + || note "could not delete old results"
+
+# one instance at a time, so nothing is really running yet
+for result in "$results"/*; do
+  [[ ! -f $result/status || $(<"$result/status") != running ]] || fail_interrupted
+done
 
 # NUL separated "mtime path", so no file name can break the ordering
 mapfile -d '' -t entries < <(find "$spool" -mindepth 1 -maxdepth 1 -name '*.request' ! -name '.*' -printf '%T@ %p\0' | sort -z -n)

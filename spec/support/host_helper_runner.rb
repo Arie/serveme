@@ -8,17 +8,17 @@ module HostHelperRunner
   STUBBED = %w[iptables docker timeout sleep].freeze
 
   # script is a helper's name or a path from the repository root
-  def self.run(script, *args, stdin: "", fail_on: nil, fail_limit: nil, outputs: {}, remove_on: {}, base: nil)
+  def self.run(script, *args, stdin: "", fail_on: nil, fail_limit: nil, outputs: {}, remove_on: {}, signal_on: {}, base: nil)
     Dir.mktmpdir do |dir|
       log = File.join(dir, "calls.log")
       stubs = File.join(dir, "stubs")
       Dir.mkdir(stubs)
-      STUBBED.each { |name| write_executable(File.join(stubs, name), stub(name, log, fail_on, fail_limit, outputs, remove_on)) }
+      STUBBED.each { |name| write_executable(File.join(stubs, name), stub(name, log, fail_on, fail_limit, outputs, remove_on, signal_on)) }
 
       copy = File.join(dir, File.basename(script))
       write_executable(copy, sandboxed(script, stubs, base))
 
-      stdout, stderr, status = Open3.capture3({ "PATH" => "#{stubs}:/usr/bin:/bin" }, copy, *args, stdin_data: stdin, unsetenv_others: true)
+      stdout, stderr, status = Open3.capture3({ "PATH" => "#{stubs}:/usr/bin:/bin" }, copy, *args, stdin_data: stdin, unsetenv_others: true, pgroup: signal_on.any?)
       calls = File.exist?(log) ? File.readlines(log, chomp: true) : []
       [ calls, stderr, status.exitstatus, stdout ]
     end
@@ -48,7 +48,7 @@ module HostHelperRunner
     File.chmod(0o755, path)
   end
 
-  def self.stub(name, log, fail_on, fail_limit, outputs, remove_on)
+  def self.stub(name, log, fail_on, fail_limit, outputs, remove_on, signal_on)
     <<~RUBY
       #!#{RbConfig.ruby} --disable-gems
       line = [ #{name.inspect}, *ARGV ].join(" ")
@@ -58,6 +58,11 @@ module HostHelperRunner
       end
       #{remove_on.inspect}.each { |pattern, path| File.delete(path) if pattern.match?(line) && File.exist?(path) }
       #{outputs.inspect}.each { |pattern, output| print output if pattern.match?(line) }
+      #{signal_on.inspect}.each do |pattern, signal|
+        next unless pattern.match?(line)
+        trap(signal, "IGNORE")
+        Process.kill(signal, 0)
+      end
       if #{name == "timeout"}
         args = ARGV.dup
         while args.first&.start_with?("-")

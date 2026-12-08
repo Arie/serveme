@@ -10,7 +10,6 @@ class FollowImageBuildWorker
   POLL_INTERVAL = 2.seconds
   POLLS_PER_JOB = 30
   PICKUP_TIMEOUT = 30.minutes
-  BUILD_TIMEOUT = 3.hours
   ERROR_BACKOFF = 10.seconds
   OFFSET_TTL = 1.day
   LOG_TAIL_LINES = 50
@@ -50,7 +49,7 @@ class FollowImageBuildWorker
       drain_log
       return :succeeded if status == "succeeded"
       return "The image builder reported a failed build" if status == "failed"
-      return "The image builder did not finish within 3 hours" if age > BUILD_TIMEOUT
+      return "The image builder did not finish within 3 hours" if age > ImageBuilder::BUILD_TIMEOUT
 
       if status.nil? && !busy && age > PICKUP_TIMEOUT
         # Twice in a row: between two builds nothing is running for a moment
@@ -142,7 +141,7 @@ class FollowImageBuildWorker
 
   def recover(error)
     Rails.logger.error "FollowImageBuildWorker: #{@name}: #{error.class}: #{error.message}"
-    if age <= BUILD_TIMEOUT
+    if age <= ImageBuilder::BUILD_TIMEOUT
       begin
         return self.class.perform_in(ERROR_BACKOFF, @name, @requested_at, @build_id)
       rescue StandardError => e

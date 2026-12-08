@@ -54,6 +54,17 @@ describe ImageBuilder do
       expect(described_class).to be_busy
     end
 
+    it "ignores a running status older than the build timeout" do
+      builder_result("tf2-1", status: "running")
+      status = File.join(builder_base, "results", "tf2-1", "status")
+
+      File.utime(Time.now, Time.now - 3.hours + 1.minute, status)
+      expect(described_class).to be_busy
+
+      File.utime(Time.now, Time.now - 3.hours - 1.minute, status)
+      expect(described_class).not_to be_busy
+    end
+
     it "is not busy when every build finished" do
       builder_result("tf2-1", status: "failed")
 

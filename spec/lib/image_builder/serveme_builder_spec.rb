@@ -71,13 +71,13 @@ describe "serveme-builder" do
       context = context_dir(calls)
       dir = "#{context}/tf2-cloud-server"
 
-      expect(calls).to eq([
+      expect(calls.map { |line| line.sub(/CACHEBUST=\d{19} /, "CACHEBUST=now ") }).to eq([
         "docker create --pull never #{app_image}",
         "docker cp context-container:/rails/docker/. #{context}",
         "docker rm context-container",
         "docker build --target tf2-base --build-arg TF2_VERSION=12345678 -t serveme/tf2-base:latest #{dir}",
         "docker build --target tf2-sourcemod --build-arg TF2_VERSION=12345678 -t serveme/tf2-sourcemod:latest #{dir}",
-        "docker build --build-arg TF2_VERSION=12345678 --build-arg CACHEBUST=42 " \
+        "docker build --build-arg TF2_VERSION=12345678 --build-arg CACHEBUST=now " \
         "-t serveme/tf2-cloud-server:latest -t serveme/tf2-cloud-server:12345678 #{dir}",
         "docker push serveme/tf2-cloud-server:latest",
         "docker push serveme/tf2-cloud-server:12345678",
@@ -101,8 +101,21 @@ describe "serveme-builder" do
       request("tf2-42.request", "version=12345678\nno_cache=1\n")
       calls, = run_builder
       builds = calls.grep(/\Adocker build /)
-      expect(builds.map { |line| line.include?("--build-arg SOURCEMOD_CACHEBUST=42 ") }).to eq([ false, true, true ])
+      expect(builds.map { |line| line.match?(/--build-arg SOURCEMOD_CACHEBUST=\d{19} /) }).to eq([ false, true, true ])
       expect(builds.grep(/--pull/)).to eq([])
+    end
+
+    it "busts the cache with its own value, not the request number" do
+      values = 2.times.map do
+        FileUtils.rm_rf(File.join(results, "tf2-42"))
+        request("tf2-42.request", "version=12345678\nno_cache=1\n")
+        calls, = run_builder
+        calls.grep(/\Adocker build /).last.scan(/CACHEBUST=(\d+)/).flatten
+      end
+
+      expect(values.flatten).to all(match(/\A\d{19}\z/))
+      expect(values.map { |pair| pair.uniq.size }).to eq([ 1, 1 ])
+      expect(values.first).not_to eq(values.last)
     end
 
     it "pulls base images for all three builds with force_pull" do
@@ -120,6 +133,116 @@ describe "serveme-builder" do
       run_builder
       expect(result("tf2-42")).to eq("succeeded")
       expect(result("tf2-42", "digest")).to be_nil
+    end
+  end
+
+  describe "the last built tf2 version" do
+    let(:version_file) { File.join(base, "tf2_version") }
+
+    define_method(:build_version) do |version, **options|
+      request("tf2-42.request", "version=#{version}\n")
+      run_builder(**options).first
+    end
+
+    it "is recorded after a successful build" do
+      build_version("12345678")
+
+      expect(File.read(version_file)).to eq("12345678")
+      expect(File.stat(version_file).mode & 0o777).to eq(0o644)
+    end
+
+    [ "20000000", "20000000\n" ].each do |recorded|
+      it "refuses a version older than #{recorded.inspect}" do
+        File.write(version_file, recorded)
+
+        calls = build_version("19999999")
+
+        expect(calls).to eq([])
+        expect(result("tf2-42")).to eq("failed")
+        expect(result("tf2-42", "log")).to eq("version older than last build\n")
+        expect(File.read(version_file)).to eq(recorded)
+        expect_empty_spool
+      end
+    end
+
+    %w[20000000 20000001].each do |version|
+      it "builds #{version} after 20000000" do
+        File.write(version_file, "20000000")
+
+        build_version(version)
+
+        expect(result("tf2-42")).to eq("succeeded")
+        expect(File.read(version_file)).to eq(version)
+      end
+    end
+
+    [ "", "garbage", "999999999", "99999999\n99999999", "a[$(id)]" ].each do |recorded|
+      it "does not restrict anything when it holds #{recorded.inspect}" do
+        File.write(version_file, recorded)
+
+        build_version("10000000")
+
+        expect(result("tf2-42")).to eq("succeeded")
+        expect(File.read(version_file)).to eq("10000000")
+      end
+    end
+
+    it "is not recorded when the second push fails" do
+      File.write(version_file, "10000000")
+
+      build_version("12345678", fail_on: /\Adocker push .*:12345678\z/)
+
+      expect(result("tf2-42")).to eq("failed")
+      expect(File.read(version_file)).to eq("10000000")
+    end
+
+    it "leaves the other images alone" do
+      File.write(version_file, "99999999")
+      request("caddy-7.request")
+
+      run_builder
+
+      expect(result("caddy-7")).to eq("succeeded")
+      expect(File.read(version_file)).to eq("99999999")
+    end
+  end
+
+  describe "interruption" do
+    define_method(:leftover) do |name, status|
+      dir = File.join(results, name)
+      Dir.mkdir(dir)
+      File.write(File.join(dir, "status"), status)
+      File.write(File.join(dir, "log"), "step\n")
+    end
+
+    it "fails the builds a killed builder left running" do
+      leftover("tf2-1", "running")
+      leftover("caddy-2", "running")
+      leftover("caddy-3", "succeeded")
+
+      run_builder
+
+      expect([ result("tf2-1"), result("caddy-2"), result("caddy-3") ]).to eq(%w[failed failed succeeded])
+      expect(result("tf2-1", "log")).to eq("step\nbuild interrupted\n")
+      expect(result("caddy-3", "log")).to eq("step\n")
+    end
+
+    %w[TERM INT].each do |signal|
+      it "fails the build in progress on #{signal} and stops there" do
+        request("tf2-1.request", "version=12345678\n", age: 60)
+        request("caddy-2.request")
+
+        calls, _, status = HostHelperRunner.run(script, base: base, outputs: outputs, signal_on: { /--target tf2-base/ => signal })
+
+        expect(status).to eq(143)
+        expect(calls.last).to include("--target tf2-base")
+        expect(result("tf2-1")).to eq("failed")
+        expect(result("tf2-1", "log")).to end_with("build interrupted\n")
+        expect(File.exist?(context_dir(calls))).to be(false)
+        expect(Dir.children(spool)).to eq([ "caddy-2.request" ])
+        expect(Dir.children(results)).to eq([ "tf2-1" ])
+        expect(File.exist?(File.join(base, "tf2_version"))).to be(false)
+      end
     end
   end
 

@@ -9,6 +9,7 @@ module ImageBuilder
 
   BASE = "/var/lib/serveme-builder"
   LOG_CHUNK = T.let(64.kilobytes, Integer)
+  BUILD_TIMEOUT = T.let(3.hours, ActiveSupport::Duration)
   LOCK_TTL = T.let(4.hours, ActiveSupport::Duration)
   LOCK_KEYS = T.let({
     "tf2" => "cloud_image_build",
@@ -44,7 +45,9 @@ module ImageBuilder
 
   sig { returns(T::Boolean) }
   def self.busy?
-    Dir.glob("*", base: File.join(base, "results")).any? { |name| status(name) == "running" }
+    Dir.glob("*", base: File.join(base, "results")).any? do |name|
+      status(name) == "running" && File.mtime(result_path(name, "status")) > BUILD_TIMEOUT.ago
+    end
   end
 
   sig { params(name: String).returns(T.nilable(String)) }

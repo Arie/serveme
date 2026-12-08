@@ -1,0 +1,104 @@
+#!/bin/bash
+set -euo pipefail
+export LC_ALL=C
+PATH=/usr/sbin:/usr/bin:/sbin:/bin
+
+repository=serveme/tf2-cloud-server
+image=$repository:latest
+name_pattern='^res-[0-9]+-cloud-[0-9]+$'
+
+refuse() {
+  echo "serveme-container: $1" >&2
+  exit 2
+}
+
+check_name() {
+  (($# == 1)) || refuse "expected a container name"
+  [[ $1 =~ $name_pattern ]] || refuse "invalid container name"
+}
+
+check_no_arguments() {
+  (($# == 0)) || refuse "unexpected argument"
+}
+
+check_env() {
+  [[ $1 == *=* ]] || refuse "invalid env line"
+  local value=${1#*=} pattern
+  case ${1%%=*} in
+    CALLBACK_URL | CALLBACK_TOKEN | SSH_AUTHORIZED_KEYS | RCON_PASSWORD | ENABLE_FAKEIP) return ;;
+    EXPECTED_TF2_VERSION | ENABLE_PLUGINS | ENABLE_DEMOS_TF | DISCORD_STAC_WEBHOOK_URL) return ;;
+    PORT | TV_PORT) pattern='^2[7-9][0-9]{3}$' ;;
+    SSH_PORT) pattern='^22[0-2][0-9]{2}$' ;;
+    CLIENT_PORT) pattern='^40[0-2][0-9]{2}$' ;;
+    STEAM_PORT) pattern='^30[0-2][0-9]{2}$' ;;
+    *) refuse "unknown env key" ;;
+  esac
+  [[ $value =~ $pattern ]] || refuse "invalid port"
+}
+
+start_container() {
+  check_name "$@"
+  local line env=()
+  while IFS= read -r line || [ -n "$line" ]; do
+    check_env "$line"
+    env+=(-e "$line")
+  done
+
+  local args=(
+    run -d --net=host
+    --cap-drop=ALL --security-opt no-new-privileges
+    --cgroup-parent=tf2.slice
+    --security-opt seccomp=/etc/docker/seccomp-tf2.json
+    --user 52000:52000
+    --name "$1"
+    "${env[@]}"
+    "$image"
+  )
+  docker "${args[@]}"
+}
+
+prune_build_host() {
+  docker image prune -f --filter until=168h
+
+  local tags tag count=0 status=0
+  tags=$(docker images "$repository" --format '{{.Tag}}')
+  # docker lists the newest first
+  while IFS= read -r tag; do
+    [[ -n $tag && $tag != latest ]] || continue
+    ((++count > 3)) || continue
+    docker rmi "$repository:$tag" || status=1
+  done <<<"$tags"
+  return "$status"
+}
+
+verb=${1:-}
+(($# == 0)) || shift
+case $verb in
+  start) start_container "$@" ;;
+  status)
+    check_name "$@"
+    docker inspect -f '{{.State.Status}}' "$1"
+    ;;
+  remove)
+    check_name "$@"
+    docker rm -f "$1"
+    ;;
+  pull)
+    check_no_arguments "$@"
+    timeout 600 docker pull "$image"
+    ;;
+  has-image)
+    check_no_arguments "$@"
+    docker image inspect "$image" >/dev/null
+    echo EXISTS
+    ;;
+  prune)
+    check_no_arguments "$@"
+    docker image prune -f
+    ;;
+  prune-build-host)
+    check_no_arguments "$@"
+    prune_build_host
+    ;;
+  *) refuse "unknown verb" ;;
+esac

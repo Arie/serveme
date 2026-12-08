@@ -74,6 +74,7 @@ RSpec.describe ItemSearchService do
     expect(commands("australian medigun").first).to eq("sm_giveweapon <target> 1 tf_weapon_medigun 211 11 2027=1,542=1")
     expect(commands("aussie minigun").first).to end_with("202 11 2027=1,542=1")
     expect(commands("austrailium rocket launcher").first).to end_with("205 11 2027=1,542=1")
+    expect(commands("austrian rocket launcher").first).to end_with("rocketlauncher 205")
     expect(commands("golden frying pan").first).to eq("sm_giveweapon <target> 2 saxxy 1071")
     expect(described_class.new("australium direct hit").search.first).to include(command: "sm_giveweapon <target> 0 tf_weapon_rocketlauncher_directhit 127", version: /no Australium version/)
   end

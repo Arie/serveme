@@ -9,7 +9,7 @@ class ItemSearchService
   AUSTRALIUM = [ 36, 38, 45, 61, 132, 141, 194, 197, 200, 201, 202, 203, 205, 206, 207, 208, 211, 228, 424 ].freeze
   AUSTRALIUM_ATTRIBUTES = "11 2027=1,542=1"
   # Players say "australian" and "aussie" for Australium.
-  AUSTRALIUM_WORD = /\Aaus(sie|tr)/
+  AUSTRALIUM_WORD = /\A(aussie|austral\w*|austrail\w*)\z/
 
   sig { params(query: String).void }
   def initialize(query)

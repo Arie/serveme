@@ -37,7 +37,9 @@ RUN echo steam steam/question select "I AGREE" | debconf-set-selections \
         openssh-server iptables curl sudo iproute2 locales \
     && locale-gen en_US.UTF-8 \
     && apt-get clean && rm -rf /var/lib/apt/lists/* /tmp/* /var/tmp/* \
-    && useradd -m tf2 \
+    # No account on a docker host may have this UID
+    && groupadd -g 52000 tf2 \
+    && useradd -l -m -u 52000 -g tf2 tf2 \
     && su tf2 -c '/usr/games/steamcmd +quit' \
     && mkdir -p /run/sshd \
     && ssh-keygen -A \

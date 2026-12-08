@@ -87,11 +87,19 @@
               :preserve
                 echo '<USER> ALL=(ALL) NOPASSWD:ALL' | sudo tee /etc/sudoers.d/serveme-bootstrap
                 sudo chmod 440 /etc/sudoers.d/serveme-bootstrap
-            The last action of the Provision step removes
+            The Provision step removes
             %code /etc/sudoers.d/serveme-bootstrap
-            automatically once everything succeeded; the persistent narrow rule lives in
-            %code /etc/sudoers.d/serveme-iptables
-            \.
+            when it ends, also when a step failed. The SSH User is left out of the docker group and keeps root only for
+            %code serveme-container
+            and
+            %code serveme-firewall
+            (in
+            %code /usr/local/sbin
+            \, granted by
+            %code /etc/sudoers.d/serveme-helpers-&lt;USER&gt;
+            \). Provisioning is for new hosts: install or update the helpers on a host already in use with
+            %code script/install_host_helpers
+            \, run with your own login.
 
     %details.mb-2
       %summary.small
@@ -148,11 +156,11 @@
           %dt.col-sm-3 SSH
           %dd.col-sm-9 Connects, runs <code>hostname</code>, confirms the connection works.
           %dt.col-sm-3 Provision
-          %dd.col-sm-9 Four sub-scripts in one SSH session: install_prerequisites (apt + UFW rules), install_docker (apt-installed docker-ce, skipped if already present), setup_app_user (user, docker group, authorized_keys append+dedup, <code>/etc/sudoers.d/serveme-iptables</code>), install_compose_services (drops compose stack, disables legacy services, <code>docker compose pull && up -d</code>, removes <code>/etc/sudoers.d/serveme-bootstrap</code>). Full output of every sub-step lands in the Recent Setup Logs panel below.
+          %dd.col-sm-9 Four sub-scripts in one SSH session: install_prerequisites (apt + UFW rules), install_docker (apt-installed docker-ce, skipped if already present), setup_app_user (user, authorized_keys append+dedup, <code>serveme-container</code> and <code>serveme-firewall</code> with their <code>/etc/sudoers.d/serveme-helpers-&lt;user&gt;</code> grant), install_compose_services (drops compose stack, disables legacy services, <code>docker compose pull && up -d</code>, removes <code>/etc/sudoers.d/serveme-bootstrap</code>). On provider-managed VMs a last sub-step removes the cloud key from root, so later maintenance goes through <code>script/install_host_helpers</code>. Full output of every sub-step lands in the Recent Setup Logs panel below.
           %dt.col-sm-3 SSL Verification
           %dd.col-sm-9 Hits <code>https://hostname/ping</code>. Caddy auto-issues via HTTP-01 (or falls back to TLS-ALPN-01); first cert can take a minute. If it fails the first time, wait 60s and retry.
           %dt.col-sm-3 Pull Docker Image
-          %dd.col-sm-9 <code>docker pull serveme/tf2-cloud-server:latest</code>. Marks the host <code>ready</code>.
+          %dd.col-sm-9 <code>serveme-container pull</code> (<code>serveme/tf2-cloud-server:latest</code>). Marks the host <code>ready</code>.
 
     %details.mb-2
       %summary.small
@@ -163,7 +171,7 @@
           %dd.col-sm-8
             You forgot the
             %code /etc/sudoers.d/serveme-bootstrap
-            file, or it was already removed. SSH in as a user with broader sudo, recreate it (see "Bare-metal host prep"), and re-click Provision.
+            file, or it was already removed (a failed Provision removes it too). SSH in as a user with broader sudo, recreate it (see "Bare-metal host prep"), and re-click Provision.
           %dt.col-sm-4 docker compose pull fails / can't reach Docker Hub
           %dd.col-sm-8
             Make sure the EU server has built and pushed

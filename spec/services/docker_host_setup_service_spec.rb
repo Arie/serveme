@@ -347,13 +347,116 @@ describe DockerHostSetupService do
       expect(script).not_to include("> /home/tf2/.ssh/authorized_keys")
     end
 
-    it "writes iptables sudo to /etc/sudoers.d/serveme-iptables (never the operator-managed user file)" do
-      allow(subject).to receive(:local_ssh_public_key).and_return("ssh-ed25519 LOCAL operator@admin")
+    it "gives the app user the host helpers instead of the docker group and iptables" do
       script = subject.send(:setup_app_user_script)
-      expect(script).to include("> /etc/sudoers.d/serveme-iptables")
-      expect(script).to include("chmod 440 /etc/sudoers.d/serveme-iptables")
-      expect(script).to include("tf2 ALL=(root) NOPASSWD: /usr/sbin/iptables")
-      expect(script).not_to match(%r{> /etc/sudoers\.d/tf2\b})
+      expect(script).not_to include("usermod -aG docker")
+      expect(script).not_to include("NOPASSWD: /usr/sbin/iptables")
+      expect(script).to include(HostHelperInstall.script("tf2"))
+      expect(script.index("rm -f /etc/sudoers.d/serveme-iptables")).to be > script.index(HostHelperInstall.script("tf2"))
+    end
+
+    it "removes the bootstrap grant when a step fails" do
+      commands = []
+      allow(subject).to receive(:ssh_exec_with_status) do |_, cmd|
+        commands << cmd
+        commands.size == 2 ? [ "apt failure\n", 100 ] : [ "ok\n", 0 ]
+      end
+
+      result = subject.provision_host
+
+      expect(result[:message]).to include("harden_network failed")
+      expect(commands.size).to eq(3)
+      expect(commands.last).to eq("sudo -n rm -f /etc/sudoers.d/serveme-bootstrap 2>&1")
+    end
+
+    it "reports the failed step even when the bootstrap grant cannot be removed" do
+      allow(subject).to receive(:ssh_exec_with_status) do |_, cmd|
+        raise IOError, "closed stream" if cmd.start_with?("sudo -n rm")
+
+        [ "apt failure\n", 100 ]
+      end
+
+      expect(subject.provision_host[:message]).to include("install_prerequisites failed")
+    end
+
+    context "on a provider host" do
+      let(:docker_host) { create(:docker_host, hostname: "hz1.serveme.tf", ip: "1.2.3.4", provider: "hetzner", provider_location: "fsn1", setup_status: "ssh_verified") }
+      let(:current_key) { OpenSSL::PKey::RSA.new(2048) }
+      let(:previous_key) { OpenSSL::PKey::RSA.new(2048) }
+
+      before do
+        allow(CloudServer).to receive(:ssh_private_keys).and_return([ current_key.to_pem, previous_key.to_pem ])
+      end
+
+      define_method(:blob) { |key| [ key.to_blob ].pack("m0") }
+
+      it "ends by removing the cloud keys from root" do
+        commands = []
+        allow(subject).to receive(:ssh_exec_with_status) do |_, cmd|
+          commands << cmd
+          [ "ok\n", 0 ]
+        end
+
+        expect(subject.provision_host[:success]).to be true
+
+        expect(docker_host.setup_logs.order(:created_at).last.step).to eq("revoke_root_key")
+        expect(commands.last).to include("/root/.ssh/authorized_keys")
+      end
+
+      it "removes only the cloud keys from root's authorized_keys" do
+        Dir.mktmpdir do |dir|
+          auth_keys = File.join(dir, "authorized_keys")
+          File.write(auth_keys, "ssh-rsa #{blob(current_key)} cloud\nssh-ed25519 OPERATOR me\nssh-rsa #{blob(previous_key)}\n")
+          script = subject.send(:revoke_root_key_script).gsub("/root/.ssh", dir)
+
+          2.times { expect(system("bash", "-c", script)).to be true }
+
+          expect(File.read(auth_keys)).to eq("ssh-ed25519 OPERATOR me\n")
+
+          File.write(auth_keys, "ssh-rsa #{blob(current_key)}\n")
+          expect(system("bash", "-c", script)).to be true
+          expect(File.read(auth_keys)).to eq("")
+        end
+      end
+
+      it "fails rather than leaving root open when there is no cloud key to remove" do
+        allow(CloudServer).to receive(:ssh_private_keys).and_return([])
+        allow(subject).to receive(:ssh_exec_with_status).and_return([ "ok\n", 0 ])
+
+        expect(subject.provision_host[:success]).to be false
+        expect(docker_host.reload.setup_status).to eq("ssh_verified")
+      end
+    end
+  end
+
+  describe "SSH login on a provider host" do
+    let(:docker_host) { create(:docker_host, hostname: "hz1.serveme.tf", ip: "1.2.3.4", provider: "hetzner", provider_location: "fsn1") }
+    let(:ssh) { instance_double(Net::SSH::Connection::Session, exec!: "hz1\n") }
+
+    before { allow(Net::SSH).to receive(:start).and_yield(ssh) }
+
+    %w[pending vm_created dns_configured ssh_verified].each do |status|
+      it "uses root while #{status}" do
+        docker_host.update!(setup_status: status)
+
+        subject.check_ssh
+
+        expect(Net::SSH).to have_received(:start).with("1.2.3.4", "root", anything)
+      end
+    end
+
+    %w[provisioned ssl_verified ready].each do |status|
+      it "uses the app user once #{status}, and a repeated check keeps it that way" do
+        docker_host.update!(setup_status: status)
+        allow(Resolv).to receive(:getaddress).and_return("1.2.3.4")
+        allow(docker_host).to receive(:serveme_hostname?).and_return(false)
+
+        subject.check_ssh
+        subject.check_dns
+
+        expect(Net::SSH).to have_received(:start).with("1.2.3.4", "tf2", anything)
+        expect(docker_host.reload.setup_status).to eq(status)
+      end
     end
   end
 
@@ -380,16 +483,39 @@ describe DockerHostSetupService do
   end
 
   describe "#pull_image" do
-    it "pulls the Docker image and marks host as ready" do
+    it "pulls the Docker image through the helper and marks host as ready" do
       ssh = instance_double(Net::SSH::Connection::Session)
       allow(Net::SSH).to receive(:start).and_yield(ssh)
-      allow(ssh).to receive(:exec!).and_return("Status: Image is up to date")
-      allow(ssh).to receive(:exec!).with("docker image inspect #{DockerHostSetupService::DOCKER_IMAGE} > /dev/null 2>&1 && echo EXISTS").and_return("EXISTS\n")
+      commands = []
+      allow(ssh).to receive(:exec!) do |command|
+        commands << command
+        command.include?("has-image") ? "EXISTS\n" : "Status: Image is up to date"
+      end
 
       result = subject.pull_image
 
       expect(result).to eq({ success: true, message: "Docker image pulled successfully" })
       expect(docker_host.reload.setup_status).to eq("ready")
+      image = DockerHostSetupService::DOCKER_IMAGE
+      expect(commands).to match([
+        a_string_including("sudo -n /usr/local/sbin/serveme-container pull; else docker pull #{image}\n"),
+        a_string_including("sudo -n /usr/local/sbin/serveme-container prune; else docker image prune -f\n"),
+        a_string_including("sudo -n /usr/local/sbin/serveme-container has-image; else docker image inspect #{image} > /dev/null 2>&1 && echo EXISTS\n")
+      ])
+    end
+
+    it "reports a refused helper instead of marking the host ready" do
+      ssh = instance_double(Net::SSH::Connection::Session)
+      allow(Net::SSH).to receive(:start).and_yield(ssh)
+      allow(ssh).to receive(:exec!) do |command|
+        command.include?("serveme-container pull;") ? "sudo: a password is required\n" : "EXISTS\n"
+      end
+
+      result = subject.pull_image
+
+      expect(result[:success]).to be false
+      expect(result[:message]).to include("sudo: a password is required")
+      expect(docker_host.reload.setup_status).not_to eq("ready")
     end
 
     it "returns an error when image is not present after pull" do

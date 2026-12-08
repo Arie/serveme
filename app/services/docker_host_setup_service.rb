@@ -16,6 +16,8 @@ class DockerHostSetupService
 
   COMPOSE_DIR = "/opt/serveme-host"
 
+  PROVISIONED_STATUSES = %w[provisioned ssl_verified ready].freeze
+
   sig { returns(DockerHost) }
   attr_reader :docker_host
 
@@ -58,7 +60,7 @@ class DockerHostSetupService
   def check_ssh
     ssh_to_host do |ssh|
       hostname = ssh.exec!("hostname").to_s.strip
-      docker_host.update!(setup_status: "ssh_verified")
+      record_early_status("ssh_verified")
       { success: true, message: "SSH connection successful (hostname: #{hostname})" }
     end
   rescue Net::SSH::AuthenticationFailed, Errno::ECONNREFUSED, Errno::ETIMEDOUT, SocketError, StandardError => e
@@ -68,14 +70,19 @@ class DockerHostSetupService
   sig { returns(T::Hash[Symbol, T.untyped]) }
   def provision_host
     ssh_to_host do |ssh|
+      provisioned = T.let(false, T::Boolean)
       run_script(ssh, "install_prerequisites", install_prerequisites_script)
       run_script(ssh, "harden_network", harden_network_script)
       run_script(ssh, "install_docker", install_docker_script)
       run_script(ssh, "install_seccomp_profile", install_seccomp_profile_script)
       run_script(ssh, "setup_app_user", setup_app_user_script)
       run_script(ssh, "install_compose_services", install_compose_services_script)
+      run_script(ssh, "revoke_root_key", revoke_root_key_script) if docker_host.provider?
       docker_host.update!(setup_status: "provisioned")
+      provisioned = true
       { success: true, message: "Host provisioned successfully" }
+    ensure
+      remove_bootstrap_grant(ssh) unless provisioned
     end
   rescue StandardError => e
     { success: false, message: "Provisioning failed: #{e.message}" }
@@ -105,9 +112,12 @@ class DockerHostSetupService
   sig { returns(T::Hash[Symbol, T.untyped]) }
   def pull_image
     ssh_to_host do |ssh|
-      output = ssh.exec!("docker pull #{DOCKER_IMAGE} && docker image prune -f")
-      image_check = ssh.exec!("docker image inspect #{DOCKER_IMAGE} > /dev/null 2>&1 && echo EXISTS").to_s.strip
-      raise "Image not found after pull. Output: #{output&.strip&.lines&.last}" unless image_check.include?("EXISTS")
+      output = run_container_helper(ssh, "pull", fallback: "docker pull #{DOCKER_IMAGE}")
+      raise output.strip if HostHelper.refused?(output)
+
+      run_container_helper(ssh, "prune", fallback: "docker image prune -f")
+      image_check = run_container_helper(ssh, "has-image", fallback: "docker image inspect #{DOCKER_IMAGE} > /dev/null 2>&1 && echo EXISTS")
+      raise "Image not found after pull. Output: #{output.strip.lines.last}" unless image_check.include?("EXISTS")
 
       docker_host.update!(setup_status: "ready")
       { success: true, message: "Docker image pulled successfully" }
@@ -132,11 +142,11 @@ class DockerHostSetupService
     dns_service = CloudflareDnsService.new
     if dns_service.record_exists?(docker_host.hostname)
       dns_service.update_a_record(docker_host.hostname, docker_host.ip)
-      docker_host.update!(setup_status: "dns_configured")
+      record_early_status("dns_configured")
       { success: true, message: "DNS record updated in Cloudflare" }
     else
       dns_service.create_a_record(docker_host.hostname, docker_host.ip)
-      docker_host.update!(setup_status: "dns_configured")
+      record_early_status("dns_configured")
       { success: true, message: "DNS record created in Cloudflare" }
     end
   rescue CloudflareDnsService::Error => e
@@ -147,7 +157,7 @@ class DockerHostSetupService
   def verify_external_dns
     resolved_ip = Resolv.getaddress(docker_host.hostname)
     if resolved_ip == docker_host.ip
-      docker_host.update!(setup_status: "dns_configured")
+      record_early_status("dns_configured")
       { success: true, message: "DNS resolves correctly to #{docker_host.ip}" }
     else
       { success: false, message: "DNS for #{docker_host.hostname} resolves to #{resolved_ip}, expected #{docker_host.ip}" }
@@ -170,12 +180,37 @@ class DockerHostSetupService
   sig { params(block: T.proc.params(ssh: T.untyped).returns(T.untyped)).returns(T.untyped) }
   def ssh_to_host(&block)
     if docker_host.provider?
-      # Hetzner pre-installs the cloud key on root only; docker_host.ssh_user
-      # doesn't exist until provision_host runs setup_app_user.
-      docker_host.with_ssh(user: "root", host: docker_host.ip, &block)
+      # Hetzner pre-installs the cloud key on root only; provision_host creates
+      # docker_host.ssh_user and then removes the key from root.
+      user = provisioned? ? docker_host.ssh_user : "root"
+      docker_host.with_ssh(user: user, host: docker_host.ip, &block)
     else
       docker_host.with_ssh(&block)
     end
+  end
+
+  sig { returns(T::Boolean) }
+  def provisioned?
+    PROVISIONED_STATUSES.include?(docker_host.setup_status)
+  end
+
+  # Going back would make ssh_to_host try root on a provider host again
+  sig { params(status: String).void }
+  def record_early_status(status)
+    docker_host.update!(setup_status: status) unless docker_host.provider? && provisioned?
+  end
+
+  sig { params(ssh: T.untyped, verb: String, fallback: String).returns(String) }
+  def run_container_helper(ssh, verb, fallback:)
+    ssh.exec!(HostHelper.command(HostHelper::CONTAINER, [ verb ], fallback: fallback)).to_s
+  end
+
+  sig { params(ssh: T.untyped).void }
+  def remove_bootstrap_grant(ssh)
+    output, exit_status = ssh_exec_with_status(ssh, "sudo -n rm -f /etc/sudoers.d/serveme-bootstrap 2>&1")
+    Rails.logger.warn "DockerHostSetupService[#{docker_host.hostname}] bootstrap grant not removed: #{output.strip}" unless exit_status == 0
+  rescue StandardError => e
+    Rails.logger.warn "DockerHostSetupService[#{docker_host.hostname}] bootstrap grant not removed: #{e.class}: #{e.message}"
   end
 
   # Raises on non-zero exit so a failed step doesn't silently let the next
@@ -385,7 +420,6 @@ class DockerHostSetupService
       set -e
       export DEBIAN_FRONTEND=noninteractive
       id #{username} &>/dev/null || useradd -m -s /bin/bash #{username}
-      usermod -aG docker #{username}
       install -d -m 0700 -o #{username} -g #{username} /home/#{username}/.ssh
       auth_keys=/home/#{username}/.ssh/authorized_keys
       touch "$auth_keys"
@@ -396,10 +430,22 @@ class DockerHostSetupService
       done
       chmod 600 "$auth_keys"
       chown -R #{username}:#{username} /home/#{username}/.ssh
-      # Add iptables sudo as a separate file so we never overwrite an
-      # operator-managed /etc/sudoers.d/<user>. Sudoers files merge.
-      echo '#{username} ALL=(root) NOPASSWD: /usr/sbin/iptables' > /etc/sudoers.d/serveme-iptables
-      chmod 440 /etc/sudoers.d/serveme-iptables
+      #{HostHelperInstall.script(username)}
+      rm -f /etc/sudoers.d/serveme-iptables
+    BASH
+  end
+
+  sig { returns(String) }
+  def revoke_root_key_script
+    blobs = CloudServer.ssh_private_keys.map { |key_data| public_key(key_data).split.last }
+    raise "No cloud SSH key to remove from root" if blobs.empty?
+
+    <<~BASH
+      set -e
+      auth_keys=/root/.ssh/authorized_keys
+      grep -vF #{blobs.map { |blob| "-e '#{blob}'" }.join(' ')} "$auth_keys" > "$auth_keys.new" || [ $? -eq 1 ]
+      chmod 600 "$auth_keys.new"
+      mv -f "$auth_keys.new" "$auth_keys"
     BASH
   end
 
@@ -513,9 +559,14 @@ class DockerHostSetupService
     key_data = Rails.application.credentials.dig(:cloud_servers, :ssh_private_key)
     return nil unless key_data.present?
 
-    key = Net::SSH::KeyFactory.load_data_private_key(key_data)
-    "#{key.ssh_type} #{[ key.to_blob ].pack('m0')}"
+    public_key(key_data)
   rescue StandardError
     nil
+  end
+
+  sig { params(key_data: String).returns(String) }
+  def public_key(key_data)
+    key = Net::SSH::KeyFactory.load_data_private_key(key_data)
+    "#{key.ssh_type} #{[ key.to_blob ].pack('m0')}"
   end
 end

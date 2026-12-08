@@ -5,8 +5,12 @@
 require_relative "../lib/host_helper_install"
 
 module HostHelperOperator
-  USAGE = "usage: script/install_host_helpers <install|lock|unlock|status> <admin@host> <app_user>... [--print]\nunlock restores every user any lock on that host touched, not only the listed ones"
-  PHASES = %w[install lock unlock status].freeze
+  USAGE = <<~TEXT
+    usage: script/install_host_helpers <install|lock|unlock|uninstall|status> <admin@host> <app_user>... [--print]
+    unlock restores every user any lock on that host touched, not only the listed ones
+    install a new helper verb on every host before deploying an app that uses it
+  TEXT
+  PHASES = %w[install lock unlock uninstall status].freeze
 
   COMMON = <<~'SH'
     fail() { echo "ERROR: $*" >&2; exit 1; }
@@ -42,6 +46,10 @@ module HostHelperOperator
         ' "$status" 2>/dev/null || true
       done
     }
+  SH
+
+  SETENV = <<~'SH'
+    setenv='(^|[^!A-Za-z_/-])(SETENV:|setenv([[:space:],]|$))'
   SH
 
   LOCK = <<~'SH'
@@ -149,6 +157,8 @@ module HostHelperOperator
 
     visudo -c
     for user in "${users[@]}"; do
+      rights=$(sudo -n -l -U "$user")
+      ! grep -qE "$setenv" <<<"$rights" || fail "$user has SETENV or setenv in its sudo settings. Remove it by hand first"
       others=$(other_commands "$user")
       [ -z "$others" ] || fail "$user would still be able to run: ${others//$'\n'/, }. Remove these by hand first"
     done
@@ -159,6 +169,7 @@ module HostHelperOperator
       echo "Sudoers and groups are changed, but the lock is not yet effective for:"
       printf '%s\n' "$remaining"
       echo "These keep the docker group until restarted, check with status"
+      echo "A lingering user manager needs: systemctl restart user@<uid>.service"
     else
       echo "Locked."
     fi
@@ -220,10 +231,68 @@ module HostHelperOperator
     echo "Unlocked. The used backup is now $retired"
   SH
 
+  UNINSTALL = <<~'SH'
+    [ ! -d "$backup" ] || fail "this host is locked ($backup exists), run unlock first. Nothing changed"
+
+    for user in "${users[@]}"; do
+      if in_docker "$user"; then continue; fi
+      rights=$(sudo -n -l -U "$user") || fail "could not list the sudo rights of $user, nothing changed"
+      grep -qE 'NOPASSWD:.*(/iptables([ ,]|$)| ALL(,|$))' <<<"$rights" ||
+        fail "$user is not in the docker group and has no iptables grant, it would have no access at all. Nothing changed"
+    done
+
+    grants=()
+    others=()
+    for file in /etc/sudoers.d/serveme-helpers-*; do
+      if [ ! -f "$file" ] || [[ ${file##*/} == *.* ]]; then continue; fi
+      user=${file##*/serveme-helpers-}
+      if [[ " ${users[*]} " == *" $user "* ]]; then grants+=("$file"); else others+=("$user"); fi
+    done
+    [ ${#others[@]} -eq 0 ] ||
+      fail "helpers kept, also granted to: ${others[*]}. The app would still call them for ${users[*]}, so those grants are kept too. List every app user to uninstall. Nothing changed"
+
+    rm -f "${helpers[@]}"
+    rm -f "${grants[@]}"
+    visudo -c
+    echo "Uninstalled. The app uses the raw docker and iptables commands on this host again"
+  SH
+
   STATUS = <<~'SH'
+    failed=0
+    for helper in "${helpers[@]}"; do
+      if [ ! -x "$helper" ]; then
+        echo "WARNING: $helper is not installed"
+        failed=1
+      fi
+    done
+
+    preflight() {
+      local container firewall code=0
+      container=$(sudo -u "$1" sudo -n "${helpers[0]}" has-image 2>&1 </dev/null) || true
+      firewall=$(sudo -u "$1" sudo -n "${helpers[1]}" 2>&1 </dev/null) || code=$?
+      if [ "$container" = EXISTS ] && [ "$firewall" = "serveme-firewall: unknown verb" ] && [ "$code" -eq 2 ]; then
+        echo "preflight $1: OK"
+      else
+        echo "preflight $1: FAILED"
+        printf '%s\n' "serveme-container has-image: $container" "serveme-firewall (exit $code): $firewall"
+        failed=1
+      fi
+    }
+
     for user in "${users[@]}"; do
       echo "== $user"
-      echo "groups: $(id -nG "$user")"
+      groups=$(id -nG "$user")
+      echo "groups: $groups"
+      for group in disk lxd incus-admin libvirt sudo wheel shadow; do
+        if [[ " $groups " == *" $group "* ]]; then echo "WARNING: $user is in the $group group"; fi
+      done
+      files=$(grep -RlsE -D skip "/home/$user([^a-z0-9_-]|$)" /etc/systemd /etc/cron* /etc/logrotate.d || true)
+      if [ -n "$files" ]; then printf 'WARNING: files that mention /home/%s:\n%s\n' "$user" "$files"; fi
+      linger=$(loginctl show-user "$user" -p Linger 2>/dev/null || true)
+      if [ "$linger" = Linger=yes ] || [ -e "/var/lib/systemd/linger/$user" ]; then
+        echo "WARNING: $user has systemd linger enabled"
+      fi
+      preflight "$user"
       if ! rights=$(sudo -n -l -U "$user"); then
         echo "WARNING: could not list the sudo rights of $user"
         continue
@@ -232,6 +301,7 @@ module HostHelperOperator
       for setting in env_keep '!env_reset'; do
         if grep -qF -- "$setting" <<<"$rights"; then echo "WARNING: $user has $setting in its sudo settings"; fi
       done
+      if grep -qE "$setenv" <<<"$rights"; then echo "WARNING: $user has SETENV or setenv in its sudo settings"; fi
     done
 
     for member in "${users[@]}" netdata; do
@@ -239,15 +309,18 @@ module HostHelperOperator
       echo "== processes of $member still in the docker group"
       docker_processes "$member"
     done
+    [ "$failed" -eq 0 ] || exit 1
   SH
 
   def self.script(phase, users)
     helpers = HostHelperInstall::HELPERS.map { |name| "#{HostHelperInstall::INSTALL_DIR}/#{name}" }
+    paths = "helpers=(#{helpers.join(' ')})\n"
     body = case phase
     when "install" then users.map { |user| HostHelperInstall.script(user) }.join
-    when "lock" then "helpers=(#{helpers.join(' ')})\n#{CHANGES}#{PROCESSES}#{LOCK}"
+    when "lock" then paths + CHANGES + PROCESSES + SETENV + LOCK
     when "unlock" then CHANGES + UNLOCK
-    else PROCESSES + STATUS
+    when "uninstall" then paths + CHANGES + UNINSTALL
+    else paths + PROCESSES + SETENV + STATUS
     end
 
     # The braces make bash read everything before running any of it, so a dropped connection runs nothing

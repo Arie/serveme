@@ -23,7 +23,7 @@ describe "script/install_host_helpers" do
   end
 
   describe "arguments" do
-    %w[install lock unlock status].each do |phase|
+    %w[install lock unlock uninstall status].each do |phase|
       it "prints valid bash for #{phase} that bash must read completely before running" do
         script = remote_script(phase, "tf2", "serveme")
         expect(Open3.capture3("bash", "-n", stdin_data: script).last).to be_success
@@ -70,6 +70,12 @@ describe "script/install_host_helpers" do
       expect(stderr).to include("unlock restores every user any lock on that host touched")
     end
 
+    it "says in its usage that hosts get a new helper verb before the app does" do
+      _, stderr, = installer("--help")
+
+      expect(stderr).to include("new helper verb", "before deploying")
+    end
+
     it "pipes the script to root on the host over ssh and returns its exit status" do
       Dir.mktmpdir do |dir|
         File.write("#{dir}/ssh", "#!/bin/sh\nprintf '%s\\n' \"$@\" > #{dir}/argv\ncat > #{dir}/stdin\nexit 3\n")
@@ -98,10 +104,8 @@ describe "script/install_host_helpers" do
     before do
       %w[etc/sudoers.d root sbin users proc stubs].each { |dir| FileUtils.mkdir_p("#{root}/#{dir}") }
       original_files.each { |path, content| File.write("#{root}/#{path}", content) }
-      %w[serveme-container serveme-firewall].each do |helper|
-        File.write("#{root}/sbin/#{helper}", "")
-        File.chmod(0o755, "#{root}/sbin/#{helper}")
-      end
+      write_helper "serveme-container", "#!/bin/sh\n[ \"$*\" = has-image ] && echo EXISTS\n"
+      write_helper "serveme-firewall", File.read(File.expand_path("../../../config/host_helpers/serveme-firewall", __dir__))
       add_user("tf2", "tf2 docker")
       add_user("netdata", "netdata docker")
       add_user("arie", "arie docker")
@@ -115,6 +119,17 @@ describe "script/install_host_helpers" do
       File.write("#{root}/proc/#{pid}/status", "Name:\tproc#{pid}\nState:\t#{state}\nUid:\t#{uid}\t#{uid}\t#{uid}\t#{uid}\nGid:\t1000\t1000\t1000\t1000\nGroups:\t#{groups} \n")
     end
 
+    define_method(:write_helper) do |name, body|
+      File.write("#{root}/sbin/#{name}", body)
+      File.chmod(0o755, "#{root}/sbin/#{name}")
+    end
+
+    define_method(:add_file) do |path, content|
+      FileUtils.mkdir_p(File.dirname("#{root}/#{path}"))
+      File.write("#{root}/#{path}", content)
+      original_files[path] = content if path.start_with?("etc/")
+    end
+
     define_method(:add_user) { |name, groups| File.write("#{root}/users/#{name}", groups) }
     define_method(:groups_of) { |name| File.read("#{root}/users/#{name}").split }
     define_method(:file) { |path| File.read("#{root}/#{path}") }
@@ -125,7 +140,8 @@ describe "script/install_host_helpers" do
     define_method(:run) do |phase, *users, env: {}|
       users = [ "tf2" ] if users.empty?
       script = remote_script(phase, *users)
-        .gsub("/etc/sudoers", "#{root}/etc/sudoers")
+        .gsub(%r{/etc/(sudoers|systemd|cron|logrotate\.d)}) { "#{root}#{Regexp.last_match(0)}" }
+        .gsub("/var/lib/systemd/linger", "#{root}/linger")
         .gsub("/root/serveme-lock-backup", backup)
         .gsub("/usr/local/sbin", "#{root}/sbin")
         .gsub("/proc/", "#{root}/proc/")
@@ -159,7 +175,19 @@ describe "script/install_host_helpers" do
         paths = ARGV == [ "-c" ] ? Dir["#{root}/etc/sudoers", "#{root}/etc/sudoers.d/*"] : [ ARGV.last ]
         exit 1 if paths.any? { |path| File.read(path).include?("BROKEN") }
       RUBY
+      write_stub "loginctl", <<~'RUBY'
+        user = ARGV[1]
+        abort "Failed to get user: User ID is not logged in or lingering" unless File.exist?("#{root}/logind-#{user}")
+        puts File.read("#{root}/logind-#{user}")
+      RUBY
       write_stub "sudo", <<~'RUBY'
+        if ARGV.first == "-u"
+          _, user, _, _, command, *rest = ARGV
+          files = Dir["#{root}/etc/sudoers.d/*"]
+          abort "sudo: a password is required" unless files.any? { |f| File.read(f).match?(/^#{user} .*#{command}/) }
+          abort "sudo: #{command}: command not found" unless File.executable?(command)
+          exec command, *rest
+        end
         args = ARGV - [ "-n", "-l" ]
         args.shift
         user, command = args
@@ -330,6 +358,7 @@ describe "script/install_host_helpers" do
 
     it "reports the other users when sudo cannot list one" do
       add_user("other", "other")
+      add_file("etc/sudoers.d/serveme-helpers-other", "other ALL=(root) NOPASSWD: #{root}/sbin/serveme-container, #{root}/sbin/serveme-firewall\n")
       File.write("#{root}/sudo-fails-tf2", "")
 
       status, output = run("status", "tf2", "other")
@@ -402,6 +431,224 @@ describe "script/install_host_helpers" do
       expect(output).not_to include("proc12")
       expect(output).not_to include("proc13")
       expect(files.keys).to match_array(original_files.keys)
+    end
+
+    describe "uninstall" do
+      let(:helpers) { %w[serveme-container serveme-firewall] }
+
+      define_method(:installed) { Dir.children("#{root}/sbin").sort }
+
+      it "removes the helpers and the grant, and can run twice" do
+        status, output = run("uninstall")
+
+        expect(status).to eq(0), output
+        expect(installed).to be_empty
+        expect(files).to eq(original_files.except("etc/sudoers.d/serveme-helpers-tf2"))
+        expect(groups_of("tf2")).to include("docker")
+
+        status, output = run("uninstall")
+        expect(status).to eq(0), output
+      end
+
+      it "refuses while the host is locked, and works after unlock" do
+        run("lock")
+        locked = files
+
+        status, output = run("uninstall")
+
+        expect(status).not_to eq(0)
+        expect(output).to include("unlock")
+        expect(files).to eq(locked)
+        expect(installed).to eq(helpers)
+
+        run("unlock")
+        status, output = run("uninstall")
+        expect(status).to eq(0), output
+        expect(installed).to be_empty
+      end
+
+      it "refuses when a user would have no access at all" do
+        add_user("new", "new")
+        add_file("etc/sudoers.d/serveme-helpers-new", "new ALL=(root) NOPASSWD: #{root}/sbin/serveme-container\n")
+
+        status, output = run("uninstall", "tf2", "new")
+
+        expect(status).not_to eq(0)
+        expect(output).to include("new", "no access")
+        expect(files).to eq(original_files)
+        expect(installed).to eq(helpers)
+      end
+
+      {
+        "an iptables grant that asks for a password" => "new ALL=(root) /usr/sbin/iptables",
+        "only ip6tables" => "new ALL=(root) NOPASSWD: /usr/sbin/ip6tables"
+      }.each do |description, line|
+        it "does not count #{description} as access" do
+          add_user("new", "new")
+          add_file("etc/sudoers.d/new", "#{line}\n")
+
+          expect(run("uninstall", "new").first).not_to eq(0)
+          expect(installed).to eq(helpers)
+        end
+      end
+
+      it "accepts an iptables grant in place of the docker group" do
+        add_user("tf2", "tf2")
+
+        status, output = run("uninstall")
+
+        expect(status).to eq(0), output
+        expect(installed).to be_empty
+      end
+
+      it "changes nothing while an account that was not listed has a helper grant" do
+        add_file("etc/sudoers.d/serveme-helpers-other", "other ALL=(root) NOPASSWD: #{root}/sbin/serveme-container\n")
+
+        status, output = run("uninstall")
+
+        expect(status).not_to eq(0)
+        expect(output).to include("other", "kept")
+        expect(files).to eq(original_files)
+        expect(installed).to eq(helpers)
+      end
+    end
+
+    describe "preflight" do
+      it "passes when both helpers answer" do
+        status, output = run("status")
+
+        expect(status).to eq(0), output
+        expect(output).to include("preflight tf2: OK")
+      end
+
+      {
+        "serveme-container" => "#!/bin/sh\necho 'permission denied on the docker socket' >&2\nexit 1\n",
+        "serveme-firewall" => "#!/bin/sh\necho 'serveme-firewall: unknown verb' >&2\nexit 1\n"
+      }.each do |helper, body|
+        it "fails on a wrong answer from #{helper}, shows it and finishes the report" do
+          write_helper(helper, body)
+          add_process(11, 1000, "4242")
+
+          status, output = run("status")
+
+          expect(status).to eq(1), output
+          expect(output).to include("preflight tf2: FAILED", body[/echo '([^']+)'/, 1])
+          expect(output).not_to include("preflight tf2: OK")
+          expect(output).to include("User tf2 may run", "11 proc11")
+        end
+      end
+
+      it "fails for a user without the grant and still checks the next one" do
+        add_user("new", "new")
+
+        status, output = run("status", "new", "tf2")
+
+        expect(status).to eq(1), output
+        expect(output).to include("preflight new: FAILED", "a password is required", "preflight tf2: OK")
+      end
+
+      it "fails when the helpers are not installed" do
+        run("uninstall")
+
+        status, output = run("status")
+
+        expect(status).to eq(1), output
+        expect(output).to include("not installed", "preflight tf2: FAILED")
+      end
+    end
+
+    describe "status warnings" do
+      %w[disk lxd incus-admin libvirt sudo wheel shadow].each do |group|
+        it "warns about the #{group} group" do
+          add_user("tf2", "tf2 #{group}")
+
+          _, output = run("status")
+
+          expect(output).to include("WARNING: tf2 is in the #{group} group")
+        end
+      end
+
+      it "names the system files that mention the home directory" do
+        mentioning = %w[etc/systemd/system/a.service etc/crontab etc/cron.d/b etc/cron.daily/c etc/logrotate.d/d]
+        mentioning.each { |path| add_file(path, "run /home/tf2/x\n") }
+        add_file("etc/cron.d/neighbour", "run /home/tf2server/x\n")
+
+        status, output = run("status")
+
+        expect(status).to eq(0), output
+        expect(output).to include("WARNING", *mentioning.map { |path| "#{root}/#{path}" })
+        expect(output).not_to include("neighbour")
+      end
+
+      it "warns about linger reported by loginctl" do
+        File.write("#{root}/logind-tf2", "Linger=yes")
+
+        _, output = run("status")
+
+        expect(output).to match(/WARNING.*tf2.*linger/)
+      end
+
+      it "warns about a linger file when loginctl knows nothing" do
+        add_file("linger/tf2", "")
+
+        _, output = run("status")
+
+        expect(output).to match(/WARNING.*tf2.*linger/)
+      end
+
+      it "has nothing to warn about on a plain user" do
+        File.write("#{root}/logind-tf2", "Linger=no")
+
+        status, output = run("status")
+
+        expect(status).to eq(0), output
+        expect(output).not_to include("WARNING")
+      end
+
+      it "does without loginctl" do
+        write_stub "loginctl", "exit 127"
+
+        status, output = run("status")
+
+        expect(status).to eq(0), output
+        expect(output).not_to include("linger")
+      end
+    end
+
+    {
+      "a SETENV tag" => "tf2 ALL=(root) NOPASSWD: SETENV: __HELPER__",
+      "a setenv default" => "Defaults env_reset, setenv",
+      "a setenv default for the user" => "Defaults:tf2 setenv"
+    }.each do |description, line|
+      it "warns about #{description} and rolls the lock back" do
+        add_file("etc/sudoers.d/zz-setenv", "#{line.sub('__HELPER__', "#{root}/sbin/serveme-firewall")}\n")
+
+        _, output = run("status")
+        expect(output).to match(/WARNING.*tf2.*setenv/i)
+
+        status, output = run("lock")
+        expect(status).not_to eq(0)
+        expect(output).to match(/setenv/i)
+        expect_untouched
+      end
+    end
+
+    it "does not mistake env_reset, !setenv or NOSETENV for setenv" do
+      add_file("etc/sudoers.d/zz-setenv", "Defaults env_reset, !setenv\ntf2 ALL=(root) NOPASSWD: NOSETENV: #{root}/sbin/serveme-firewall\n")
+
+      _, output = run("status")
+      expect(output).not_to match(/WARNING/)
+
+      status, output = run("lock")
+      expect(status).to eq(0), output
+    end
+
+    it "says how to restart a lingering user manager when the lock is not effective yet" do
+      add_process(11, 1000, "4242")
+
+      _, output = run("lock")
+
+      expect(output).to include("systemctl restart user@<uid>.service")
     end
   end
 end

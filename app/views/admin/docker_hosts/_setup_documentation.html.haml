@@ -80,9 +80,9 @@
             crontab entry that re-launches them.
           %li
             %strong Grant the SSH User passwordless sudo for the migration:
-            provisioning runs four
+            provisioning runs six
             %code sudo bash -c '<script>'
-            calls. Drop the bootstrap sudoers file:
+            calls, and a seventh on provider-managed hosts. Drop the bootstrap sudoers file:
             %pre.bg-dark.text-light.p-2.small.mb-2.mt-2
               :preserve
                 echo '<USER> ALL=(ALL) NOPASSWD:ALL' | sudo tee /etc/sudoers.d/serveme-bootstrap
@@ -156,7 +156,7 @@
           %dt.col-sm-3 SSH
           %dd.col-sm-9 Connects, runs <code>hostname</code>, confirms the connection works.
           %dt.col-sm-3 Provision
-          %dd.col-sm-9 Four sub-scripts in one SSH session: install_prerequisites (apt + UFW rules), install_docker (apt-installed docker-ce, skipped if already present), setup_app_user (user, authorized_keys append+dedup, <code>serveme-container</code> and <code>serveme-firewall</code> with their <code>/etc/sudoers.d/serveme-helpers-&lt;user&gt;</code> grant), install_compose_services (drops compose stack, disables legacy services, <code>docker compose pull && up -d</code>, removes <code>/etc/sudoers.d/serveme-bootstrap</code>). On provider-managed VMs a last sub-step removes the cloud key from root, so later maintenance goes through <code>script/install_host_helpers</code>. Full output of every sub-step lands in the Recent Setup Logs panel below.
+          %dd.col-sm-9 Six sub-scripts in one SSH session: install_prerequisites (apt + UFW rules), harden_network (conntrack sysctls, NOTRACK rule, game container egress filter, firewall check timer), install_docker (apt-installed docker-ce, skipped if already present), install_seccomp_profile (<code>/etc/docker/seccomp-tf2.json</code>), setup_app_user (user, authorized_keys append+dedup, <code>serveme-container</code> and <code>serveme-firewall</code> with their <code>/etc/sudoers.d/serveme-helpers-&lt;user&gt;</code> grant), install_compose_services (drops compose stack, disables legacy services, <code>docker compose pull && up -d</code>, removes <code>/etc/sudoers.d/serveme-bootstrap</code>). On provider-managed VMs a seventh, revoke_root_key, removes the cloud key from root, so later maintenance goes through <code>script/install_host_helpers</code>. Full output of every sub-step lands in the Recent Setup Logs panel below.
           %dt.col-sm-3 SSL Verification
           %dd.col-sm-9 Hits <code>https://hostname/ping</code>. Caddy auto-issues via HTTP-01 (or falls back to TLS-ALPN-01); first cert can take a minute. If it fails the first time, wait 60s and retry.
           %dt.col-sm-3 Pull Docker Image

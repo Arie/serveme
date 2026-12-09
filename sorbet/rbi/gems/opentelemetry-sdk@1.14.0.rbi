@@ -16,7 +16,10 @@
 # SPDX-License-Identifier: Apache-2.0
 #
 # pkg:gem/opentelemetry-sdk#lib/opentelemetry/sdk.rb:18
-module OpenTelemetry; end
+module OpenTelemetry
+  extend ::OpenTelemetry::Logs::LegacyGlobalCompat
+  extend ::OpenTelemetry::Metrics::LegacyGlobalCompat
+end
 
 # SDK provides the reference implementation of the OpenTelemetry API.
 #
@@ -350,6 +353,12 @@ class OpenTelemetry::SDK::InstrumentationScope < ::Struct
 
   # pkg:gem/opentelemetry-sdk#lib/opentelemetry/sdk/instrumentation_scope.rb:10
   def name=(_); end
+
+  # pkg:gem/opentelemetry-sdk#lib/opentelemetry/sdk/instrumentation_scope.rb:10
+  def schema_url; end
+
+  # pkg:gem/opentelemetry-sdk#lib/opentelemetry/sdk/instrumentation_scope.rb:10
+  def schema_url=(_); end
 
   # pkg:gem/opentelemetry-sdk#lib/opentelemetry/sdk/instrumentation_scope.rb:10
   def version; end
@@ -1825,16 +1834,17 @@ class OpenTelemetry::SDK::Trace::Tracer < ::OpenTelemetry::Trace::Tracer
   # @param [TracerProvider] tracer_provider TracerProvider that initialized the tracer
   # @param [Hash{String => String, Numeric, Boolean, Array<String, Numeric, Boolean>}] attributes
   #   Instrumentation scope attributes
+  # @param [String] schema_url Instrumentation scope schema URL
   #
   # @return [Tracer]
   #
-  # pkg:gem/opentelemetry-sdk#lib/opentelemetry/sdk/trace/tracer.rb:23
-  def initialize(name, version, tracer_provider, attributes: T.unsafe(nil)); end
+  # pkg:gem/opentelemetry-sdk#lib/opentelemetry/sdk/trace/tracer.rb:24
+  def initialize(name, version, tracer_provider, attributes: T.unsafe(nil), schema_url: T.unsafe(nil)); end
 
-  # pkg:gem/opentelemetry-sdk#lib/opentelemetry/sdk/trace/tracer.rb:28
+  # pkg:gem/opentelemetry-sdk#lib/opentelemetry/sdk/trace/tracer.rb:29
   def start_root_span(name, attributes: T.unsafe(nil), links: T.unsafe(nil), start_timestamp: T.unsafe(nil), kind: T.unsafe(nil)); end
 
-  # pkg:gem/opentelemetry-sdk#lib/opentelemetry/sdk/trace/tracer.rb:32
+  # pkg:gem/opentelemetry-sdk#lib/opentelemetry/sdk/trace/tracer.rb:33
   def start_span(name, with_parent: T.unsafe(nil), attributes: T.unsafe(nil), links: T.unsafe(nil), start_timestamp: T.unsafe(nil), kind: T.unsafe(nil)); end
 end
 
@@ -1862,7 +1872,7 @@ class OpenTelemetry::SDK::Trace::TracerProvider < ::OpenTelemetry::Trace::Tracer
   #
   # @param span_processor the new SpanProcessor to be added.
   #
-  # pkg:gem/opentelemetry-sdk#lib/opentelemetry/sdk/trace/tracer_provider.rb:133
+  # pkg:gem/opentelemetry-sdk#lib/opentelemetry/sdk/trace/tracer_provider.rb:136
   def add_span_processor(span_processor); end
 
   # Immediately export all spans that have not yet been exported for all the
@@ -1877,7 +1887,7 @@ class OpenTelemetry::SDK::Trace::TracerProvider < ::OpenTelemetry::Trace::Tracer
   # @return [Integer] Export::SUCCESS if no error occurred, Export::FAILURE if
   #   a non-specific failure occurred, Export::TIMEOUT if a timeout occurred.
   #
-  # pkg:gem/opentelemetry-sdk#lib/opentelemetry/sdk/trace/tracer_provider.rb:115
+  # pkg:gem/opentelemetry-sdk#lib/opentelemetry/sdk/trace/tracer_provider.rb:118
   def force_flush(timeout: T.unsafe(nil)); end
 
   # pkg:gem/opentelemetry-sdk#lib/opentelemetry/sdk/trace/tracer_provider.rb:17
@@ -1888,7 +1898,7 @@ class OpenTelemetry::SDK::Trace::TracerProvider < ::OpenTelemetry::Trace::Tracer
 
   # @api private
   #
-  # pkg:gem/opentelemetry-sdk#lib/opentelemetry/sdk/trace/tracer_provider.rb:144
+  # pkg:gem/opentelemetry-sdk#lib/opentelemetry/sdk/trace/tracer_provider.rb:147
   def internal_start_span(name, kind, attributes, links, start_timestamp, parent_context, instrumentation_scope); end
 
   # pkg:gem/opentelemetry-sdk#lib/opentelemetry/sdk/trace/tracer_provider.rb:18
@@ -1913,7 +1923,7 @@ class OpenTelemetry::SDK::Trace::TracerProvider < ::OpenTelemetry::Trace::Tracer
   # @return [Integer] Export::SUCCESS if no error occurred, Export::FAILURE if
   #   a non-specific failure occurred, Export::TIMEOUT if a timeout occurred.
   #
-  # pkg:gem/opentelemetry-sdk#lib/opentelemetry/sdk/trace/tracer_provider.rb:85
+  # pkg:gem/opentelemetry-sdk#lib/opentelemetry/sdk/trace/tracer_provider.rb:88
   def shutdown(timeout: T.unsafe(nil)); end
 
   # pkg:gem/opentelemetry-sdk#lib/opentelemetry/sdk/trace/tracer_provider.rb:17
@@ -1925,8 +1935,8 @@ class OpenTelemetry::SDK::Trace::TracerProvider < ::OpenTelemetry::Trace::Tracer
   # Returns a {Tracer} instance.
   #
   # Supports both positional arguments (legacy) and keyword arguments:
-  #   tracer('name', '1.0')                                    # legacy positional
-  #   tracer(name: 'name', version: '1.0', attributes: {...})  # keyword
+  #   tracer('name', '1.0')                                                       # legacy positional
+  #   tracer(name: 'name', version: '1.0', attributes: {...}, schema_url: '...')  # keyword
   #
   # When both positional and keyword arguments are provided for the same
   # parameter, the keyword argument takes precedence.
@@ -1935,15 +1945,16 @@ class OpenTelemetry::SDK::Trace::TracerProvider < ::OpenTelemetry::Trace::Tracer
   # @param [String] version Instrumentation scope version
   # @param [Hash{String => String, Numeric, Boolean, Array<String, Numeric, Boolean>}] attributes
   #   Instrumentation scope attributes
+  # @param [String] schema_url Instrumentation scope schema URL
   #
   # @return [Tracer]
   #
-  # pkg:gem/opentelemetry-sdk#lib/opentelemetry/sdk/trace/tracer_provider.rb:62
-  def tracer(deprecated_name = T.unsafe(nil), deprecated_version = T.unsafe(nil), name: T.unsafe(nil), version: T.unsafe(nil), attributes: T.unsafe(nil)); end
+  # pkg:gem/opentelemetry-sdk#lib/opentelemetry/sdk/trace/tracer_provider.rb:63
+  def tracer(deprecated_name = T.unsafe(nil), deprecated_version = T.unsafe(nil), name: T.unsafe(nil), version: T.unsafe(nil), attributes: T.unsafe(nil), schema_url: T.unsafe(nil)); end
 
   private
 
-  # pkg:gem/opentelemetry-sdk#lib/opentelemetry/sdk/trace/tracer_provider.rb:187
+  # pkg:gem/opentelemetry-sdk#lib/opentelemetry/sdk/trace/tracer_provider.rb:190
   def sampler_from_environment(default_sampler); end
 end
 
@@ -1963,6 +1974,12 @@ class OpenTelemetry::SDK::Trace::TracerProvider::Key < ::Struct
 
   # pkg:gem/opentelemetry-sdk#lib/opentelemetry/sdk/trace/tracer_provider.rb:12
   def name=(_); end
+
+  # pkg:gem/opentelemetry-sdk#lib/opentelemetry/sdk/trace/tracer_provider.rb:12
+  def schema_url; end
+
+  # pkg:gem/opentelemetry-sdk#lib/opentelemetry/sdk/trace/tracer_provider.rb:12
+  def schema_url=(_); end
 
   # pkg:gem/opentelemetry-sdk#lib/opentelemetry/sdk/trace/tracer_provider.rb:12
   def version; end

@@ -71,7 +71,6 @@ module HTTP::Base64
 end
 
 # HTTP verb methods and client configuration DSL
-# HTTP verb methods and client configuration DSL
 #
 # pkg:gem/http#lib/http/chainable/helpers.rb:5
 module HTTP::Chainable
@@ -304,7 +303,7 @@ module HTTP::Chainable
   # @api public
   #
   # pkg:gem/http#lib/http/chainable.rb:26
-  def request(verb, uri, **_arg2, &block); end
+  def request(verb, uri, **, &block); end
 
   # Return a retriable session that retries on failure
   #
@@ -454,7 +453,7 @@ module HTTP::Chainable::Verbs
   # @api public
   #
   # pkg:gem/http#lib/http/chainable/verbs.rb:117
-  def connect(uri, **_arg1, &_arg2); end
+  def connect(uri, **, &); end
 
   # Delete a resource
   #
@@ -468,7 +467,7 @@ module HTTP::Chainable::Verbs
   # @api public
   #
   # pkg:gem/http#lib/http/chainable/verbs.rb:75
-  def delete(uri, **_arg1, &_arg2); end
+  def delete(uri, **, &); end
 
   # Get a resource
   #
@@ -482,7 +481,7 @@ module HTTP::Chainable::Verbs
   # @api public
   #
   # pkg:gem/http#lib/http/chainable/verbs.rb:33
-  def get(uri, **_arg1, &_arg2); end
+  def get(uri, **, &); end
 
   # Request a get sans response body
   #
@@ -496,7 +495,7 @@ module HTTP::Chainable::Verbs
   # @api public
   #
   # pkg:gem/http#lib/http/chainable/verbs.rb:19
-  def head(uri, **_arg1, &_arg2); end
+  def head(uri, **, &); end
 
   # Return the methods supported on the given URI
   #
@@ -510,7 +509,7 @@ module HTTP::Chainable::Verbs
   # @api public
   #
   # pkg:gem/http#lib/http/chainable/verbs.rb:103
-  def options(uri, **_arg1, &_arg2); end
+  def options(uri, **, &); end
 
   # Apply partial modifications to a resource
   #
@@ -524,7 +523,7 @@ module HTTP::Chainable::Verbs
   # @api public
   #
   # pkg:gem/http#lib/http/chainable/verbs.rb:131
-  def patch(uri, **_arg1, &_arg2); end
+  def patch(uri, **, &); end
 
   # Post to a resource
   #
@@ -538,7 +537,7 @@ module HTTP::Chainable::Verbs
   # @api public
   #
   # pkg:gem/http#lib/http/chainable/verbs.rb:47
-  def post(uri, **_arg1, &_arg2); end
+  def post(uri, **, &); end
 
   # Put to a resource
   #
@@ -552,7 +551,7 @@ module HTTP::Chainable::Verbs
   # @api public
   #
   # pkg:gem/http#lib/http/chainable/verbs.rb:61
-  def put(uri, **_arg1, &_arg2); end
+  def put(uri, **, &); end
 
   # Echo the request back to the client
   #
@@ -566,7 +565,7 @@ module HTTP::Chainable::Verbs
   # @api public
   #
   # pkg:gem/http#lib/http/chainable/verbs.rb:89
-  def trace(uri, **_arg1, &_arg2); end
+  def trace(uri, **, &); end
 end
 
 # Clients make requests and receive responses
@@ -589,7 +588,7 @@ class HTTP::Client
   # @api public
   #
   # pkg:gem/http#lib/http/client.rb:30
-  def initialize(default_options = T.unsafe(nil), **_arg1); end
+  def initialize(default_options = T.unsafe(nil), **); end
 
   # Close the connection and reset state
   #
@@ -616,7 +615,7 @@ class HTTP::Client
   def perform(request, options); end
 
   # pkg:gem/http#lib/http/client.rb:77
-  def persistent?(*_arg0, **_arg1, &_arg2); end
+  def persistent?(*, **, &); end
 
   # Make an HTTP request
   #
@@ -786,10 +785,10 @@ class HTTP::Connection
   def finished_request?; end
 
   # pkg:gem/http#lib/http/connection.rb:72
-  def headers(*_arg0, **_arg1, &_arg2); end
+  def headers(*, **, &); end
 
   # pkg:gem/http#lib/http/connection.rb:69
-  def http_version(*_arg0, **_arg1, &_arg2); end
+  def http_version(*, **, &); end
 
   # Whether we're keeping the conn alive
   #
@@ -864,7 +863,7 @@ class HTTP::Connection
   def send_request(req); end
 
   # pkg:gem/http#lib/http/connection.rb:66
-  def status_code(*_arg0, **_arg1, &_arg2); end
+  def status_code(*, **, &); end
 
   private
 
@@ -2270,7 +2269,7 @@ class HTTP::Features::Logging::BodyLogger
   # @api public
   #
   # pkg:gem/http#lib/http/features/logging.rb:223
-  def readpartial(*_arg0); end
+  def readpartial(*); end
 end
 
 # No-op logger used as default when none is provided
@@ -2967,7 +2966,7 @@ class HTTP::Headers
   # @return [Headers]
   # @api public
   #
-  # pkg:gem/http#lib/http/headers.rb:66
+  # pkg:gem/http#lib/http/headers.rb:68
   def initialize; end
 
   # Compares headers to another Headers or Array of pairs
@@ -2978,7 +2977,7 @@ class HTTP::Headers
   # @return [Boolean]
   # @api public
   #
-  # pkg:gem/http#lib/http/headers.rb:234
+  # pkg:gem/http#lib/http/headers.rb:227
   def ==(other); end
 
   # Smart version of {#get}
@@ -2991,7 +2990,7 @@ class HTTP::Headers
   # @return [Array<String>] if header has more than one value
   # @api public
   #
-  # pkg:gem/http#lib/http/headers.rb:158
+  # pkg:gem/http#lib/http/headers.rb:160
   def [](name); end
 
   # @!method []=(name, value)
@@ -3004,7 +3003,7 @@ class HTTP::Headers
   #   @return [void]
   #   @api public
   #
-  # pkg:gem/http#lib/http/headers.rb:95
+  # pkg:gem/http#lib/http/headers.rb:97
   def []=(name, value); end
 
   # Appends header value(s) to the given name
@@ -3022,7 +3021,7 @@ class HTTP::Headers
   # @return [void]
   # @api public
   #
-  # pkg:gem/http#lib/http/headers.rb:124
+  # pkg:gem/http#lib/http/headers.rb:126
   def add(name, value); end
 
   # Pattern matching interface
@@ -3034,7 +3033,7 @@ class HTTP::Headers
   # @return [Hash{Symbol => Object}]
   # @api public
   #
-  # pkg:gem/http#lib/http/headers.rb:202
+  # pkg:gem/http#lib/http/headers.rb:195
   def deconstruct_keys(keys); end
 
   # Removes header with the given name
@@ -3046,7 +3045,7 @@ class HTTP::Headers
   # @return [void]
   # @api public
   #
-  # pkg:gem/http#lib/http/headers.rb:105
+  # pkg:gem/http#lib/http/headers.rb:107
   def delete(name); end
 
   # Calls the given block once for each key/value pair
@@ -3058,11 +3057,11 @@ class HTTP::Headers
   # @return [Headers] self-reference
   # @api public
   #
-  # pkg:gem/http#lib/http/headers.rb:248
+  # pkg:gem/http#lib/http/headers.rb:241
   def each; end
 
-  # pkg:gem/http#lib/http/headers.rb:263
-  def empty?(*_arg0, **_arg1, &_arg2); end
+  # pkg:gem/http#lib/http/headers.rb:256
+  def empty?(*, **, &); end
 
   # Returns list of header values if any
   #
@@ -3072,11 +3071,11 @@ class HTTP::Headers
   # @return [Array<String>]
   # @api public
   #
-  # pkg:gem/http#lib/http/headers.rb:144
+  # pkg:gem/http#lib/http/headers.rb:146
   def get(name); end
 
-  # pkg:gem/http#lib/http/headers.rb:274
-  def hash(*_arg0, **_arg1, &_arg2); end
+  # pkg:gem/http#lib/http/headers.rb:267
+  def hash(*, **, &); end
 
   # Tells whether header with given name is set
   #
@@ -3086,7 +3085,7 @@ class HTTP::Headers
   # @return [Boolean]
   # @api public
   #
-  # pkg:gem/http#lib/http/headers.rb:174
+  # pkg:gem/http#lib/http/headers.rb:169
   def include?(name); end
 
   # Returns human-readable representation of self instance
@@ -3097,7 +3096,7 @@ class HTTP::Headers
   # @return [String]
   # @api public
   #
-  # pkg:gem/http#lib/http/headers.rb:214
+  # pkg:gem/http#lib/http/headers.rb:207
   def inspect; end
 
   # Returns list of header names
@@ -3108,7 +3107,7 @@ class HTTP::Headers
   # @return [Array<String>]
   # @api public
   #
-  # pkg:gem/http#lib/http/headers.rb:223
+  # pkg:gem/http#lib/http/headers.rb:216
   def keys; end
 
   # Returns new instance with other headers merged in
@@ -3120,7 +3119,7 @@ class HTTP::Headers
   # @return [Headers]
   # @api public
   #
-  # pkg:gem/http#lib/http/headers.rb:306
+  # pkg:gem/http#lib/http/headers.rb:300
   def merge(other); end
 
   # Merges other headers into self
@@ -3132,7 +3131,7 @@ class HTTP::Headers
   # @return [void]
   # @api public
   #
-  # pkg:gem/http#lib/http/headers.rb:292
+  # pkg:gem/http#lib/http/headers.rb:285
   def merge!(other); end
 
   # Sets header, replacing any existing values
@@ -3144,7 +3143,7 @@ class HTTP::Headers
   # @return [void]
   # @api public
   #
-  # pkg:gem/http#lib/http/headers.rb:82
+  # pkg:gem/http#lib/http/headers.rb:84
   def set(name, value); end
 
   # Returns Rack-compatible headers Hash
@@ -3155,24 +3154,37 @@ class HTTP::Headers
   # @return [Hash]
   # @api public
   #
-  # pkg:gem/http#lib/http/headers.rb:186
+  # pkg:gem/http#lib/http/headers.rb:181
   def to_h; end
 
   # @!method to_hash
   #   @see #to_h
   #   @return [Hash]
   #
-  # pkg:gem/http#lib/http/headers.rb:192
+  # pkg:gem/http#lib/http/headers.rb:185
   def to_hash; end
 
   private
+
+  # Hash of smart values (see {#[]}), keyed by what the block returns for
+  # each wire name
+  #
+  # Groups the pile by lookup name in one pass, so building the whole Hash
+  # costs O(n) rather than one full scan of the pile per header name.
+  #
+  # @yieldparam [String] wire_name
+  # @return [Hash]
+  # @api private
+  #
+  # pkg:gem/http#lib/http/headers.rb:315
+  def hash_by_name; end
 
   # Properly clones internal key/value storage
   #
   # @return [void]
   # @api private
   #
-  # pkg:gem/http#lib/http/headers.rb:280
+  # pkg:gem/http#lib/http/headers.rb:273
   def initialize_copy(_orig); end
 
   # Transforms name to canonical HTTP header capitalization
@@ -3180,8 +3192,16 @@ class HTTP::Headers
   # @return [String]
   # @api private
   #
-  # pkg:gem/http#lib/http/headers.rb:328
+  # pkg:gem/http#lib/http/headers.rb:346
   def normalize_header(name); end
+
+  # Collapses a list of values as described in {#[]}
+  #
+  # @return [nil, String, Array<String>]
+  # @api private
+  #
+  # pkg:gem/http#lib/http/headers.rb:324
+  def smart_value(values); end
 
   # Ensures there is no new line character in the header value
   #
@@ -3190,7 +3210,7 @@ class HTTP::Headers
   # @return [String] stringified header value
   # @api private
   #
-  # pkg:gem/http#lib/http/headers.rb:336
+  # pkg:gem/http#lib/http/headers.rb:354
   def validate_value(value); end
 
   # Returns the wire name for a header
@@ -3198,7 +3218,7 @@ class HTTP::Headers
   # @return [String]
   # @api private
   #
-  # pkg:gem/http#lib/http/headers.rb:316
+  # pkg:gem/http#lib/http/headers.rb:334
   def wire_name_for(name, lookup_name); end
 
   class << self
@@ -3212,7 +3232,7 @@ class HTTP::Headers
     #   @return [Headers]
     #   @api public
     #
-    # pkg:gem/http#lib/http/headers.rb:45
+    # pkg:gem/http#lib/http/headers.rb:47
     def [](object); end
 
     # Coerces given object into Headers
@@ -3236,7 +3256,7 @@ class HTTP::Headers
     # @return [Headers::Normalizer]
     # @api public
     #
-    # pkg:gem/http#lib/http/headers.rb:54
+    # pkg:gem/http#lib/http/headers.rb:56
     def normalizer; end
   end
 end
@@ -3358,7 +3378,7 @@ class HTTP::Headers::Normalizer
   # @return [String]
   # @api public
   #
-  # pkg:gem/http#lib/http/headers/normalizer.rb:24
+  # pkg:gem/http#lib/http/headers/normalizer.rb:39
   def call(name); end
 
   private
@@ -3371,7 +3391,7 @@ class HTTP::Headers::Normalizer
   # @return [String] canonical HTTP header name
   # @api private
   #
-  # pkg:gem/http#lib/http/headers/normalizer.rb:41
+  # pkg:gem/http#lib/http/headers/normalizer.rb:65
   def normalize_header(name); end
 end
 
@@ -3385,6 +3405,25 @@ HTTP::Headers::Normalizer::CACHE_KEY = T.let(T.unsafe(nil), Symbol)
 #
 # pkg:gem/http#lib/http/headers/normalizer.rb:9
 HTTP::Headers::Normalizer::COMPLIANT_NAME_RE = T.let(T.unsafe(nil), Regexp)
+
+# Longest name, in bytes, that the cache keeps
+#
+# Standard header names are at most about 40 bytes, so 64 caches every
+# name a client sees in practice. Longer names are normalized on each
+# call instead, which keeps the cache under about 128 KB per thread
+# (each entry holds a name and its normalized form, neither longer than
+# this) however long the names a server sends.
+#
+# pkg:gem/http#lib/http/headers/normalizer.rb:30
+HTTP::Headers::Normalizer::MAX_CACHED_NAME_BYTESIZE = T.let(T.unsafe(nil), Integer)
+
+# Most distinct names the cache holds before it is emptied
+#
+# Header names come from servers, so an unbounded cache would let a
+# server grow memory without limit by sending fresh names each time.
+#
+# pkg:gem/http#lib/http/headers/normalizer.rb:21
+HTTP::Headers::Normalizer::MAX_CACHE_SIZE = T.let(T.unsafe(nil), Integer)
 
 # Pattern matching header name part separators (hyphens and underscores)
 #
@@ -3528,7 +3567,7 @@ class HTTP::MimeType::Adapter
   # @api public
   #
   # pkg:gem/http#lib/http/mime_type/adapter.rb:38
-  def decode(*_arg0); end
+  def decode(*); end
 
   # Encodes data into the MIME type format
   #
@@ -3540,7 +3579,7 @@ class HTTP::MimeType::Adapter
   # @api public
   #
   # pkg:gem/http#lib/http/mime_type/adapter.rb:26
-  def encode(*_arg0); end
+  def encode(*); end
 
   class << self
     # Decodes data from the MIME type format
@@ -3553,7 +3592,7 @@ class HTTP::MimeType::Adapter
     # @api public
     #
     # pkg:gem/http#lib/http/mime_type/adapter.rb:15
-    def decode(*_arg0, **_arg1, &_arg2); end
+    def decode(*, **, &); end
 
     # Encodes data into the MIME type format
     #
@@ -3565,7 +3604,7 @@ class HTTP::MimeType::Adapter
     # @api public
     #
     # pkg:gem/http#lib/http/mime_type/adapter.rb:15
-    def encode(*_arg0, **_arg1, &_arg2); end
+    def encode(*, **, &); end
 
     private
 
@@ -3608,7 +3647,6 @@ class HTTP::MimeType::JSON < ::HTTP::MimeType::Adapter
   def encode(obj); end
 end
 
-# Configuration options for HTTP requests and clients
 # Configuration options for HTTP requests and clients
 #
 # pkg:gem/http#lib/http/options.rb:10
@@ -4171,6 +4209,75 @@ end
 # pkg:gem/http#lib/http/errors.rb:54
 class HTTP::ParseError < ::HTTP::ResponseError; end
 
+# Cookie state for one request and the redirects it follows
+#
+# Each hop gets only the cookies that may be sent to its URI, using the
+# jar's domain, path and Secure rules. Cookies the caller supplied in the
+# initial request's Cookie header are sent only while the redirects stay on
+# that request's origin (scheme, host and port). Once a hop leaves it, they
+# are not sent again, even to a later hop back on the origin. This is the
+# rule that applies to Authorization.
+#
+# @api private
+#
+# pkg:gem/http#lib/http/redirect_cookies.rb:17
+class HTTP::RedirectCookies
+  # Create cookie state from the initial request
+  #
+  # @param request [HTTP::Request] the initial request
+  # @return [RedirectCookies]
+  # @api private
+  #
+  # pkg:gem/http#lib/http/redirect_cookies.rb:23
+  def initialize(request); end
+
+  # Set the request's Cookie header to the cookies that may be sent to it
+  #
+  # @param request [HTTP::Request] the redirect request
+  # @return [void]
+  # @api private
+  #
+  # pkg:gem/http#lib/http/redirect_cookies.rb:51
+  def apply(request); end
+
+  # Store cookies from the response's Set-Cookie headers
+  #
+  # A cookie with an empty value deletes the matching stored cookie.
+  #
+  # @param response [HTTP::Response] the response
+  # @return [void]
+  # @api private
+  #
+  # pkg:gem/http#lib/http/redirect_cookies.rb:36
+  def store(response); end
+
+  private
+
+  # Select the cookies that may be sent to a URI
+  #
+  # Hops must be passed in order. The first hop off the original origin
+  # stops the caller's cookies for the rest of the redirects.
+  #
+  # @param uri [HTTP::URI] the request URI
+  # @return [Array<HTTP::Cookie>]
+  # @api private
+  #
+  # pkg:gem/http#lib/http/redirect_cookies.rb:89
+  def cookies_for(uri); end
+
+  # Add the caller's cookies to the jar as host-only cookies for every path
+  #
+  # Each cookie is created with the request's origin, which has no path,
+  # so the cookie is host-only and its default path is "/".
+  #
+  # @param request [HTTP::Request] the initial request
+  # @return [Array<HTTP::Cookie>] the cookies added
+  # @api private
+  #
+  # pkg:gem/http#lib/http/redirect_cookies.rb:71
+  def load(request); end
+end
+
 # Follows HTTP redirects according to configured policy
 #
 # pkg:gem/http#lib/http/redirector.rb:7
@@ -4211,7 +4318,7 @@ class HTTP::Redirector
   # @return [HTTP::Response]
   #
   # pkg:gem/http#lib/http/redirector.rb:71
-  def perform(request, response, &_arg2); end
+  def perform(request, response, &); end
 
   # Returns redirector policy
   #
@@ -4371,7 +4478,7 @@ class HTTP::Request
   def headline; end
 
   # pkg:gem/http#lib/http/request.rb:316
-  def host(*_arg0, **_arg1, &_arg2); end
+  def host(*, **, &); end
 
   # Human-readable representation of base request info
   #
@@ -5133,7 +5240,7 @@ class HTTP::Response
   def body; end
 
   # pkg:gem/http#lib/http/response.rb:256
-  def charset(*_arg0, **_arg1, &_arg2); end
+  def charset(*, **, &); end
 
   # Check if the response uses chunked transfer encoding
   #
@@ -5147,10 +5254,10 @@ class HTTP::Response
   def chunked?; end
 
   # pkg:gem/http#lib/http/response.rb:113
-  def code(*_arg0, **_arg1, &_arg2); end
+  def code(*, **, &); end
 
   # pkg:gem/http#lib/http/response.rb:139
-  def connection(*_arg0, **_arg1, &_arg2); end
+  def connection(*, **, &); end
 
   # Value of the Content-Length header
   #
@@ -5251,7 +5358,7 @@ class HTTP::Response
   def inspect; end
 
   # pkg:gem/http#lib/http/response.rb:248
-  def mime_type(*_arg0, **_arg1, &_arg2); end
+  def mime_type(*, **, &); end
 
   # Parse response body with corresponding MIME type adapter
   #
@@ -5278,10 +5385,10 @@ class HTTP::Response
   def proxy_headers; end
 
   # pkg:gem/http#lib/http/response.rb:131
-  def readpartial(*_arg0, **_arg1, &_arg2); end
+  def readpartial(*, **, &); end
 
   # pkg:gem/http#lib/http/response.rb:105
-  def reason(*_arg0, **_arg1, &_arg2); end
+  def reason(*, **, &); end
 
   # The original request
   #
@@ -5317,13 +5424,13 @@ class HTTP::Response
   def to_a; end
 
   # pkg:gem/http#lib/http/response.rb:121
-  def to_s(*_arg0, **_arg1, &_arg2); end
+  def to_s(*, **, &); end
 
   # pkg:gem/http#lib/http/response.rb:122
-  def to_str(*_arg0, **_arg1, &_arg2); end
+  def to_str(*, **, &); end
 
   # pkg:gem/http#lib/http/response.rb:147
-  def uri(*_arg0, **_arg1, &_arg2); end
+  def uri(*, **, &); end
 
   # The HTTP version
   #
@@ -5406,7 +5513,7 @@ class HTTP::Response::Body
   def each; end
 
   # pkg:gem/http#lib/http/response/body.rb:13
-  def empty?(*_arg0, **_arg1, &_arg2); end
+  def empty?(*, **, &); end
 
   # The encoding used for the body content
   #
@@ -5455,7 +5562,7 @@ class HTTP::Response::Body
   # @api public
   #
   # pkg:gem/http#lib/http/response/body.rb:59
-  def readpartial(*_arg0); end
+  def readpartial(*); end
 
   # Assert that the body is actively being streamed
   #
@@ -5538,7 +5645,7 @@ class HTTP::Response::Inflater
   # @api public
   #
   # pkg:gem/http#lib/http/response/inflater.rb:38
-  def readpartial(*_arg0); end
+  def readpartial(*); end
 
   private
 
@@ -6031,10 +6138,10 @@ class HTTP::Response::Status
   def temporary_redirect?; end
 
   # pkg:gem/http#lib/http/response/status.rb:93
-  def to_i(*_arg0, **_arg1, &_arg2); end
+  def to_i(*, **, &); end
 
   # pkg:gem/http#lib/http/response/status.rb:93
-  def to_int(*_arg0, **_arg1, &_arg2); end
+  def to_int(*, **, &); end
 
   # Return string representation of HTTP status
   #
@@ -6368,7 +6475,7 @@ HTTP::Retriable::Performer::RETRIABLE_ERRORS = T.let(T.unsafe(nil), Array)
 # @see Chainable
 # @see Client
 #
-# pkg:gem/http#lib/http/session.rb:37
+# pkg:gem/http#lib/http/session.rb:38
 class HTTP::Session
   include ::HTTP::Base64
   include ::HTTP::Chainable::Verbs
@@ -6386,8 +6493,8 @@ class HTTP::Session
   # @return [HTTP::Session] a new session instance
   # @api public
   #
-  # pkg:gem/http#lib/http/session.rb:63
-  def initialize(default_options = T.unsafe(nil), clients: T.unsafe(nil), **_arg2); end
+  # pkg:gem/http#lib/http/session.rb:64
+  def initialize(default_options = T.unsafe(nil), clients: T.unsafe(nil), **); end
 
   # Close all persistent connections held by this session
   #
@@ -6402,11 +6509,11 @@ class HTTP::Session
   # @return [void]
   # @api public
   #
-  # pkg:gem/http#lib/http/session.rb:80
+  # pkg:gem/http#lib/http/session.rb:81
   def close; end
 
-  # pkg:gem/http#lib/http/session.rb:51
-  def persistent?(*_arg0, **_arg1, &_arg2); end
+  # pkg:gem/http#lib/http/session.rb:52
+  def persistent?(*, **, &); end
 
   # Make an HTTP request
   #
@@ -6430,20 +6537,10 @@ class HTTP::Session
   # @return [HTTP::Response, Object] the response, or block return value
   # @api public
   #
-  # pkg:gem/http#lib/http/session.rb:106
+  # pkg:gem/http#lib/http/session.rb:107
   def request(verb, uri, headers: T.unsafe(nil), params: T.unsafe(nil), form: T.unsafe(nil), json: T.unsafe(nil), body: T.unsafe(nil), response: T.unsafe(nil), encoding: T.unsafe(nil), follow: T.unsafe(nil), ssl: T.unsafe(nil), ssl_context: T.unsafe(nil), proxy: T.unsafe(nil), nodelay: T.unsafe(nil), features: T.unsafe(nil), retriable: T.unsafe(nil), socket_class: T.unsafe(nil), ssl_socket_class: T.unsafe(nil), timeout_class: T.unsafe(nil), timeout_options: T.unsafe(nil), keep_alive_timeout: T.unsafe(nil), base_uri: T.unsafe(nil), persistent: T.unsafe(nil), &block); end
 
   private
-
-  # Apply cookies from the jar to the request's Cookie header
-  #
-  # @param jar [HTTP::CookieJar] the cookie jar
-  # @param request [HTTP::Request] the request
-  # @return [void]
-  # @api private
-  #
-  # pkg:gem/http#lib/http/session.rb:272
-  def apply_cookies(jar, request); end
 
   # Create a new session with the given options
   #
@@ -6455,7 +6552,7 @@ class HTTP::Session
   # @return [HTTP::Session]
   # @api private
   #
-  # pkg:gem/http#lib/http/session.rb:143
+  # pkg:gem/http#lib/http/session.rb:144
   def branch(options); end
 
   # Return a pooled persistent {Client} for the given origin
@@ -6471,16 +6568,6 @@ class HTTP::Session
   #
   # pkg:gem/http#lib/http/session.rb:220
   def client_for_origin(origin); end
-
-  # Load cookies from the request's Cookie header into the jar
-  #
-  # @param jar [HTTP::CookieJar] the cookie jar
-  # @param request [HTTP::Request] the request
-  # @return [void]
-  # @api private
-  #
-  # pkg:gem/http#lib/http/session.rb:241
-  def load_cookies(jar, request); end
 
   # Build {Options} for a persistent client targeting the given origin
   #
@@ -6498,7 +6585,7 @@ class HTTP::Session
   # the redirect target's origin, allowing cross-origin redirects
   # without raising {StateError}.
   #
-  # @param jar [HTTP::CookieJar] the cookie jar
+  # @param cookies [HTTP::RedirectCookies] the request's cookies
   # @param client [HTTP::Client] the client for the initial request
   # @param req [HTTP::Request] the original request
   # @param res [HTTP::Response] the initial redirect response
@@ -6507,7 +6594,7 @@ class HTTP::Session
   # @api private
   #
   # pkg:gem/http#lib/http/session.rb:187
-  def perform_redirects(jar, client, req, res, opts); end
+  def perform_redirects(cookies, client, req, res, opts); end
 
   # Execute a request with cookie management
   #
@@ -6518,7 +6605,7 @@ class HTTP::Session
   # @return [HTTP::Response] the response
   # @api private
   #
-  # pkg:gem/http#lib/http/session.rb:159
+  # pkg:gem/http#lib/http/session.rb:160
   def perform_request(client, verb, uri, merged); end
 
   # Return the appropriate client for a redirect hop
@@ -6530,16 +6617,6 @@ class HTTP::Session
   #
   # pkg:gem/http#lib/http/session.rb:206
   def redirect_client(client, request); end
-
-  # Store cookies from the response's Set-Cookie headers into the jar
-  #
-  # @param jar [HTTP::CookieJar] the cookie jar
-  # @param response [HTTP::Response] the response
-  # @return [void]
-  # @api private
-  #
-  # pkg:gem/http#lib/http/session.rb:256
-  def store_cookies(jar, response); end
 end
 
 # Error raised when reading from a socket fails

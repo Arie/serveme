@@ -2325,7 +2325,7 @@ module Net::SFTP::Protocol::V04; end
 
 # A class representing the attributes of a file or directory on the server.
 # It may be used to specify new attributes, or to query existing attributes.
-# This particular class is specific to versions 4 and 5 of the SFTP
+# This particular class is specific to version 4 of the SFTP
 # protocol.
 #
 # To specify new attributes, just pass a hash as the argument to the
@@ -2668,8 +2668,61 @@ class Net::SFTP::Protocol::V04::Name
   def symlink?; end
 end
 
-# pkg:gem/net-sftp#lib/net/sftp/protocol/05/base.rb:3
+# pkg:gem/net-sftp#lib/net/sftp/protocol/05/attributes.rb:3
 module Net::SFTP::Protocol::V05; end
+
+# A class representing the attributes of a file or directory on the server.
+# It may be used to specify new attributes, or to query existing attributes.
+# This particular class is specific to version 5 of the SFTP
+# protocol.
+#
+# To specify new attributes, just pass a hash as the argument to the
+# constructor. The following keys are supported:
+#
+# * :type:: the type of the item (integer, one of the T_ constants)
+# * :size:: the size of the item (integer)
+# * :uid:: the user-id that owns the file (integer)
+# * :gid:: the group-id that owns the file (integer)
+# * :owner:: the name of the user that owns the file (string)
+# * :group:: the name of the group that owns the file (string)
+# * :permissions:: the permissions on the file (integer, e.g. 0755)
+# * :atime:: the access time of the file (integer, seconds since epoch)
+# * :atime_nseconds:: the nanosecond component of atime (integer)
+# * :createtime:: the time at which the file was created (integer, seconds since epoch)
+# * :createtime_nseconds:: the nanosecond component of createtime (integer)
+# * :mtime:: the modification time of the file (integer, seconds since epoch)
+# * :mtime_nseconds:: the nanosecond component of mtime (integer)
+# * :acl:: an array of ACL entries for the item
+# * :attrib_bits:: other attributes of the file or directory (as a bit field) (integer)
+# * :extended:: a hash of name/value pairs identifying extended info
+#
+# Likewise, when the server sends an Attributes object, all of the
+# above attributes are exposed as methods (though not all will be set with
+# non-nil values from the server).
+#
+# pkg:gem/net-sftp#lib/net/sftp/protocol/05/attributes.rb:33
+class Net::SFTP::Protocol::V05::Attributes < ::Net::SFTP::Protocol::V04::Attributes
+  # Other attributes of the item (a bit field of the ATTR_* flags in the spec).
+  #
+  # pkg:gem/net-sftp#lib/net/sftp/protocol/05/attributes.rb:58
+  def attrib_bits; end
+
+  # Other attributes of the item (a bit field of the ATTR_* flags in the spec).
+  #
+  # pkg:gem/net-sftp#lib/net/sftp/protocol/05/attributes.rb:58
+  def attrib_bits=(value); end
+
+  class << self
+    # The list of supported elements in the attributes structure as defined
+    # by v5 of the sftp protocol.
+    #
+    # pkg:gem/net-sftp#lib/net/sftp/protocol/05/attributes.rb:38
+    def elements; end
+  end
+end
+
+# pkg:gem/net-sftp#lib/net/sftp/protocol/05/attributes.rb:34
+Net::SFTP::Protocol::V05::Attributes::F_BITS = T.let(T.unsafe(nil), Integer)
 
 # Wraps the low-level SFTP calls for version 5 of the SFTP protocol.
 #
@@ -2680,7 +2733,7 @@ module Net::SFTP::Protocol::V05; end
 # You will almost certainly never need to use this driver directly. Please
 # see Net::SFTP::Session for the recommended interface.
 #
-# pkg:gem/net-sftp#lib/net/sftp/protocol/05/base.rb:13
+# pkg:gem/net-sftp#lib/net/sftp/protocol/05/base.rb:14
 class Net::SFTP::Protocol::V05::Base < ::Net::SFTP::Protocol::V04::Base
   # Sends a FXP_OPEN packet to the server and returns the packet identifier.
   # The +flags+ parameter is either an integer (in which case it must be
@@ -2689,7 +2742,7 @@ class Net::SFTP::Protocol::V05::Base < ::Net::SFTP::Protocol::V04::Base
   # parameter is a hash that is used to construct a new Attribute object,
   # to pass as part of the FXP_OPEN request.
   #
-  # pkg:gem/net-sftp#lib/net/sftp/protocol/05/base.rb:35
+  # pkg:gem/net-sftp#lib/net/sftp/protocol/05/base.rb:36
   def open(path, flags, options); end
 
   # Sends a FXP_RENAME packet to the server to request that the file or
@@ -2698,14 +2751,22 @@ class Net::SFTP::Protocol::V05::Base < ::Net::SFTP::Protocol::V04::Base
   # either +nil+ or 0 (the default), or some combination of the
   # Net::SFTP::Constants::RenameFlags constants.
   #
-  # pkg:gem/net-sftp#lib/net/sftp/protocol/05/base.rb:25
+  # pkg:gem/net-sftp#lib/net/sftp/protocol/05/base.rb:26
   def rename(name, new_name, flags = T.unsafe(nil)); end
 
   # Returns the protocol version implemented by this driver. (5, in this
   # case)
   #
-  # pkg:gem/net-sftp#lib/net/sftp/protocol/05/base.rb:16
+  # pkg:gem/net-sftp#lib/net/sftp/protocol/05/base.rb:17
   def version; end
+
+  protected
+
+  # Returns the Attributes class used by this version of the protocol
+  # (Net::SFTP::Protocol::V05::Attributes, in this case)
+  #
+  # pkg:gem/net-sftp#lib/net/sftp/protocol/05/base.rb:72
+  def attribute_factory; end
 end
 
 # pkg:gem/net-sftp#lib/net/sftp/protocol/06/attributes.rb:3
@@ -2749,125 +2810,122 @@ module Net::SFTP::Protocol::V06; end
 # non-nil values from the server).
 #
 # pkg:gem/net-sftp#lib/net/sftp/protocol/06/attributes.rb:41
-class Net::SFTP::Protocol::V06::Attributes < ::Net::SFTP::Protocol::V04::Attributes
+class Net::SFTP::Protocol::V06::Attributes < ::Net::SFTP::Protocol::V05::Attributes
   # The size on-disk of the file
   #
-  # pkg:gem/net-sftp#lib/net/sftp/protocol/06/attributes.rb:80
+  # pkg:gem/net-sftp#lib/net/sftp/protocol/06/attributes.rb:79
   def allocation_size; end
 
   # The size on-disk of the file
   #
-  # pkg:gem/net-sftp#lib/net/sftp/protocol/06/attributes.rb:80
+  # pkg:gem/net-sftp#lib/net/sftp/protocol/06/attributes.rb:79
   def allocation_size=(value); end
 
   # Other attributes of this file or directory (as a bit field)
   #
-  # pkg:gem/net-sftp#lib/net/sftp/protocol/06/attributes.rb:89
+  # pkg:gem/net-sftp#lib/net/sftp/protocol/06/attributes.rb:88
   def attrib_bits; end
 
   # Other attributes of this file or directory (as a bit field)
   #
-  # pkg:gem/net-sftp#lib/net/sftp/protocol/06/attributes.rb:89
+  # pkg:gem/net-sftp#lib/net/sftp/protocol/06/attributes.rb:88
   def attrib_bits=(value); end
 
   # A bit mask describing which bits in #attrib_bits are valid
   #
-  # pkg:gem/net-sftp#lib/net/sftp/protocol/06/attributes.rb:92
+  # pkg:gem/net-sftp#lib/net/sftp/protocol/06/attributes.rb:91
   def attrib_bits_valid; end
 
   # A bit mask describing which bits in #attrib_bits are valid
   #
-  # pkg:gem/net-sftp#lib/net/sftp/protocol/06/attributes.rb:92
+  # pkg:gem/net-sftp#lib/net/sftp/protocol/06/attributes.rb:91
   def attrib_bits_valid=(value); end
 
   # The time at which the file's attributes were last changed
   #
-  # pkg:gem/net-sftp#lib/net/sftp/protocol/06/attributes.rb:83
+  # pkg:gem/net-sftp#lib/net/sftp/protocol/06/attributes.rb:82
   def ctime; end
 
   # The time at which the file's attributes were last changed
   #
-  # pkg:gem/net-sftp#lib/net/sftp/protocol/06/attributes.rb:83
+  # pkg:gem/net-sftp#lib/net/sftp/protocol/06/attributes.rb:82
   def ctime=(value); end
 
   # The nanosecond component of #ctime
   #
-  # pkg:gem/net-sftp#lib/net/sftp/protocol/06/attributes.rb:86
+  # pkg:gem/net-sftp#lib/net/sftp/protocol/06/attributes.rb:85
   def ctime_nseconds; end
 
   # The nanosecond component of #ctime
   #
-  # pkg:gem/net-sftp#lib/net/sftp/protocol/06/attributes.rb:86
+  # pkg:gem/net-sftp#lib/net/sftp/protocol/06/attributes.rb:85
   def ctime_nseconds=(value); end
 
   # The hard link count for the file
   #
-  # pkg:gem/net-sftp#lib/net/sftp/protocol/06/attributes.rb:101
+  # pkg:gem/net-sftp#lib/net/sftp/protocol/06/attributes.rb:100
   def link_count; end
 
   # The hard link count for the file
   #
-  # pkg:gem/net-sftp#lib/net/sftp/protocol/06/attributes.rb:101
+  # pkg:gem/net-sftp#lib/net/sftp/protocol/06/attributes.rb:100
   def link_count=(value); end
 
   # The mime-type of the file
   #
-  # pkg:gem/net-sftp#lib/net/sftp/protocol/06/attributes.rb:98
+  # pkg:gem/net-sftp#lib/net/sftp/protocol/06/attributes.rb:97
   def mime_type; end
 
   # The mime-type of the file
   #
-  # pkg:gem/net-sftp#lib/net/sftp/protocol/06/attributes.rb:98
+  # pkg:gem/net-sftp#lib/net/sftp/protocol/06/attributes.rb:97
   def mime_type=(value); end
 
   # Describes whether the file may or may not contain textual data
   #
-  # pkg:gem/net-sftp#lib/net/sftp/protocol/06/attributes.rb:95
+  # pkg:gem/net-sftp#lib/net/sftp/protocol/06/attributes.rb:94
   def text_hint; end
 
   # Describes whether the file may or may not contain textual data
   #
-  # pkg:gem/net-sftp#lib/net/sftp/protocol/06/attributes.rb:95
+  # pkg:gem/net-sftp#lib/net/sftp/protocol/06/attributes.rb:94
   def text_hint=(value); end
 
   # The value of the file name before filename translation was attempted
   #
-  # pkg:gem/net-sftp#lib/net/sftp/protocol/06/attributes.rb:104
+  # pkg:gem/net-sftp#lib/net/sftp/protocol/06/attributes.rb:103
   def untranslated_name; end
 
   # The value of the file name before filename translation was attempted
   #
-  # pkg:gem/net-sftp#lib/net/sftp/protocol/06/attributes.rb:104
+  # pkg:gem/net-sftp#lib/net/sftp/protocol/06/attributes.rb:103
   def untranslated_name=(value); end
 
   class << self
     # The array of elements that describe this structure, in order. Used when
     # parsing and serializing attribute objects.
     #
-    # pkg:gem/net-sftp#lib/net/sftp/protocol/06/attributes.rb:52
+    # pkg:gem/net-sftp#lib/net/sftp/protocol/06/attributes.rb:51
     def elements; end
   end
 end
 
-# pkg:gem/net-sftp#lib/net/sftp/protocol/06/attributes.rb:43
+# pkg:gem/net-sftp#lib/net/sftp/protocol/06/attributes.rb:42
 Net::SFTP::Protocol::V06::Attributes::F_ALLOCATION_SIZE = T.let(T.unsafe(nil), Integer)
 
-# pkg:gem/net-sftp#lib/net/sftp/protocol/06/attributes.rb:42
-Net::SFTP::Protocol::V06::Attributes::F_BITS = T.let(T.unsafe(nil), Integer)
-
-# pkg:gem/net-sftp#lib/net/sftp/protocol/06/attributes.rb:48
+# pkg:gem/net-sftp#lib/net/sftp/protocol/06/attributes.rb:47
 Net::SFTP::Protocol::V06::Attributes::F_CTIME = T.let(T.unsafe(nil), Integer)
 
-# pkg:gem/net-sftp#lib/net/sftp/protocol/06/attributes.rb:46
+# pkg:gem/net-sftp#lib/net/sftp/protocol/06/attributes.rb:45
 Net::SFTP::Protocol::V06::Attributes::F_LINK_COUNT = T.let(T.unsafe(nil), Integer)
 
-# pkg:gem/net-sftp#lib/net/sftp/protocol/06/attributes.rb:45
+# pkg:gem/net-sftp#lib/net/sftp/protocol/06/attributes.rb:44
 Net::SFTP::Protocol::V06::Attributes::F_MIME_TYPE = T.let(T.unsafe(nil), Integer)
 
-# pkg:gem/net-sftp#lib/net/sftp/protocol/06/attributes.rb:44
+# pkg:gem/net-sftp#lib/net/sftp/protocol/06/attributes.rb:43
 Net::SFTP::Protocol::V06::Attributes::F_TEXT_HINT = T.let(T.unsafe(nil), Integer)
 
-# pkg:gem/net-sftp#lib/net/sftp/protocol/06/attributes.rb:47
+# pkg:gem/net-sftp#lib/net/sftp/protocol/06/attributes.rb:46
 Net::SFTP::Protocol::V06::Attributes::F_UNTRANSLATED_NAME = T.let(T.unsafe(nil), Integer)
 
 # Wraps the low-level SFTP calls for version 6 of the SFTP protocol.

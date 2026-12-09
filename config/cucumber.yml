@@ -1,4 +1,4 @@
-default:  --strict --publish-quiet --format progress
+default:  --publish-quiet --format progress
 wip: --tags @wip --wip --format pretty
-ci: COVERAGE=on --format progress --strict
+ci: COVERAGE=on --format progress
 todo: --tags @todo --wip --format pretty

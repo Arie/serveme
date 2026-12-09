@@ -11,6 +11,8 @@ if ENV['COVERAGE']
 end
 
 require 'cucumber/rails'
+# multi_test 2 no longer stops rails/test_help's Minitest autorun from parsing cucumber's ARGV at exit
+def Minitest.run(*) = $ERROR_INFO.is_a?(SystemExit) ? $ERROR_INFO.status : true
 require 'cucumber/rspec/doubles'
 require 'sidekiq'
 require 'factory_bot_rails'

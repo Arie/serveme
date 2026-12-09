@@ -4399,7 +4399,7 @@ class REXML::Parsers::XPathParser
   # pkg:gem/rexml#lib/rexml/parsers/xpathparser.rb:697
   def get_group(string); end
 
-  # pkg:gem/rexml#lib/rexml/parsers/xpathparser.rb:723
+  # pkg:gem/rexml#lib/rexml/parsers/xpathparser.rb:725
   def parse_args(string); end
 
   # pkg:gem/rexml#lib/rexml/parsers/xpathparser.rb:237

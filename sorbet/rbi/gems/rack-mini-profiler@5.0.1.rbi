@@ -23,16 +23,16 @@ class Rack::MiniProfiler
   # pkg:gem/rack-mini-profiler#lib/mini_profiler.rb:129
   def initialize(app, config = T.unsafe(nil)); end
 
-  # pkg:gem/rack-mini-profiler#lib/mini_profiler.rb:427
+  # pkg:gem/rack-mini-profiler#lib/mini_profiler.rb:428
   def action_parameters(env); end
 
   # pkg:gem/rack-mini-profiler#lib/mini_profiler.rb:156
   def advanced_debugging_enabled?; end
 
-  # pkg:gem/rack-mini-profiler#lib/mini_profiler.rb:533
+  # pkg:gem/rack-mini-profiler#lib/mini_profiler.rb:534
   def analyze_memory; end
 
-  # pkg:gem/rack-mini-profiler#lib/mini_profiler.rb:626
+  # pkg:gem/rack-mini-profiler#lib/mini_profiler.rb:627
   def cache_control_value; end
 
   # pkg:gem/rack-mini-profiler#lib/mini_profiler.rb:164
@@ -40,7 +40,7 @@ class Rack::MiniProfiler
 
   # cancels automatic injection of profile script for the current page
   #
-  # pkg:gem/rack-mini-profiler#lib/mini_profiler.rb:622
+  # pkg:gem/rack-mini-profiler#lib/mini_profiler.rb:623
   def cancel_auto_inject(env); end
 
   # pkg:gem/rack-mini-profiler#lib/mini_profiler.rb:152
@@ -52,37 +52,37 @@ class Rack::MiniProfiler
   # pkg:gem/rack-mini-profiler#lib/mini_profiler.rb:148
   def current=(c); end
 
-  # pkg:gem/rack-mini-profiler#lib/mini_profiler.rb:505
+  # pkg:gem/rack-mini-profiler#lib/mini_profiler.rb:506
   def dump_env(env); end
 
-  # pkg:gem/rack-mini-profiler#lib/mini_profiler.rb:487
+  # pkg:gem/rack-mini-profiler#lib/mini_profiler.rb:488
   def dump_exceptions(exceptions); end
 
-  # pkg:gem/rack-mini-profiler#lib/mini_profiler.rb:617
+  # pkg:gem/rack-mini-profiler#lib/mini_profiler.rb:618
   def flamegraph_path(env); end
 
-  # pkg:gem/rack-mini-profiler#lib/mini_profiler.rb:604
+  # pkg:gem/rack-mini-profiler#lib/mini_profiler.rb:605
   def ids(env); end
 
-  # pkg:gem/rack-mini-profiler#lib/mini_profiler.rb:613
+  # pkg:gem/rack-mini-profiler#lib/mini_profiler.rb:614
   def ids_comma_separated(env); end
 
-  # pkg:gem/rack-mini-profiler#lib/mini_profiler.rb:466
+  # pkg:gem/rack-mini-profiler#lib/mini_profiler.rb:467
   def inject(fragment, script); end
 
-  # pkg:gem/rack-mini-profiler#lib/mini_profiler.rb:431
+  # pkg:gem/rack-mini-profiler#lib/mini_profiler.rb:432
   def inject_profiler(env, status, headers, body); end
 
-  # pkg:gem/rack-mini-profiler#lib/mini_profiler.rb:422
+  # pkg:gem/rack-mini-profiler#lib/mini_profiler.rb:423
   def matches_action?(action, env); end
 
-  # pkg:gem/rack-mini-profiler#lib/mini_profiler.rb:599
+  # pkg:gem/rack-mini-profiler#lib/mini_profiler.rb:600
   def text_result(body, status: T.unsafe(nil), headers: T.unsafe(nil)); end
 
   # pkg:gem/rack-mini-profiler#lib/mini_profiler.rb:160
   def tool_disabled_message(client_settings); end
 
-  # pkg:gem/rack-mini-profiler#lib/mini_profiler.rb:527
+  # pkg:gem/rack-mini-profiler#lib/mini_profiler.rb:528
   def trim_strings(strings, max_size); end
 
   # pkg:gem/rack-mini-profiler#lib/mini_profiler.rb:140
@@ -90,13 +90,13 @@ class Rack::MiniProfiler
 
   private
 
-  # pkg:gem/rack-mini-profiler#lib/mini_profiler.rb:632
+  # pkg:gem/rack-mini-profiler#lib/mini_profiler.rb:633
   def rails_route_from_path(path, method); end
 
-  # pkg:gem/rack-mini-profiler#lib/mini_profiler.rb:649
+  # pkg:gem/rack-mini-profiler#lib/mini_profiler.rb:650
   def take_snapshot(env, start); end
 
-  # pkg:gem/rack-mini-profiler#lib/mini_profiler.rb:643
+  # pkg:gem/rack-mini-profiler#lib/mini_profiler.rb:644
   def take_snapshot?(path); end
 
   class << self
@@ -235,16 +235,16 @@ module Rack::MiniProfiler::Actions
   # pkg:gem/rack-mini-profiler#lib/mini_profiler/actions.rb:54
   def serve_file(env, file_name:); end
 
-  # pkg:gem/rack-mini-profiler#lib/mini_profiler/actions.rb:104
+  # pkg:gem/rack-mini-profiler#lib/mini_profiler/actions.rb:100
   def serve_flamegraph(env); end
 
-  # pkg:gem/rack-mini-profiler#lib/mini_profiler/actions.rb:122
+  # pkg:gem/rack-mini-profiler#lib/mini_profiler/actions.rb:118
   def serve_profile_gc(env, client_settings); end
 
-  # pkg:gem/rack-mini-profiler#lib/mini_profiler/actions.rb:128
+  # pkg:gem/rack-mini-profiler#lib/mini_profiler/actions.rb:124
   def serve_profile_memory(env, client_settings); end
 
-  # pkg:gem/rack-mini-profiler#lib/mini_profiler/actions.rb:67
+  # pkg:gem/rack-mini-profiler#lib/mini_profiler/actions.rb:63
   def serve_results(env); end
 
   # pkg:gem/rack-mini-profiler#lib/mini_profiler/actions.rb:5
@@ -310,7 +310,7 @@ class Rack::MiniProfiler::Config
   # pkg:gem/rack-mini-profiler#lib/mini_profiler/config.rb:96
   def assets_url; end
 
-  # pkg:gem/rack-mini-profiler#lib/mini_profiler/config.rb:116
+  # pkg:gem/rack-mini-profiler#lib/mini_profiler/config.rb:114
   def assets_url=(lmbda); end
 
   # pkg:gem/rack-mini-profiler#lib/mini_profiler/config.rb:9
@@ -419,7 +419,7 @@ class Rack::MiniProfiler::Config
   # pkg:gem/rack-mini-profiler#lib/mini_profiler/config.rb:9
   def flamegraph_sample_rate=(_arg0); end
 
-  # pkg:gem/rack-mini-profiler#lib/mini_profiler/config.rb:127
+  # pkg:gem/rack-mini-profiler#lib/mini_profiler/config.rb:125
   def horizontal_position; end
 
   # ui accessors
@@ -474,7 +474,7 @@ class Rack::MiniProfiler::Config
   # pkg:gem/rack-mini-profiler#lib/mini_profiler/config.rb:9
   def max_traces_to_show=(_arg0); end
 
-  # pkg:gem/rack-mini-profiler#lib/mini_profiler/config.rb:131
+  # pkg:gem/rack-mini-profiler#lib/mini_profiler/config.rb:129
   def merge!(config); end
 
   # ui accessors
@@ -683,7 +683,7 @@ class Rack::MiniProfiler::Config
   # pkg:gem/rack-mini-profiler#lib/mini_profiler/config.rb:9
   def user_provider=(_arg0); end
 
-  # pkg:gem/rack-mini-profiler#lib/mini_profiler/config.rb:123
+  # pkg:gem/rack-mini-profiler#lib/mini_profiler/config.rb:121
   def vertical_position; end
 
   class << self
@@ -1026,6 +1026,12 @@ module Rack::MiniProfiler::ProfilingMethods
 
   # pkg:gem/rack-mini-profiler#lib/mini_profiler/profiling_methods.rb:162
   def clean_method_name(method); end
+
+  # "Foo.bar" for a singleton method of a named class or module, rather
+  # than "#<Class:Foo> bar", which also renders as "# bar" in the popup.
+  #
+  # pkg:gem/rack-mini-profiler#lib/mini_profiler/profiling_methods.rb:168
+  def default_method_label(klass, method); end
 end
 
 # pkg:gem/rack-mini-profiler#lib/mini_profiler/storage/redis_store.rb:8
@@ -1466,10 +1472,10 @@ module Rack::MiniProfilerRails
   extend ::Rack::MiniProfilerRailsMethods
 
   class << self
-    # pkg:gem/rack-mini-profiler#lib/mini_profiler_rails/railtie.rb:132
+    # pkg:gem/rack-mini-profiler#lib/mini_profiler_rails/railtie.rb:136
     def create_engine; end
 
-    # pkg:gem/rack-mini-profiler#lib/mini_profiler_rails/railtie.rb:153
+    # pkg:gem/rack-mini-profiler#lib/mini_profiler_rails/railtie.rb:157
     def get_key(payload); end
 
     # call direct if needed to do a defer init
@@ -1477,18 +1483,18 @@ module Rack::MiniProfilerRails
     # pkg:gem/rack-mini-profiler#lib/mini_profiler_rails/railtie.rb:10
     def initialize!(app); end
 
-    # pkg:gem/rack-mini-profiler#lib/mini_profiler_rails/railtie.rb:161
+    # pkg:gem/rack-mini-profiler#lib/mini_profiler_rails/railtie.rb:165
     def serves_static_assets?(app); end
 
-    # pkg:gem/rack-mini-profiler#lib/mini_profiler_rails/railtie.rb:157
+    # pkg:gem/rack-mini-profiler#lib/mini_profiler_rails/railtie.rb:161
     def shorten_identifier(identifier); end
 
-    # pkg:gem/rack-mini-profiler#lib/mini_profiler_rails/railtie.rb:143
+    # pkg:gem/rack-mini-profiler#lib/mini_profiler_rails/railtie.rb:147
     def subscribe(event, &blk); end
   end
 end
 
-# pkg:gem/rack-mini-profiler#lib/mini_profiler_rails/railtie.rb:179
+# pkg:gem/rack-mini-profiler#lib/mini_profiler_rails/railtie.rb:183
 class Rack::MiniProfilerRails::Railtie < ::Rails::Railtie; end
 
 # pkg:gem/rack-mini-profiler#lib/mini_profiler_rails/railtie_methods.rb:3

@@ -5,13 +5,7 @@
 # Please instead update this file by running `bin/tapioca gem cucumber`.
 
 
-# TODO: Remove this class and use Cucumber::Core::Event::Base once v17 of core is minimum
-# Given one Cucumber Message, find another.
-#
-# Queries can be made while the test run is incomplete - and this will naturally return incomplete results
-# see <a href="https://github.com/cucumber/messages?tab=readme-ov-file#message-overview">Cucumber Messages - Message Overview</a>
-#
-# pkg:gem/cucumber#lib/cucumber/platform.rb:5
+# pkg:gem/cucumber#lib/cucumber/version.rb:3
 module Cucumber
   class << self
     # pkg:gem/cucumber#lib/cucumber.rb:16
@@ -42,9 +36,9 @@ end
 
 # Raised when a step matches 2 or more StepDefinitions
 #
-# pkg:gem/cucumber#lib/cucumber/errors.rb:36
+# pkg:gem/cucumber#lib/cucumber/errors.rb:7
 class Cucumber::Ambiguous < ::StandardError
-  # pkg:gem/cucumber#lib/cucumber/errors.rb:37
+  # pkg:gem/cucumber#lib/cucumber/errors.rb:8
   def initialize(step_name, step_definitions, used_guess); end
 end
 
@@ -70,28 +64,28 @@ class Cucumber::Cli::Configuration
   # pkg:gem/cucumber#lib/cucumber/cli/configuration.rb:20
   def initialize(out_stream = T.unsafe(nil), error_stream = T.unsafe(nil)); end
 
-  # pkg:gem/cucumber#lib/cucumber/cli/configuration.rb:59
+  # pkg:gem/cucumber#lib/cucumber/cli/configuration.rb:53
   def dry_run?; end
 
-  # pkg:gem/cucumber#lib/cucumber/cli/configuration.rb:63
+  # pkg:gem/cucumber#lib/cucumber/cli/configuration.rb:57
   def expand?; end
 
-  # pkg:gem/cucumber#lib/cucumber/cli/configuration.rb:67
+  # pkg:gem/cucumber#lib/cucumber/cli/configuration.rb:61
   def fail_fast?; end
 
-  # pkg:gem/cucumber#lib/cucumber/cli/configuration.rb:99
+  # pkg:gem/cucumber#lib/cucumber/cli/configuration.rb:93
   def filters; end
 
-  # pkg:gem/cucumber#lib/cucumber/cli/configuration.rb:103
+  # pkg:gem/cucumber#lib/cucumber/cli/configuration.rb:97
   def formats; end
 
-  # pkg:gem/cucumber#lib/cucumber/cli/configuration.rb:55
+  # pkg:gem/cucumber#lib/cucumber/cli/configuration.rb:49
   def guess?; end
 
-  # pkg:gem/cucumber#lib/cucumber/cli/configuration.rb:79
+  # pkg:gem/cucumber#lib/cucumber/cli/configuration.rb:73
   def log; end
 
-  # pkg:gem/cucumber#lib/cucumber/cli/configuration.rb:95
+  # pkg:gem/cucumber#lib/cucumber/cli/configuration.rb:89
   def name_regexps; end
 
   # pkg:gem/cucumber#lib/cucumber/cli/configuration.rb:18
@@ -103,63 +97,60 @@ class Cucumber::Cli::Configuration
   # pkg:gem/cucumber#lib/cucumber/cli/configuration.rb:26
   def parse!(args); end
 
-  # pkg:gem/cucumber#lib/cucumber/cli/configuration.rb:107
+  # pkg:gem/cucumber#lib/cucumber/cli/configuration.rb:101
   def paths; end
 
-  # pkg:gem/cucumber#lib/cucumber/cli/configuration.rb:39
+  # pkg:gem/cucumber#lib/cucumber/cli/configuration.rb:37
   def randomize?; end
 
-  # pkg:gem/cucumber#lib/cucumber/cli/configuration.rb:71
+  # pkg:gem/cucumber#lib/cucumber/cli/configuration.rb:65
   def retry_attempts; end
 
-  # pkg:gem/cucumber#lib/cucumber/cli/configuration.rb:43
+  # pkg:gem/cucumber#lib/cucumber/cli/configuration.rb:41
   def seed; end
 
-  # pkg:gem/cucumber#lib/cucumber/cli/configuration.rb:75
+  # pkg:gem/cucumber#lib/cucumber/cli/configuration.rb:69
   def snippet_type; end
 
-  # pkg:gem/cucumber#lib/cucumber/cli/configuration.rb:47
-  def strict; end
-
-  # pkg:gem/cucumber#lib/cucumber/cli/configuration.rb:91
+  # pkg:gem/cucumber#lib/cucumber/cli/configuration.rb:85
   def tag_expressions; end
 
-  # pkg:gem/cucumber#lib/cucumber/cli/configuration.rb:87
+  # pkg:gem/cucumber#lib/cucumber/cli/configuration.rb:81
   def tag_limits; end
 
-  # pkg:gem/cucumber#lib/cucumber/cli/configuration.rb:111
+  # pkg:gem/cucumber#lib/cucumber/cli/configuration.rb:105
   def to_hash; end
 
-  # pkg:gem/cucumber#lib/cucumber/cli/configuration.rb:35
+  # pkg:gem/cucumber#lib/cucumber/cli/configuration.rb:33
   def verbose?; end
 
-  # pkg:gem/cucumber#lib/cucumber/cli/configuration.rb:51
+  # pkg:gem/cucumber#lib/cucumber/cli/configuration.rb:45
   def wip?; end
 
   private
 
-  # pkg:gem/cucumber#lib/cucumber/cli/configuration.rb:139
+  # pkg:gem/cucumber#lib/cucumber/cli/configuration.rb:133
   def add_default_formatter; end
 
-  # pkg:gem/cucumber#lib/cucumber/cli/configuration.rb:129
+  # pkg:gem/cucumber#lib/cucumber/cli/configuration.rb:123
   def arrange_formats; end
 
-  # pkg:gem/cucumber#lib/cucumber/cli/configuration.rb:147
+  # pkg:gem/cucumber#lib/cucumber/cli/configuration.rb:141
   def formatter_missing?; end
 
-  # pkg:gem/cucumber#lib/cucumber/cli/configuration.rb:143
+  # pkg:gem/cucumber#lib/cucumber/cli/configuration.rb:137
   def needs_default_formatter?; end
 
-  # pkg:gem/cucumber#lib/cucumber/cli/configuration.rb:151
+  # pkg:gem/cucumber#lib/cucumber/cli/configuration.rb:145
   def publish_only?; end
 
-  # pkg:gem/cucumber#lib/cucumber/cli/configuration.rb:123
+  # pkg:gem/cucumber#lib/cucumber/cli/configuration.rb:117
   def set_environment_variables; end
 end
 
-# pkg:gem/cucumber#lib/cucumber/cli/configuration.rb:117
+# pkg:gem/cucumber#lib/cucumber/cli/configuration.rb:111
 class Cucumber::Cli::Configuration::LogFormatter < ::Logger::Formatter
-  # pkg:gem/cucumber#lib/cucumber/cli/configuration.rb:118
+  # pkg:gem/cucumber#lib/cucumber/cli/configuration.rb:112
   def call(_severity, _time, _progname, msg); end
 end
 
@@ -216,197 +207,191 @@ class Cucumber::Cli::Options
   # pkg:gem/cucumber#lib/cucumber/cli/options.rb:91
   def []=(key, value); end
 
-  # pkg:gem/cucumber#lib/cucumber/cli/options.rb:183
+  # pkg:gem/cucumber#lib/cucumber/cli/options.rb:179
   def check_formatter_stream_conflicts; end
 
-  # pkg:gem/cucumber#lib/cucumber/cli/options.rb:175
+  # pkg:gem/cucumber#lib/cucumber/cli/options.rb:171
   def custom_profiles; end
 
-  # pkg:gem/cucumber#lib/cucumber/cli/options.rb:179
+  # pkg:gem/cucumber#lib/cucumber/cli/options.rb:175
   def filters; end
 
   # pkg:gem/cucumber#lib/cucumber/cli/options.rb:95
   def parse!(args); end
 
-  # pkg:gem/cucumber#lib/cucumber/cli/options.rb:190
+  # pkg:gem/cucumber#lib/cucumber/cli/options.rb:186
   def to_hash; end
 
   protected
 
-  # pkg:gem/cucumber#lib/cucumber/cli/options.rb:196
+  # pkg:gem/cucumber#lib/cucumber/cli/options.rb:192
   def expanded_args; end
 
-  # pkg:gem/cucumber#lib/cucumber/cli/options.rb:196
+  # pkg:gem/cucumber#lib/cucumber/cli/options.rb:192
   def options; end
 
-  # pkg:gem/cucumber#lib/cucumber/cli/options.rb:196
+  # pkg:gem/cucumber#lib/cucumber/cli/options.rb:192
   def profiles; end
 
   private
 
-  # pkg:gem/cucumber#lib/cucumber/cli/options.rb:413
+  # pkg:gem/cucumber#lib/cucumber/cli/options.rb:402
   def add_option(option, value); end
 
-  # pkg:gem/cucumber#lib/cucumber/cli/options.rb:445
+  # pkg:gem/cucumber#lib/cucumber/cli/options.rb:434
   def add_profile(profile); end
 
-  # pkg:gem/cucumber#lib/cucumber/cli/options.rb:417
+  # pkg:gem/cucumber#lib/cucumber/cli/options.rb:406
   def add_tag(value); end
 
-  # pkg:gem/cucumber#lib/cucumber/cli/options.rb:431
+  # pkg:gem/cucumber#lib/cucumber/cli/options.rb:420
   def add_tag_limit(tag_limits, tag_name, limit); end
 
-  # pkg:gem/cucumber#lib/cucumber/cli/options.rb:425
+  # pkg:gem/cucumber#lib/cucumber/cli/options.rb:414
   def add_tag_limits(value); end
 
-  # pkg:gem/cucumber#lib/cucumber/cli/options.rb:368
+  # pkg:gem/cucumber#lib/cucumber/cli/options.rb:357
   def banner; end
 
-  # pkg:gem/cucumber#lib/cucumber/cli/options.rb:437
+  # pkg:gem/cucumber#lib/cucumber/cli/options.rb:426
   def color(color); end
 
-  # pkg:gem/cucumber#lib/cucumber/cli/options.rb:214
+  # pkg:gem/cucumber#lib/cucumber/cli/options.rb:210
   def color_msg; end
 
-  # pkg:gem/cucumber#lib/cucumber/cli/options.rb:604
+  # pkg:gem/cucumber#lib/cucumber/cli/options.rb:588
   def default_options; end
 
-  # pkg:gem/cucumber#lib/cucumber/cli/options.rb:505
+  # pkg:gem/cucumber#lib/cucumber/cli/options.rb:490
   def default_profile_should_be_used?; end
 
-  # pkg:gem/cucumber#lib/cucumber/cli/options.rb:405
+  # pkg:gem/cucumber#lib/cucumber/cli/options.rb:394
   def disable_profile_loading; end
 
-  # pkg:gem/cucumber#lib/cucumber/cli/options.rb:221
+  # pkg:gem/cucumber#lib/cucumber/cli/options.rb:217
   def dry_run_msg; end
 
-  # pkg:gem/cucumber#lib/cucumber/cli/options.rb:225
+  # pkg:gem/cucumber#lib/cucumber/cli/options.rb:221
   def exclude_msg; end
 
-  # pkg:gem/cucumber#lib/cucumber/cli/options.rb:458
+  # pkg:gem/cucumber#lib/cucumber/cli/options.rb:447
   def exit_ok(text); end
 
-  # pkg:gem/cucumber#lib/cucumber/cli/options.rb:478
+  # pkg:gem/cucumber#lib/cucumber/cli/options.rb:463
   def extract_environment_variables; end
 
-  # pkg:gem/cucumber#lib/cucumber/cli/options.rb:229
+  # pkg:gem/cucumber#lib/cucumber/cli/options.rb:225
   def format_msg; end
 
-  # pkg:gem/cucumber#lib/cucumber/cli/options.rb:239
+  # pkg:gem/cucumber#lib/cucumber/cli/options.rb:235
   def i18n_keywords_msg; end
 
-  # pkg:gem/cucumber#lib/cucumber/cli/options.rb:233
+  # pkg:gem/cucumber#lib/cucumber/cli/options.rb:229
   def i18n_languages_msg; end
 
-  # pkg:gem/cucumber#lib/cucumber/cli/options.rb:554
+  # pkg:gem/cucumber#lib/cucumber/cli/options.rb:538
   def indicate_invalid_language_and_exit(lang); end
 
-  # pkg:gem/cucumber#lib/cucumber/cli/options.rb:246
+  # pkg:gem/cucumber#lib/cucumber/cli/options.rb:242
   def init_msg; end
 
-  # pkg:gem/cucumber#lib/cucumber/cli/options.rb:441
+  # pkg:gem/cucumber#lib/cucumber/cli/options.rb:430
   def initialize_project; end
 
-  # pkg:gem/cucumber#lib/cucumber/cli/options.rb:397
+  # pkg:gem/cucumber#lib/cucumber/cli/options.rb:386
   def language(lang); end
 
-  # pkg:gem/cucumber#lib/cucumber/cli/options.rb:253
+  # pkg:gem/cucumber#lib/cucumber/cli/options.rb:249
   def lines_msg; end
 
-  # pkg:gem/cucumber#lib/cucumber/cli/options.rb:559
+  # pkg:gem/cucumber#lib/cucumber/cli/options.rb:543
   def list_keywords_and_exit(lang); end
 
-  # pkg:gem/cucumber#lib/cucumber/cli/options.rb:585
+  # pkg:gem/cucumber#lib/cucumber/cli/options.rb:569
   def list_languages_and_exit; end
 
-  # pkg:gem/cucumber#lib/cucumber/cli/options.rb:487
+  # pkg:gem/cucumber#lib/cucumber/cli/options.rb:472
   def merge_profiles; end
 
-  # pkg:gem/cucumber#lib/cucumber/cli/options.rb:550
+  # pkg:gem/cucumber#lib/cucumber/cli/options.rb:534
   def merge_tag_limits(option_limits, other_limits); end
 
-  # pkg:gem/cucumber#lib/cucumber/cli/options.rb:495
+  # pkg:gem/cucumber#lib/cucumber/cli/options.rb:480
   def merge_with_profile(profile); end
 
-  # pkg:gem/cucumber#lib/cucumber/cli/options.rb:284
+  # pkg:gem/cucumber#lib/cucumber/cli/options.rb:280
   def name_msg; end
 
-  # pkg:gem/cucumber#lib/cucumber/cli/options.rb:257
+  # pkg:gem/cucumber#lib/cucumber/cli/options.rb:253
   def no_profile_short_flag_msg; end
 
-  # pkg:gem/cucumber#lib/cucumber/cli/options.rb:409
+  # pkg:gem/cucumber#lib/cucumber/cli/options.rb:398
   def non_stdout_formats; end
 
-  # pkg:gem/cucumber#lib/cucumber/cli/options.rb:333
+  # pkg:gem/cucumber#lib/cucumber/cli/options.rb:322
   def out_msg; end
 
-  # pkg:gem/cucumber#lib/cucumber/cli/options.rb:305
+  # pkg:gem/cucumber#lib/cucumber/cli/options.rb:294
   def out_stream(value); end
 
-  # pkg:gem/cucumber#lib/cucumber/cli/options.rb:299
+  # pkg:gem/cucumber#lib/cucumber/cli/options.rb:288
   def parse_formats(value); end
 
-  # pkg:gem/cucumber#lib/cucumber/cli/options.rb:201
+  # pkg:gem/cucumber#lib/cucumber/cli/options.rb:197
   def process_publish_options; end
 
-  # pkg:gem/cucumber#lib/cucumber/cli/options.rb:511
+  # pkg:gem/cucumber#lib/cucumber/cli/options.rb:496
   def profile_loader; end
 
-  # pkg:gem/cucumber#lib/cucumber/cli/options.rb:263
+  # pkg:gem/cucumber#lib/cucumber/cli/options.rb:259
   def profile_short_flag_msg; end
 
-  # pkg:gem/cucumber#lib/cucumber/cli/options.rb:391
+  # pkg:gem/cucumber#lib/cucumber/cli/options.rb:380
   def publisher; end
 
-  # pkg:gem/cucumber#lib/cucumber/cli/options.rb:379
+  # pkg:gem/cucumber#lib/cucumber/cli/options.rb:368
   def require_files(filenames); end
 
-  # pkg:gem/cucumber#lib/cucumber/cli/options.rb:346
+  # pkg:gem/cucumber#lib/cucumber/cli/options.rb:335
   def require_files_msg; end
 
-  # pkg:gem/cucumber#lib/cucumber/cli/options.rb:387
+  # pkg:gem/cucumber#lib/cucumber/cli/options.rb:376
   def require_jars(jars); end
 
-  # pkg:gem/cucumber#lib/cucumber/cli/options.rb:273
+  # pkg:gem/cucumber#lib/cucumber/cli/options.rb:269
   def retry_msg; end
 
-  # pkg:gem/cucumber#lib/cucumber/cli/options.rb:277
+  # pkg:gem/cucumber#lib/cucumber/cli/options.rb:273
   def retry_total_msg; end
 
-  # pkg:gem/cucumber#lib/cucumber/cli/options.rb:515
+  # pkg:gem/cucumber#lib/cucumber/cli/options.rb:500
   def reverse_merge(other_options); end
 
-  # pkg:gem/cucumber#lib/cucumber/cli/options.rb:453
+  # pkg:gem/cucumber#lib/cucumber/cli/options.rb:442
   def set_dry_run_and_duration; end
 
-  # pkg:gem/cucumber#lib/cucumber/cli/options.rb:449
+  # pkg:gem/cucumber#lib/cucumber/cli/options.rb:438
   def set_option(option, value = T.unsafe(nil)); end
 
-  # pkg:gem/cucumber#lib/cucumber/cli/options.rb:470
-  def set_strict(setting, type = T.unsafe(nil)); end
-
-  # pkg:gem/cucumber#lib/cucumber/cli/options.rb:463
+  # pkg:gem/cucumber#lib/cucumber/cli/options.rb:452
   def shut_up; end
 
-  # pkg:gem/cucumber#lib/cucumber/cli/options.rb:361
+  # pkg:gem/cucumber#lib/cucumber/cli/options.rb:350
   def snippet_type_msg; end
 
-  # pkg:gem/cucumber#lib/cucumber/cli/options.rb:474
+  # pkg:gem/cucumber#lib/cucumber/cli/options.rb:459
   def stdout_formats; end
 
-  # pkg:gem/cucumber#lib/cucumber/cli/options.rb:292
-  def strict_msg; end
-
-  # pkg:gem/cucumber#lib/cucumber/cli/options.rb:310
+  # pkg:gem/cucumber#lib/cucumber/cli/options.rb:299
   def tags_msg; end
 
-  # pkg:gem/cucumber#lib/cucumber/cli/options.rb:600
+  # pkg:gem/cucumber#lib/cucumber/cli/options.rb:584
   def to_code_keywords_string(list); end
 
-  # pkg:gem/cucumber#lib/cucumber/cli/options.rb:596
+  # pkg:gem/cucumber#lib/cucumber/cli/options.rb:580
   def to_keywords_string(list); end
 
-  # pkg:gem/cucumber#lib/cucumber/cli/options.rb:208
+  # pkg:gem/cucumber#lib/cucumber/cli/options.rb:204
   def truthy_string?(str); end
 
   class << self
@@ -533,7 +518,7 @@ class Cucumber::Cli::YmlLoadError < ::StandardError; end
 
 # The base class for configuring settings for a Cucumber run.
 #
-# pkg:gem/cucumber#lib/cucumber/configuration.rb:14
+# pkg:gem/cucumber#lib/cucumber/configuration.rb:15
 class Cucumber::Configuration
   include ::Cucumber::Constantize
   extend ::Forwardable
@@ -541,58 +526,58 @@ class Cucumber::Configuration
   # pkg:gem/cucumber#lib/cucumber/configuration.rb:61
   def initialize(user_options = T.unsafe(nil)); end
 
-  # pkg:gem/cucumber#lib/cucumber/configuration.rb:221
+  # pkg:gem/cucumber#lib/cucumber/configuration.rb:217
   def all_files_to_load; end
 
-  # pkg:gem/cucumber#lib/cucumber/configuration.rb:161
+  # pkg:gem/cucumber#lib/cucumber/configuration.rb:157
   def autoload_code_paths; end
 
-  # pkg:gem/cucumber#lib/cucumber/configuration.rb:149
+  # pkg:gem/cucumber#lib/cucumber/configuration.rb:145
   def custom_profiles; end
 
   # pkg:gem/cucumber#lib/cucumber/configuration.rb:89
   def dry_run?; end
 
-  # pkg:gem/cucumber#lib/cucumber/configuration.rb:133
+  # pkg:gem/cucumber#lib/cucumber/configuration.rb:129
   def duration?; end
 
   # pkg:gem/cucumber#lib/cucumber/configuration.rb:73
   def error_stream; end
 
-  # pkg:gem/cucumber#lib/cucumber/configuration.rb:280
+  # pkg:gem/cucumber#lib/cucumber/configuration.rb:276
   def event_bus; end
 
-  # pkg:gem/cucumber#lib/cucumber/configuration.rb:125
+  # pkg:gem/cucumber#lib/cucumber/configuration.rb:121
   def expand?; end
 
   # pkg:gem/cucumber#lib/cucumber/configuration.rb:101
   def fail_fast?; end
 
-  # pkg:gem/cucumber#lib/cucumber/configuration.rb:169
+  # pkg:gem/cucumber#lib/cucumber/configuration.rb:165
   def feature_dirs; end
 
-  # pkg:gem/cucumber#lib/cucumber/configuration.rb:191
+  # pkg:gem/cucumber#lib/cucumber/configuration.rb:187
   def feature_files; end
 
-  # pkg:gem/cucumber#lib/cucumber/configuration.rb:187
+  # pkg:gem/cucumber#lib/cucumber/configuration.rb:183
   def filters; end
 
-  # pkg:gem/cucumber#lib/cucumber/configuration.rb:157
+  # pkg:gem/cucumber#lib/cucumber/configuration.rb:153
   def formats; end
 
-  # pkg:gem/cucumber#lib/cucumber/configuration.rb:249
+  # pkg:gem/cucumber#lib/cucumber/configuration.rb:245
   def formatter_class(format); end
 
-  # pkg:gem/cucumber#lib/cucumber/configuration.rb:238
+  # pkg:gem/cucumber#lib/cucumber/configuration.rb:234
   def formatter_factories; end
 
   # pkg:gem/cucumber#lib/cucumber/configuration.rb:113
   def guess?; end
 
-  # pkg:gem/cucumber#lib/cucumber/configuration.rb:284
+  # pkg:gem/cucumber#lib/cucumber/configuration.rb:280
   def id_generator; end
 
-  # pkg:gem/cucumber#lib/cucumber/configuration.rb:183
+  # pkg:gem/cucumber#lib/cucumber/configuration.rb:179
   def name_regexps; end
 
   # @private
@@ -601,15 +586,15 @@ class Cucumber::Configuration
   def notify(message, *args); end
 
   # pkg:gem/cucumber#lib/cucumber/configuration.rb:54
-  def on_event(*_arg0, **_arg1, &_arg2); end
+  def on_event(*, **, &); end
 
   # pkg:gem/cucumber#lib/cucumber/configuration.rb:69
   def out_stream; end
 
-  # pkg:gem/cucumber#lib/cucumber/configuration.rb:153
+  # pkg:gem/cucumber#lib/cucumber/configuration.rb:149
   def paths; end
 
-  # pkg:gem/cucumber#lib/cucumber/configuration.rb:145
+  # pkg:gem/cucumber#lib/cucumber/configuration.rb:141
   def profiles; end
 
   # pkg:gem/cucumber#lib/cucumber/configuration.rb:93
@@ -621,11 +606,14 @@ class Cucumber::Configuration
   # pkg:gem/cucumber#lib/cucumber/configuration.rb:77
   def randomize?; end
 
-  # pkg:gem/cucumber#lib/cucumber/configuration.rb:275
+  # pkg:gem/cucumber#lib/cucumber/configuration.rb:271
   def register_snippet_generator(generator); end
 
   # pkg:gem/cucumber#lib/cucumber/configuration.rb:105
   def retry_attempts; end
+
+  # pkg:gem/cucumber#lib/cucumber/configuration.rb:284
+  def retry_policy; end
 
   # pkg:gem/cucumber#lib/cucumber/configuration.rb:109
   def retry_total_tests; end
@@ -636,7 +624,7 @@ class Cucumber::Configuration
   # pkg:gem/cucumber#lib/cucumber/configuration.rb:85
   def seed; end
 
-  # pkg:gem/cucumber#lib/cucumber/configuration.rb:141
+  # pkg:gem/cucumber#lib/cucumber/configuration.rb:137
   def skip_profile_information?; end
 
   # An array of procs that can generate snippets for undefined steps. These procs may be called if a
@@ -649,40 +637,37 @@ class Cucumber::Configuration
   #  - multiline argument
   #  - snippet type
   #
-  # pkg:gem/cucumber#lib/cucumber/configuration.rb:271
+  # pkg:gem/cucumber#lib/cucumber/configuration.rb:267
   def snippet_generators; end
 
-  # pkg:gem/cucumber#lib/cucumber/configuration.rb:165
+  # pkg:gem/cucumber#lib/cucumber/configuration.rb:161
   def snippet_type; end
 
-  # pkg:gem/cucumber#lib/cucumber/configuration.rb:137
+  # pkg:gem/cucumber#lib/cucumber/configuration.rb:133
   def snippets?; end
 
-  # pkg:gem/cucumber#lib/cucumber/configuration.rb:129
+  # pkg:gem/cucumber#lib/cucumber/configuration.rb:125
   def source?; end
 
-  # pkg:gem/cucumber#lib/cucumber/configuration.rb:234
+  # pkg:gem/cucumber#lib/cucumber/configuration.rb:230
   def step_defs_to_load; end
 
-  # pkg:gem/cucumber#lib/cucumber/configuration.rb:117
-  def strict; end
-
-  # pkg:gem/cucumber#lib/cucumber/configuration.rb:210
+  # pkg:gem/cucumber#lib/cucumber/configuration.rb:206
   def support_to_load; end
 
-  # pkg:gem/cucumber#lib/cucumber/configuration.rb:179
+  # pkg:gem/cucumber#lib/cucumber/configuration.rb:175
   def tag_expressions; end
 
-  # pkg:gem/cucumber#lib/cucumber/configuration.rb:175
+  # pkg:gem/cucumber#lib/cucumber/configuration.rb:171
   def tag_limits; end
 
   # pkg:gem/cucumber#lib/cucumber/configuration.rb:288
   def test_run_started_id; end
 
-  # pkg:gem/cucumber#lib/cucumber/configuration.rb:257
+  # pkg:gem/cucumber#lib/cucumber/configuration.rb:253
   def to_hash; end
 
-  # pkg:gem/cucumber#lib/cucumber/configuration.rb:121
+  # pkg:gem/cucumber#lib/cucumber/configuration.rb:117
   def wip?; end
 
   # pkg:gem/cucumber#lib/cucumber/configuration.rb:65
@@ -703,10 +688,10 @@ class Cucumber::Configuration
   def with_default_features_path(paths); end
 
   class << self
-    # pkg:gem/cucumber#lib/cucumber/configuration.rb:18
+    # pkg:gem/cucumber#lib/cucumber/configuration.rb:19
     def default; end
 
-    # pkg:gem/cucumber#lib/cucumber/configuration.rb:22
+    # pkg:gem/cucumber#lib/cucumber/configuration.rb:23
     def default_options; end
   end
 end
@@ -741,61 +726,47 @@ end
 #     end
 #   end
 #
-# pkg:gem/cucumber#lib/cucumber/events/base.rb:5
+# pkg:gem/cucumber#lib/cucumber/events/step_definition_registered.rb:4
 module Cucumber::Events
   class << self
-    # pkg:gem/cucumber#lib/cucumber/events.rb:21
+    # pkg:gem/cucumber#lib/cucumber/events.rb:25
     def make_event_bus; end
 
-    # pkg:gem/cucumber#lib/cucumber/events.rb:25
+    # pkg:gem/cucumber#lib/cucumber/events.rb:29
     def registry; end
   end
 end
 
 # Fired when attach is called in a step definition
 #
-# pkg:gem/cucumber#lib/cucumber/events/attach_called.rb:8
-class Cucumber::Events::AttachCalled < ::Cucumber::Core::Event
+# pkg:gem/cucumber#lib/cucumber/events/attach_called.rb:6
+class Cucumber::Events::AttachCalled < ::Cucumber::Core::Event::Base
+  # pkg:gem/cucumber#lib/cucumber/events/attach_called.rb:20
+  def initialize(src, media_type, filename); end
+
   # An optional filename
   #
-  # pkg:gem/cucumber#lib/cucumber/events/attach_called.rb:16
+  # pkg:gem/cucumber#lib/cucumber/events/attach_called.rb:14
   def filename; end
 
   # The content media type
   #
-  # pkg:gem/cucumber#lib/cucumber/events/attach_called.rb:13
+  # pkg:gem/cucumber#lib/cucumber/events/attach_called.rb:11
   def media_type; end
 
   # The attachment body
   #
-  # pkg:gem/cucumber#lib/cucumber/events/attach_called.rb:10
+  # pkg:gem/cucumber#lib/cucumber/events/attach_called.rb:8
   def src; end
-end
-
-# An archetype of what each Cucumber Event defined in cucumber-ruby must adhere to
-#
-# pkg:gem/cucumber#lib/cucumber/events/base.rb:7
-class Cucumber::Events::Base
-  # pkg:gem/cucumber#lib/cucumber/events/base.rb:20
-  def event_id; end
-
-  # The properties of each event. Stored in iVar named format - where the key is the name of the iVar
-  #   @return [Hash<Symbol>]
-  #
-  # pkg:gem/cucumber#lib/cucumber/events/base.rb:16
-  def to_h; end
 
   class << self
-    # The "key" name of the class to be used as the key in the event registry (Underscored name symbolized)
-    #   @return [Symbol]
-    #
-    # pkg:gem/cucumber#lib/cucumber/events/base.rb:10
+    # pkg:gem/cucumber#lib/cucumber/events/attach_called.rb:16
     def event_id; end
   end
 end
 
 # pkg:gem/cucumber#lib/cucumber/events/envelope.rb:7
-class Cucumber::Events::Envelope < ::Cucumber::Events::Base
+class Cucumber::Events::Envelope < ::Cucumber::Core::Event::Base
   # pkg:gem/cucumber#lib/cucumber/events/envelope.rb:14
   def initialize(envelope); end
 
@@ -824,18 +795,18 @@ end
 
 # Fired after we've parsed the contents of a feature file
 #
-# pkg:gem/cucumber#lib/cucumber/events/gherkin_source_parsed.rb:8
-class Cucumber::Events::GherkinSourceParsed < ::Cucumber::Events::Base
-  # pkg:gem/cucumber#lib/cucumber/events/gherkin_source_parsed.rb:16
+# pkg:gem/cucumber#lib/cucumber/events/gherkin_source_parsed.rb:6
+class Cucumber::Events::GherkinSourceParsed < ::Cucumber::Core::Event::Base
+  # pkg:gem/cucumber#lib/cucumber/events/gherkin_source_parsed.rb:14
   def initialize(gherkin_document); end
 
   # # The Gherkin Ast
   #
-  # pkg:gem/cucumber#lib/cucumber/events/gherkin_source_parsed.rb:10
+  # pkg:gem/cucumber#lib/cucumber/events/gherkin_source_parsed.rb:8
   def gherkin_document; end
 
   class << self
-    # pkg:gem/cucumber#lib/cucumber/events/gherkin_source_parsed.rb:12
+    # pkg:gem/cucumber#lib/cucumber/events/gherkin_source_parsed.rb:10
     def event_id; end
   end
 end
@@ -843,7 +814,7 @@ end
 # Fired after we've read in the contents of a feature file
 #
 # pkg:gem/cucumber#lib/cucumber/events/gherkin_source_read.rb:6
-class Cucumber::Events::GherkinSourceRead < ::Cucumber::Events::Base
+class Cucumber::Events::GherkinSourceRead < ::Cucumber::Core::Event::Base
   # pkg:gem/cucumber#lib/cucumber/events/gherkin_source_read.rb:17
   def initialize(path, body); end
 
@@ -865,19 +836,19 @@ end
 
 # Event fired when a step is created from a hook
 #
-# pkg:gem/cucumber#lib/cucumber/events/hook_test_step_created.rb:8
-class Cucumber::Events::HookTestStepCreated < ::Cucumber::Events::Base
-  # pkg:gem/cucumber#lib/cucumber/events/hook_test_step_created.rb:15
+# pkg:gem/cucumber#lib/cucumber/events/hook_test_step_created.rb:6
+class Cucumber::Events::HookTestStepCreated < ::Cucumber::Core::Event::Base
+  # pkg:gem/cucumber#lib/cucumber/events/hook_test_step_created.rb:13
   def initialize(test_step, hook); end
 
-  # pkg:gem/cucumber#lib/cucumber/events/hook_test_step_created.rb:9
+  # pkg:gem/cucumber#lib/cucumber/events/hook_test_step_created.rb:7
   def hook; end
 
-  # pkg:gem/cucumber#lib/cucumber/events/hook_test_step_created.rb:9
+  # pkg:gem/cucumber#lib/cucumber/events/hook_test_step_created.rb:7
   def test_step; end
 
   class << self
-    # pkg:gem/cucumber#lib/cucumber/events/hook_test_step_created.rb:11
+    # pkg:gem/cucumber#lib/cucumber/events/hook_test_step_created.rb:9
     def event_id; end
   end
 end
@@ -885,7 +856,7 @@ end
 # Event fired when a step is activated
 #
 # pkg:gem/cucumber#lib/cucumber/events/step_activated.rb:6
-class Cucumber::Events::StepActivated < ::Cucumber::Events::Base
+class Cucumber::Events::StepActivated < ::Cucumber::Core::Event::Base
   # pkg:gem/cucumber#lib/cucumber/events/step_activated.rb:19
   def initialize(test_step, step_match); end
 
@@ -909,19 +880,19 @@ end
 
 # Event fired after each step definition has been registered
 #
-# pkg:gem/cucumber#lib/cucumber/events/step_definition_registered.rb:8
-class Cucumber::Events::StepDefinitionRegistered < ::Cucumber::Events::Base
-  # pkg:gem/cucumber#lib/cucumber/events/step_definition_registered.rb:17
+# pkg:gem/cucumber#lib/cucumber/events/step_definition_registered.rb:6
+class Cucumber::Events::StepDefinitionRegistered < ::Cucumber::Core::Event::Base
+  # pkg:gem/cucumber#lib/cucumber/events/step_definition_registered.rb:15
   def initialize(step_definition); end
 
   # The step definition that was just registered.
   #   @return [RbSupport::RbStepDefinition]
   #
-  # pkg:gem/cucumber#lib/cucumber/events/step_definition_registered.rb:11
+  # pkg:gem/cucumber#lib/cucumber/events/step_definition_registered.rb:9
   def step_definition; end
 
   class << self
-    # pkg:gem/cucumber#lib/cucumber/events/step_definition_registered.rb:13
+    # pkg:gem/cucumber#lib/cucumber/events/step_definition_registered.rb:11
     def event_id; end
   end
 end
@@ -929,7 +900,7 @@ end
 # Event fired when a Test::Case is created from a Pickle
 #
 # pkg:gem/cucumber#lib/cucumber/events/test_case_created.rb:6
-class Cucumber::Events::TestCaseCreated < ::Cucumber::Events::Base
+class Cucumber::Events::TestCaseCreated < ::Cucumber::Core::Event::Base
   # pkg:gem/cucumber#lib/cucumber/events/test_case_created.rb:13
   def initialize(test_case, pickle); end
 
@@ -948,7 +919,7 @@ end
 # Event fired when a Test::Case is created from a Pickle
 #
 # pkg:gem/cucumber#lib/cucumber/events/test_case_finished.rb:6
-class Cucumber::Events::TestCaseFinished < ::Cucumber::Events::Base
+class Cucumber::Events::TestCaseFinished < ::Cucumber::Core::Event::Base
   # pkg:gem/cucumber#lib/cucumber/events/test_case_finished.rb:17
   def initialize(test_case, result); end
 
@@ -969,7 +940,7 @@ class Cucumber::Events::TestCaseFinished < ::Cucumber::Events::Base
 end
 
 # pkg:gem/cucumber#lib/cucumber/events/test_case_ready.rb:5
-class Cucumber::Events::TestCaseReady < ::Cucumber::Events::Base
+class Cucumber::Events::TestCaseReady < ::Cucumber::Core::Event::Base
   # pkg:gem/cucumber#lib/cucumber/events/test_case_ready.rb:12
   def initialize(test_case); end
 
@@ -984,18 +955,18 @@ end
 
 # Signals that a {Cucumber::Core::Test::Case} is about to be executed
 #
-# pkg:gem/cucumber#lib/cucumber/events/test_case_started.rb:8
-class Cucumber::Events::TestCaseStarted < ::Cucumber::Events::Base
-  # pkg:gem/cucumber#lib/cucumber/events/test_case_started.rb:16
+# pkg:gem/cucumber#lib/cucumber/events/test_case_started.rb:6
+class Cucumber::Events::TestCaseStarted < ::Cucumber::Core::Event::Base
+  # pkg:gem/cucumber#lib/cucumber/events/test_case_started.rb:14
   def initialize(test_case); end
 
   # @return [Cucumber::Core::Test::Case] the test case to be executed
   #
-  # pkg:gem/cucumber#lib/cucumber/events/test_case_started.rb:10
+  # pkg:gem/cucumber#lib/cucumber/events/test_case_started.rb:8
   def test_case; end
 
   class << self
-    # pkg:gem/cucumber#lib/cucumber/events/test_case_started.rb:12
+    # pkg:gem/cucumber#lib/cucumber/events/test_case_started.rb:10
     def event_id; end
   end
 end
@@ -1003,7 +974,7 @@ end
 # Event fired after all test cases have finished executing
 #
 # pkg:gem/cucumber#lib/cucumber/events/test_run_finished.rb:6
-class Cucumber::Events::TestRunFinished < ::Cucumber::Events::Base
+class Cucumber::Events::TestRunFinished < ::Cucumber::Core::Event::Base
   # pkg:gem/cucumber#lib/cucumber/events/test_run_finished.rb:13
   def initialize(success = T.unsafe(nil)); end
 
@@ -1017,7 +988,7 @@ class Cucumber::Events::TestRunFinished < ::Cucumber::Events::Base
 end
 
 # pkg:gem/cucumber#lib/cucumber/events/test_run_hook_finished.rb:5
-class Cucumber::Events::TestRunHookFinished < ::Cucumber::Events::Base
+class Cucumber::Events::TestRunHookFinished < ::Cucumber::Core::Event::Base
   # pkg:gem/cucumber#lib/cucumber/events/test_run_hook_finished.rb:12
   def initialize(hook, test_result); end
 
@@ -1033,16 +1004,16 @@ class Cucumber::Events::TestRunHookFinished < ::Cucumber::Events::Base
   end
 end
 
-# pkg:gem/cucumber#lib/cucumber/events/test_run_hook_started.rb:7
-class Cucumber::Events::TestRunHookStarted < ::Cucumber::Events::Base
-  # pkg:gem/cucumber#lib/cucumber/events/test_run_hook_started.rb:14
+# pkg:gem/cucumber#lib/cucumber/events/test_run_hook_started.rb:5
+class Cucumber::Events::TestRunHookStarted < ::Cucumber::Core::Event::Base
+  # pkg:gem/cucumber#lib/cucumber/events/test_run_hook_started.rb:12
   def initialize(hook); end
 
-  # pkg:gem/cucumber#lib/cucumber/events/test_run_hook_started.rb:8
+  # pkg:gem/cucumber#lib/cucumber/events/test_run_hook_started.rb:6
   def hook; end
 
   class << self
-    # pkg:gem/cucumber#lib/cucumber/events/test_run_hook_started.rb:10
+    # pkg:gem/cucumber#lib/cucumber/events/test_run_hook_started.rb:8
     def event_id; end
   end
 end
@@ -1050,84 +1021,84 @@ end
 # Event fired once all test cases have been filtered before
 # the first one is executed.
 #
-# pkg:gem/cucumber#lib/cucumber/events/test_run_started.rb:9
-class Cucumber::Events::TestRunStarted < ::Cucumber::Events::Base
-  # pkg:gem/cucumber#lib/cucumber/events/test_run_started.rb:17
+# pkg:gem/cucumber#lib/cucumber/events/test_run_started.rb:7
+class Cucumber::Events::TestRunStarted < ::Cucumber::Core::Event::Base
+  # pkg:gem/cucumber#lib/cucumber/events/test_run_started.rb:15
   def initialize(test_cases); end
 
   # @return [Array<Cucumber::Core::Test::Case>] the test cases to be executed
   #
-  # pkg:gem/cucumber#lib/cucumber/events/test_run_started.rb:11
+  # pkg:gem/cucumber#lib/cucumber/events/test_run_started.rb:9
   def test_cases; end
 
   class << self
-    # pkg:gem/cucumber#lib/cucumber/events/test_run_started.rb:13
+    # pkg:gem/cucumber#lib/cucumber/events/test_run_started.rb:11
     def event_id; end
   end
 end
 
 # Event fired when a TestStep is created from a PickleStep
 #
-# pkg:gem/cucumber#lib/cucumber/events/test_step_created.rb:8
-class Cucumber::Events::TestStepCreated < ::Cucumber::Events::Base
-  # pkg:gem/cucumber#lib/cucumber/events/test_step_created.rb:15
+# pkg:gem/cucumber#lib/cucumber/events/test_step_created.rb:6
+class Cucumber::Events::TestStepCreated < ::Cucumber::Core::Event::Base
+  # pkg:gem/cucumber#lib/cucumber/events/test_step_created.rb:13
   def initialize(test_step, pickle_step); end
 
-  # pkg:gem/cucumber#lib/cucumber/events/test_step_created.rb:9
+  # pkg:gem/cucumber#lib/cucumber/events/test_step_created.rb:7
   def pickle_step; end
 
-  # pkg:gem/cucumber#lib/cucumber/events/test_step_created.rb:9
+  # pkg:gem/cucumber#lib/cucumber/events/test_step_created.rb:7
   def test_step; end
 
   class << self
-    # pkg:gem/cucumber#lib/cucumber/events/test_step_created.rb:11
+    # pkg:gem/cucumber#lib/cucumber/events/test_step_created.rb:9
     def event_id; end
   end
 end
 
 # Signals that a {Cucumber::Core::Test::Step} has finished executing
 #
-# pkg:gem/cucumber#lib/cucumber/events/test_step_finished.rb:8
-class Cucumber::Events::TestStepFinished < ::Cucumber::Events::Base
-  # pkg:gem/cucumber#lib/cucumber/events/test_step_finished.rb:19
+# pkg:gem/cucumber#lib/cucumber/events/test_step_finished.rb:6
+class Cucumber::Events::TestStepFinished < ::Cucumber::Core::Event::Base
+  # pkg:gem/cucumber#lib/cucumber/events/test_step_finished.rb:17
   def initialize(test_step, result); end
 
   # @return [Cucumber::Core::Test::Result] the result of running the {Cucumber::Core::Test::Step}
   #
-  # pkg:gem/cucumber#lib/cucumber/events/test_step_finished.rb:13
+  # pkg:gem/cucumber#lib/cucumber/events/test_step_finished.rb:11
   def result; end
 
   # @return [Cucumber::Core::Test::Step] the test step that was executed
   #
-  # pkg:gem/cucumber#lib/cucumber/events/test_step_finished.rb:10
+  # pkg:gem/cucumber#lib/cucumber/events/test_step_finished.rb:8
   def test_step; end
 
   class << self
-    # pkg:gem/cucumber#lib/cucumber/events/test_step_finished.rb:15
+    # pkg:gem/cucumber#lib/cucumber/events/test_step_finished.rb:13
     def event_id; end
   end
 end
 
 # Signals that a {Cucumber::Core::Test::Step} is about to be executed
 #
-# pkg:gem/cucumber#lib/cucumber/events/test_step_started.rb:8
-class Cucumber::Events::TestStepStarted < ::Cucumber::Events::Base
-  # pkg:gem/cucumber#lib/cucumber/events/test_step_started.rb:16
+# pkg:gem/cucumber#lib/cucumber/events/test_step_started.rb:6
+class Cucumber::Events::TestStepStarted < ::Cucumber::Core::Event::Base
+  # pkg:gem/cucumber#lib/cucumber/events/test_step_started.rb:14
   def initialize(test_step); end
 
   # @return [Cucumber::Core::Test::Step] the test step to be executed
   #
-  # pkg:gem/cucumber#lib/cucumber/events/test_step_started.rb:10
+  # pkg:gem/cucumber#lib/cucumber/events/test_step_started.rb:8
   def test_step; end
 
   class << self
-    # pkg:gem/cucumber#lib/cucumber/events/test_step_started.rb:12
+    # pkg:gem/cucumber#lib/cucumber/events/test_step_started.rb:10
     def event_id; end
   end
 end
 
 # pkg:gem/cucumber#lib/cucumber/events/undefined_parameter_type.rb:5
-class Cucumber::Events::UndefinedParameterType < ::Cucumber::Events::Base
+class Cucumber::Events::UndefinedParameterType < ::Cucumber::Core::Event::Base
   # pkg:gem/cucumber#lib/cucumber/events/undefined_parameter_type.rb:12
   def initialize(type_name, expression); end
 
@@ -1143,26 +1114,23 @@ class Cucumber::Events::UndefinedParameterType < ::Cucumber::Events::Base
   end
 end
 
-# pkg:gem/cucumber#lib/cucumber/runtime.rb:35
+# pkg:gem/cucumber#lib/cucumber/errors.rb:19
 class Cucumber::FeatureFolderNotFoundException < ::RuntimeError
-  # pkg:gem/cucumber#lib/cucumber/runtime.rb:36
+  # pkg:gem/cucumber#lib/cucumber/errors.rb:20
   def initialize(path); end
 
-  # pkg:gem/cucumber#lib/cucumber/runtime.rb:41
+  # pkg:gem/cucumber#lib/cucumber/errors.rb:25
   def message; end
 end
 
-# pkg:gem/cucumber#lib/cucumber/runtime.rb:23
-class Cucumber::FileException < ::RuntimeError
-  # pkg:gem/cucumber#lib/cucumber/runtime.rb:26
+# pkg:gem/cucumber#lib/cucumber/errors.rb:30
+class Cucumber::FileNotFoundException < ::RuntimeError
+  # pkg:gem/cucumber#lib/cucumber/errors.rb:33
   def initialize(original_exception, path); end
 
-  # pkg:gem/cucumber#lib/cucumber/runtime.rb:24
+  # pkg:gem/cucumber#lib/cucumber/errors.rb:31
   def path; end
 end
-
-# pkg:gem/cucumber#lib/cucumber/runtime.rb:32
-class Cucumber::FileNotFoundException < ::Cucumber::FileException; end
 
 # pkg:gem/cucumber#lib/cucumber/file_specs.rb:7
 class Cucumber::FileSpecs
@@ -1386,18 +1354,15 @@ end
 # pkg:gem/cucumber#lib/cucumber/filters/retry.rb:9
 class Cucumber::Filters::Retry
   # pkg:gem/cucumber#lib/cucumber/filters/retry.rb:10
-  def initialize(*_args); end
-
-  # pkg:gem/cucumber#lib/cucumber/filters/retry.rb:15
   def test_case(test_case); end
 
   private
 
-  # pkg:gem/cucumber#lib/cucumber/filters/retry.rb:28
-  def retry_required?(test_case, event); end
+  # pkg:gem/cucumber#lib/cucumber/filters/retry.rb:23
+  def retry?(test_case, result); end
 
-  # pkg:gem/cucumber#lib/cucumber/filters/retry.rb:46
-  def test_case_counts; end
+  # pkg:gem/cucumber#lib/cucumber/filters/retry.rb:33
+  def retry_policy; end
 end
 
 # Reverses the order of test cases
@@ -1522,12 +1487,6 @@ end
 
 # pkg:gem/cucumber#lib/cucumber/filters/tag_limits/verifier.rb:29
 Cucumber::Filters::TagLimits::Verifier::Breach::INDENT = T.let(T.unsafe(nil), String)
-
-# pkg:gem/cucumber#lib/cucumber/runtime.rb:17
-module Cucumber::FixRuby21Bug9285
-  # pkg:gem/cucumber#lib/cucumber/runtime.rb:18
-  def message; end
-end
 
 # pkg:gem/cucumber#lib/cucumber/formatter/ansicolor.rb:9
 module Cucumber::Formatter; end
@@ -2128,31 +2087,31 @@ class Cucumber::Formatter::DurationExtractor
   def initialize(result); end
 
   # pkg:gem/cucumber#lib/cucumber/formatter/duration_extractor.rb:17
-  def ambiguous(*_arg0); end
+  def ambiguous(*); end
 
   # pkg:gem/cucumber#lib/cucumber/formatter/duration_extractor.rb:27
-  def duration(duration, *_arg1); end
+  def duration(duration, *); end
 
   # pkg:gem/cucumber#lib/cucumber/formatter/duration_extractor.rb:25
-  def exception(*_arg0); end
+  def exception(*); end
 
   # pkg:gem/cucumber#lib/cucumber/formatter/duration_extractor.rb:15
-  def failed(*_arg0); end
+  def failed(*); end
 
   # pkg:gem/cucumber#lib/cucumber/formatter/duration_extractor.rb:13
-  def passed(*_arg0); end
+  def passed(*); end
 
   # pkg:gem/cucumber#lib/cucumber/formatter/duration_extractor.rb:23
-  def pending(*_arg0); end
+  def pending(*); end
 
   # pkg:gem/cucumber#lib/cucumber/formatter/duration_extractor.rb:6
   def result_duration; end
 
   # pkg:gem/cucumber#lib/cucumber/formatter/duration_extractor.rb:21
-  def skipped(*_arg0); end
+  def skipped(*); end
 
   # pkg:gem/cucumber#lib/cucumber/formatter/duration_extractor.rb:19
-  def undefined(*_arg0); end
+  def undefined(*); end
 end
 
 # pkg:gem/cucumber#lib/cucumber/formatter/fail_fast.rb:8
@@ -2179,11 +2138,14 @@ class Cucumber::Formatter::GlobalHooksSummary
 end
 
 # pkg:gem/cucumber#lib/cucumber/formatter/html.rb:9
-class Cucumber::Formatter::HTML < ::Cucumber::Formatter::MessageBuilder
-  # pkg:gem/cucumber#lib/cucumber/formatter/html.rb:10
+class Cucumber::Formatter::HTML
+  include ::Cucumber::Formatter::Io
+  extend ::Cucumber::Formatter::Io::ClassMethods
+
+  # pkg:gem/cucumber#lib/cucumber/formatter/html.rb:12
   def initialize(config); end
 
-  # pkg:gem/cucumber#lib/cucumber/formatter/html.rb:17
+  # pkg:gem/cucumber#lib/cucumber/formatter/html.rb:20
   def on_envelope(event); end
 end
 
@@ -2587,90 +2549,66 @@ class Cucumber::Formatter::MessageBuilder
   # pkg:gem/cucumber#lib/cucumber/formatter/message_builder.rb:62
   def on_attach_called(event); end
 
-  # pkg:gem/cucumber#lib/cucumber/formatter/message_builder.rb:58
+  # pkg:gem/cucumber#lib/cucumber/formatter/message_builder.rb:52
   def on_envelope(event); end
 
   private
 
-  # pkg:gem/cucumber#lib/cucumber/formatter/message_builder.rb:345
+  # pkg:gem/cucumber#lib/cucumber/formatter/message_builder.rb:247
   def argument_group_to_message(group); end
 
-  # pkg:gem/cucumber#lib/cucumber/formatter/message_builder.rb:357
+  # pkg:gem/cucumber#lib/cucumber/formatter/message_builder.rb:259
   def create_error_message(message_element); end
 
-  # pkg:gem/cucumber#lib/cucumber/formatter/message_builder.rb:364
+  # pkg:gem/cucumber#lib/cucumber/formatter/message_builder.rb:266
   def create_exception_object(result, message_element); end
 
-  # pkg:gem/cucumber#lib/cucumber/formatter/message_builder.rb:374
-  def fake_query_hook_id(test_step); end
-
-  # pkg:gem/cucumber#lib/cucumber/formatter/message_builder.rb:378
-  def fake_query_pickle_id(test_case); end
-
-  # pkg:gem/cucumber#lib/cucumber/formatter/message_builder.rb:382
-  def fake_query_step_definition_ids(test_step); end
-
-  # pkg:gem/cucumber#lib/cucumber/formatter/message_builder.rb:386
-  def fake_query_step_match_arguments(test_step); end
-
-  # pkg:gem/cucumber#lib/cucumber/formatter/message_builder.rb:284
+  # pkg:gem/cucumber#lib/cucumber/formatter/message_builder.rb:181
   def generate_snippet_envelope(snippet_text_proc, event); end
 
-  # pkg:gem/cucumber#lib/cucumber/formatter/message_builder.rb:320
+  # pkg:gem/cucumber#lib/cucumber/formatter/message_builder.rb:219
   def hook_step_to_message(step); end
 
   # pkg:gem/cucumber#lib/cucumber/formatter/message_builder.rb:97
-  def on_gherkin_source_parsed(_event); end
-
-  # pkg:gem/cucumber#lib/cucumber/formatter/message_builder.rb:101
   def on_hook_test_step_created(event); end
 
-  # pkg:gem/cucumber#lib/cucumber/formatter/message_builder.rb:105
+  # pkg:gem/cucumber#lib/cucumber/formatter/message_builder.rb:102
   def on_step_activated(event); end
 
-  # pkg:gem/cucumber#lib/cucumber/formatter/message_builder.rb:110
+  # pkg:gem/cucumber#lib/cucumber/formatter/message_builder.rb:109
   def on_test_case_created(event); end
-
-  # pkg:gem/cucumber#lib/cucumber/formatter/message_builder.rb:156
-  def on_test_case_finished(event); end
 
   # pkg:gem/cucumber#lib/cucumber/formatter/message_builder.rb:114
   def on_test_case_ready(event); end
 
-  # pkg:gem/cucumber#lib/cucumber/formatter/message_builder.rb:130
-  def on_test_case_started(event); end
-
-  # pkg:gem/cucumber#lib/cucumber/formatter/message_builder.rb:190
+  # pkg:gem/cucumber#lib/cucumber/formatter/message_builder.rb:144
   def on_test_run_finished(event); end
 
-  # pkg:gem/cucumber#lib/cucumber/formatter/message_builder.rb:179
-  def on_test_run_started(*_arg0); end
+  # pkg:gem/cucumber#lib/cucumber/formatter/message_builder.rb:133
+  def on_test_run_started(*); end
 
-  # pkg:gem/cucumber#lib/cucumber/formatter/message_builder.rb:202
+  # pkg:gem/cucumber#lib/cucumber/formatter/message_builder.rb:156
   def on_test_step_created(event); end
 
-  # pkg:gem/cucumber#lib/cucumber/formatter/message_builder.rb:231
+  # pkg:gem/cucumber#lib/cucumber/formatter/message_builder.rb:163
   def on_test_step_finished(event); end
 
-  # pkg:gem/cucumber#lib/cucumber/formatter/message_builder.rb:207
-  def on_test_step_started(event); end
-
-  # pkg:gem/cucumber#lib/cucumber/formatter/message_builder.rb:298
+  # pkg:gem/cucumber#lib/cucumber/formatter/message_builder.rb:195
   def on_undefined_parameter_type(event); end
 
-  # pkg:gem/cucumber#lib/cucumber/formatter/message_builder.rb:270
+  # pkg:gem/cucumber#lib/cucumber/formatter/message_builder.rb:167
   def output_snippet_envelope(event); end
 
-  # pkg:gem/cucumber#lib/cucumber/formatter/message_builder.rb:353
+  # pkg:gem/cucumber#lib/cucumber/formatter/message_builder.rb:255
   def parameter_type_name(step_match_argument); end
 
-  # pkg:gem/cucumber#lib/cucumber/formatter/message_builder.rb:336
+  # pkg:gem/cucumber#lib/cucumber/formatter/message_builder.rb:236
   def step_match_arguments(step); end
 
-  # pkg:gem/cucumber#lib/cucumber/formatter/message_builder.rb:327
+  # pkg:gem/cucumber#lib/cucumber/formatter/message_builder.rb:227
   def step_match_arguments_lists(step); end
 
-  # pkg:gem/cucumber#lib/cucumber/formatter/message_builder.rb:309
+  # pkg:gem/cucumber#lib/cucumber/formatter/message_builder.rb:206
   def test_step_to_message(step); end
 end
 
@@ -3019,22 +2957,16 @@ class Cucumber::Formatter::Rerun
 
   private
 
-  # pkg:gem/cucumber#lib/cucumber/formatter/rerun.rb:79
+  # pkg:gem/cucumber#lib/cucumber/formatter/rerun.rb:57
   def failure_array; end
 
   # pkg:gem/cucumber#lib/cucumber/formatter/rerun.rb:28
   def finish_report; end
 
-  # pkg:gem/cucumber#lib/cucumber/formatter/rerun.rb:93
-  def passing?(test_case_started); end
+  # pkg:gem/cucumber#lib/cucumber/formatter/rerun.rb:67
+  def non_rerunnable_status?(status); end
 
-  # pkg:gem/cucumber#lib/cucumber/formatter/rerun.rb:89
-  def rerun_flaky_tests?; end
-
-  # pkg:gem/cucumber#lib/cucumber/formatter/rerun.rb:98
-  def skipped?(test_case_started); end
-
-  # pkg:gem/cucumber#lib/cucumber/formatter/rerun.rb:85
+  # pkg:gem/cucumber#lib/cucumber/formatter/rerun.rb:63
   def uri_and_location_hash; end
 end
 
@@ -3350,7 +3282,7 @@ end
 # pkg:gem/cucumber#lib/cucumber/glue/dsl.rb:6
 module Cucumber::Glue
   class << self
-    # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:23
+    # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:28
     def backtrace_line(proc, name); end
   end
 end
@@ -3366,22 +3298,22 @@ class Cucumber::Glue::ArityMismatchError < ::StandardError; end
 #
 # pkg:gem/cucumber#lib/cucumber/glue/dsl.rb:9
 module Cucumber::Glue::Dsl
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def A(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def AN(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Aber(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Ac(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Ach(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Adott(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
   # Registers a proc that will run after each Scenario. You can register as many
@@ -3402,85 +3334,85 @@ module Cucumber::Glue::Dsl
   # pkg:gem/cucumber#lib/cucumber/glue/dsl.rb:85
   def AfterStep(*tag_expressions, name: T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Agus(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Ak(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Akkor(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Aksihalde(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Alavez(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Ale(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Aleshores(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Ali(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Allgitout(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Allora(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Alors(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Als(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Ama(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Amennyiben(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Amikor(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Amma(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Ampak(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def An(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Ananging(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Ancak(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Ancaq(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def And(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Angenommen(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Anrhegediga(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Ansin(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Antonces(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Apabila(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
   # Registers a proc that will be wrapped around each scenario. The proc
@@ -3492,46 +3424,46 @@ module Cucumber::Glue::Dsl
   # pkg:gem/cucumber#lib/cucumber/glue/dsl.rb:79
   def Around(*tag_expressions, name: T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Ataktiež(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Ataké(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Atesa(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Atiež(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Atunci(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Atès(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Avast(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Aye(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Ayrıca(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Azároveň(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def BUT(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Bagi(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Banjur(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Başlangıçta(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
   # Registers a proc that will run before each Scenario. You can register as many
@@ -3546,367 +3478,367 @@ module Cucumber::Glue::Dsl
   # pkg:gem/cucumber#lib/cucumber/glue/dsl.rb:116
   def BeforeAll(name: T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Beklenen(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Belgilangan(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Bet(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Bila(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Biliniyorki(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Birde(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Biết(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Blimey(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Budurumda(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Buh(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Bunabinaen(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Bunaekolarak(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Bunamukabil(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Bununüzerine(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def But(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def ButattheendofthedayIreckon(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Bæþsealf(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Bæþsealfa(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Bæþsealfe(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Böylece(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Cal(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Cand(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Cando(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Ce(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Cho(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Ciricæw(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Ciricæwa(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Ciricæwe(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Comehellorhighwater(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Cuan(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Cuando(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Cuirigcásgo(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Cuirigcásgur(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Cuirigcásnach(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Cuirigcásnár(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Când(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def DEN(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def DaHghubejlu(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Dada(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Dadas(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Dadena(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Dadeno(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Dado(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Dados(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Daes(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Dahaönce(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Dan(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Dann(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Dano(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Daos(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Dar(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Data(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Date(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Datefiind(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Datfiind(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Dati(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Datifiind(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Dato(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Datăfiind(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Dau(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Daus(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Daţifiind(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Dațifiind(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def De(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Dengan(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Denyousegotta(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Diasumsikan(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Diberi(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Diketahui(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Diyelimki(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Do(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Donada(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Donat(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Donc(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Donitaĵo(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Dun(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Duota(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Dáu(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def E(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Ed(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Eeldades(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Ef(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def En(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Entao(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Entonces(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Então(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Entón(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Entós(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Epi(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Et(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Etantdonné(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Etantdonnée(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Etantdonnées(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Etantdonnéqu(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Etantdonnéque(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Etantdonnés(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Etqu(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Etque(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Eğer(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Eğerki(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Fakat(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Farzedelimki(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Fixinto(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Gangway(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Gdy(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Gegebensei(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Gegebenseien(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Gegeven(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Gegewe(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Geçmişte(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Gitt(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Given(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Givet(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Givun(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Ha(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Halihazırda(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Hemde(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Həm(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def I(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def ICANHAZ(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def In(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
   # Registers a proc that will run after Cucumber is configured in order to install an external plugin.
@@ -3914,421 +3846,421 @@ module Cucumber::Glue::Dsl
   # pkg:gem/cucumber#lib/cucumber/glue/dsl.rb:110
   def InstallPlugin(name: T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Ir(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Itsjustunbelievable(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Ja(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Jeśli(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Jeżeli(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Jika(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Kabuledelimki(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Kad(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Kada(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Kadar(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Kai(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Kaj(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Když(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Kemudian(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Ketika(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Keď(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Khi(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Kiedy(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Ko(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Koga(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Komence(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Kui(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Kuid(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Kun(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Lakin(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Lan(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Le(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Lesaa(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Letgoandhaul(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Logo(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Lorsqu(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Lorsque(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Lè(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Lèsaa(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Ma(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Maar(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Mais(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Maisqu(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Maisque(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Majd(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Mając(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Maka(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Manawa(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Mas(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Men(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Menawa(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Mevcut(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Meğerki(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Mutta(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Nalika(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Nalikaning(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Nanging(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Nato(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Neticeitibariyle(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Nezaman(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Nezamanki(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Nhưng(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Niin(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Njuk(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def No(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Nuaira(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Nuairba(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Nuairnach(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Nuairnár(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def När(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Når(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Nəvaxtki(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Och(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Og(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Ohalda(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Oletetaan(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Ond(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Onda(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Oraz(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Otakdirde(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Ozaman(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Pak(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
   # pkg:gem/cucumber#lib/cucumber/glue/dsl.rb:89
   def ParameterType(options); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Pero(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Peru(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Però(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Podano(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Pokiaľ(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Pokud(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Potem(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Potom(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Privzeto(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Pryd(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Quan(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Quand(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Quando(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Quickoutofthechute(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Sachant(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Sachantqu(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Sachantque(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Se(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Sed(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Si(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Siis(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Sipoze(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def SipozeKe(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Sipozeke(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Sistemde(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Soit(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Sonuçolarak(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Stel(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Så(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Tad(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Tada(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Tak(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Takrat(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Tapi(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Ter(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Tetapi(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Tha(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Thathe(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Then(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def There’snotreebutbearssomefruit(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Thurh(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Thì(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Toda(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Togash(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Tooright(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Tutaqki(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Ukoliko(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Un(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Und(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Varsayalımki(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Varsayılanolarak(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Ve(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Vendar(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Verilir(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Và(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Və(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def WEN(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Wanneer(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def WellnowholdonIllyouwhat(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Wenn(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def When(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
   # Registers any number of +world_modules+ (Ruby Modules) and/or a Proc.
@@ -4358,106 +4290,106 @@ module Cucumber::Glue::Dsl
   # pkg:gem/cucumber#lib/cucumber/glue/dsl.rb:58
   def World(*world_modules, **namespaced_world_modules, &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Wtedy(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Wun(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Y(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Ya(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Yalnız(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Yeahnah(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Yknow(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Yna(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Youseknowlikewhen(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Youseknowwhenyousegot(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Zadan(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Zadani(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Zadano(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Zadate(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Zadati(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Zadato(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Zakładając(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Zakładającże(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Zapredpokladu(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Zapředpokladu(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Zaradi(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Zaten(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Zatim(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def a(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def ach(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def an(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def awer(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def dann(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def ej(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def ghunoblu(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
   # pkg:gem/cucumber#lib/cucumber/glue/dsl.rb:105
   def if_nil(value, default); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def latlh(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def mä(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def qaSDI(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
   # Registers a new Ruby StepDefinition. This method is aliased
@@ -4479,739 +4411,754 @@ module Cucumber::Glue::Dsl
   # pkg:gem/cucumber#lib/cucumber/glue/dsl.rb:141
   def register_rb_step_definition(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def ugeholl(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def vaj(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def wann(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def És(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Étantdonné(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Étantdonnée(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Étantdonnées(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Étantdonnéqu(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Étantdonnéque(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Étantdonnés(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Ða(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Ðaðe(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Ðurh(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Önceden(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Þa(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Þaþe(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Þegar(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Þurh(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Þá(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Če(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def İlaveten(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Şayet(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Şi(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Şuhalde(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Əgər(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Și(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Όταν(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Αλλά(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Δεδομένου(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Και(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Τότε(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def І(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Інакш(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def А(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Агар(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Але(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Али(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Аммо(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Анх(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Атакож(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Бирок(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Ва(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Вә(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Гэхдээ(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Дадена(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Дадено(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Дадзена(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Дано(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Допустим(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Ды(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Если(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Задате(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Задати(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Задато(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Затем(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def И(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Иначе(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Кад(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Када(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Калі(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Кога(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Когато(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Когда(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Коли(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Ктомуже(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Лекин(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Ләкин(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Мөн(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Нехай(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Но(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Няхай(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Нәтиҗәдә(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Онда(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Припустимо(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Припустимощо(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Пусть(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Та(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Тады(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Также(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Таксама(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def То(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Тогаш(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Тогда(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Тоді(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Тэгэхэд(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Тэгээд(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Унда(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Харин(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Хэрэв(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Якщо(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Үүнийдараа(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Һәм(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Әгәр(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Әйтик(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Әмма(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Өгөгдсөннь(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Ապա(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Բայց(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Դիցուք(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Եթե(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Եվ(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def Երբ(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def אבל(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def אז(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def אזי(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def בהינתן(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def וגם(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def כאשר(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def آنگاه(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def اذاً(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def اما(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
+  def انتظارمیرود(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
+
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def اور(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def اگر(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
+  def بادرنظرگرفتن(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
+
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def بافرض(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def بالفرض(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def بفرض(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def تب(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def ثم(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def جب(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
+  def سپس(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
+
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def عندما(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
+  def فرضکنید(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
+
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def فرضکیا(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def لكن(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def لیکن(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def متى(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def هنگامی(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def و(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
+  def وقتی(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
+
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def پھر(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def अगर(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def अनि(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def अनी(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def आणि(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def और(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def कदा(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def किन्तु(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def चूंकि(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def जब(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def जर(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def जेव्हा(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def तथा(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def तदा(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def तब(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def तर(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def तसेच(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def तेव्हा(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def त्यसपछि(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def दिइएको(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def दिएको(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def दिलेल्याप्रमाणे(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def पण(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def पर(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def परंतु(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def परन्तु(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def मग(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def यदि(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def र(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def ਅਤੇ(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def ਜਦੋਂ(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def ਜਿਵੇਂਕਿ(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def ਜੇਕਰ(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def ਤਦ(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def ਪਰ(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def અને(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def આપેલછે(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def ક્યારે(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def પછી(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def પણ(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def அப்பொழுது(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def ஆனால்(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def எப்போது(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def கொடுக்கப்பட்ட(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def மற்றும்(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def மேலும்(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def అప్పుడు(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def ఈపరిస్థితిలో(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def కాని(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def చెప్పబడినది(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def మరియు(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def ಆದರೆ(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def ನಂತರ(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def ನೀಡಿದ(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def ಮತ್ತು(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def ಸ್ಥಿತಿಯನ್ನು(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def എപ്പോൾ(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def ഒപ്പം(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def നൽകിയത്(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def പക്ഷേ(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def പിന്നെ(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def กำหนดให้(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def ดังนั้น(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def เมื่อ(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def แต่(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def และ(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def ასევე(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def და(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def ვთქვათ(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def თუ(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def თუმცა(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def მაგრამ(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def მაშინ(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def მოცემული(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def მოცემულია(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def როგორცკი(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def როდესაც(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def როცა(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def መቼ(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def እና(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def ከዚያ(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def የተሰጠ(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def ግን(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def かつ(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def しかし(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def ただし(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def ならば(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def もし(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def 且つ(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def 並且(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def 但し(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def 但是(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def 假如(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def 假定(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def 假設(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def 假设(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def 前提(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def 同时(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def 同時(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def 并且(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def 当(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def 然し(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def 當(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def 而且(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def 那么(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def 那麼(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def 그러면(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def 그리고(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def 단(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def 만약(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def 만일(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def 먼저(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def 조건(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def 하지만(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def 🎬(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def 😂(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def 😐(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def 😔(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:61
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:44
   def 🙏(regexp, symbol = T.unsafe(nil), options = T.unsafe(nil), &proc); end
 
   class << self
@@ -5235,34 +5182,32 @@ module Cucumber::Glue::Dsl
   end
 end
 
-# TODO: Kill pointless wrapper for Before, After and AfterStep hooks with fire
-#
-# pkg:gem/cucumber#lib/cucumber/glue/hook.rb:8
+# pkg:gem/cucumber#lib/cucumber/glue/hook.rb:7
 class Cucumber::Glue::Hook
-  # pkg:gem/cucumber#lib/cucumber/glue/hook.rb:11
+  # pkg:gem/cucumber#lib/cucumber/glue/hook.rb:10
   def initialize(id, registry, tag_expressions, proc, name: T.unsafe(nil)); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/hook.rb:9
+  # pkg:gem/cucumber#lib/cucumber/glue/hook.rb:8
   def id; end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/hook.rb:20
+  # pkg:gem/cucumber#lib/cucumber/glue/hook.rb:19
   def invoke(pseudo_method, arguments, &block); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/hook.rb:9
+  # pkg:gem/cucumber#lib/cucumber/glue/hook.rb:8
   def location; end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/hook.rb:9
+  # pkg:gem/cucumber#lib/cucumber/glue/hook.rb:8
   def name; end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/hook.rb:9
+  # pkg:gem/cucumber#lib/cucumber/glue/hook.rb:8
   def tag_expressions; end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/hook.rb:31
+  # pkg:gem/cucumber#lib/cucumber/glue/hook.rb:30
   def to_envelope(type); end
 
   private
 
-  # pkg:gem/cucumber#lib/cucumber/glue/hook.rb:50
+  # pkg:gem/cucumber#lib/cucumber/glue/hook.rb:49
   def hook_type_to_enum_value; end
 end
 
@@ -5292,17 +5237,20 @@ Cucumber::Glue::InvokeInWorld::INSTANCE_EXEC_OFFSET = T.let(T.unsafe(nil), Integ
 
 # Raised if there are 2 or more World blocks.
 #
-# pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:36
+# pkg:gem/cucumber#lib/cucumber/glue/multiple_world.rb:6
 class Cucumber::Glue::MultipleWorld < ::StandardError
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:37
+  # pkg:gem/cucumber#lib/cucumber/glue/multiple_world.rb:7
   def initialize(first_proc, second_proc); end
+
+  # pkg:gem/cucumber#lib/cucumber/glue/multiple_world.rb:11
+  def error_message(first_proc, second_proc); end
 end
 
 # Raised if a World block returns Nil.
 #
-# pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:29
+# pkg:gem/cucumber#lib/cucumber/glue/nil_world.rb:6
 class Cucumber::Glue::NilWorld < ::StandardError
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:30
+  # pkg:gem/cucumber#lib/cucumber/glue/nil_world.rb:7
   def initialize; end
 end
 
@@ -5426,95 +5374,95 @@ Cucumber::Glue::ProtoWorld::AnsiEscapes = Cucumber::Gherkin::Formatter::AnsiEsca
 
 # TODO: This class has too many responsibilities, split off
 #
-# pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:51
+# pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:34
 class Cucumber::Glue::RegistryAndMore
   include ::Cucumber::Messages::Helpers::TimeConversion
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:72
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:55
   def initialize(runtime, configuration); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:185
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:168
   def add_hook(type, hook); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:173
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:156
   def after_all; end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:161
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:144
   def before_all; end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:144
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:127
   def begin_scenario(test_case); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:122
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:105
   def build_rb_world_factory(world_modules, namespaced_world_modules, proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:190
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:173
   def clear_hooks; end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:198
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:181
   def create_expression(string_or_regexp); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:52
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:35
   def current_world; end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:97
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:80
   def define_parameter_type(parameter_type); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:151
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:134
   def end_scenario; end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:194
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:177
   def hooks_for(type, scenario); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:155
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:138
   def install_plugin(configuration, registry); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:137
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:120
   def load_code_file(code_file); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:91
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:74
   def register_rb_hook(type, tag_expressions, proc, name: T.unsafe(nil)); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:103
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:86
   def register_rb_step_definition(string_or_regexp, proc_or_sym, options); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:52
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:35
   def step_definitions; end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:83
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:66
   def step_matches(name_to_match); end
 
   private
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:262
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:245
   def create_error_message(message_element); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:269
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:252
   def create_exception_object(result, message_element); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:305
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:288
   def hooks; end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:207
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:190
   def invoke_run_hook(hook, pseudo_method); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:279
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:262
   def parameter_type_envelope(parameter_type); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:309
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:292
   def set_up_world_for_global_hooks; end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:294
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:277
   def source_reference_for(transformer); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:240
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:223
   def test_run_hook_finished_envelope(test_result, test_run_hook_started_id); end
 
-  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:229
+  # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:212
   def test_run_hook_started_envelope(hook, id); end
 
   class << self
-    # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:64
+    # pkg:gem/cucumber#lib/cucumber/glue/registry_and_more.rb:47
     def cli_snippet_type_options; end
   end
 end
@@ -5975,22 +5923,22 @@ class Cucumber::MultilineArgument::DataTable
   # pkg:gem/cucumber#lib/cucumber/multiline_argument/data_table.rb:99
   def append_to(array); end
 
-  # pkg:gem/cucumber#lib/cucumber/multiline_argument/data_table.rb:381
+  # pkg:gem/cucumber#lib/cucumber/multiline_argument/data_table.rb:379
   def cell_matrix; end
 
-  # pkg:gem/cucumber#lib/cucumber/multiline_argument/data_table.rb:367
+  # pkg:gem/cucumber#lib/cucumber/multiline_argument/data_table.rb:365
   def cells_rows; end
 
-  # pkg:gem/cucumber#lib/cucumber/multiline_argument/data_table.rb:345
+  # pkg:gem/cucumber#lib/cucumber/multiline_argument/data_table.rb:343
   def cells_to_hash(cells); end
 
-  # pkg:gem/cucumber#lib/cucumber/multiline_argument/data_table.rb:383
+  # pkg:gem/cucumber#lib/cucumber/multiline_argument/data_table.rb:381
   def col_width(col); end
 
   # pkg:gem/cucumber#lib/cucumber/multiline_argument/data_table.rb:199
   def column_names; end
 
-  # pkg:gem/cucumber#lib/cucumber/multiline_argument/data_table.rb:432
+  # pkg:gem/cucumber#lib/cucumber/multiline_argument/data_table.rb:430
   def columns; end
 
   # pkg:gem/cucumber#lib/cucumber/multiline_argument/data_table.rb:34
@@ -6032,7 +5980,7 @@ class Cucumber::MultilineArgument::DataTable
   # Calling this method is particularly useful in <tt>Then</tt> steps that take
   # a Table argument, if you want to compare that table to some actual values.
   #
-  # pkg:gem/cucumber#lib/cucumber/multiline_argument/data_table.rb:321
+  # pkg:gem/cucumber#lib/cucumber/multiline_argument/data_table.rb:319
   def diff!(other_table, options = T.unsafe(nil)); end
 
   # pkg:gem/cucumber#lib/cucumber/multiline_argument/data_table.rb:209
@@ -6061,13 +6009,13 @@ class Cucumber::MultilineArgument::DataTable
   # pkg:gem/cucumber#lib/cucumber/multiline_argument/data_table.rb:142
   def hashes; end
 
-  # pkg:gem/cucumber#lib/cucumber/multiline_argument/data_table.rb:377
+  # pkg:gem/cucumber#lib/cucumber/multiline_argument/data_table.rb:375
   def header_cell(col); end
 
-  # pkg:gem/cucumber#lib/cucumber/multiline_argument/data_table.rb:373
+  # pkg:gem/cucumber#lib/cucumber/multiline_argument/data_table.rb:371
   def headers; end
 
-  # pkg:gem/cucumber#lib/cucumber/multiline_argument/data_table.rb:355
+  # pkg:gem/cucumber#lib/cucumber/multiline_argument/data_table.rb:353
   def index(cells); end
 
   # pkg:gem/cucumber#lib/cucumber/multiline_argument/data_table.rb:109
@@ -6076,9 +6024,7 @@ class Cucumber::MultilineArgument::DataTable
   # Returns a new Table with an additional column mapping.
   #
   # Change how #hashes converts column values. The +column_name+ argument identifies the column
-  # and +conversion_proc+ performs the conversion for each cell in that column. If +strict+ is
-  # true, an error will be raised if the column named +column_name+ is not found. If +strict+
-  # is false, no error will be raised. Example:
+  # and +conversion_proc+ performs the conversion for each cell in that column.
   #
   #   Given /^an expense report for (.*) with the following posts:$/ do |table|
   #     posts_table = posts_table.map_column('amount') { |a| a.to_i }
@@ -6087,8 +6033,8 @@ class Cucumber::MultilineArgument::DataTable
   #     end
   #   end
   #
-  # pkg:gem/cucumber#lib/cucumber/multiline_argument/data_table.rb:279
-  def map_column(column_name, strict: T.unsafe(nil), &conversion_proc); end
+  # pkg:gem/cucumber#lib/cucumber/multiline_argument/data_table.rb:277
+  def map_column(column_name, &conversion_proc); end
 
   # Returns a new Table where the headers are redefined.
   # This makes it possible to use
@@ -6185,13 +6131,13 @@ class Cucumber::MultilineArgument::DataTable
   # pkg:gem/cucumber#lib/cucumber/multiline_argument/data_table.rb:157
   def symbolic_hashes; end
 
-  # pkg:gem/cucumber#lib/cucumber/multiline_argument/data_table.rb:341
+  # pkg:gem/cucumber#lib/cucumber/multiline_argument/data_table.rb:339
   def to_hash; end
 
-  # pkg:gem/cucumber#lib/cucumber/multiline_argument/data_table.rb:438
+  # pkg:gem/cucumber#lib/cucumber/multiline_argument/data_table.rb:436
   def to_json(*args); end
 
-  # pkg:gem/cucumber#lib/cucumber/multiline_argument/data_table.rb:387
+  # pkg:gem/cucumber#lib/cucumber/multiline_argument/data_table.rb:385
   def to_s(options = T.unsafe(nil)); end
 
   # pkg:gem/cucumber#lib/cucumber/multiline_argument/data_table.rb:103
@@ -6211,33 +6157,33 @@ class Cucumber::MultilineArgument::DataTable
   # pkg:gem/cucumber#lib/cucumber/multiline_argument/data_table.rb:124
   def transpose; end
 
-  # pkg:gem/cucumber#lib/cucumber/multiline_argument/data_table.rb:359
+  # pkg:gem/cucumber#lib/cucumber/multiline_argument/data_table.rb:357
   def verify_column(column_name); end
 
-  # pkg:gem/cucumber#lib/cucumber/multiline_argument/data_table.rb:363
+  # pkg:gem/cucumber#lib/cucumber/multiline_argument/data_table.rb:361
   def verify_table_width(width); end
 
   protected
 
-  # pkg:gem/cucumber#lib/cucumber/multiline_argument/data_table.rb:449
+  # pkg:gem/cucumber#lib/cucumber/multiline_argument/data_table.rb:447
   def build_hashes; end
 
-  # pkg:gem/cucumber#lib/cucumber/multiline_argument/data_table.rb:500
+  # pkg:gem/cucumber#lib/cucumber/multiline_argument/data_table.rb:498
   def clear_cache!; end
 
-  # pkg:gem/cucumber#lib/cucumber/multiline_argument/data_table.rb:468
+  # pkg:gem/cucumber#lib/cucumber/multiline_argument/data_table.rb:466
   def convert_columns!; end
 
-  # pkg:gem/cucumber#lib/cucumber/multiline_argument/data_table.rb:482
+  # pkg:gem/cucumber#lib/cucumber/multiline_argument/data_table.rb:480
   def convert_headers!; end
 
-  # pkg:gem/cucumber#lib/cucumber/multiline_argument/data_table.rb:455
+  # pkg:gem/cucumber#lib/cucumber/multiline_argument/data_table.rb:453
   def create_cell_matrix(ast_table); end
 
-  # pkg:gem/cucumber#lib/cucumber/multiline_argument/data_table.rb:504
+  # pkg:gem/cucumber#lib/cucumber/multiline_argument/data_table.rb:502
   def ensure_table(table_or_array); end
 
-  # pkg:gem/cucumber#lib/cucumber/multiline_argument/data_table.rb:510
+  # pkg:gem/cucumber#lib/cucumber/multiline_argument/data_table.rb:508
   def symbolize_key(key); end
 
   class << self
@@ -6272,118 +6218,118 @@ class Cucumber::MultilineArgument::DataTable::Builder
   def rows; end
 end
 
-# pkg:gem/cucumber#lib/cucumber/multiline_argument/data_table.rb:574
+# pkg:gem/cucumber#lib/cucumber/multiline_argument/data_table.rb:572
 class Cucumber::MultilineArgument::DataTable::Cell
-  # pkg:gem/cucumber#lib/cucumber/multiline_argument/data_table.rb:578
+  # pkg:gem/cucumber#lib/cucumber/multiline_argument/data_table.rb:576
   def initialize(value, table, line); end
 
-  # pkg:gem/cucumber#lib/cucumber/multiline_argument/data_table.rb:588
+  # pkg:gem/cucumber#lib/cucumber/multiline_argument/data_table.rb:586
   def ==(other); end
 
-  # pkg:gem/cucumber#lib/cucumber/multiline_argument/data_table.rb:592
+  # pkg:gem/cucumber#lib/cucumber/multiline_argument/data_table.rb:590
   def eql?(other); end
 
-  # pkg:gem/cucumber#lib/cucumber/multiline_argument/data_table.rb:596
+  # pkg:gem/cucumber#lib/cucumber/multiline_argument/data_table.rb:594
   def hash; end
 
-  # pkg:gem/cucumber#lib/cucumber/multiline_argument/data_table.rb:584
+  # pkg:gem/cucumber#lib/cucumber/multiline_argument/data_table.rb:582
   def inspect!; end
 
-  # pkg:gem/cucumber#lib/cucumber/multiline_argument/data_table.rb:575
+  # pkg:gem/cucumber#lib/cucumber/multiline_argument/data_table.rb:573
   def line; end
 
-  # pkg:gem/cucumber#lib/cucumber/multiline_argument/data_table.rb:576
+  # pkg:gem/cucumber#lib/cucumber/multiline_argument/data_table.rb:574
   def status; end
 
-  # pkg:gem/cucumber#lib/cucumber/multiline_argument/data_table.rb:576
+  # pkg:gem/cucumber#lib/cucumber/multiline_argument/data_table.rb:574
   def status=(_arg0); end
 
-  # pkg:gem/cucumber#lib/cucumber/multiline_argument/data_table.rb:575
+  # pkg:gem/cucumber#lib/cucumber/multiline_argument/data_table.rb:573
   def table; end
 
   # For testing only
   #
-  # pkg:gem/cucumber#lib/cucumber/multiline_argument/data_table.rb:601
+  # pkg:gem/cucumber#lib/cucumber/multiline_argument/data_table.rb:599
   def to_sexp; end
 
-  # pkg:gem/cucumber#lib/cucumber/multiline_argument/data_table.rb:576
+  # pkg:gem/cucumber#lib/cucumber/multiline_argument/data_table.rb:574
   def value; end
 
-  # pkg:gem/cucumber#lib/cucumber/multiline_argument/data_table.rb:576
+  # pkg:gem/cucumber#lib/cucumber/multiline_argument/data_table.rb:574
   def value=(_arg0); end
 end
 
 # Represents a row of cells or columns of cells
 #
-# pkg:gem/cucumber#lib/cucumber/multiline_argument/data_table.rb:515
+# pkg:gem/cucumber#lib/cucumber/multiline_argument/data_table.rb:513
 class Cucumber::MultilineArgument::DataTable::Cells
   include ::Enumerable
   include ::Cucumber::Gherkin::Formatter::Escaping
 
-  # pkg:gem/cucumber#lib/cucumber/multiline_argument/data_table.rb:521
+  # pkg:gem/cucumber#lib/cucumber/multiline_argument/data_table.rb:519
   def initialize(table, cells); end
 
-  # pkg:gem/cucumber#lib/cucumber/multiline_argument/data_table.rb:547
+  # pkg:gem/cucumber#lib/cucumber/multiline_argument/data_table.rb:545
   def [](index); end
 
-  # pkg:gem/cucumber#lib/cucumber/multiline_argument/data_table.rb:526
+  # pkg:gem/cucumber#lib/cucumber/multiline_argument/data_table.rb:524
   def accept(visitor); end
 
-  # pkg:gem/cucumber#lib/cucumber/multiline_argument/data_table.rb:555
+  # pkg:gem/cucumber#lib/cucumber/multiline_argument/data_table.rb:553
   def dom_id; end
 
-  # pkg:gem/cucumber#lib/cucumber/multiline_argument/data_table.rb:559
+  # pkg:gem/cucumber#lib/cucumber/multiline_argument/data_table.rb:557
   def each(&proc); end
 
-  # pkg:gem/cucumber#lib/cucumber/multiline_argument/data_table.rb:519
+  # pkg:gem/cucumber#lib/cucumber/multiline_argument/data_table.rb:517
   def exception; end
 
-  # pkg:gem/cucumber#lib/cucumber/multiline_argument/data_table.rb:551
+  # pkg:gem/cucumber#lib/cucumber/multiline_argument/data_table.rb:549
   def line; end
 
-  # pkg:gem/cucumber#lib/cucumber/multiline_argument/data_table.rb:539
+  # pkg:gem/cucumber#lib/cucumber/multiline_argument/data_table.rb:537
   def to_hash; end
 
-  # pkg:gem/cucumber#lib/cucumber/multiline_argument/data_table.rb:535
+  # pkg:gem/cucumber#lib/cucumber/multiline_argument/data_table.rb:533
   def to_sexp; end
 
-  # pkg:gem/cucumber#lib/cucumber/multiline_argument/data_table.rb:543
+  # pkg:gem/cucumber#lib/cucumber/multiline_argument/data_table.rb:541
   def value(index); end
 
   private
 
-  # pkg:gem/cucumber#lib/cucumber/multiline_argument/data_table.rb:565
+  # pkg:gem/cucumber#lib/cucumber/multiline_argument/data_table.rb:563
   def index; end
 
-  # pkg:gem/cucumber#lib/cucumber/multiline_argument/data_table.rb:569
+  # pkg:gem/cucumber#lib/cucumber/multiline_argument/data_table.rb:567
   def width; end
 end
 
-# pkg:gem/cucumber#lib/cucumber/multiline_argument/data_table.rb:393
+# pkg:gem/cucumber#lib/cucumber/multiline_argument/data_table.rb:391
 class Cucumber::MultilineArgument::DataTable::DataTablePrinter
   include ::Cucumber::Gherkin::Formatter::Escaping
 
-  # pkg:gem/cucumber#lib/cucumber/multiline_argument/data_table.rb:398
+  # pkg:gem/cucumber#lib/cucumber/multiline_argument/data_table.rb:396
   def initialize(data_table, indentation, prefixes); end
 
-  # pkg:gem/cucumber#lib/cucumber/multiline_argument/data_table.rb:404
+  # pkg:gem/cucumber#lib/cucumber/multiline_argument/data_table.rb:402
   def to_s; end
 
   private
 
-  # pkg:gem/cucumber#lib/cucumber/multiline_argument/data_table.rb:395
+  # pkg:gem/cucumber#lib/cucumber/multiline_argument/data_table.rb:393
   def data_table; end
 
-  # pkg:gem/cucumber#lib/cucumber/multiline_argument/data_table.rb:423
+  # pkg:gem/cucumber#lib/cucumber/multiline_argument/data_table.rb:421
   def format_cell(cell, col_width); end
 
-  # pkg:gem/cucumber#lib/cucumber/multiline_argument/data_table.rb:414
+  # pkg:gem/cucumber#lib/cucumber/multiline_argument/data_table.rb:412
   def format_row(row); end
 
-  # pkg:gem/cucumber#lib/cucumber/multiline_argument/data_table.rb:395
+  # pkg:gem/cucumber#lib/cucumber/multiline_argument/data_table.rb:393
   def indentation; end
 
-  # pkg:gem/cucumber#lib/cucumber/multiline_argument/data_table.rb:395
+  # pkg:gem/cucumber#lib/cucumber/multiline_argument/data_table.rb:393
   def prefixes; end
 end
 
@@ -6475,12 +6421,12 @@ class Cucumber::MultilineArgument::DataTable::DiffMatrices
   def surplus_col; end
 end
 
-# pkg:gem/cucumber#lib/cucumber/multiline_argument/data_table.rb:332
+# pkg:gem/cucumber#lib/cucumber/multiline_argument/data_table.rb:330
 class Cucumber::MultilineArgument::DataTable::Different < ::StandardError
-  # pkg:gem/cucumber#lib/cucumber/multiline_argument/data_table.rb:335
+  # pkg:gem/cucumber#lib/cucumber/multiline_argument/data_table.rb:333
   def initialize(table); end
 
-  # pkg:gem/cucumber#lib/cucumber/multiline_argument/data_table.rb:333
+  # pkg:gem/cucumber#lib/cucumber/multiline_argument/data_table.rb:331
   def table; end
 end
 
@@ -6490,19 +6436,19 @@ end
 # pkg:gem/cucumber#lib/cucumber/multiline_argument/data_table.rb:80
 Cucumber::MultilineArgument::DataTable::NULL_CONVERSIONS = T.let(T.unsafe(nil), Hash)
 
-# pkg:gem/cucumber#lib/cucumber/multiline_argument/data_table.rb:606
+# pkg:gem/cucumber#lib/cucumber/multiline_argument/data_table.rb:604
 class Cucumber::MultilineArgument::DataTable::SurplusCell < ::Cucumber::MultilineArgument::DataTable::Cell
-  # pkg:gem/cucumber#lib/cucumber/multiline_argument/data_table.rb:611
+  # pkg:gem/cucumber#lib/cucumber/multiline_argument/data_table.rb:609
   def ==(_other); end
 
-  # pkg:gem/cucumber#lib/cucumber/multiline_argument/data_table.rb:615
+  # pkg:gem/cucumber#lib/cucumber/multiline_argument/data_table.rb:613
   def hash; end
 
-  # pkg:gem/cucumber#lib/cucumber/multiline_argument/data_table.rb:607
+  # pkg:gem/cucumber#lib/cucumber/multiline_argument/data_table.rb:605
   def status; end
 end
 
-# pkg:gem/cucumber#lib/cucumber/multiline_argument/data_table.rb:442
+# pkg:gem/cucumber#lib/cucumber/multiline_argument/data_table.rb:440
 Cucumber::MultilineArgument::DataTable::TO_S_PREFIXES = T.let(T.unsafe(nil), Hash)
 
 # pkg:gem/cucumber#lib/cucumber/multiline_argument/doc_string.rb:5
@@ -6555,7 +6501,7 @@ end
 
 # Raised when a StepDefinition's block invokes World#pending
 #
-# pkg:gem/cucumber#lib/cucumber/errors.rb:32
+# pkg:gem/cucumber#lib/cucumber/errors.rb:40
 class Cucumber::Pending < ::Cucumber::Core::Test::Result::Pending; end
 
 # Generates generic file structure for a cucumber project
@@ -6577,300 +6523,27 @@ class Cucumber::ProjectInitializer
   def create_file(filename); end
 end
 
-# pkg:gem/cucumber#lib/cucumber/query.rb:12
-class Cucumber::Query
-  include ::Cucumber::Messages::Helpers::TimeConversion
-  include ::Cucumber::Messages::Helpers::TestStepResultComparator
-
-  # pkg:gem/cucumber#lib/cucumber/query.rb:19
-  def initialize(repository); end
-
-  # TODO: find****By methods (16/25) Complete
-  #   Missing: findSuggestionsBy (2 variants)
-  #   Missing: findUnambiguousStepDefinitionBy (1 variant)
-  #   Missing: findTestStepFinishedAndTestStepBy (1 variant)
-  #   Missing: findAttachmentsBy (2 variants)
-  #   Missing: findTestCaseDurationBy (2 variant)
-  #   REDUNDANT: findLineageBy (9 variants!)
-  #   REDUNDANT: findLocationOf (1 variant) - This strictly speaking isn't a findBy but is located within them
-  #   To Review: findMostSevereTestStepResultBy (2 variants)
-  #   To Review: findTestRunDuration (1 variant) - This strictly speaking isn't a findBy but is located within them
-  #
-  # pkg:gem/cucumber#lib/cucumber/query.rb:40
-  def count_test_cases_started; end
-
-  # pkg:gem/cucumber#lib/cucumber/query.rb:48
-  def find_all_pickle_steps; end
-
-  # pkg:gem/cucumber#lib/cucumber/query.rb:44
-  def find_all_pickles; end
-
-  # pkg:gem/cucumber#lib/cucumber/query.rb:52
-  def find_all_step_definitions; end
-
-  # This finds all test cases that have finished AND will not be retried
-  #
-  # pkg:gem/cucumber#lib/cucumber/query.rb:67
-  def find_all_test_case_finished; end
-
-  # This finds all test cases from the following conditions (UNION)
-  #   -> Test cases that have started, but not yet finished
-  #   -> Test cases that have started, finished, but that will NOT be retried
-  #
-  # pkg:gem/cucumber#lib/cucumber/query.rb:59
-  def find_all_test_case_started; end
-
-  # pkg:gem/cucumber#lib/cucumber/query.rb:71
-  def find_all_test_cases; end
-
-  # pkg:gem/cucumber#lib/cucumber/query.rb:79
-  def find_all_test_run_hook_finished; end
-
-  # pkg:gem/cucumber#lib/cucumber/query.rb:75
-  def find_all_test_run_hook_started; end
-
-  # pkg:gem/cucumber#lib/cucumber/query.rb:87
-  def find_all_test_step_finished; end
-
-  # pkg:gem/cucumber#lib/cucumber/query.rb:83
-  def find_all_test_step_started; end
-
-  # pkg:gem/cucumber#lib/cucumber/query.rb:91
-  def find_all_test_steps; end
-
-  # This method will be called with 1 of these 3 messages
-  #   [TestStep || TestRunHookStarted || TestRunHookFinished]
-  #
-  # pkg:gem/cucumber#lib/cucumber/query.rb:97
-  def find_hook_by(message); end
-
-  # pkg:gem/cucumber#lib/cucumber/query.rb:108
-  def find_meta; end
-
-  # This method will be called with 1 of these 2 messages
-  #   [TestCaseStarted || TestCaseFinished]
-  #
-  # pkg:gem/cucumber#lib/cucumber/query.rb:114
-  def find_most_severe_test_step_result_by(message); end
-
-  # This method will be called with 1 of these 5 messages
-  #   [TestCase || TestCaseStarted || TestCaseFinished || TestStepStarted || TestStepFinished]
-  #
-  # pkg:gem/cucumber#lib/cucumber/query.rb:131
-  def find_pickle_by(message); end
-
-  # This method will be called with only 1 message
-  #   [TestStep]
-  #
-  # pkg:gem/cucumber#lib/cucumber/query.rb:140
-  def find_pickle_step_by(test_step); end
-
-  # This method will be called with only 1 message
-  #   [PickleStep]
-  #
-  # pkg:gem/cucumber#lib/cucumber/query.rb:148
-  def find_step_by(pickle_step); end
-
-  # This method will be called with only 1 message
-  #   [TestStep]
-  #
-  # pkg:gem/cucumber#lib/cucumber/query.rb:156
-  def find_step_definitions_by(test_step); end
-
-  # This method will be called with 1 of these 4 messages
-  #   [TestCaseStarted || TestCaseFinished || TestStepStarted || TestStepFinished]
-  #
-  # pkg:gem/cucumber#lib/cucumber/query.rb:165
-  def find_test_case_by(message); end
-
-  # This method will be called with only 1 message
-  #   [TestCaseStarted]
-  #
-  # pkg:gem/cucumber#lib/cucumber/query.rb:182
-  def find_test_case_finished_by(test_case_started); end
-
-  # This method will be called with 1 of these 3 messages
-  #   [TestCaseFinished || TestStepStarted || TestStepFinished]
-  #
-  # pkg:gem/cucumber#lib/cucumber/query.rb:174
-  def find_test_case_started_by(message); end
-
-  # pkg:gem/cucumber#lib/cucumber/query.rb:188
-  def find_test_run_duration; end
-
-  # pkg:gem/cucumber#lib/cucumber/query.rb:216
-  def find_test_run_finished; end
-
-  # This method will be called with only 1 message
-  #   [TestRunHookStarted]
-  #
-  # pkg:gem/cucumber#lib/cucumber/query.rb:206
-  def find_test_run_hook_finished_by(test_run_hook_started); end
-
-  # This method will be called with only 1 message
-  #   [TestRunHookFinished]
-  #
-  # pkg:gem/cucumber#lib/cucumber/query.rb:198
-  def find_test_run_hook_started_by(test_run_hook_finished); end
-
-  # pkg:gem/cucumber#lib/cucumber/query.rb:212
-  def find_test_run_started; end
-
-  # This method will be called with 1 of these 2 messages
-  #   [TestStepStarted || TestStepFinished]
-  #
-  # pkg:gem/cucumber#lib/cucumber/query.rb:222
-  def find_test_step_by(message); end
-
-  # This method will be called with 1 of these 2 messages
-  #   [TestCaseStarted || TestCaseFinished]
-  #
-  # pkg:gem/cucumber#lib/cucumber/query.rb:239
-  def find_test_steps_finished_by(message); end
-
-  # This method will be called with 1 of these 2 messages
-  #   [TestCaseStarted || TestCaseFinished]
-  #
-  # pkg:gem/cucumber#lib/cucumber/query.rb:230
-  def find_test_steps_started_by(message); end
-
-  private
-
-  # pkg:gem/cucumber#lib/cucumber/query.rb:252
-  def ensure_only_message_types!(supplied_message, permissible_message_types, method_name); end
-
-  # pkg:gem/cucumber#lib/cucumber/query.rb:259
-  def message_types; end
-
-  # pkg:gem/cucumber#lib/cucumber/query.rb:13
-  def repository; end
-end
-
 # pkg:gem/cucumber#lib/cucumber/platform.rb:8
 Cucumber::RUBY_BINARY = T.let(T.unsafe(nil), String)
 
-# In memory repository i.e. a thread based link to cucumber-query
+# Decides whether a failed test case is run again, honouring both the `--retry` and the `--retry-total` options.
 #
-# pkg:gem/cucumber#lib/cucumber/repository.rb:5
-class Cucumber::Repository
-  # TODO: Missing handlers
-  #   Source
-  #
-  # pkg:gem/cucumber#lib/cucumber/repository.rb:23
-  def initialize; end
+# The retry filter asks it and then records what it did, the test runner asks it when it reports the outcome of a
+# test case. Both have to get the same answer, so #will_be_retried? never changes the state of the policy.
+#
+# pkg:gem/cucumber#lib/cucumber/retry_policy.rb:8
+class Cucumber::RetryPolicy
+  # pkg:gem/cucumber#lib/cucumber/retry_policy.rb:9
+  def initialize(max_retries, max_permanent_failures); end
 
-  # pkg:gem/cucumber#lib/cucumber/repository.rb:7
-  def attachments_by_test_case_started_id; end
+  # pkg:gem/cucumber#lib/cucumber/retry_policy.rb:25
+  def record_permanent_failure; end
 
-  # pkg:gem/cucumber#lib/cucumber/repository.rb:7
-  def attachments_by_test_run_hook_started_id; end
+  # pkg:gem/cucumber#lib/cucumber/retry_policy.rb:23
+  def record_retry(test_case); end
 
-  # pkg:gem/cucumber#lib/cucumber/repository.rb:7
-  def hook_by_id; end
-
-  # pkg:gem/cucumber#lib/cucumber/repository.rb:6
-  def meta; end
-
-  # pkg:gem/cucumber#lib/cucumber/repository.rb:6
-  def meta=(_arg0); end
-
-  # pkg:gem/cucumber#lib/cucumber/repository.rb:7
-  def pickle_by_id; end
-
-  # pkg:gem/cucumber#lib/cucumber/repository.rb:7
-  def pickle_step_by_id; end
-
-  # pkg:gem/cucumber#lib/cucumber/repository.rb:7
-  def step_by_id; end
-
-  # pkg:gem/cucumber#lib/cucumber/repository.rb:7
-  def step_definition_by_id; end
-
-  # pkg:gem/cucumber#lib/cucumber/repository.rb:7
-  def test_case_by_id; end
-
-  # pkg:gem/cucumber#lib/cucumber/repository.rb:7
-  def test_case_finished_by_test_case_started_id; end
-
-  # pkg:gem/cucumber#lib/cucumber/repository.rb:7
-  def test_case_started_by_id; end
-
-  # pkg:gem/cucumber#lib/cucumber/repository.rb:6
-  def test_run_finished; end
-
-  # pkg:gem/cucumber#lib/cucumber/repository.rb:6
-  def test_run_finished=(_arg0); end
-
-  # pkg:gem/cucumber#lib/cucumber/repository.rb:7
-  def test_run_hook_finished_by_test_run_hook_started_id; end
-
-  # pkg:gem/cucumber#lib/cucumber/repository.rb:7
-  def test_run_hook_started_by_id; end
-
-  # pkg:gem/cucumber#lib/cucumber/repository.rb:6
-  def test_run_started; end
-
-  # pkg:gem/cucumber#lib/cucumber/repository.rb:6
-  def test_run_started=(_arg0); end
-
-  # pkg:gem/cucumber#lib/cucumber/repository.rb:7
-  def test_step_by_id; end
-
-  # pkg:gem/cucumber#lib/cucumber/repository.rb:7
-  def test_steps_finished_by_test_case_started_id; end
-
-  # pkg:gem/cucumber#lib/cucumber/repository.rb:7
-  def test_steps_started_by_test_case_started_id; end
-
-  # pkg:gem/cucumber#lib/cucumber/repository.rb:41
-  def update(envelope); end
-
-  private
-
-  # pkg:gem/cucumber#lib/cucumber/repository.rb:63
-  def update_attachment(attachment); end
-
-  # pkg:gem/cucumber#lib/cucumber/repository.rb:68
-  def update_feature(feature); end
-
-  # pkg:gem/cucumber#lib/cucumber/repository.rb:81
-  def update_gherkin_document(gherkin_document); end
-
-  # pkg:gem/cucumber#lib/cucumber/repository.rb:86
-  def update_hook(hook); end
-
-  # pkg:gem/cucumber#lib/cucumber/repository.rb:90
-  def update_pickle(pickle); end
-
-  # pkg:gem/cucumber#lib/cucumber/repository.rb:95
-  def update_scenario(scenario); end
-
-  # pkg:gem/cucumber#lib/cucumber/repository.rb:103
-  def update_step_definition(step_definition); end
-
-  # pkg:gem/cucumber#lib/cucumber/repository.rb:99
-  def update_steps(steps); end
-
-  # pkg:gem/cucumber#lib/cucumber/repository.rb:107
-  def update_test_case(test_case); end
-
-  # pkg:gem/cucumber#lib/cucumber/repository.rb:116
-  def update_test_case_finished(test_case_finished); end
-
-  # pkg:gem/cucumber#lib/cucumber/repository.rb:112
-  def update_test_case_started(test_case_started); end
-
-  # pkg:gem/cucumber#lib/cucumber/repository.rb:124
-  def update_test_run_hook_finished(test_run_hook_finished); end
-
-  # pkg:gem/cucumber#lib/cucumber/repository.rb:120
-  def update_test_run_hook_started(test_run_hook_started); end
-
-  # pkg:gem/cucumber#lib/cucumber/repository.rb:132
-  def update_test_step_finished(test_step_finished); end
-
-  # pkg:gem/cucumber#lib/cucumber/repository.rb:128
-  def update_test_step_started(test_step_started); end
+  # pkg:gem/cucumber#lib/cucumber/retry_policy.rb:16
+  def will_be_retried?(test_case, result); end
 end
 
 # Represents the current status of a running test case.
@@ -6926,103 +6599,103 @@ class Cucumber::Runtime
   include ::Cucumber::Formatter::Duration
   include ::Cucumber::Runtime::UserInterface
 
-  # pkg:gem/cucumber#lib/cucumber/runtime.rb:56
+  # pkg:gem/cucumber#lib/cucumber/runtime.rb:31
   def initialize(configuration = T.unsafe(nil)); end
 
-  # pkg:gem/cucumber#lib/cucumber/runtime.rb:94
+  # pkg:gem/cucumber#lib/cucumber/runtime.rb:74
   def begin_scenario(test_case); end
 
-  # pkg:gem/cucumber#lib/cucumber/runtime.rb:50
+  # pkg:gem/cucumber#lib/cucumber/runtime.rb:25
   def configuration; end
 
   # Allows you to take an existing runtime and change its configuration
   #
-  # pkg:gem/cucumber#lib/cucumber/runtime.rb:62
+  # pkg:gem/cucumber#lib/cucumber/runtime.rb:37
   def configure(new_configuration); end
 
   # Returns Ast::DocString for +string_without_triple_quotes+.
   #
-  # pkg:gem/cucumber#lib/cucumber/runtime.rb:104
+  # pkg:gem/cucumber#lib/cucumber/runtime.rb:84
   def doc_string(string_without_triple_quotes, content_type = T.unsafe(nil), _line_offset = T.unsafe(nil)); end
 
-  # pkg:gem/cucumber#lib/cucumber/runtime.rb:86
+  # pkg:gem/cucumber#lib/cucumber/runtime.rb:66
   def dry_run?; end
 
-  # pkg:gem/cucumber#lib/cucumber/runtime.rb:98
+  # pkg:gem/cucumber#lib/cucumber/runtime.rb:78
   def end_scenario(_scenario); end
 
-  # pkg:gem/cucumber#lib/cucumber/runtime.rb:108
+  # pkg:gem/cucumber#lib/cucumber/runtime.rb:88
   def failure?; end
 
-  # pkg:gem/cucumber#lib/cucumber/runtime.rb:82
+  # pkg:gem/cucumber#lib/cucumber/runtime.rb:62
   def features_paths; end
 
-  # pkg:gem/cucumber#lib/cucumber/runtime.rb:50
+  # pkg:gem/cucumber#lib/cucumber/runtime.rb:25
   def results; end
 
-  # pkg:gem/cucumber#lib/cucumber/runtime.rb:67
+  # pkg:gem/cucumber#lib/cucumber/runtime.rb:42
   def run!; end
 
-  # pkg:gem/cucumber#lib/cucumber/runtime.rb:50
+  # pkg:gem/cucumber#lib/cucumber/runtime.rb:25
   def support_code; end
 
-  # pkg:gem/cucumber#lib/cucumber/runtime.rb:90
+  # pkg:gem/cucumber#lib/cucumber/runtime.rb:70
   def unmatched_step_definitions; end
 
   private
 
-  # pkg:gem/cucumber#lib/cucumber/runtime.rb:252
+  # pkg:gem/cucumber#lib/cucumber/runtime.rb:231
   def accept_options?(factory); end
 
-  # pkg:gem/cucumber#lib/cucumber/runtime.rb:239
+  # pkg:gem/cucumber#lib/cucumber/runtime.rb:218
   def create_formatter(factory, formatter_options, path_or_io); end
 
-  # pkg:gem/cucumber#lib/cucumber/runtime.rb:199
+  # pkg:gem/cucumber#lib/cucumber/runtime.rb:179
   def create_formatters; end
 
-  # pkg:gem/cucumber#lib/cucumber/runtime.rb:224
+  # pkg:gem/cucumber#lib/cucumber/runtime.rb:203
   def fail_fast_report; end
 
-  # pkg:gem/cucumber#lib/cucumber/runtime.rb:151
+  # pkg:gem/cucumber#lib/cucumber/runtime.rb:131
   def feature_files; end
 
-  # pkg:gem/cucumber#lib/cucumber/runtime.rb:127
+  # pkg:gem/cucumber#lib/cucumber/runtime.rb:107
   def features; end
 
-  # pkg:gem/cucumber#lib/cucumber/runtime.rb:155
+  # pkg:gem/cucumber#lib/cucumber/runtime.rb:135
   def filespecs; end
 
-  # pkg:gem/cucumber#lib/cucumber/runtime.rb:257
+  # pkg:gem/cucumber#lib/cucumber/runtime.rb:236
   def filters; end
 
-  # pkg:gem/cucumber#lib/cucumber/runtime.rb:122
+  # pkg:gem/cucumber#lib/cucumber/runtime.rb:102
   def fire_after_all_hook; end
 
-  # pkg:gem/cucumber#lib/cucumber/runtime.rb:118
+  # pkg:gem/cucumber#lib/cucumber/runtime.rb:98
   def fire_install_plugin_hook; end
 
-  # pkg:gem/cucumber#lib/cucumber/runtime.rb:232
+  # pkg:gem/cucumber#lib/cucumber/runtime.rb:211
   def formatters; end
 
-  # pkg:gem/cucumber#lib/cucumber/runtime.rb:220
+  # pkg:gem/cucumber#lib/cucumber/runtime.rb:199
   def global_hooks_summary_report; end
 
-  # pkg:gem/cucumber#lib/cucumber/runtime.rb:293
+  # pkg:gem/cucumber#lib/cucumber/runtime.rb:272
   def load_step_definitions; end
 
-  # pkg:gem/cucumber#lib/cucumber/runtime.rb:302
+  # pkg:gem/cucumber#lib/cucumber/runtime.rb:281
   def log; end
 
-  # pkg:gem/cucumber#lib/cucumber/runtime.rb:212
+  # pkg:gem/cucumber#lib/cucumber/runtime.rb:191
   def message_builder; end
 
-  # pkg:gem/cucumber#lib/cucumber/runtime.rb:228
+  # pkg:gem/cucumber#lib/cucumber/runtime.rb:207
   def publish_banner_printer; end
 
-  # pkg:gem/cucumber#lib/cucumber/runtime.rb:298
+  # pkg:gem/cucumber#lib/cucumber/runtime.rb:277
   def registry_wrapper; end
 
-  # pkg:gem/cucumber#lib/cucumber/runtime.rb:216
+  # pkg:gem/cucumber#lib/cucumber/runtime.rb:195
   def summary_report; end
 end
 
@@ -7066,28 +6739,28 @@ class Cucumber::Runtime::ForProgrammingLanguages
   def initialize(support_code, user_interface); end
 
   # pkg:gem/cucumber#lib/cucumber/runtime/for_programming_languages.rb:21
-  def ask(*_arg0, **_arg1, &_arg2); end
+  def ask(*, **, &); end
 
   # pkg:gem/cucumber#lib/cucumber/runtime/for_programming_languages.rb:21
-  def attach(*_arg0, **_arg1, &_arg2); end
+  def attach(*, **, &); end
 
   # pkg:gem/cucumber#lib/cucumber/runtime/for_programming_languages.rb:21
-  def embed(*_arg0, **_arg1, &_arg2); end
+  def embed(*, **, &); end
 
   # pkg:gem/cucumber#lib/cucumber/runtime/for_programming_languages.rb:21
-  def features_paths(*_arg0, **_arg1, &_arg2); end
+  def features_paths(*, **, &); end
 
   # pkg:gem/cucumber#lib/cucumber/runtime/for_programming_languages.rb:29
-  def invoke_dynamic_step(*_arg0, **_arg1, &_arg2); end
+  def invoke_dynamic_step(*, **, &); end
 
   # pkg:gem/cucumber#lib/cucumber/runtime/for_programming_languages.rb:29
-  def invoke_dynamic_steps(*_arg0, **_arg1, &_arg2); end
+  def invoke_dynamic_steps(*, **, &); end
 
   # pkg:gem/cucumber#lib/cucumber/runtime/for_programming_languages.rb:21
-  def puts(*_arg0, **_arg1, &_arg2); end
+  def puts(*, **, &); end
 
   # pkg:gem/cucumber#lib/cucumber/runtime/for_programming_languages.rb:21
-  def step_match(*_arg0, **_arg1, &_arg2); end
+  def step_match(*, **, &); end
 
   # pkg:gem/cucumber#lib/cucumber/runtime/for_programming_languages.rb:14
   def support_code; end
@@ -7154,29 +6827,29 @@ class Cucumber::Runtime::MetaMessageBuilder
   end
 end
 
-# pkg:gem/cucumber#lib/cucumber/runtime.rb:159
+# pkg:gem/cucumber#lib/cucumber/runtime.rb:139
 class Cucumber::Runtime::NormalisedEncodingFile
-  # pkg:gem/cucumber#lib/cucumber/runtime.rb:167
+  # pkg:gem/cucumber#lib/cucumber/runtime.rb:147
   def initialize(path); end
 
-  # pkg:gem/cucumber#lib/cucumber/runtime.rb:176
+  # pkg:gem/cucumber#lib/cucumber/runtime.rb:156
   def read; end
 
   private
 
-  # pkg:gem/cucumber#lib/cucumber/runtime.rb:182
+  # pkg:gem/cucumber#lib/cucumber/runtime.rb:162
   def set_encoding; end
 
   class << self
-    # pkg:gem/cucumber#lib/cucumber/runtime.rb:163
+    # pkg:gem/cucumber#lib/cucumber/runtime.rb:143
     def read(path); end
   end
 end
 
-# pkg:gem/cucumber#lib/cucumber/runtime.rb:160
+# pkg:gem/cucumber#lib/cucumber/runtime.rb:140
 Cucumber::Runtime::NormalisedEncodingFile::COMMENT_OR_EMPTY_LINE_PATTERN = T.let(T.unsafe(nil), Regexp)
 
-# pkg:gem/cucumber#lib/cucumber/runtime.rb:161
+# pkg:gem/cucumber#lib/cucumber/runtime.rb:141
 Cucumber::Runtime::NormalisedEncodingFile::ENCODING_PATTERN = T.let(T.unsafe(nil), Regexp)
 
 # pkg:gem/cucumber#lib/cucumber/runtime/step_hooks.rb:5
@@ -7302,7 +6975,7 @@ module Cucumber::Runtime::UserInterface
   # be a path to a file, or if it's an image it may also be a Base64 encoded image.
   # The embedded data may or may not be ignored, depending on what kind of formatter(s) are active.
   #
-  # pkg:gem/cucumber#lib/cucumber/runtime/user_interface.rb:45
+  # pkg:gem/cucumber#lib/cucumber/runtime/user_interface.rb:46
   def attach(src, media_type, filename); end
 
   # pkg:gem/cucumber#lib/cucumber/runtime/user_interface.rb:9
@@ -7310,10 +6983,13 @@ module Cucumber::Runtime::UserInterface
 
   private
 
-  # pkg:gem/cucumber#lib/cucumber/runtime/user_interface.rb:60
+  # pkg:gem/cucumber#lib/cucumber/runtime/user_interface.rb:53
+  def ask_deprecation_message; end
+
+  # pkg:gem/cucumber#lib/cucumber/runtime/user_interface.rb:73
   def jruby_gets(timeout_seconds); end
 
-  # pkg:gem/cucumber#lib/cucumber/runtime/user_interface.rb:52
+  # pkg:gem/cucumber#lib/cucumber/runtime/user_interface.rb:65
   def mri_gets(timeout_seconds); end
 end
 
@@ -7428,9 +7104,9 @@ class Cucumber::StepMatchSearch::CachesStepMatch < ::SimpleDelegator
   def call(step_name); end
 end
 
-# pkg:gem/cucumber#lib/cucumber/errors.rb:48
+# pkg:gem/cucumber#lib/cucumber/errors.rb:43
 class Cucumber::TagExcess < ::StandardError
-  # pkg:gem/cucumber#lib/cucumber/errors.rb:49
+  # pkg:gem/cucumber#lib/cucumber/errors.rb:44
   def initialize(messages); end
 end
 
@@ -7640,13 +7316,13 @@ end
 
 # Raised when there is no matching StepDefinition for a step.
 #
-# pkg:gem/cucumber#lib/cucumber/errors.rb:7
+# pkg:gem/cucumber#lib/cucumber/errors.rb:50
 class Cucumber::Undefined < ::Cucumber::Core::Test::Result::Undefined
   class << self
-    # pkg:gem/cucumber#lib/cucumber/errors.rb:8
+    # pkg:gem/cucumber#lib/cucumber/errors.rb:51
     def from(result, step_name); end
 
-    # pkg:gem/cucumber#lib/cucumber/errors.rb:18
+    # pkg:gem/cucumber#lib/cucumber/errors.rb:61
     def with_prefix(step_name); end
   end
 end
@@ -7654,13 +7330,13 @@ end
 # Raised when there is no matching StepDefinition for a step called
 # from within another step definition.
 #
-# pkg:gem/cucumber#lib/cucumber/errors.rb:25
+# pkg:gem/cucumber#lib/cucumber/errors.rb:68
 class Cucumber::UndefinedDynamicStep < ::StandardError
-  # pkg:gem/cucumber#lib/cucumber/errors.rb:26
+  # pkg:gem/cucumber#lib/cucumber/errors.rb:69
   def initialize(step_name); end
 end
 
-# pkg:gem/cucumber#lib/cucumber/platform.rb:6
+# pkg:gem/cucumber#lib/cucumber/version.rb:4
 Cucumber::VERSION = T.let(T.unsafe(nil), String)
 
 # pkg:gem/cucumber#lib/cucumber/platform.rb:10

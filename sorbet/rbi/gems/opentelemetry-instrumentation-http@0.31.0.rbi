@@ -14,33 +14,12 @@
 # Copyright The OpenTelemetry Authors
 #
 # SPDX-License-Identifier: Apache-2.0
-# Copyright The OpenTelemetry Authors
-#
-# SPDX-License-Identifier: Apache-2.0
-# Copyright The OpenTelemetry Authors
-#
-# SPDX-License-Identifier: Apache-2.0
-# Copyright The OpenTelemetry Authors
-#
-# SPDX-License-Identifier: Apache-2.0
-# Copyright The OpenTelemetry Authors
-#
-# SPDX-License-Identifier: Apache-2.0
-# Copyright The OpenTelemetry Authors
-#
-# SPDX-License-Identifier: Apache-2.0
-# Copyright The OpenTelemetry Authors
-#
-# SPDX-License-Identifier: Apache-2.0
-# Copyright The OpenTelemetry Authors
-#
-# SPDX-License-Identifier: Apache-2.0
-# Copyright The OpenTelemetry Authors
-#
-# SPDX-License-Identifier: Apache-2.0
 #
 # pkg:gem/opentelemetry-instrumentation-http#lib/opentelemetry/instrumentation.rb:13
-module OpenTelemetry; end
+module OpenTelemetry
+  extend ::OpenTelemetry::Logs::LegacyGlobalCompat
+  extend ::OpenTelemetry::Metrics::LegacyGlobalCompat
+end
 
 # Instrumentation should be able to handle the case when the library is not installed on a user's system.
 #
@@ -58,35 +37,51 @@ module OpenTelemetry::Instrumentation::HTTP; end
 # pkg:gem/opentelemetry-instrumentation-http#lib/opentelemetry/instrumentation/http/http_helper.rb:12
 module OpenTelemetry::Instrumentation::HTTP::HttpHelper
   class << self
+    # Prepares `http.client.request.duration` attributes using stable semantic conventions.
+    # @param method [String] The normalized HTTP method
+    # @param address [String, nil] The server address
+    # @param port [Integer, nil] The server port
+    # @param response [HTTP::Response, nil] The response, if received
+    # @param error_type [String, nil] The class name of a raised error, if any
+    # @return [Hash] the metric attributes
+    #
+    # pkg:gem/opentelemetry-instrumentation-http#lib/opentelemetry/instrumentation/http/http_helper.rb:114
+    def metric_attrs(method, address, port, response, error_type); end
+
     # Prepares span data using both old and stable semantic conventions
     # @param method [String, Symbol] The HTTP method
     # @return [SpanCreationAttributes] struct containing span_name and attributes hash
     #
-    # pkg:gem/opentelemetry-instrumentation-http#lib/opentelemetry/instrumentation/http/http_helper.rb:107
+    # pkg:gem/opentelemetry-instrumentation-http#lib/opentelemetry/instrumentation/http/http_helper.rb:131
     def span_attrs_for_dup(method); end
 
     # Prepares span data using old semantic conventions
     # @param method [String, Symbol] The HTTP method
     # @return [SpanCreationAttributes] struct containing span_name and attributes hash
     #
-    # pkg:gem/opentelemetry-instrumentation-http#lib/opentelemetry/instrumentation/http/http_helper.rb:58
+    # pkg:gem/opentelemetry-instrumentation-http#lib/opentelemetry/instrumentation/http/http_helper.rb:61
     def span_attrs_for_old(method); end
 
     # Prepares span data using stable semantic conventions
     # @param method [String, Symbol] The HTTP method
     # @return [SpanCreationAttributes] struct containing span_name and attributes hash
     #
-    # pkg:gem/opentelemetry-instrumentation-http#lib/opentelemetry/instrumentation/http/http_helper.rb:80
+    # pkg:gem/opentelemetry-instrumentation-http#lib/opentelemetry/instrumentation/http/http_helper.rb:83
     def span_attrs_for_stable(method); end
   end
 end
 
-# Pre-computed mapping to avoid string allocations during normalization
+# Constant for the HTTP status range
 #
 # pkg:gem/opentelemetry-instrumentation-http#lib/opentelemetry/instrumentation/http/http_helper.rb:17
+OpenTelemetry::Instrumentation::HTTP::HttpHelper::HTTP_STATUS_SUCCESS_RANGE = T.let(T.unsafe(nil), Range)
+
+# Pre-computed mapping to avoid string allocations during normalization
+#
+# pkg:gem/opentelemetry-instrumentation-http#lib/opentelemetry/instrumentation/http/http_helper.rb:20
 OpenTelemetry::Instrumentation::HTTP::HttpHelper::METHOD_CACHE = T.let(T.unsafe(nil), Hash)
 
-# pkg:gem/opentelemetry-instrumentation-http#lib/opentelemetry/instrumentation/http/http_helper.rb:49
+# pkg:gem/opentelemetry-instrumentation-http#lib/opentelemetry/instrumentation/http/http_helper.rb:52
 OpenTelemetry::Instrumentation::HTTP::HttpHelper::OLD_SPAN_NAMES_BY_METHOD = T.let(T.unsafe(nil), Hash)
 
 # Lightweight struct to hold span creation attributes
@@ -127,30 +122,42 @@ end
 #
 # pkg:gem/opentelemetry-instrumentation-http#lib/opentelemetry/instrumentation/http/instrumentation.rb:11
 class OpenTelemetry::Instrumentation::HTTP::Instrumentation < ::OpenTelemetry::Instrumentation::Base
-  # pkg:gem/opentelemetry-instrumentation-http#lib/opentelemetry/instrumentation/http/instrumentation.rb:24
+  # The `http.client.request.duration` histogram, only created when
+  # the stable HTTP semantic conventions are in use.
+  # @api private
+  #
+  # pkg:gem/opentelemetry-instrumentation-http#lib/opentelemetry/instrumentation/http/instrumentation.rb:30
+  def client_request_duration_histogram; end
+
+  # pkg:gem/opentelemetry-instrumentation-http#lib/opentelemetry/instrumentation/http/instrumentation.rb:32
   def determine_semconv; end
 
-  # pkg:gem/opentelemetry-instrumentation-http#lib/opentelemetry/instrumentation/http/instrumentation.rb:39
+  # pkg:gem/opentelemetry-instrumentation-http#lib/opentelemetry/instrumentation/http/instrumentation.rb:47
   def emit_old_semconv_deprecation_warning(option); end
 
-  # pkg:gem/opentelemetry-instrumentation-http#lib/opentelemetry/instrumentation/http/instrumentation.rb:48
+  # pkg:gem/opentelemetry-instrumentation-http#lib/opentelemetry/instrumentation/http/instrumentation.rb:56
   def patch_dup; end
 
-  # pkg:gem/opentelemetry-instrumentation-http#lib/opentelemetry/instrumentation/http/instrumentation.rb:43
+  # pkg:gem/opentelemetry-instrumentation-http#lib/opentelemetry/instrumentation/http/instrumentation.rb:51
   def patch_old; end
 
-  # pkg:gem/opentelemetry-instrumentation-http#lib/opentelemetry/instrumentation/http/instrumentation.rb:53
+  # pkg:gem/opentelemetry-instrumentation-http#lib/opentelemetry/instrumentation/http/instrumentation.rb:61
   def patch_stable; end
 
-  # pkg:gem/opentelemetry-instrumentation-http#lib/opentelemetry/instrumentation/http/instrumentation.rb:58
+  # pkg:gem/opentelemetry-instrumentation-http#lib/opentelemetry/instrumentation/http/instrumentation.rb:72
   def require_dependencies_dup; end
 
-  # pkg:gem/opentelemetry-instrumentation-http#lib/opentelemetry/instrumentation/http/instrumentation.rb:63
+  # pkg:gem/opentelemetry-instrumentation-http#lib/opentelemetry/instrumentation/http/instrumentation.rb:77
   def require_dependencies_old; end
 
-  # pkg:gem/opentelemetry-instrumentation-http#lib/opentelemetry/instrumentation/http/instrumentation.rb:68
+  # pkg:gem/opentelemetry-instrumentation-http#lib/opentelemetry/instrumentation/http/instrumentation.rb:82
   def require_dependencies_stable; end
 end
+
+# Bucket boundaries recommended by the stable HTTP semantic conventions
+#
+# pkg:gem/opentelemetry-instrumentation-http#lib/opentelemetry/instrumentation/http/instrumentation.rb:25
+OpenTelemetry::Instrumentation::HTTP::Instrumentation::CLIENT_REQUEST_DURATION_BUCKETS = T.let(T.unsafe(nil), Array)
 
 # pkg:gem/opentelemetry-instrumentation-http#lib/opentelemetry/instrumentation/http/version.rb:10
 OpenTelemetry::Instrumentation::HTTP::VERSION = T.let(T.unsafe(nil), String)

@@ -825,7 +825,7 @@ class OpenTelemetry::Internal::ProxyTracerProvider < ::OpenTelemetry::Trace::Tra
   #
   # @return [ProxyTracerProvider]
   #
-  # pkg:gem/opentelemetry-api#lib/opentelemetry/internal/proxy_tracer_provider.rb:35
+  # pkg:gem/opentelemetry-api#lib/opentelemetry/internal/proxy_tracer_provider.rb:42
   def initialize; end
 
   # Set the delegate tracer provider. If this is called more than once, a warning will
@@ -833,14 +833,14 @@ class OpenTelemetry::Internal::ProxyTracerProvider < ::OpenTelemetry::Trace::Tra
   #
   # @param [TracerProvider] provider The tracer provider to delegate to
   #
-  # pkg:gem/opentelemetry-api#lib/opentelemetry/internal/proxy_tracer_provider.rb:45
+  # pkg:gem/opentelemetry-api#lib/opentelemetry/internal/proxy_tracer_provider.rb:52
   def delegate=(provider); end
 
   # Returns a {Tracer} instance.
   #
   # Supports both positional arguments (legacy) and keyword arguments:
-  #   tracer('name', '1.0')                                    # legacy positional
-  #   tracer(name: 'name', version: '1.0', attributes: {...})  # keyword
+  #   tracer('name', '1.0')                                                       # legacy positional
+  #   tracer(name: 'name', version: '1.0', attributes: {...}, schema_url: '...')  # keyword
   #
   # When both positional and keyword arguments are provided for the same
   # parameter, the keyword argument takes precedence.
@@ -849,16 +849,23 @@ class OpenTelemetry::Internal::ProxyTracerProvider < ::OpenTelemetry::Trace::Tra
   # @param [String] version Instrumentation scope version
   # @param [Hash{String => String, Numeric, Boolean, Array<String, Numeric, Boolean>}] attributes
   #   Instrumentation scope attributes
+  # @param [String] schema_url Instrumentation scope schema URL
   #
   # @return [Tracer]
   #
-  # pkg:gem/opentelemetry-api#lib/opentelemetry/internal/proxy_tracer_provider.rb:74
-  def tracer(deprecated_name = T.unsafe(nil), deprecated_version = T.unsafe(nil), name: T.unsafe(nil), version: T.unsafe(nil), attributes: T.unsafe(nil)); end
+  # pkg:gem/opentelemetry-api#lib/opentelemetry/internal/proxy_tracer_provider.rb:82
+  def tracer(deprecated_name = T.unsafe(nil), deprecated_version = T.unsafe(nil), name: T.unsafe(nil), version: T.unsafe(nil), attributes: T.unsafe(nil), schema_url: T.unsafe(nil)); end
 
   private
 
-  # pkg:gem/opentelemetry-api#lib/opentelemetry/internal/proxy_tracer_provider.rb:86
-  def supports_attributes?(provider); end
+  # pkg:gem/opentelemetry-api#lib/opentelemetry/internal/proxy_tracer_provider.rb:104
+  def supports_keyword?(provider, keyword); end
+
+  # A provider written before `attributes:` or `schema_url:` existed cannot accept
+  # those keywords, so wrap it in something that drops the ones it is missing.
+  #
+  # pkg:gem/opentelemetry-api#lib/opentelemetry/internal/proxy_tracer_provider.rb:96
+  def wrap_if_legacy(provider); end
 end
 
 # pkg:gem/opentelemetry-api#lib/opentelemetry/internal/proxy_tracer_provider.rb:16
@@ -874,6 +881,12 @@ class OpenTelemetry::Internal::ProxyTracerProvider::Key < ::Struct
 
   # pkg:gem/opentelemetry-api#lib/opentelemetry/internal/proxy_tracer_provider.rb:16
   def name=(_); end
+
+  # pkg:gem/opentelemetry-api#lib/opentelemetry/internal/proxy_tracer_provider.rb:16
+  def schema_url; end
+
+  # pkg:gem/opentelemetry-api#lib/opentelemetry/internal/proxy_tracer_provider.rb:16
+  def schema_url=(_); end
 
   # pkg:gem/opentelemetry-api#lib/opentelemetry/internal/proxy_tracer_provider.rb:16
   def version; end
@@ -899,16 +912,17 @@ class OpenTelemetry::Internal::ProxyTracerProvider::Key < ::Struct
   end
 end
 
-# Wraps a legacy TracerProvider whose `#tracer` method does not accept
-# the `attributes:` keyword argument, dropping the argument on delegation.
+# Wraps a TracerProvider whose `#tracer` method was written before the
+# `attributes:` and `schema_url:` keyword arguments existed, dropping the
+# ones it cannot accept so that delegating to it does not raise.
 #
-# pkg:gem/opentelemetry-api#lib/opentelemetry/internal/proxy_tracer_provider.rb:21
+# pkg:gem/opentelemetry-api#lib/opentelemetry/internal/proxy_tracer_provider.rb:22
 class OpenTelemetry::Internal::ProxyTracerProvider::LegacyProviderWrapper
-  # pkg:gem/opentelemetry-api#lib/opentelemetry/internal/proxy_tracer_provider.rb:22
-  def initialize(legacy_provider); end
+  # pkg:gem/opentelemetry-api#lib/opentelemetry/internal/proxy_tracer_provider.rb:23
+  def initialize(legacy_provider, supports_attributes:, supports_schema_url:); end
 
-  # pkg:gem/opentelemetry-api#lib/opentelemetry/internal/proxy_tracer_provider.rb:26
-  def tracer(name = T.unsafe(nil), version = T.unsafe(nil), attributes: T.unsafe(nil)); end
+  # pkg:gem/opentelemetry-api#lib/opentelemetry/internal/proxy_tracer_provider.rb:29
+  def tracer(name = T.unsafe(nil), version = T.unsafe(nil), attributes: T.unsafe(nil), schema_url: T.unsafe(nil)); end
 end
 
 # The Trace API allows recording a set of events, triggered as a result of a
@@ -1696,8 +1710,8 @@ class OpenTelemetry::Trace::TracerProvider
   # Returns a {Tracer} instance.
   #
   # Supports both positional arguments (legacy) and keyword arguments:
-  #   tracer('name', '1.0')                                    # legacy positional
-  #   tracer(name: 'name', version: '1.0', attributes: {...})  # keyword
+  #   tracer('name', '1.0')                                                       # legacy positional
+  #   tracer(name: 'name', version: '1.0', attributes: {...}, schema_url: '...')  # keyword
   #
   # When both positional and keyword arguments are provided for the same
   # parameter, the keyword argument takes precedence.
@@ -1706,11 +1720,12 @@ class OpenTelemetry::Trace::TracerProvider
   # @param [String] version Instrumentation scope version
   # @param [Hash{String => String, Numeric, Boolean, Array<String, Numeric, Boolean>}] attributes
   #   Instrumentation scope attributes
+  # @param [String] schema_url Instrumentation scope schema URL
   #
   # @return [Tracer]
   #
-  # pkg:gem/opentelemetry-api#lib/opentelemetry/trace/tracer_provider.rb:26
-  def tracer(deprecated_name = T.unsafe(nil), deprecated_version = T.unsafe(nil), name: T.unsafe(nil), version: T.unsafe(nil), attributes: T.unsafe(nil)); end
+  # pkg:gem/opentelemetry-api#lib/opentelemetry/trace/tracer_provider.rb:27
+  def tracer(deprecated_name = T.unsafe(nil), deprecated_version = T.unsafe(nil), name: T.unsafe(nil), version: T.unsafe(nil), attributes: T.unsafe(nil), schema_url: T.unsafe(nil)); end
 end
 
 # Tracestate is a part of SpanContext, represented by an immutable list of

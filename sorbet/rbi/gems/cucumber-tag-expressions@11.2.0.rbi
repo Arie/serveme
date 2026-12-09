@@ -77,49 +77,49 @@ class Cucumber::TagExpressions::Parser
 
   private
 
-  # pkg:gem/cucumber-tag-expressions#lib/cucumber/tag_expressions/parser.rb:120
+  # pkg:gem/cucumber-tag-expressions#lib/cucumber/tag_expressions/parser.rb:121
   def check(infix_expression, expected_token_type, token_type); end
 
-  # pkg:gem/cucumber-tag-expressions#lib/cucumber/tag_expressions/parser.rb:92
+  # pkg:gem/cucumber-tag-expressions#lib/cucumber/tag_expressions/parser.rb:93
   def handle_binary_operator(infix_expression, token, expected_token_type); end
 
-  # pkg:gem/cucumber-tag-expressions#lib/cucumber/tag_expressions/parser.rb:105
+  # pkg:gem/cucumber-tag-expressions#lib/cucumber/tag_expressions/parser.rb:106
   def handle_close_paren(infix_expression, _token, expected_token_type); end
 
-  # pkg:gem/cucumber-tag-expressions#lib/cucumber/tag_expressions/parser.rb:114
+  # pkg:gem/cucumber-tag-expressions#lib/cucumber/tag_expressions/parser.rb:115
   def handle_literal(infix_expression, token, expected_token_type); end
 
-  # pkg:gem/cucumber-tag-expressions#lib/cucumber/tag_expressions/parser.rb:99
+  # pkg:gem/cucumber-tag-expressions#lib/cucumber/tag_expressions/parser.rb:100
   def handle_open_paren(infix_expression, token, expected_token_type); end
 
-  # pkg:gem/cucumber-tag-expressions#lib/cucumber/tag_expressions/parser.rb:78
+  # pkg:gem/cucumber-tag-expressions#lib/cucumber/tag_expressions/parser.rb:79
   def handle_sequential_tokens(token, infix_expression, expected_token_type); end
 
-  # pkg:gem/cucumber-tag-expressions#lib/cucumber/tag_expressions/parser.rb:86
+  # pkg:gem/cucumber-tag-expressions#lib/cucumber/tag_expressions/parser.rb:87
   def handle_unary_operator(infix_expression, token, expected_token_type); end
 
-  # pkg:gem/cucumber-tag-expressions#lib/cucumber/tag_expressions/parser.rb:28
+  # pkg:gem/cucumber-tag-expressions#lib/cucumber/tag_expressions/parser.rb:29
   def lower_precedence?(operation); end
 
-  # pkg:gem/cucumber-tag-expressions#lib/cucumber/tag_expressions/parser.rb:33
+  # pkg:gem/cucumber-tag-expressions#lib/cucumber/tag_expressions/parser.rb:34
   def operator?(token); end
 
-  # pkg:gem/cucumber-tag-expressions#lib/cucumber/tag_expressions/parser.rb:133
+  # pkg:gem/cucumber-tag-expressions#lib/cucumber/tag_expressions/parser.rb:134
   def operator_types; end
 
-  # pkg:gem/cucumber-tag-expressions#lib/cucumber/tag_expressions/parser.rb:126
-  def popOperand(infix_expression, array, amount = T.unsafe(nil)); end
+  # pkg:gem/cucumber-tag-expressions#lib/cucumber/tag_expressions/parser.rb:127
+  def pop_operand(infix_expression, array, amount = T.unsafe(nil)); end
 
-  # pkg:gem/cucumber-tag-expressions#lib/cucumber/tag_expressions/parser.rb:37
+  # pkg:gem/cucumber-tag-expressions#lib/cucumber/tag_expressions/parser.rb:38
   def precedence(token); end
 
-  # pkg:gem/cucumber-tag-expressions#lib/cucumber/tag_expressions/parser.rb:69
+  # pkg:gem/cucumber-tag-expressions#lib/cucumber/tag_expressions/parser.rb:70
   def push_expression(infix_expression, token); end
 
-  # pkg:gem/cucumber-tag-expressions#lib/cucumber/tag_expressions/parser.rb:41
+  # pkg:gem/cucumber-tag-expressions#lib/cucumber/tag_expressions/parser.rb:42
   def tokenize(infix_expression); end
 
-  # pkg:gem/cucumber-tag-expressions#lib/cucumber/tag_expressions/parser.rb:143
+  # pkg:gem/cucumber-tag-expressions#lib/cucumber/tag_expressions/parser.rb:144
   def whitespace?(char); end
 end
 

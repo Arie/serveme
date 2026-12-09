@@ -118,9 +118,9 @@ module ImageProcessing::Chainable
   # paths that bypass this early check (e.g. the #operation meta-builder).
   #
   # Bang names are rejected here because they are Chainable's execution
-  # shortcut (see #method_missing), not operations to chain. #branch and
-  # #call are rejected because they would let input overwrite internal
-  # builder options or the destination path.
+  # shortcut (see #method_missing), not operations to chain. #branch,
+  # #call and #source are rejected because they would let input overwrite
+  # internal builder options, the destination path or the source path.
   #
   # pkg:gem/image_processing#lib/image_processing/chainable.rb:107
   def invalid_operation?(name); end

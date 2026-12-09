@@ -210,323 +210,383 @@ class Gherkin::NoSuchLanguageException < ::Gherkin::ParserException
   def initialize(language, location); end
 end
 
-# pkg:gem/cucumber-gherkin#lib/gherkin/parser.rb:57
+# pkg:gem/cucumber-gherkin#lib/gherkin/parser.rb:59
 class Gherkin::Parser
-  # pkg:gem/cucumber-gherkin#lib/gherkin/parser.rb:60
+  # pkg:gem/cucumber-gherkin#lib/gherkin/parser.rb:62
   def initialize(ast_builder = T.unsafe(nil)); end
 
-  # pkg:gem/cucumber-gherkin#lib/gherkin/parser.rb:97
+  # pkg:gem/cucumber-gherkin#lib/gherkin/parser.rb:99
   def add_error(context, error); end
 
-  # pkg:gem/cucumber-gherkin#lib/gherkin/parser.rb:91
+  # pkg:gem/cucumber-gherkin#lib/gherkin/parser.rb:93
   def build(context, token); end
 
-  # pkg:gem/cucumber-gherkin#lib/gherkin/parser.rb:108
+  # pkg:gem/cucumber-gherkin#lib/gherkin/parser.rb:110
   def end_rule(context, rule_type); end
 
-  # pkg:gem/cucumber-gherkin#lib/gherkin/parser.rb:114
+  # pkg:gem/cucumber-gherkin#lib/gherkin/parser.rb:116
   def get_result; end
 
-  # pkg:gem/cucumber-gherkin#lib/gherkin/parser.rb:3168
+  # pkg:gem/cucumber-gherkin#lib/gherkin/parser.rb:4010
   def lookahead0(context, current_token); end
 
-  # pkg:gem/cucumber-gherkin#lib/gherkin/parser.rb:3189
+  # pkg:gem/cucumber-gherkin#lib/gherkin/parser.rb:4031
   def lookahead1(context, current_token); end
 
-  # pkg:gem/cucumber-gherkin#lib/gherkin/parser.rb:164
+  # pkg:gem/cucumber-gherkin#lib/gherkin/parser.rb:166
   def match_BackgroundLine(context, token); end
 
-  # pkg:gem/cucumber-gherkin#lib/gherkin/parser.rb:136
+  # pkg:gem/cucumber-gherkin#lib/gherkin/parser.rb:138
   def match_Comment(context, token); end
 
-  # pkg:gem/cucumber-gherkin#lib/gherkin/parser.rb:192
+  # pkg:gem/cucumber-gherkin#lib/gherkin/parser.rb:194
   def match_DocStringSeparator(context, token); end
 
-  # pkg:gem/cucumber-gherkin#lib/gherkin/parser.rb:123
+  # pkg:gem/cucumber-gherkin#lib/gherkin/parser.rb:125
   def match_EOF(context, token); end
 
-  # pkg:gem/cucumber-gherkin#lib/gherkin/parser.rb:129
+  # pkg:gem/cucumber-gherkin#lib/gherkin/parser.rb:131
   def match_Empty(context, token); end
 
-  # pkg:gem/cucumber-gherkin#lib/gherkin/parser.rb:178
+  # pkg:gem/cucumber-gherkin#lib/gherkin/parser.rb:180
   def match_ExamplesLine(context, token); end
 
-  # pkg:gem/cucumber-gherkin#lib/gherkin/parser.rb:150
+  # pkg:gem/cucumber-gherkin#lib/gherkin/parser.rb:152
   def match_FeatureLine(context, token); end
 
-  # pkg:gem/cucumber-gherkin#lib/gherkin/parser.rb:206
+  # pkg:gem/cucumber-gherkin#lib/gherkin/parser.rb:208
   def match_Language(context, token); end
 
-  # pkg:gem/cucumber-gherkin#lib/gherkin/parser.rb:213
+  # pkg:gem/cucumber-gherkin#lib/gherkin/parser.rb:215
   def match_Other(context, token); end
 
-  # pkg:gem/cucumber-gherkin#lib/gherkin/parser.rb:157
+  # pkg:gem/cucumber-gherkin#lib/gherkin/parser.rb:159
   def match_RuleLine(context, token); end
 
-  # pkg:gem/cucumber-gherkin#lib/gherkin/parser.rb:171
+  # pkg:gem/cucumber-gherkin#lib/gherkin/parser.rb:173
   def match_ScenarioLine(context, token); end
 
-  # pkg:gem/cucumber-gherkin#lib/gherkin/parser.rb:185
+  # pkg:gem/cucumber-gherkin#lib/gherkin/parser.rb:187
   def match_StepLine(context, token); end
 
-  # pkg:gem/cucumber-gherkin#lib/gherkin/parser.rb:199
+  # pkg:gem/cucumber-gherkin#lib/gherkin/parser.rb:201
   def match_TableRow(context, token); end
 
-  # pkg:gem/cucumber-gherkin#lib/gherkin/parser.rb:143
+  # pkg:gem/cucumber-gherkin#lib/gherkin/parser.rb:145
   def match_TagLine(context, token); end
 
-  # pkg:gem/cucumber-gherkin#lib/gherkin/parser.rb:220
+  # pkg:gem/cucumber-gherkin#lib/gherkin/parser.rb:222
   def match_token(state, token, context); end
 
   # Start
   #
-  # pkg:gem/cucumber-gherkin#lib/gherkin/parser.rb:313
+  # pkg:gem/cucumber-gherkin#lib/gherkin/parser.rb:339
   def match_token_at_state0(token, context); end
 
   # GherkinDocument:0>Feature:0>FeatureHeader:0>#Language:0
   #
-  # pkg:gem/cucumber-gherkin#lib/gherkin/parser.rb:354
+  # pkg:gem/cucumber-gherkin#lib/gherkin/parser.rb:380
   def match_token_at_state1(token, context); end
+
+  # GherkinDocument:0>Feature:1>Background:2>Step:1>StepArg:0>__alt0:0>DataTableAndMaybeDocString:1>DocString:2>#DocStringSeparator:0
+  #
+  # pkg:gem/cucumber-gherkin#lib/gherkin/parser.rb:876
+  def match_token_at_state10(token, context); end
+
+  # GherkinDocument:0>Feature:2>ScenarioDefinition:0>Tags:0>#TagLine:0
+  #
+  # pkg:gem/cucumber-gherkin#lib/gherkin/parser.rb:948
+  def match_token_at_state11(token, context); end
 
   # GherkinDocument:0>Feature:2>ScenarioDefinition:1>Scenario:0>#ScenarioLine:0
   #
-  # pkg:gem/cucumber-gherkin#lib/gherkin/parser.rb:854
-  def match_token_at_state10(token, context); end
+  # pkg:gem/cucumber-gherkin#lib/gherkin/parser.rb:976
+  def match_token_at_state12(token, context); end
 
   # GherkinDocument:0>Feature:2>ScenarioDefinition:1>Scenario:1>DescriptionHelper:1>Description:0>__alt1:0>#Other:0
   #
-  # pkg:gem/cucumber-gherkin#lib/gherkin/parser.rb:939
-  def match_token_at_state11(token, context); end
+  # pkg:gem/cucumber-gherkin#lib/gherkin/parser.rb:1061
+  def match_token_at_state13(token, context); end
 
   # GherkinDocument:0>Feature:2>ScenarioDefinition:1>Scenario:2>Step:0>#StepLine:0
   #
-  # pkg:gem/cucumber-gherkin#lib/gherkin/parser.rb:1026
-  def match_token_at_state12(token, context); end
+  # pkg:gem/cucumber-gherkin#lib/gherkin/parser.rb:1148
+  def match_token_at_state14(token, context); end
 
-  # GherkinDocument:0>Feature:2>ScenarioDefinition:1>Scenario:2>Step:1>StepArg:0>__alt0:0>DataTable:0>#TableRow:0
+  # GherkinDocument:0>Feature:2>ScenarioDefinition:1>Scenario:2>Step:1>StepArg:0>__alt0:0>DataTableAndMaybeDocString:0>DataTable:0>#TableRow:0
   #
-  # pkg:gem/cucumber-gherkin#lib/gherkin/parser.rb:1123
-  def match_token_at_state13(token, context); end
+  # pkg:gem/cucumber-gherkin#lib/gherkin/parser.rb:1245
+  def match_token_at_state15(token, context); end
+
+  # GherkinDocument:0>Feature:2>ScenarioDefinition:1>Scenario:2>Step:1>StepArg:0>__alt0:0>DataTableAndMaybeDocString:1>DocString:0>#DocStringSeparator:0
+  #
+  # pkg:gem/cucumber-gherkin#lib/gherkin/parser.rb:1350
+  def match_token_at_state16(token, context); end
+
+  # GherkinDocument:0>Feature:2>ScenarioDefinition:1>Scenario:2>Step:1>StepArg:0>__alt0:0>DataTableAndMaybeDocString:1>DocString:2>#DocStringSeparator:0
+  #
+  # pkg:gem/cucumber-gherkin#lib/gherkin/parser.rb:1368
+  def match_token_at_state17(token, context); end
 
   # GherkinDocument:0>Feature:2>ScenarioDefinition:1>Scenario:3>ExamplesDefinition:0>Tags:0>#TagLine:0
   #
-  # pkg:gem/cucumber-gherkin#lib/gherkin/parser.rb:1222
-  def match_token_at_state14(token, context); end
+  # pkg:gem/cucumber-gherkin#lib/gherkin/parser.rb:1463
+  def match_token_at_state18(token, context); end
 
   # GherkinDocument:0>Feature:2>ScenarioDefinition:1>Scenario:3>ExamplesDefinition:1>Examples:0>#ExamplesLine:0
   #
-  # pkg:gem/cucumber-gherkin#lib/gherkin/parser.rb:1250
-  def match_token_at_state15(token, context); end
-
-  # GherkinDocument:0>Feature:2>ScenarioDefinition:1>Scenario:3>ExamplesDefinition:1>Examples:1>DescriptionHelper:1>Description:0>__alt1:0>#Other:0
-  #
-  # pkg:gem/cucumber-gherkin#lib/gherkin/parser.rb:1349
-  def match_token_at_state16(token, context); end
-
-  # GherkinDocument:0>Feature:2>ScenarioDefinition:1>Scenario:3>ExamplesDefinition:1>Examples:2>ExamplesTable:0>#TableRow:0
-  #
-  # pkg:gem/cucumber-gherkin#lib/gherkin/parser.rb:1450
-  def match_token_at_state17(token, context); end
-
-  # GherkinDocument:0>Feature:3>Rule:0>RuleHeader:0>Tags:0>#TagLine:0
-  #
-  # pkg:gem/cucumber-gherkin#lib/gherkin/parser.rb:1549
-  def match_token_at_state18(token, context); end
-
-  # GherkinDocument:0>Feature:3>Rule:0>RuleHeader:1>#RuleLine:0
-  #
-  # pkg:gem/cucumber-gherkin#lib/gherkin/parser.rb:1576
+  # pkg:gem/cucumber-gherkin#lib/gherkin/parser.rb:1491
   def match_token_at_state19(token, context); end
 
   # GherkinDocument:0>Feature:0>FeatureHeader:1>Tags:0>#TagLine:0
   #
-  # pkg:gem/cucumber-gherkin#lib/gherkin/parser.rb:381
+  # pkg:gem/cucumber-gherkin#lib/gherkin/parser.rb:407
   def match_token_at_state2(token, context); end
+
+  # GherkinDocument:0>Feature:2>ScenarioDefinition:1>Scenario:3>ExamplesDefinition:1>Examples:1>DescriptionHelper:1>Description:0>__alt1:0>#Other:0
+  #
+  # pkg:gem/cucumber-gherkin#lib/gherkin/parser.rb:1590
+  def match_token_at_state20(token, context); end
+
+  # GherkinDocument:0>Feature:2>ScenarioDefinition:1>Scenario:3>ExamplesDefinition:1>Examples:2>ExamplesTable:0>#TableRow:0
+  #
+  # pkg:gem/cucumber-gherkin#lib/gherkin/parser.rb:1691
+  def match_token_at_state21(token, context); end
+
+  # GherkinDocument:0>Feature:3>Rule:0>RuleHeader:0>Tags:0>#TagLine:0
+  #
+  # pkg:gem/cucumber-gherkin#lib/gherkin/parser.rb:1790
+  def match_token_at_state22(token, context); end
+
+  # GherkinDocument:0>Feature:3>Rule:0>RuleHeader:1>#RuleLine:0
+  #
+  # pkg:gem/cucumber-gherkin#lib/gherkin/parser.rb:1817
+  def match_token_at_state23(token, context); end
 
   # GherkinDocument:0>Feature:3>Rule:0>RuleHeader:2>DescriptionHelper:1>Description:0>__alt1:0>#Other:0
   #
-  # pkg:gem/cucumber-gherkin#lib/gherkin/parser.rb:1646
-  def match_token_at_state20(token, context); end
+  # pkg:gem/cucumber-gherkin#lib/gherkin/parser.rb:1887
+  def match_token_at_state24(token, context); end
 
   # GherkinDocument:0>Feature:3>Rule:1>Background:0>#BackgroundLine:0
   #
-  # pkg:gem/cucumber-gherkin#lib/gherkin/parser.rb:1716
-  def match_token_at_state21(token, context); end
+  # pkg:gem/cucumber-gherkin#lib/gherkin/parser.rb:1957
+  def match_token_at_state25(token, context); end
 
   # GherkinDocument:0>Feature:3>Rule:1>Background:1>DescriptionHelper:1>Description:0>__alt1:0>#Other:0
   #
-  # pkg:gem/cucumber-gherkin#lib/gherkin/parser.rb:1785
-  def match_token_at_state22(token, context); end
+  # pkg:gem/cucumber-gherkin#lib/gherkin/parser.rb:2026
+  def match_token_at_state26(token, context); end
 
   # GherkinDocument:0>Feature:3>Rule:1>Background:2>Step:0>#StepLine:0
   #
-  # pkg:gem/cucumber-gherkin#lib/gherkin/parser.rb:1854
-  def match_token_at_state23(token, context); end
-
-  # GherkinDocument:0>Feature:3>Rule:1>Background:2>Step:1>StepArg:0>__alt0:0>DataTable:0>#TableRow:0
-  #
-  # pkg:gem/cucumber-gherkin#lib/gherkin/parser.rb:1933
-  def match_token_at_state24(token, context); end
-
-  # GherkinDocument:0>Feature:3>Rule:2>ScenarioDefinition:0>Tags:0>#TagLine:0
-  #
-  # pkg:gem/cucumber-gherkin#lib/gherkin/parser.rb:2012
-  def match_token_at_state25(token, context); end
-
-  # GherkinDocument:0>Feature:3>Rule:2>ScenarioDefinition:1>Scenario:0>#ScenarioLine:0
-  #
-  # pkg:gem/cucumber-gherkin#lib/gherkin/parser.rb:2040
-  def match_token_at_state26(token, context); end
-
-  # GherkinDocument:0>Feature:3>Rule:2>ScenarioDefinition:1>Scenario:1>DescriptionHelper:1>Description:0>__alt1:0>#Other:0
-  #
-  # pkg:gem/cucumber-gherkin#lib/gherkin/parser.rb:2128
+  # pkg:gem/cucumber-gherkin#lib/gherkin/parser.rb:2095
   def match_token_at_state27(token, context); end
 
-  # GherkinDocument:0>Feature:3>Rule:2>ScenarioDefinition:1>Scenario:2>Step:0>#StepLine:0
+  # GherkinDocument:0>Feature:3>Rule:1>Background:2>Step:1>StepArg:0>__alt0:0>DataTableAndMaybeDocString:0>DataTable:0>#TableRow:0
   #
-  # pkg:gem/cucumber-gherkin#lib/gherkin/parser.rb:2218
+  # pkg:gem/cucumber-gherkin#lib/gherkin/parser.rb:2174
   def match_token_at_state28(token, context); end
 
-  # GherkinDocument:0>Feature:3>Rule:2>ScenarioDefinition:1>Scenario:2>Step:1>StepArg:0>__alt0:0>DataTable:0>#TableRow:0
+  # GherkinDocument:0>Feature:3>Rule:1>Background:2>Step:1>StepArg:0>__alt0:0>DataTableAndMaybeDocString:1>DocString:0>#DocStringSeparator:0
   #
-  # pkg:gem/cucumber-gherkin#lib/gherkin/parser.rb:2318
+  # pkg:gem/cucumber-gherkin#lib/gherkin/parser.rb:2259
   def match_token_at_state29(token, context); end
 
   # GherkinDocument:0>Feature:0>FeatureHeader:2>#FeatureLine:0
   #
-  # pkg:gem/cucumber-gherkin#lib/gherkin/parser.rb:408
+  # pkg:gem/cucumber-gherkin#lib/gherkin/parser.rb:434
   def match_token_at_state3(token, context); end
+
+  # GherkinDocument:0>Feature:3>Rule:1>Background:2>Step:1>StepArg:0>__alt0:0>DataTableAndMaybeDocString:1>DocString:2>#DocStringSeparator:0
+  #
+  # pkg:gem/cucumber-gherkin#lib/gherkin/parser.rb:2277
+  def match_token_at_state30(token, context); end
+
+  # GherkinDocument:0>Feature:3>Rule:2>ScenarioDefinition:0>Tags:0>#TagLine:0
+  #
+  # pkg:gem/cucumber-gherkin#lib/gherkin/parser.rb:2352
+  def match_token_at_state31(token, context); end
+
+  # GherkinDocument:0>Feature:3>Rule:2>ScenarioDefinition:1>Scenario:0>#ScenarioLine:0
+  #
+  # pkg:gem/cucumber-gherkin#lib/gherkin/parser.rb:2380
+  def match_token_at_state32(token, context); end
+
+  # GherkinDocument:0>Feature:3>Rule:2>ScenarioDefinition:1>Scenario:1>DescriptionHelper:1>Description:0>__alt1:0>#Other:0
+  #
+  # pkg:gem/cucumber-gherkin#lib/gherkin/parser.rb:2468
+  def match_token_at_state33(token, context); end
+
+  # GherkinDocument:0>Feature:3>Rule:2>ScenarioDefinition:1>Scenario:2>Step:0>#StepLine:0
+  #
+  # pkg:gem/cucumber-gherkin#lib/gherkin/parser.rb:2558
+  def match_token_at_state34(token, context); end
+
+  # GherkinDocument:0>Feature:3>Rule:2>ScenarioDefinition:1>Scenario:2>Step:1>StepArg:0>__alt0:0>DataTableAndMaybeDocString:0>DataTable:0>#TableRow:0
+  #
+  # pkg:gem/cucumber-gherkin#lib/gherkin/parser.rb:2658
+  def match_token_at_state35(token, context); end
+
+  # GherkinDocument:0>Feature:3>Rule:2>ScenarioDefinition:1>Scenario:2>Step:1>StepArg:0>__alt0:0>DataTableAndMaybeDocString:1>DocString:0>#DocStringSeparator:0
+  #
+  # pkg:gem/cucumber-gherkin#lib/gherkin/parser.rb:2766
+  def match_token_at_state36(token, context); end
+
+  # GherkinDocument:0>Feature:3>Rule:2>ScenarioDefinition:1>Scenario:2>Step:1>StepArg:0>__alt0:0>DataTableAndMaybeDocString:1>DocString:2>#DocStringSeparator:0
+  #
+  # pkg:gem/cucumber-gherkin#lib/gherkin/parser.rb:2784
+  def match_token_at_state37(token, context); end
 
   # GherkinDocument:0>Feature:3>Rule:2>ScenarioDefinition:1>Scenario:3>ExamplesDefinition:0>Tags:0>#TagLine:0
   #
-  # pkg:gem/cucumber-gherkin#lib/gherkin/parser.rb:2420
-  def match_token_at_state30(token, context); end
+  # pkg:gem/cucumber-gherkin#lib/gherkin/parser.rb:2882
+  def match_token_at_state38(token, context); end
 
   # GherkinDocument:0>Feature:3>Rule:2>ScenarioDefinition:1>Scenario:3>ExamplesDefinition:1>Examples:0>#ExamplesLine:0
   #
-  # pkg:gem/cucumber-gherkin#lib/gherkin/parser.rb:2448
-  def match_token_at_state31(token, context); end
-
-  # GherkinDocument:0>Feature:3>Rule:2>ScenarioDefinition:1>Scenario:3>ExamplesDefinition:1>Examples:1>DescriptionHelper:1>Description:0>__alt1:0>#Other:0
-  #
-  # pkg:gem/cucumber-gherkin#lib/gherkin/parser.rb:2550
-  def match_token_at_state32(token, context); end
-
-  # GherkinDocument:0>Feature:3>Rule:2>ScenarioDefinition:1>Scenario:3>ExamplesDefinition:1>Examples:2>ExamplesTable:0>#TableRow:0
-  #
-  # pkg:gem/cucumber-gherkin#lib/gherkin/parser.rb:2654
-  def match_token_at_state33(token, context); end
-
-  # GherkinDocument:0>Feature:3>Rule:2>ScenarioDefinition:1>Scenario:2>Step:1>StepArg:0>__alt0:1>DocString:0>#DocStringSeparator:0
-  #
-  # pkg:gem/cucumber-gherkin#lib/gherkin/parser.rb:2756
-  def match_token_at_state35(token, context); end
-
-  # GherkinDocument:0>Feature:3>Rule:2>ScenarioDefinition:1>Scenario:2>Step:1>StepArg:0>__alt0:1>DocString:2>#DocStringSeparator:0
-  #
-  # pkg:gem/cucumber-gherkin#lib/gherkin/parser.rb:2774
-  def match_token_at_state36(token, context); end
-
-  # GherkinDocument:0>Feature:3>Rule:1>Background:2>Step:1>StepArg:0>__alt0:1>DocString:0>#DocStringSeparator:0
-  #
-  # pkg:gem/cucumber-gherkin#lib/gherkin/parser.rb:2872
-  def match_token_at_state37(token, context); end
-
-  # GherkinDocument:0>Feature:3>Rule:1>Background:2>Step:1>StepArg:0>__alt0:1>DocString:2>#DocStringSeparator:0
-  #
-  # pkg:gem/cucumber-gherkin#lib/gherkin/parser.rb:2890
-  def match_token_at_state38(token, context); end
-
-  # GherkinDocument:0>Feature:2>ScenarioDefinition:1>Scenario:2>Step:1>StepArg:0>__alt0:1>DocString:0>#DocStringSeparator:0
-  #
-  # pkg:gem/cucumber-gherkin#lib/gherkin/parser.rb:2965
+  # pkg:gem/cucumber-gherkin#lib/gherkin/parser.rb:2910
   def match_token_at_state39(token, context); end
 
   # GherkinDocument:0>Feature:0>FeatureHeader:3>DescriptionHelper:1>Description:0>__alt1:0>#Other:0
   #
-  # pkg:gem/cucumber-gherkin#lib/gherkin/parser.rb:475
+  # pkg:gem/cucumber-gherkin#lib/gherkin/parser.rb:501
   def match_token_at_state4(token, context); end
 
-  # GherkinDocument:0>Feature:2>ScenarioDefinition:1>Scenario:2>Step:1>StepArg:0>__alt0:1>DocString:2>#DocStringSeparator:0
+  # GherkinDocument:0>Feature:3>Rule:2>ScenarioDefinition:1>Scenario:3>ExamplesDefinition:1>Examples:1>DescriptionHelper:1>Description:0>__alt1:0>#Other:0
   #
-  # pkg:gem/cucumber-gherkin#lib/gherkin/parser.rb:2983
+  # pkg:gem/cucumber-gherkin#lib/gherkin/parser.rb:3012
   def match_token_at_state40(token, context); end
 
-  # GherkinDocument:0>Feature:1>Background:2>Step:1>StepArg:0>__alt0:1>DocString:0>#DocStringSeparator:0
+  # GherkinDocument:0>Feature:3>Rule:2>ScenarioDefinition:1>Scenario:3>ExamplesDefinition:1>Examples:2>ExamplesTable:0>#TableRow:0
   #
-  # pkg:gem/cucumber-gherkin#lib/gherkin/parser.rb:3078
+  # pkg:gem/cucumber-gherkin#lib/gherkin/parser.rb:3116
   def match_token_at_state41(token, context); end
 
-  # GherkinDocument:0>Feature:1>Background:2>Step:1>StepArg:0>__alt0:1>DocString:2>#DocStringSeparator:0
+  # GherkinDocument:0>Feature:3>Rule:2>ScenarioDefinition:1>Scenario:2>Step:1>StepArg:0>__alt0:1>DocStringAndMaybeDataTable:0>DocString:0>#DocStringSeparator:0
   #
-  # pkg:gem/cucumber-gherkin#lib/gherkin/parser.rb:3096
-  def match_token_at_state42(token, context); end
+  # pkg:gem/cucumber-gherkin#lib/gherkin/parser.rb:3218
+  def match_token_at_state43(token, context); end
+
+  # GherkinDocument:0>Feature:3>Rule:2>ScenarioDefinition:1>Scenario:2>Step:1>StepArg:0>__alt0:1>DocStringAndMaybeDataTable:0>DocString:2>#DocStringSeparator:0
+  #
+  # pkg:gem/cucumber-gherkin#lib/gherkin/parser.rb:3236
+  def match_token_at_state44(token, context); end
+
+  # GherkinDocument:0>Feature:3>Rule:2>ScenarioDefinition:1>Scenario:2>Step:1>StepArg:0>__alt0:1>DocStringAndMaybeDataTable:1>DataTable:0>#TableRow:0
+  #
+  # pkg:gem/cucumber-gherkin#lib/gherkin/parser.rb:3340
+  def match_token_at_state45(token, context); end
+
+  # GherkinDocument:0>Feature:3>Rule:1>Background:2>Step:1>StepArg:0>__alt0:1>DocStringAndMaybeDataTable:0>DocString:0>#DocStringSeparator:0
+  #
+  # pkg:gem/cucumber-gherkin#lib/gherkin/parser.rb:3442
+  def match_token_at_state46(token, context); end
+
+  # GherkinDocument:0>Feature:3>Rule:1>Background:2>Step:1>StepArg:0>__alt0:1>DocStringAndMaybeDataTable:0>DocString:2>#DocStringSeparator:0
+  #
+  # pkg:gem/cucumber-gherkin#lib/gherkin/parser.rb:3460
+  def match_token_at_state47(token, context); end
+
+  # GherkinDocument:0>Feature:3>Rule:1>Background:2>Step:1>StepArg:0>__alt0:1>DocStringAndMaybeDataTable:1>DataTable:0>#TableRow:0
+  #
+  # pkg:gem/cucumber-gherkin#lib/gherkin/parser.rb:3541
+  def match_token_at_state48(token, context); end
+
+  # GherkinDocument:0>Feature:2>ScenarioDefinition:1>Scenario:2>Step:1>StepArg:0>__alt0:1>DocStringAndMaybeDataTable:0>DocString:0>#DocStringSeparator:0
+  #
+  # pkg:gem/cucumber-gherkin#lib/gherkin/parser.rb:3620
+  def match_token_at_state49(token, context); end
 
   # GherkinDocument:0>Feature:1>Background:0>#BackgroundLine:0
   #
-  # pkg:gem/cucumber-gherkin#lib/gherkin/parser.rb:542
+  # pkg:gem/cucumber-gherkin#lib/gherkin/parser.rb:568
   def match_token_at_state5(token, context); end
+
+  # GherkinDocument:0>Feature:2>ScenarioDefinition:1>Scenario:2>Step:1>StepArg:0>__alt0:1>DocStringAndMaybeDataTable:0>DocString:2>#DocStringSeparator:0
+  #
+  # pkg:gem/cucumber-gherkin#lib/gherkin/parser.rb:3638
+  def match_token_at_state50(token, context); end
+
+  # GherkinDocument:0>Feature:2>ScenarioDefinition:1>Scenario:2>Step:1>StepArg:0>__alt0:1>DocStringAndMaybeDataTable:1>DataTable:0>#TableRow:0
+  #
+  # pkg:gem/cucumber-gherkin#lib/gherkin/parser.rb:3739
+  def match_token_at_state51(token, context); end
+
+  # GherkinDocument:0>Feature:1>Background:2>Step:1>StepArg:0>__alt0:1>DocStringAndMaybeDataTable:0>DocString:0>#DocStringSeparator:0
+  #
+  # pkg:gem/cucumber-gherkin#lib/gherkin/parser.rb:3838
+  def match_token_at_state52(token, context); end
+
+  # GherkinDocument:0>Feature:1>Background:2>Step:1>StepArg:0>__alt0:1>DocStringAndMaybeDataTable:0>DocString:2>#DocStringSeparator:0
+  #
+  # pkg:gem/cucumber-gherkin#lib/gherkin/parser.rb:3856
+  def match_token_at_state53(token, context); end
+
+  # GherkinDocument:0>Feature:1>Background:2>Step:1>StepArg:0>__alt0:1>DocStringAndMaybeDataTable:1>DataTable:0>#TableRow:0
+  #
+  # pkg:gem/cucumber-gherkin#lib/gherkin/parser.rb:3934
+  def match_token_at_state54(token, context); end
 
   # GherkinDocument:0>Feature:1>Background:1>DescriptionHelper:1>Description:0>__alt1:0>#Other:0
   #
-  # pkg:gem/cucumber-gherkin#lib/gherkin/parser.rb:608
+  # pkg:gem/cucumber-gherkin#lib/gherkin/parser.rb:634
   def match_token_at_state6(token, context); end
 
   # GherkinDocument:0>Feature:1>Background:2>Step:0>#StepLine:0
   #
-  # pkg:gem/cucumber-gherkin#lib/gherkin/parser.rb:674
+  # pkg:gem/cucumber-gherkin#lib/gherkin/parser.rb:700
   def match_token_at_state7(token, context); end
 
-  # GherkinDocument:0>Feature:1>Background:2>Step:1>StepArg:0>__alt0:0>DataTable:0>#TableRow:0
+  # GherkinDocument:0>Feature:1>Background:2>Step:1>StepArg:0>__alt0:0>DataTableAndMaybeDocString:0>DataTable:0>#TableRow:0
   #
-  # pkg:gem/cucumber-gherkin#lib/gherkin/parser.rb:750
+  # pkg:gem/cucumber-gherkin#lib/gherkin/parser.rb:776
   def match_token_at_state8(token, context); end
 
-  # GherkinDocument:0>Feature:2>ScenarioDefinition:0>Tags:0>#TagLine:0
+  # GherkinDocument:0>Feature:1>Background:2>Step:1>StepArg:0>__alt0:0>DataTableAndMaybeDocString:1>DocString:0>#DocStringSeparator:0
   #
-  # pkg:gem/cucumber-gherkin#lib/gherkin/parser.rb:826
+  # pkg:gem/cucumber-gherkin#lib/gherkin/parser.rb:858
   def match_token_at_state9(token, context); end
 
-  # pkg:gem/cucumber-gherkin#lib/gherkin/parser.rb:64
+  # pkg:gem/cucumber-gherkin#lib/gherkin/parser.rb:66
   def parse(token_scanner, token_matcher = T.unsafe(nil)); end
 
-  # pkg:gem/cucumber-gherkin#lib/gherkin/parser.rb:118
+  # pkg:gem/cucumber-gherkin#lib/gherkin/parser.rb:120
   def read_token(context); end
 
-  # pkg:gem/cucumber-gherkin#lib/gherkin/parser.rb:102
+  # pkg:gem/cucumber-gherkin#lib/gherkin/parser.rb:104
   def start_rule(context, rule_type); end
 
-  # pkg:gem/cucumber-gherkin#lib/gherkin/parser.rb:58
+  # pkg:gem/cucumber-gherkin#lib/gherkin/parser.rb:60
   def stop_at_first_error; end
 
-  # pkg:gem/cucumber-gherkin#lib/gherkin/parser.rb:58
+  # pkg:gem/cucumber-gherkin#lib/gherkin/parser.rb:60
   def stop_at_first_error=(_arg0); end
 
   private
 
-  # pkg:gem/cucumber-gherkin#lib/gherkin/parser.rb:3212
-  def handle_ast_error(context, &_arg1); end
+  # pkg:gem/cucumber-gherkin#lib/gherkin/parser.rb:4054
+  def handle_ast_error(context, &); end
 
-  # pkg:gem/cucumber-gherkin#lib/gherkin/parser.rb:3216
+  # pkg:gem/cucumber-gherkin#lib/gherkin/parser.rb:4058
   def handle_external_error(context, default_value, &action); end
 end
 
-# pkg:gem/cucumber-gherkin#lib/gherkin/parser.rb:46
+# pkg:gem/cucumber-gherkin#lib/gherkin/parser.rb:48
 class Gherkin::ParserContext
-  # pkg:gem/cucumber-gherkin#lib/gherkin/parser.rb:49
+  # pkg:gem/cucumber-gherkin#lib/gherkin/parser.rb:51
   def initialize(token_scanner, token_matcher, token_queue, errors); end
 
-  # pkg:gem/cucumber-gherkin#lib/gherkin/parser.rb:47
+  # pkg:gem/cucumber-gherkin#lib/gherkin/parser.rb:49
   def errors; end
 
-  # pkg:gem/cucumber-gherkin#lib/gherkin/parser.rb:47
+  # pkg:gem/cucumber-gherkin#lib/gherkin/parser.rb:49
   def token_matcher; end
 
-  # pkg:gem/cucumber-gherkin#lib/gherkin/parser.rb:47
+  # pkg:gem/cucumber-gherkin#lib/gherkin/parser.rb:49
   def token_queue; end
 
-  # pkg:gem/cucumber-gherkin#lib/gherkin/parser.rb:47
+  # pkg:gem/cucumber-gherkin#lib/gherkin/parser.rb:49
   def token_scanner; end
 end
 
@@ -570,19 +630,19 @@ class Gherkin::Pickles::Compiler
   # pkg:gem/cucumber-gherkin#lib/gherkin/pickles/compiler.rb:143
   def interpolate(name, variable_cells, value_cells); end
 
-  # pkg:gem/cucumber-gherkin#lib/gherkin/pickles/compiler.rb:176
-  def pickle_data_table(data_table, variable_cells, value_cells); end
+  # pkg:gem/cucumber-gherkin#lib/gherkin/pickles/compiler.rb:178
+  def pickle_data_table(argument_index, data_table, variable_cells, value_cells); end
 
-  # pkg:gem/cucumber-gherkin#lib/gherkin/pickles/compiler.rb:190
-  def pickle_doc_string(doc_string, variable_cells, value_cells); end
+  # pkg:gem/cucumber-gherkin#lib/gherkin/pickles/compiler.rb:193
+  def pickle_doc_string(argument_index, doc_string, variable_cells, value_cells); end
 
   # pkg:gem/cucumber-gherkin#lib/gherkin/pickles/compiler.rb:151
   def pickle_step_props(step, variable_cells, values_row, keyword_type); end
 
-  # pkg:gem/cucumber-gherkin#lib/gherkin/pickles/compiler.rb:202
+  # pkg:gem/cucumber-gherkin#lib/gherkin/pickles/compiler.rb:206
   def pickle_tag(tag); end
 
-  # pkg:gem/cucumber-gherkin#lib/gherkin/pickles/compiler.rb:198
+  # pkg:gem/cucumber-gherkin#lib/gherkin/pickles/compiler.rb:202
   def pickle_tags(tags); end
 end
 

@@ -1618,7 +1618,7 @@ class PG::Connection
   # pkg:gem/pg#lib/pg/connection.rb:526
   def put_copy_end(*args); end
 
-  # pkg:gem/pg#lib/pg/connection.rb:1174
+  # pkg:gem/pg#lib/pg/connection.rb:1175
   def query(*_arg0); end
 
   # pkg:gem/pg#lib/pg.rb:52
@@ -1850,7 +1850,7 @@ class PG::Connection
 
   private
 
-  # pkg:gem/pg#lib/pg/connection.rb:874
+  # pkg:gem/pg#lib/pg/connection.rb:875
   def async_connect_or_reset(poll_meth); end
 
   # pkg:gem/pg#lib/pg.rb:52
@@ -1879,16 +1879,16 @@ class PG::Connection
     # Do not use this method in production code.
     # Any issues with the default setting of <tt>async_api=true</tt> should be reported to the maintainers instead.
     #
-    # pkg:gem/pg#lib/pg/connection.rb:1170
+    # pkg:gem/pg#lib/pg/connection.rb:1171
     def async_api=(enable); end
 
-    # pkg:gem/pg#lib/pg/connection.rb:963
+    # pkg:gem/pg#lib/pg/connection.rb:964
     def async_connect(*args); end
 
-    # pkg:gem/pg#lib/pg/connection.rb:1083
+    # pkg:gem/pg#lib/pg/connection.rb:1084
     def async_ping(*args); end
 
-    # pkg:gem/pg#lib/pg/connection.rb:1147
+    # pkg:gem/pg#lib/pg/connection.rb:1148
     def async_send_api=(enable); end
 
     # Returns an array of Hashes with connection defaults. See ::conndefaults
@@ -1905,7 +1905,7 @@ class PG::Connection
     # pkg:gem/pg#lib/pg/connection.rb:333
     def conndefaults_hash; end
 
-    # pkg:gem/pg#lib/pg/connection.rb:964
+    # pkg:gem/pg#lib/pg/connection.rb:965
     def connect(*args); end
 
     # Convert Hash options to connection String
@@ -2021,10 +2021,10 @@ class PG::Connection
     #   It's still possible to do load balancing with +load_balance_hosts+ set to +random+ and to increase the number of connections a node gets, when the hostname is provided multiple times in the host string.
     #   This is because in non-timeout cases the host is tried multiple times.
     #
-    # pkg:gem/pg#lib/pg/connection.rb:951
+    # pkg:gem/pg#lib/pg/connection.rb:952
     def new(*args); end
 
-    # pkg:gem/pg#lib/pg/connection.rb:965
+    # pkg:gem/pg#lib/pg/connection.rb:966
     def open(*args); end
 
     # Parse the connection +args+ into a connection-parameter string.
@@ -2067,7 +2067,7 @@ class PG::Connection
     #
     # See also check_socket for a way to check the connection without doing any server communication.
     #
-    # pkg:gem/pg#lib/pg/connection.rb:1074
+    # pkg:gem/pg#lib/pg/connection.rb:1075
     def ping(*args); end
 
     # Quote a single +value+ for use in a connection-parameter string.
@@ -2078,10 +2078,10 @@ class PG::Connection
     # pkg:gem/pg#lib/pg.rb:52
     def quote_ident(_arg0); end
 
-    # pkg:gem/pg#lib/pg/connection.rb:966
+    # pkg:gem/pg#lib/pg/connection.rb:967
     def setdb(*args); end
 
-    # pkg:gem/pg#lib/pg/connection.rb:967
+    # pkg:gem/pg#lib/pg/connection.rb:968
     def setdblogin(*args); end
 
     # pkg:gem/pg#lib/pg.rb:52
@@ -2095,16 +2095,16 @@ class PG::Connection
 
     private
 
-    # pkg:gem/pg#lib/pg/connection.rb:996
+    # pkg:gem/pg#lib/pg/connection.rb:997
     def connect_to_hosts(*args); end
 
-    # pkg:gem/pg#lib/pg/connection.rb:1044
+    # pkg:gem/pg#lib/pg/connection.rb:1045
     def host_is_named_pipe?(host_string); end
 
     # Resolve DNS in Ruby to avoid blocking state while connecting.
     # Multiple comma-separated values are generated, if the hostname resolves to both IPv4 and IPv6 addresses.
     #
-    # pkg:gem/pg#lib/pg/connection.rb:971
+    # pkg:gem/pg#lib/pg/connection.rb:972
     def resolve_hosts(iopts); end
   end
 end
@@ -2151,7 +2151,7 @@ module PG::Connection::Pollable
   #
   # Return the number of remaining hosts.
   #
-  # pkg:gem/pg#lib/pg/connection.rb:843
+  # pkg:gem/pg#lib/pg/connection.rb:844
   def remove_current_host(iopts); end
 end
 
@@ -2298,6 +2298,9 @@ class PG::DatatypeMismatch < ::PG::SyntaxErrorOrAccessRuleViolation; end
 
 # pkg:gem/pg#lib/pg.rb:52
 class PG::DatetimeFieldOverflow < ::PG::DataException; end
+
+# pkg:gem/pg#lib/pg.rb:52
+class PG::DatumVersionMismatch < ::PG::DataException; end
 
 # pkg:gem/pg#lib/pg.rb:52
 class PG::DependentObjectsStillExist < ::PG::DependentPrivilegeDescriptorsStillExist; end
@@ -3168,6 +3171,9 @@ module PG::TextDecoder
     private
 
     # pkg:gem/pg#lib/pg.rb:52
+    def init_date; end
+
+    # pkg:gem/pg#lib/pg.rb:52
     def init_inet; end
 
     # pkg:gem/pg#lib/pg.rb:52
@@ -3209,15 +3215,14 @@ end
 
 PG::TextDecoder::CopyRow::CFUNC = T.let(T.unsafe(nil), Object)
 
-# This is a decoder class for conversion of PostgreSQL date type to Ruby Date values.
-#
-# As soon as this class is used, it requires the ruby standard library 'date'.
-#
-# pkg:gem/pg#lib/pg/text_decoder/date.rb:11
+# pkg:gem/pg#lib/pg/text_decoder/date.rb:7
 class PG::TextDecoder::Date < ::PG::SimpleDecoder
-  # pkg:gem/pg#lib/pg/text_decoder/date.rb:12
-  def decode(string, tuple = T.unsafe(nil), field = T.unsafe(nil)); end
+  # pkg:gem/pg#lib/pg/text_decoder/date.rb:7
+  def decode(*_arg0); end
 end
+
+# pkg:gem/pg#lib/pg/text_decoder/date.rb:7
+PG::TextDecoder::Date::CFUNC = T.let(T.unsafe(nil), Object)
 
 # pkg:gem/pg#lib/pg.rb:52
 class PG::TextDecoder::Float < ::PG::SimpleDecoder
@@ -3540,6 +3545,9 @@ class PG::Tuple
 
   # pkg:gem/pg#lib/pg.rb:52
   def fetch(*_arg0); end
+
+  # pkg:gem/pg#lib/pg.rb:52
+  def freeze; end
 
   # pkg:gem/pg#lib/pg/tuple.rb:14
   def has_key?(key); end

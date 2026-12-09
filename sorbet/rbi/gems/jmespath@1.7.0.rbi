@@ -74,13 +74,13 @@ class JMESPath::Lexer
 
   private
 
-  # pkg:gem/jmespath#lib/jmespath/lexer.rb:277
+  # pkg:gem/jmespath#lib/jmespath/lexer.rb:281
   def inside(chars, delim, type); end
 
-  # pkg:gem/jmespath#lib/jmespath/lexer.rb:268
+  # pkg:gem/jmespath#lib/jmespath/lexer.rb:272
   def match_or(chars, current, expected, type, or_type); end
 
-  # pkg:gem/jmespath#lib/jmespath/lexer.rb:346
+  # pkg:gem/jmespath#lib/jmespath/lexer.rb:350
   def parse_json(token, quoted = T.unsafe(nil)); end
 
   class << self
@@ -110,23 +110,23 @@ class JMESPath::Lexer
     # if we have to wrap scalar JSON values to parse them or not.
     # @api private
     #
-    # pkg:gem/jmespath#lib/jmespath/lexer.rb:322
+    # pkg:gem/jmespath#lib/jmespath/lexer.rb:326
     def requires_wrapping?; end
   end
 end
 
-# pkg:gem/jmespath#lib/jmespath/lexer.rb:364
+# pkg:gem/jmespath#lib/jmespath/lexer.rb:368
 class JMESPath::Lexer::CharacterStream
-  # pkg:gem/jmespath#lib/jmespath/lexer.rb:365
+  # pkg:gem/jmespath#lib/jmespath/lexer.rb:369
   def initialize(chars); end
 
-  # pkg:gem/jmespath#lib/jmespath/lexer.rb:370
+  # pkg:gem/jmespath#lib/jmespath/lexer.rb:374
   def current; end
 
-  # pkg:gem/jmespath#lib/jmespath/lexer.rb:374
+  # pkg:gem/jmespath#lib/jmespath/lexer.rb:378
   def next; end
 
-  # pkg:gem/jmespath#lib/jmespath/lexer.rb:379
+  # pkg:gem/jmespath#lib/jmespath/lexer.rb:383
   def position; end
 end
 
@@ -260,22 +260,6 @@ JMESPath::Lexer::T_UNKNOWN = T.let(T.unsafe(nil), Symbol)
 JMESPath::Lexer::VALID_IDENTIFIERS = T.let(T.unsafe(nil), Set)
 
 # @api private
-# @api private
-# @api private
-# @api private
-# @api private
-# @api private
-# @api private
-# @api private
-# @api private
-# @api private
-# @api private
-# @api private
-# @api private
-# @api private
-# @api private
-# @api private
-# @api private
 #
 # pkg:gem/jmespath#lib/jmespath/nodes.rb:4
 module JMESPath::Nodes; end
@@ -319,33 +303,31 @@ class JMESPath::Nodes::CeilFunction < ::JMESPath::Nodes::Function
   def call(args); end
 end
 
-# pkg:gem/jmespath#lib/jmespath/nodes/subexpression.rb:38
+# pkg:gem/jmespath#lib/jmespath/nodes/subexpression.rb:41
 class JMESPath::Nodes::Chain
-  # pkg:gem/jmespath#lib/jmespath/nodes/subexpression.rb:39
+  # pkg:gem/jmespath#lib/jmespath/nodes/subexpression.rb:42
   def initialize(children); end
 
-  # pkg:gem/jmespath#lib/jmespath/nodes/subexpression.rb:49
+  # Replaces each run of consecutive fields, such as `a.b.c`, with a
+  # single node that looks up all of the keys.
+  #
+  # pkg:gem/jmespath#lib/jmespath/nodes/subexpression.rb:54
   def optimize; end
 
-  # pkg:gem/jmespath#lib/jmespath/nodes/subexpression.rb:43
+  # pkg:gem/jmespath#lib/jmespath/nodes/subexpression.rb:46
   def visit(value); end
 end
 
-# pkg:gem/jmespath#lib/jmespath/nodes/field.rb:41
+# pkg:gem/jmespath#lib/jmespath/nodes/field.rb:58
 class JMESPath::Nodes::ChainedField < ::JMESPath::Nodes::Field
-  # pkg:gem/jmespath#lib/jmespath/nodes/field.rb:42
+  # pkg:gem/jmespath#lib/jmespath/nodes/field.rb:59
   def initialize(keys); end
 
-  # pkg:gem/jmespath#lib/jmespath/nodes/field.rb:66
-  def chain(other); end
-
-  # pkg:gem/jmespath#lib/jmespath/nodes/field.rb:49
-  def visit(obj); end
-
-  private
-
-  # pkg:gem/jmespath#lib/jmespath/nodes/field.rb:72
+  # pkg:gem/jmespath#lib/jmespath/nodes/field.rb:83
   def keys; end
+
+  # pkg:gem/jmespath#lib/jmespath/nodes/field.rb:66
+  def visit(obj); end
 end
 
 # pkg:gem/jmespath#lib/jmespath/nodes/comparator.rb:5
@@ -441,11 +423,11 @@ class JMESPath::Nodes::Comparators::Neq < ::JMESPath::Nodes::Comparator
   def check(left_value, right_value); end
 end
 
-# pkg:gem/jmespath#lib/jmespath/nodes/function.rb:503
+# pkg:gem/jmespath#lib/jmespath/nodes/function.rb:511
 module JMESPath::Nodes::CompareBy
   include ::JMESPath::Nodes::TypeChecker
 
-  # pkg:gem/jmespath#lib/jmespath/nodes/function.rb:506
+  # pkg:gem/jmespath#lib/jmespath/nodes/function.rb:514
   def compare_by(mode, *args); end
 end
 
@@ -461,9 +443,9 @@ class JMESPath::Nodes::Condition < ::JMESPath::Nodes::Node
   def visit(value); end
 end
 
-# pkg:gem/jmespath#lib/jmespath/nodes/function.rb:146
+# pkg:gem/jmespath#lib/jmespath/nodes/function.rb:148
 class JMESPath::Nodes::ContainsFunction < ::JMESPath::Nodes::Function
-  # pkg:gem/jmespath#lib/jmespath/nodes/function.rb:149
+  # pkg:gem/jmespath#lib/jmespath/nodes/function.rb:151
   def call(args); end
 end
 
@@ -473,11 +455,11 @@ class JMESPath::Nodes::Current < ::JMESPath::Nodes::Node
   def visit(value); end
 end
 
-# pkg:gem/jmespath#lib/jmespath/nodes/function.rb:558
+# pkg:gem/jmespath#lib/jmespath/nodes/function.rb:566
 class JMESPath::Nodes::EndsWithFunction < ::JMESPath::Nodes::Function
   include ::JMESPath::Nodes::TypeChecker
 
-  # pkg:gem/jmespath#lib/jmespath/nodes/function.rb:563
+  # pkg:gem/jmespath#lib/jmespath/nodes/function.rb:571
   def call(args); end
 end
 
@@ -529,19 +511,32 @@ class JMESPath::Nodes::Field < ::JMESPath::Nodes::Node
   # pkg:gem/jmespath#lib/jmespath/nodes/field.rb:6
   def initialize(key); end
 
-  # pkg:gem/jmespath#lib/jmespath/nodes/field.rb:30
-  def chain(other); end
-
-  # pkg:gem/jmespath#lib/jmespath/nodes/field.rb:26
-  def chains_with?(other); end
+  # pkg:gem/jmespath#lib/jmespath/nodes/field.rb:36
+  def keys; end
 
   # pkg:gem/jmespath#lib/jmespath/nodes/field.rb:11
   def visit(value); end
 
-  protected
+  private
 
-  # pkg:gem/jmespath#lib/jmespath/nodes/field.rb:36
-  def keys; end
+  # Returns nil when the index is too large for Ruby to use as an index.
+  #
+  # pkg:gem/jmespath#lib/jmespath/nodes/field.rb:43
+  def element_at(array, index); end
+
+  # Returns nil when the name is a method of the struct that is not one
+  # of its members, such as `to_s`.
+  #
+  # pkg:gem/jmespath#lib/jmespath/nodes/field.rb:51
+  def struct_member(struct, name); end
+
+  class << self
+    # @param [Array<Field>] fields One or more consecutive fields.
+    # @return [Field] A single field that looks up the keys of all of them.
+    #
+    # pkg:gem/jmespath#lib/jmespath/nodes/field.rb:28
+    def merge(fields); end
+  end
 end
 
 # pkg:gem/jmespath#lib/jmespath/nodes/flatten.rb:5
@@ -556,9 +551,9 @@ class JMESPath::Nodes::Flatten < ::JMESPath::Nodes::Node
   def visit(value); end
 end
 
-# pkg:gem/jmespath#lib/jmespath/nodes/function.rb:166
+# pkg:gem/jmespath#lib/jmespath/nodes/function.rb:169
 class JMESPath::Nodes::FloorFunction < ::JMESPath::Nodes::Function
-  # pkg:gem/jmespath#lib/jmespath/nodes/function.rb:169
+  # pkg:gem/jmespath#lib/jmespath/nodes/function.rb:172
   def call(args); end
 end
 
@@ -614,34 +609,43 @@ end
 # pkg:gem/jmespath#lib/jmespath/nodes/index.rb:5
 JMESPath::Nodes::Index = JMESPath::Nodes::Field
 
-# pkg:gem/jmespath#lib/jmespath/nodes/function.rb:351
+# pkg:gem/jmespath#lib/jmespath/nodes/function.rb:356
 class JMESPath::Nodes::JoinFunction < ::JMESPath::Nodes::Function
-  # pkg:gem/jmespath#lib/jmespath/nodes/function.rb:354
+  # pkg:gem/jmespath#lib/jmespath/nodes/function.rb:359
   def call(args); end
 end
 
-# pkg:gem/jmespath#lib/jmespath/nodes/function.rb:311
+# pkg:gem/jmespath#lib/jmespath/nodes/function.rb:316
 class JMESPath::Nodes::KeysFunction < ::JMESPath::Nodes::Function
-  # pkg:gem/jmespath#lib/jmespath/nodes/function.rb:314
+  # pkg:gem/jmespath#lib/jmespath/nodes/function.rb:319
   def call(args); end
 end
 
-# pkg:gem/jmespath#lib/jmespath/nodes/function.rb:183
+# pkg:gem/jmespath#lib/jmespath/nodes/function.rb:188
 class JMESPath::Nodes::LengthFunction < ::JMESPath::Nodes::Function
-  # pkg:gem/jmespath#lib/jmespath/nodes/function.rb:186
+  # pkg:gem/jmespath#lib/jmespath/nodes/function.rb:191
   def call(args); end
 end
 
 # pkg:gem/jmespath#lib/jmespath/nodes/literal.rb:5
 class JMESPath::Nodes::Literal < ::JMESPath::Nodes::Node
-  # pkg:gem/jmespath#lib/jmespath/nodes/literal.rb:8
+  # The value is frozen, including nested values. A parsed expression
+  # can be cached and evaluated many times, and {#visit} returns the same
+  # object each time, so it must not be possible to change it.
+  #
+  # pkg:gem/jmespath#lib/jmespath/nodes/literal.rb:11
   def initialize(value); end
 
   # pkg:gem/jmespath#lib/jmespath/nodes/literal.rb:6
   def value; end
 
-  # pkg:gem/jmespath#lib/jmespath/nodes/literal.rb:12
+  # pkg:gem/jmespath#lib/jmespath/nodes/literal.rb:15
   def visit(_value); end
+
+  private
+
+  # pkg:gem/jmespath#lib/jmespath/nodes/literal.rb:21
+  def deep_freeze(value); end
 end
 
 # pkg:gem/jmespath#lib/jmespath/nodes/condition.rb:68
@@ -674,49 +678,49 @@ class JMESPath::Nodes::LteCondition < ::JMESPath::Nodes::ComparatorCondition
   def visit(value); end
 end
 
-# pkg:gem/jmespath#lib/jmespath/nodes/function.rb:204
+# pkg:gem/jmespath#lib/jmespath/nodes/function.rb:209
 class JMESPath::Nodes::Map < ::JMESPath::Nodes::Function
-  # pkg:gem/jmespath#lib/jmespath/nodes/function.rb:207
+  # pkg:gem/jmespath#lib/jmespath/nodes/function.rb:212
   def call(args); end
 end
 
-# pkg:gem/jmespath#lib/jmespath/nodes/function.rb:538
+# pkg:gem/jmespath#lib/jmespath/nodes/function.rb:546
 class JMESPath::Nodes::MaxByFunction < ::JMESPath::Nodes::Function
   include ::JMESPath::Nodes::TypeChecker
   include ::JMESPath::Nodes::CompareBy
 
-  # pkg:gem/jmespath#lib/jmespath/nodes/function.rb:543
+  # pkg:gem/jmespath#lib/jmespath/nodes/function.rb:551
   def call(args); end
 end
 
-# pkg:gem/jmespath#lib/jmespath/nodes/function.rb:225
+# pkg:gem/jmespath#lib/jmespath/nodes/function.rb:230
 class JMESPath::Nodes::MaxFunction < ::JMESPath::Nodes::Function
   include ::JMESPath::Nodes::TypeChecker
 
-  # pkg:gem/jmespath#lib/jmespath/nodes/function.rb:230
+  # pkg:gem/jmespath#lib/jmespath/nodes/function.rb:235
   def call(args); end
 end
 
-# pkg:gem/jmespath#lib/jmespath/nodes/function.rb:610
+# pkg:gem/jmespath#lib/jmespath/nodes/function.rb:618
 class JMESPath::Nodes::MergeFunction < ::JMESPath::Nodes::Function
-  # pkg:gem/jmespath#lib/jmespath/nodes/function.rb:613
+  # pkg:gem/jmespath#lib/jmespath/nodes/function.rb:621
   def call(args); end
 end
 
-# pkg:gem/jmespath#lib/jmespath/nodes/function.rb:548
+# pkg:gem/jmespath#lib/jmespath/nodes/function.rb:556
 class JMESPath::Nodes::MinByFunction < ::JMESPath::Nodes::Function
   include ::JMESPath::Nodes::TypeChecker
   include ::JMESPath::Nodes::CompareBy
 
-  # pkg:gem/jmespath#lib/jmespath/nodes/function.rb:553
+  # pkg:gem/jmespath#lib/jmespath/nodes/function.rb:561
   def call(args); end
 end
 
-# pkg:gem/jmespath#lib/jmespath/nodes/function.rb:261
+# pkg:gem/jmespath#lib/jmespath/nodes/function.rb:266
 class JMESPath::Nodes::MinFunction < ::JMESPath::Nodes::Function
   include ::JMESPath::Nodes::TypeChecker
 
-  # pkg:gem/jmespath#lib/jmespath/nodes/function.rb:266
+  # pkg:gem/jmespath#lib/jmespath/nodes/function.rb:271
   def call(args); end
 end
 
@@ -770,9 +774,6 @@ end
 
 # pkg:gem/jmespath#lib/jmespath/nodes.rb:5
 class JMESPath::Nodes::Node
-  # pkg:gem/jmespath#lib/jmespath/nodes.rb:13
-  def chains_with?(_other); end
-
   # pkg:gem/jmespath#lib/jmespath/nodes.rb:9
   def optimize; end
 
@@ -792,9 +793,9 @@ class JMESPath::Nodes::Not < ::JMESPath::Nodes::Node
   def visit(value); end
 end
 
-# pkg:gem/jmespath#lib/jmespath/nodes/function.rb:419
+# pkg:gem/jmespath#lib/jmespath/nodes/function.rb:427
 class JMESPath::Nodes::NotNullFunction < ::JMESPath::Nodes::Function
-  # pkg:gem/jmespath#lib/jmespath/nodes/function.rb:422
+  # pkg:gem/jmespath#lib/jmespath/nodes/function.rb:430
   def call(args); end
 end
 
@@ -839,9 +840,9 @@ class JMESPath::Nodes::Projection < ::JMESPath::Nodes::Node
   def extract_targets(_left_value); end
 end
 
-# pkg:gem/jmespath#lib/jmespath/nodes/function.rb:624
+# pkg:gem/jmespath#lib/jmespath/nodes/function.rb:636
 class JMESPath::Nodes::ReverseFunction < ::JMESPath::Nodes::Function
-  # pkg:gem/jmespath#lib/jmespath/nodes/function.rb:627
+  # pkg:gem/jmespath#lib/jmespath/nodes/function.rb:639
   def call(args); end
 end
 
@@ -874,27 +875,27 @@ class JMESPath::Nodes::Slice < ::JMESPath::Nodes::Node
   def adjust_slice(length, start, stop, step); end
 end
 
-# pkg:gem/jmespath#lib/jmespath/nodes/function.rb:467
+# pkg:gem/jmespath#lib/jmespath/nodes/function.rb:475
 class JMESPath::Nodes::SortByFunction < ::JMESPath::Nodes::Function
   include ::JMESPath::Nodes::TypeChecker
 
-  # pkg:gem/jmespath#lib/jmespath/nodes/function.rb:472
+  # pkg:gem/jmespath#lib/jmespath/nodes/function.rb:480
   def call(args); end
 end
 
-# pkg:gem/jmespath#lib/jmespath/nodes/function.rb:431
+# pkg:gem/jmespath#lib/jmespath/nodes/function.rb:439
 class JMESPath::Nodes::SortFunction < ::JMESPath::Nodes::Function
   include ::JMESPath::Nodes::TypeChecker
 
-  # pkg:gem/jmespath#lib/jmespath/nodes/function.rb:436
+  # pkg:gem/jmespath#lib/jmespath/nodes/function.rb:444
   def call(args); end
 end
 
-# pkg:gem/jmespath#lib/jmespath/nodes/function.rb:584
+# pkg:gem/jmespath#lib/jmespath/nodes/function.rb:592
 class JMESPath::Nodes::StartsWithFunction < ::JMESPath::Nodes::Function
   include ::JMESPath::Nodes::TypeChecker
 
-  # pkg:gem/jmespath#lib/jmespath/nodes/function.rb:589
+  # pkg:gem/jmespath#lib/jmespath/nodes/function.rb:597
   def call(args); end
 end
 
@@ -911,7 +912,11 @@ class JMESPath::Nodes::Subexpression < ::JMESPath::Nodes::Node
 
   protected
 
-  # pkg:gem/jmespath#lib/jmespath/nodes/subexpression.rb:23
+  # Returns the nodes of nested subexpressions as a flat list, in the
+  # order they are evaluated. For example, `a.b.c` is parsed as
+  # `(a.b).c` and is returned as `[a, b, c]`.
+  #
+  # pkg:gem/jmespath#lib/jmespath/nodes/subexpression.rb:26
   def flatten; end
 
   # pkg:gem/jmespath#lib/jmespath/nodes/subexpression.rb:21
@@ -921,27 +926,27 @@ class JMESPath::Nodes::Subexpression < ::JMESPath::Nodes::Node
   def right; end
 end
 
-# pkg:gem/jmespath#lib/jmespath/nodes/function.rb:401
+# pkg:gem/jmespath#lib/jmespath/nodes/function.rb:409
 class JMESPath::Nodes::SumFunction < ::JMESPath::Nodes::Function
-  # pkg:gem/jmespath#lib/jmespath/nodes/function.rb:404
+  # pkg:gem/jmespath#lib/jmespath/nodes/function.rb:412
   def call(args); end
 end
 
-# pkg:gem/jmespath#lib/jmespath/nodes/function.rb:644
+# pkg:gem/jmespath#lib/jmespath/nodes/function.rb:656
 class JMESPath::Nodes::ToArrayFunction < ::JMESPath::Nodes::Function
-  # pkg:gem/jmespath#lib/jmespath/nodes/function.rb:647
+  # pkg:gem/jmespath#lib/jmespath/nodes/function.rb:659
   def call(args); end
 end
 
-# pkg:gem/jmespath#lib/jmespath/nodes/function.rb:384
+# pkg:gem/jmespath#lib/jmespath/nodes/function.rb:392
 class JMESPath::Nodes::ToNumberFunction < ::JMESPath::Nodes::Function
-  # pkg:gem/jmespath#lib/jmespath/nodes/function.rb:387
+  # pkg:gem/jmespath#lib/jmespath/nodes/function.rb:395
   def call(args); end
 end
 
-# pkg:gem/jmespath#lib/jmespath/nodes/function.rb:371
+# pkg:gem/jmespath#lib/jmespath/nodes/function.rb:376
 class JMESPath::Nodes::ToStringFunction < ::JMESPath::Nodes::Function
-  # pkg:gem/jmespath#lib/jmespath/nodes/function.rb:374
+  # pkg:gem/jmespath#lib/jmespath/nodes/function.rb:379
   def call(args); end
 end
 
@@ -975,17 +980,17 @@ JMESPath::Nodes::TypeChecker::STRING_TYPE = T.let(T.unsafe(nil), Integer)
 # pkg:gem/jmespath#lib/jmespath/nodes/function.rb:76
 JMESPath::Nodes::TypeChecker::TYPE_NAMES = T.let(T.unsafe(nil), Hash)
 
-# pkg:gem/jmespath#lib/jmespath/nodes/function.rb:297
+# pkg:gem/jmespath#lib/jmespath/nodes/function.rb:302
 class JMESPath::Nodes::TypeFunction < ::JMESPath::Nodes::Function
   include ::JMESPath::Nodes::TypeChecker
 
-  # pkg:gem/jmespath#lib/jmespath/nodes/function.rb:302
+  # pkg:gem/jmespath#lib/jmespath/nodes/function.rb:307
   def call(args); end
 end
 
-# pkg:gem/jmespath#lib/jmespath/nodes/function.rb:330
+# pkg:gem/jmespath#lib/jmespath/nodes/function.rb:335
 class JMESPath::Nodes::ValuesFunction < ::JMESPath::Nodes::Function
-  # pkg:gem/jmespath#lib/jmespath/nodes/function.rb:333
+  # pkg:gem/jmespath#lib/jmespath/nodes/function.rb:338
   def call(args); end
 end
 
@@ -995,17 +1000,17 @@ end
 class JMESPath::Parser
   # @option options [Lexer] :lexer
   #
-  # pkg:gem/jmespath#lib/jmespath/parser.rb:30
+  # pkg:gem/jmespath#lib/jmespath/parser.rb:36
   def initialize(options = T.unsafe(nil)); end
 
   # @api private
   #
-  # pkg:gem/jmespath#lib/jmespath/parser.rb:48
+  # pkg:gem/jmespath#lib/jmespath/parser.rb:54
   def method_missing(method_name, *args); end
 
   # @param [String<JMESPath>] expression
   #
-  # pkg:gem/jmespath#lib/jmespath/parser.rb:36
+  # pkg:gem/jmespath#lib/jmespath/parser.rb:42
   def parse(expression); end
 
   private
@@ -1013,96 +1018,96 @@ class JMESPath::Parser
   # @param [TokenStream] stream
   # @param [Integer] rbp Right binding power
   #
-  # pkg:gem/jmespath#lib/jmespath/parser.rb:60
+  # pkg:gem/jmespath#lib/jmespath/parser.rb:66
   def expr(stream, rbp = T.unsafe(nil)); end
 
-  # pkg:gem/jmespath#lib/jmespath/parser.rb:230
+  # pkg:gem/jmespath#lib/jmespath/parser.rb:242
   def led_and(stream, left); end
 
-  # pkg:gem/jmespath#lib/jmespath/parser.rb:160
+  # pkg:gem/jmespath#lib/jmespath/parser.rb:172
   def led_comparator(stream, left); end
 
-  # pkg:gem/jmespath#lib/jmespath/parser.rb:167
+  # pkg:gem/jmespath#lib/jmespath/parser.rb:179
   def led_dot(stream, left); end
 
-  # pkg:gem/jmespath#lib/jmespath/parser.rb:177
+  # pkg:gem/jmespath#lib/jmespath/parser.rb:189
   def led_filter(stream, left); end
 
-  # pkg:gem/jmespath#lib/jmespath/parser.rb:190
+  # pkg:gem/jmespath#lib/jmespath/parser.rb:202
   def led_flatten(stream, left); end
 
-  # pkg:gem/jmespath#lib/jmespath/parser.rb:197
+  # pkg:gem/jmespath#lib/jmespath/parser.rb:209
   def led_lbracket(stream, left); end
 
-  # pkg:gem/jmespath#lib/jmespath/parser.rb:208
+  # pkg:gem/jmespath#lib/jmespath/parser.rb:220
   def led_lparen(stream, left); end
 
-  # pkg:gem/jmespath#lib/jmespath/parser.rb:224
+  # pkg:gem/jmespath#lib/jmespath/parser.rb:236
   def led_or(stream, left); end
 
-  # pkg:gem/jmespath#lib/jmespath/parser.rb:236
+  # pkg:gem/jmespath#lib/jmespath/parser.rb:248
   def led_pipe(stream, left); end
 
-  # pkg:gem/jmespath#lib/jmespath/parser.rb:68
+  # pkg:gem/jmespath#lib/jmespath/parser.rb:80
   def nud_current(stream); end
 
-  # pkg:gem/jmespath#lib/jmespath/parser.rb:73
+  # pkg:gem/jmespath#lib/jmespath/parser.rb:85
   def nud_expref(stream); end
 
-  # pkg:gem/jmespath#lib/jmespath/parser.rb:93
+  # pkg:gem/jmespath#lib/jmespath/parser.rb:105
   def nud_filter(stream); end
 
-  # pkg:gem/jmespath#lib/jmespath/parser.rb:97
+  # pkg:gem/jmespath#lib/jmespath/parser.rb:109
   def nud_flatten(stream); end
 
-  # pkg:gem/jmespath#lib/jmespath/parser.rb:101
+  # pkg:gem/jmespath#lib/jmespath/parser.rb:113
   def nud_identifier(stream); end
 
-  # pkg:gem/jmespath#lib/jmespath/parser.rb:111
+  # pkg:gem/jmespath#lib/jmespath/parser.rb:123
   def nud_lbrace(stream); end
 
-  # pkg:gem/jmespath#lib/jmespath/parser.rb:123
+  # pkg:gem/jmespath#lib/jmespath/parser.rb:135
   def nud_lbracket(stream); end
 
-  # pkg:gem/jmespath#lib/jmespath/parser.rb:135
+  # pkg:gem/jmespath#lib/jmespath/parser.rb:147
   def nud_literal(stream); end
 
-  # pkg:gem/jmespath#lib/jmespath/parser.rb:83
+  # pkg:gem/jmespath#lib/jmespath/parser.rb:95
   def nud_lparen(stream); end
 
-  # pkg:gem/jmespath#lib/jmespath/parser.rb:78
+  # pkg:gem/jmespath#lib/jmespath/parser.rb:90
   def nud_not(stream); end
 
-  # pkg:gem/jmespath#lib/jmespath/parser.rb:141
+  # pkg:gem/jmespath#lib/jmespath/parser.rb:153
   def nud_quoted_identifier(stream); end
 
-  # pkg:gem/jmespath#lib/jmespath/parser.rb:152
+  # pkg:gem/jmespath#lib/jmespath/parser.rb:164
   def nud_star(stream); end
 
-  # pkg:gem/jmespath#lib/jmespath/parser.rb:156
+  # pkg:gem/jmespath#lib/jmespath/parser.rb:168
   def nud_unknown(stream); end
 
   # parse array index expressions, for example [0], [1:2:3], etc.
   #
-  # pkg:gem/jmespath#lib/jmespath/parser.rb:243
+  # pkg:gem/jmespath#lib/jmespath/parser.rb:255
   def parse_array_index_expression(stream); end
 
-  # pkg:gem/jmespath#lib/jmespath/parser.rb:274
+  # pkg:gem/jmespath#lib/jmespath/parser.rb:286
   def parse_dot(stream, binding_power); end
 
-  # pkg:gem/jmespath#lib/jmespath/parser.rb:283
+  # pkg:gem/jmespath#lib/jmespath/parser.rb:295
   def parse_key_value_pair(stream); end
 
-  # pkg:gem/jmespath#lib/jmespath/parser.rb:290
+  # pkg:gem/jmespath#lib/jmespath/parser.rb:302
   def parse_multi_select_list(stream); end
 
-  # pkg:gem/jmespath#lib/jmespath/parser.rb:305
+  # pkg:gem/jmespath#lib/jmespath/parser.rb:317
   def parse_projection(stream, binding_power); end
 
-  # pkg:gem/jmespath#lib/jmespath/parser.rb:319
+  # pkg:gem/jmespath#lib/jmespath/parser.rb:331
   def parse_wildcard_array(stream, left = T.unsafe(nil)); end
 
-  # pkg:gem/jmespath#lib/jmespath/parser.rb:327
+  # pkg:gem/jmespath#lib/jmespath/parser.rb:339
   def parse_wildcard_object(stream, left = T.unsafe(nil)); end
 end
 
@@ -1114,6 +1119,14 @@ JMESPath::Parser::COLON_RBRACKET = T.let(T.unsafe(nil), Set)
 
 # pkg:gem/jmespath#lib/jmespath/parser.rb:27
 JMESPath::Parser::CURRENT_NODE = T.let(T.unsafe(nil), JMESPath::Nodes::Current)
+
+# The maximum depth of nested expressions, such as parentheses,
+# multi-selects and function arguments. Each projection in a chain, such
+# as `a[*].b[*].c`, also counts as a level. Deeper expressions are
+# rejected because parsing and evaluating them recurses once per level.
+#
+# pkg:gem/jmespath#lib/jmespath/parser.rb:33
+JMESPath::Parser::MAX_DEPTH = T.let(T.unsafe(nil), Integer)
 
 # pkg:gem/jmespath#lib/jmespath/parser.rb:16
 JMESPath::Parser::NUM_COLON_RBRACKET = T.let(T.unsafe(nil), Set)
@@ -1193,7 +1206,7 @@ class JMESPath::Token < ::Struct
   # @param [Mixed] value
   # @param [Integer] position
   #
-  # pkg:gem/jmespath#lib/jmespath/token.rb:37
+  # pkg:gem/jmespath#lib/jmespath/token.rb:38
   def initialize(type, value, position); end
 end
 
@@ -1213,41 +1226,53 @@ class JMESPath::TokenStream
   # pkg:gem/jmespath#lib/jmespath/token_stream.rb:7
   def initialize(expression, tokens); end
 
+  # @return [Integer] The number of nested expressions currently being
+  #   parsed from this stream.
+  #
+  # pkg:gem/jmespath#lib/jmespath/token_stream.rb:27
+  def depth; end
+
+  # @return [Integer] The number of nested expressions currently being
+  #   parsed from this stream.
+  #
+  # pkg:gem/jmespath#lib/jmespath/token_stream.rb:27
+  def depth=(_arg0); end
+
   # @return [String<JMESPath>]
   #
-  # pkg:gem/jmespath#lib/jmespath/token_stream.rb:16
+  # pkg:gem/jmespath#lib/jmespath/token_stream.rb:17
   def expression; end
 
   # @api private
   #
-  # pkg:gem/jmespath#lib/jmespath/token_stream.rb:35
+  # pkg:gem/jmespath#lib/jmespath/token_stream.rb:40
   def inspect; end
 
-  # pkg:gem/jmespath#lib/jmespath/token_stream.rb:30
+  # pkg:gem/jmespath#lib/jmespath/token_stream.rb:35
   def lookahead(count); end
 
   # @option options [Array<Symbol>] :match Requires the next token to be
   #   one of the given symbols or an error is raised.
   #
-  # pkg:gem/jmespath#lib/jmespath/token_stream.rb:26
+  # pkg:gem/jmespath#lib/jmespath/token_stream.rb:31
   def next(options = T.unsafe(nil)); end
 
   # @return [Integer]
   #
-  # pkg:gem/jmespath#lib/jmespath/token_stream.rb:22
+  # pkg:gem/jmespath#lib/jmespath/token_stream.rb:23
   def position; end
 
   # @return [Token]
   #
-  # pkg:gem/jmespath#lib/jmespath/token_stream.rb:19
+  # pkg:gem/jmespath#lib/jmespath/token_stream.rb:20
   def token; end
 
   private
 
-  # pkg:gem/jmespath#lib/jmespath/token_stream.rb:46
+  # pkg:gem/jmespath#lib/jmespath/token_stream.rb:51
   def _next; end
 
-  # pkg:gem/jmespath#lib/jmespath/token_stream.rb:51
+  # pkg:gem/jmespath#lib/jmespath/token_stream.rb:56
   def validate_match(token, match); end
 end
 
@@ -1256,17 +1281,90 @@ end
 # pkg:gem/jmespath#lib/jmespath/util.rb:4
 module JMESPath::Util
   class << self
-    # pkg:gem/jmespath#lib/jmespath/util.rb:19
+    # pkg:gem/jmespath#lib/jmespath/util.rb:26
     def as_json(value); end
 
     # Determines if a value is false as defined by JMESPath:
     #
     #   https://github.com/jmespath/jmespath.site/blob/master/docs/proposals/improved-filters.rst#and-expressions-1
     #
-    # pkg:gem/jmespath#lib/jmespath/util.rb:10
+    # pkg:gem/jmespath#lib/jmespath/util.rb:17
     def falsey?(value); end
+
+    # Returns true if two values are equal as JSON values.
+    #
+    # pkg:gem/jmespath#lib/jmespath/util.rb:41
+    def json_equal?(left, right); end
   end
 end
+
+# Compares two values as JSON values without copying them.
+#
+# An expression can build a value that references the same array many
+# times, for example with `[@, @]`, and comparing the array again for
+# every reference can take exponential time. To avoid that, a pair of
+# arrays or hashes that took some work to compare is remembered, and is
+# not compared again.
+#
+# @api private
+#
+# pkg:gem/jmespath#lib/jmespath/util.rb:58
+class JMESPath::Util::Comparison
+  # pkg:gem/jmespath#lib/jmespath/util.rb:63
+  def initialize; end
+
+  # pkg:gem/jmespath#lib/jmespath/util.rb:68
+  def equal_values?(left, right); end
+
+  private
+
+  # These use `while` instead of a block, because a block adds to the
+  # stack and deeply nested values would overflow it sooner.
+  #
+  # pkg:gem/jmespath#lib/jmespath/util.rb:106
+  def arrays_equal?(left, right); end
+
+  # pkg:gem/jmespath#lib/jmespath/util.rb:121
+  def hashes_equal?(left, right); end
+
+  # Converts an array-like, hash-like or string-like object to an Array,
+  # Hash or String. Nested values are not converted.
+  #
+  # pkg:gem/jmespath#lib/jmespath/util.rb:139
+  def json_type(value); end
+
+  # pkg:gem/jmespath#lib/jmespath/util.rb:92
+  def known_equal?(left, right); end
+
+  # An Array subclass can change how elements are read, and `to_ary` can
+  # return something that is not an Array. Copying the elements into a
+  # plain Array reads them the way `map` does.
+  #
+  # pkg:gem/jmespath#lib/jmespath/util.rb:160
+  def plain_array(array); end
+
+  # A Hash subclass can change how keys are looked up, for example to
+  # ignore case, and so can `compare_by_identity`. Copying the entries
+  # into a plain Hash compares them by the keys they are stored under.
+  #
+  # pkg:gem/jmespath#lib/jmespath/util.rb:167
+  def plain_hash(hash); end
+
+  # pkg:gem/jmespath#lib/jmespath/util.rb:99
+  def remember(left, right); end
+end
+
+# A pair is remembered if comparing it looked at more values than this.
+# Smaller pairs are cheaper to compare again than to remember.
+#
+# pkg:gem/jmespath#lib/jmespath/util.rb:61
+JMESPath::Util::Comparison::REMEMBER_OVER = T.let(T.unsafe(nil), Integer)
+
+# Classes of simple JSON values, which are compared with `==`.
+# Before Ruby 2.4 an integer is a Fixnum or a Bignum, not an Integer.
+#
+# pkg:gem/jmespath#lib/jmespath/util.rb:7
+JMESPath::Util::SCALARS = T.let(T.unsafe(nil), Hash)
 
 # pkg:gem/jmespath#lib/jmespath/version.rb:3
 JMESPath::VERSION = T.let(T.unsafe(nil), String)

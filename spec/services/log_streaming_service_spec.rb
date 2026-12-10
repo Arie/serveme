@@ -167,6 +167,12 @@ describe LogStreamingService do
       expect(described_class.new(log_path, search_query: '  ').search_line_indices).to eq([])
     end
 
+    it 'keeps matching past a NUL byte from the engine' do
+      File.write(log_path, "L 01/01/2026 - 10:00:00: [SteamNetworkingSockets] stats \0 message\n" + log_lines.join)
+
+      expect(described_class.new(log_path, search_query: 'hello').search_line_indices).to eq([ 2, 3, 5 ])
+    end
+
     it 'returns an empty array when nothing matches' do
       expect(described_class.new(log_path, search_query: 'nonexistent').search_line_indices).to eq([])
     end

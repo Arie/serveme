@@ -151,7 +151,7 @@ module Mcp
         sanitized_term = sanitize_search_term(search_term)
         return { error: "Invalid search term" } if sanitized_term.blank?
 
-        args = [ "rg", "--line-number", "--ignore-case", "--fixed-strings" ]
+        args = [ "rg", "--text", "--line-number", "--ignore-case", "--fixed-strings" ]
         args += [ "-C", context_lines.to_s ] if context_lines > 0
         args += [ "-e", sanitized_term, "--", log_file ]
 

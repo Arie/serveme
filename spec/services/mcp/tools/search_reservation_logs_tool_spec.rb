@@ -94,6 +94,14 @@ RSpec.describe Mcp::Tools::SearchReservationLogsTool do
         expect(result[:lines].size).to eq(2)
       end
 
+      it "keeps matching past a NUL byte from the engine" do
+        File.write(log_file, "L 01/15/2026 - 20:00:00: [SteamNetworkingSockets] stats \0 message\n#{log_content}")
+
+        result = tool.execute(reservation_id: reservation.id, search_term: "PlayerOne")
+
+        expect(result[:lines].size).to eq(5)
+      end
+
       it "treats a search term starting with dashes as text, not as an rg option" do
         expect(IO).to receive(:popen).with(array_including("-e", "--pre=/bin/sh", "--")).and_call_original
 

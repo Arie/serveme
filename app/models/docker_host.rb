@@ -163,9 +163,9 @@ class DockerHost < ActiveRecord::Base
   sig { void }
   def port_range_within_filtered_ports
     return unless start_port.is_a?(Integer)
-    return if port_range_end <= SplitPacketFilter::LAST_PORT
+    return if port_range_end <= GameContainerEgressFilter::LAST_PORT
 
-    errors.add(:start_port, "puts the port range past #{SplitPacketFilter::LAST_PORT}, outside the firewall rules")
+    errors.add(:start_port, "puts the port range past #{GameContainerEgressFilter::LAST_PORT}, outside the firewall rules")
   end
 
   sig { returns(T::Boolean) }

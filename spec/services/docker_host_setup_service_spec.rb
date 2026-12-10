@@ -264,16 +264,6 @@ describe DockerHostSetupService do
       expect(script).to include("systemctl restart serveme-notrack.service")
     end
 
-    it "installs the split-packet filter as a boot-time unit" do
-      script = subject.send(:harden_network_script)
-      filter_b64 = script.scan(%r{echo '([^']+)' \| base64 -d > /usr/local/sbin/serveme-splitpacket-filter}).flatten.first
-      expect(Base64.decode64(filter_b64)).to eq(SplitPacketFilter.script)
-      unit_b64 = script.scan(%r{echo '([^']+)' \| base64 -d > /etc/systemd/system/serveme-splitpacket-filter\.service}).flatten.first
-      expect(Base64.decode64(unit_b64)).to include("ExecStart=/usr/local/sbin/serveme-splitpacket-filter")
-      expect(script).to include("systemctl enable serveme-splitpacket-filter.service")
-      expect(script).to include("systemctl restart serveme-splitpacket-filter.service")
-    end
-
     it "installs the game container slice and egress filter as a boot-time unit" do
       script = subject.send(:harden_network_script)
       slice_b64 = script.scan(%r{echo '([^']+)' \| base64 -d > /etc/systemd/system/tf2\.slice}).flatten.first
@@ -294,7 +284,6 @@ describe DockerHostSetupService do
       check = Base64.decode64(check_b64)
       start = docker_host.start_port
       expect(check).to include("-t raw -C PREROUTING -p udp --dport #{start}:#{start + 100} -j NOTRACK 2>/dev/null || systemctl restart serveme-notrack.service")
-      expect(check).to include("/usr/local/sbin/serveme-splitpacket-filter\n")
       expect(check).to include("/usr/local/sbin/serveme-game-egress-filter check || systemctl restart serveme-game-egress-filter.service")
       timer_b64 = script.scan(%r{echo '([^']+)' \| base64 -d > /etc/systemd/system/serveme-firewall-check\.timer}).flatten.first
       expect(Base64.decode64(timer_b64)).to include("OnUnitActiveSec=5min")

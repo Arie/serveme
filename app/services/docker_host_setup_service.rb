@@ -309,7 +309,6 @@ class DockerHostSetupService
     check_b64 = Base64.strict_encode64(<<~SH)
       #!/bin/sh
       iptables -w 5 -t raw -C #{notrack_rule} 2>/dev/null || systemctl restart serveme-notrack.service
-      #{SplitPacketFilter::SCRIPT_PATH}
       #{GameContainerEgressFilter::SCRIPT_PATH} check || systemctl restart #{GameContainerEgressFilter::UNIT}
     SH
     check_unit_b64 = Base64.strict_encode64(<<~UNIT)
@@ -344,7 +343,6 @@ class DockerHostSetupService
       # new range immediately — "start" on an already-active oneshot is a
       # no-op. The -C || -A inside ExecStart keeps the rule itself idempotent.
       systemctl restart serveme-notrack.service
-      #{SplitPacketFilter.install_script.strip}
       echo '#{slice_b64}' | base64 -d > /etc/systemd/system/#{GameContainerEgressFilter::SLICE}
       echo '#{egress_b64}' | base64 -d > #{GameContainerEgressFilter::SCRIPT_PATH}
       chmod 755 #{GameContainerEgressFilter::SCRIPT_PATH}

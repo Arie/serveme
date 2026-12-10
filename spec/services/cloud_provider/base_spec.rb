@@ -56,23 +56,6 @@ RSpec.describe CloudProvider::Base do
       end
     end
 
-    context "split-packet filter" do
-      let(:rcon_password) { "rcon" }
-
-      it "installs the filter as a boot-time unit before starting the container" do
-        script = provider.send(:cloud_init_script, cloud_server)
-
-        expect(script).to include(SplitPacketFilter.install_script.strip)
-        expect(script.index("systemctl restart serveme-splitpacket-filter.service")).to be < script.index("docker run")
-      end
-
-      it "still starts the container when the filter cannot be installed" do
-        script = provider.send(:cloud_init_script, cloud_server)
-
-        expect(script).to include(') || echo "serveme: split-packet filter not installed"')
-      end
-    end
-
     context "seccomp profile" do
       let(:rcon_password) { "rcon" }
 

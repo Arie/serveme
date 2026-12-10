@@ -11,7 +11,8 @@ module GameContainerEgressFilter
   UNIT = "serveme-game-egress-filter.service"
   PRIVATE_NETS = %w[10.0.0.0/8 172.16.0.0/12 192.168.0.0/16 100.64.0.0/10 169.254.0.0/16].freeze
   PRIVATE_NETS_V6 = %w[fc00::/7 fe80::/10].freeze
-  GAME_PORTS = "27000:29999"
+  LAST_PORT = 29_999
+  GAME_PORTS = T.let("27000:#{LAST_PORT}".freeze, String)
 
   sig { returns(String) }
   def self.slice_unit

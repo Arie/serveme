@@ -846,6 +846,41 @@ RSpec.describe AiCommandHandler do
       expect(reservation.server).to have_received(:rcon_exec).with("exec KnightComp_KOTH; changelevel koth_product_final")
     end
 
+    it 'makes an exec\'d config the reservation config before the map changes' do
+      config = create(:server_config, file: 'etf2l_6v6_koth')
+      allow(reservation.server).to receive(:rcon_say)
+      allow(reservation).to receive(:update).with(server_config: config).and_return(true)
+      expect(reservation.server).to receive(:update_configuration).with(reservation).ordered
+      expect(reservation.server).to receive(:rcon_exec).with("exec etf2l_6v6_koth; changelevel koth_product_final").ordered
+
+      handler.send(:process_ai_result,
+                   { "command" => "exec etf2l_6v6_koth; changelevel koth_product_final", "response" => "Done.", "success" => true },
+                   "koth product")
+    end
+
+    it 'leaves the reservation config alone when the exec\'d config is already in use' do
+      config = create(:server_config, file: 'etf2l_6v6_5cp')
+      reservation.server_config = config
+      allow(reservation.server).to receive(:rcon_say)
+      allow(reservation.server).to receive(:rcon_exec)
+      expect(reservation.server).not_to receive(:update_configuration)
+
+      handler.send(:process_ai_result,
+                   { "command" => "exec etf2l_6v6_5cp; changelevel cp_process_f12", "response" => "Done.", "success" => true },
+                   "process")
+    end
+
+    it 'still runs the command when the reservation config cannot be saved' do
+      create(:server_config, file: 'etf2l_6v6_koth')
+      allow(reservation.server).to receive(:rcon_say)
+      allow(reservation).to receive(:update).and_raise(StandardError, "boom")
+      expect(reservation.server).to receive(:rcon_exec).with("exec etf2l_6v6_koth")
+
+      handler.send(:process_ai_result,
+                   { "command" => "exec etf2l_6v6_koth", "response" => "Done.", "success" => true },
+                   "koth cfg")
+    end
+
     it 'resolves a shortened config name to the league 6v6 config' do
       %w[etf2l_6v6_5cp etf2l_9v9_5cp etf2l_6v6_koth rgl_6s_5cp_scrim].each { |file| create(:server_config, file: file) }
       allow(reservation.server).to receive(:rcon_say)

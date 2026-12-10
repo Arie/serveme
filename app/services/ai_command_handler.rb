@@ -788,6 +788,8 @@ class AiCommandHandler
     command.split(/[;\r\n]/).any? { |part| DISCONNECTING_COMMANDS.include?(part.strip.split(" ", 2).first) } && !confirmation_pending?("_restart")
   end
 
+  EXEC_CONFIG = /(\A|[;\r\n])(\s*exec\s+)("[^"]+"|[^\s;]+)/i
+
   # Models invent plausible config names like rgl_6v6_koth; exec of a missing file is a
   # silent no-op on the server, so check the names and fix their casing before running.
   sig { params(command: String).returns([ String, T.nilable(String) ]) }
@@ -796,7 +798,7 @@ class AiCommandHandler
     unknown = T.let([], T::Array[String])
     suggestions = T.let([], T::Array[String])
 
-    resolved = command.gsub(/(\A|[;\r\n])(\s*exec\s+)("[^"]+"|[^\s;]+)/i) do
+    resolved = command.gsub(EXEC_CONFIG) do
       prefix = "#{Regexp.last_match(1)}#{Regexp.last_match(2)}"
       quoted = T.must(Regexp.last_match(3))
       name = quoted.delete('"').delete_suffix(".cfg")
@@ -817,6 +819,22 @@ class AiCommandHandler
     end
 
     [ resolved, nil ]
+  end
+
+  # reservation.cfg re-execs the reservation's config on every map load
+  sig { params(command: String).void }
+  def persist_executed_config(command)
+    name = command.scan(EXEC_CONFIG).last&.last&.delete('"')&.delete_suffix(".cfg")
+    config = name && ServerConfig.active.find_by(file: name)
+    return if config.nil? || config.id == reservation.server_config_id
+
+    if reservation.update(server_config: config)
+      reservation.server.update_configuration(reservation)
+    else
+      Rails.logger.error("[AI ##{reservation.id}] Could not save config #{name}: #{reservation.errors.full_messages.join(', ')}")
+    end
+  rescue StandardError => e
+    Rails.logger.error("[AI ##{reservation.id}] Could not save config #{name}: #{e.message}")
   end
 
   sig { params(name: String, known: T::Hash[String, String]).returns(T::Array[String]) }
@@ -891,6 +909,7 @@ class AiCommandHandler
     if is_valid_command
       sleep 1 if Rails.env.production?
       Rails.logger.info("[AI ##{reservation.id}] Executing validated command: #{result['command']}")
+      persist_executed_config(result["command"])
       output = reservation&.server&.rcon_exec(result["command"])
       if (failure = command_failure(output))
         Rails.logger.info("[AI ##{reservation.id}] Command declined by the server: #{failure}")

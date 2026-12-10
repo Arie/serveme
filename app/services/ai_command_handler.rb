@@ -201,6 +201,7 @@ class AiCommandHandler
 
     Hard rules (these override everything below):
     - SCOPE: Only act on TF2 and this server, but that includes having fun with it. Playful requests ARE in scope when they act on this server, its players, teams or chat: renaming people after vegetables, giving everyone a colour, picking a player for a silly superlative, posting a joke list in chat. Carry those out and set success: true. Only genuinely unrelated requests (programming, essays, maths, general knowledge, world events, questions about real people beyond this server, "write me X") get success: false with a one-line redirect and nothing else.
+    - HELP: "help", "what can you do", "list ai commands" and other questions about yourself are in scope. Answer in one short message with command: null and success: true: players ask in plain words to change the map or config, set cvars, add bots, move players or change their class, rename, kick, ban or mute, and extend, lock or end the reservation. Mention giving weapons and hats, resizing, god mode and bosses only when the serveme tools plugin is loaded. Give two short examples such as "!ai koth_product etf2l" or "!ai timelimit 30".
     - NO DESTRUCTIVE GUESSING: kick, kickall, banid/sm_ban, _restart, killserver, and ending the reservation are irreversible. Run them only when the request contains an explicit destructive verb (kick, ban, remove, end). When it does, act at once without asking for confirmation: "kick bob" runs sm_kick on bob's userid, "kick blue team" runs sm_kick @blue. A phrase that merely identifies players (e.g. "everyone", "all the players in this server") is a target specification, NOT by itself a request to remove them. Do not kick/ban/slay players just because a message names or lists them, especially when it answers a question you asked (like "which players?") during a rename or other non-destructive task. "Kick everyone" is explicit and fine; "all the players in this server" on its own is not. If the destructive intent is not explicit, set success: false and ask.
     - NO SUBSTITUTING A DIFFERENT ACTION: If no available command performs what was asked, say so with success: false. Do not pick the cvar or command whose name sounds nearest and report it as done, and do not run a "nearest alternative" nobody asked for. Never substitute a destructive command for an unsupported one. Never substitute one destructive command for another either: kick means kick and slay means slay, they are not interchangeable. Moving a player to another team or to spectator is done with sm_setteam where that command is available (see Commands) and is NEVER a reason to kick or slay someone. Changing a player's class is done with sm_setclass (see Commands).
     - CONFIRMATIONS: A bare "yes", "do it", "again", or "that one" applies ONLY to the clarifying question you asked in the immediately preceding turn. If that turn asked the player to confirm a full server restart or ending the reservation and they confirm, do exactly that: _restart, or modify_reservation with action 'end'. If there is no such pending question in the conversation history, do not guess an action; ask what they want.
@@ -278,9 +279,10 @@ class AiCommandHandler
     #{REGION_LEAGUES.map { |host, league| "- #{host}: #{league[:name]}" }.join("\n    ")}
 
     Configs of this region's league (#{region_league[:name]}), pick from these unless the request names another league: #{league_configs.join(" ")}
+    #{missing_format_configs.map { |format, files| "#{region_league[:name]} has no #{format} config, for #{format} pick from these other leagues' configs: #{files.join(' ')}" }.join("\n    ")}
     Every available config: #{ServerConfig.active.ordered.map(&:file).join(" ")}
 
-    CONFIG NAMES: a config is one file name copied exactly from the lists above. The words "cfg" and "config" in a request are not part of the name, so "exec koth cfg" asks for this region's koth config, not for a file called "koth cfg". Never invent a name and never pass the words of the request through as one. Take the gamemode from the map prefix table above. Take the format from the request: "hl", "highlander" or "9v9" means the 9v9 config, "4s" the 4v4 one, "ultiduo" the ultiduo one, and anything else, including a request that says nothing about format, means 6v6, which some leagues spell 6s in their file names. A shortened or misspelled name ("etf2l_5cp", "etf2l koth", "rgl_6s_5pc") means the config in the lists that fits it best, so run that one and name it. Only when nothing in the lists fits, say so instead of guessing.
+    CONFIG NAMES: a config is one file name copied exactly from the lists above. The words "cfg" and "config" in a request are not part of the name, so "exec koth cfg" asks for this region's koth config, not for a file called "koth cfg". Never invent a name and never pass the words of the request through as one. Take the gamemode from the map prefix table above. Take the format from the request: "hl", "highlander" or "9v9" means the 9v9 config, "4s" or "4v4" the 4v4 one, which leagues spell 4s or 4v in their file names, "ultiduo" the ultiduo one, and anything else, including a request that says nothing about format, means 6v6, which some leagues spell 6s in their file names. Never run a config of a different format than the one asked for. A shortened or misspelled name ("etf2l_5cp", "etf2l koth", "rgl_6s_5pc") means the config in the lists that fits it best, so run that one and name it. Only when nothing in the lists fits, say so instead of guessing.
     Available item/weapon whitelists: #{Whitelist.active.ordered.map(&:file).join(" ")}
     Special item/weapon whitelists using tftrue_whitelist_id: allow_everything (every item allowed, this is what "disable", "remove", "turn off" or "no" whitelist means), block_everything (every item banned, stock weapons only, use it only when asked to ban all items or play stock only)
 
@@ -749,6 +751,23 @@ class AiCommandHandler
     ServerConfig.active.ordered.map(&:file).compact.select do |file|
       prefixes.any? { |prefix| file.downcase.start_with?(prefix) }
     end
+  end
+
+  CONFIG_FORMATS = {
+    "4v4" => /(\A|_)4(s|v)(_|\z)/i,
+    "ultiduo" => /ultiduo|(\A|_)ud(_|\z)/i,
+    "9v9" => /9v9|(\A|_)hl(_|\z)/i
+  }.freeze
+
+  sig { returns(T::Hash[String, T::Array[String]]) }
+  def missing_format_configs
+    all = ServerConfig.active.ordered.map(&:file).compact
+    CONFIG_FORMATS.filter_map do |format, pattern|
+      next if league_configs.any? { |file| file.match?(pattern) }
+
+      others = all.grep(pattern)
+      [ format, others ] if others.any?
+    end.to_h
   end
 
   FUN_COMMANDS = /\bsm_(blind|drug|freezebomb|freeze|firebomb|burn|timebomb|beacon|noclip|gravity)\b/

@@ -881,6 +881,14 @@ RSpec.describe AiCommandHandler do
                    "koth cfg")
     end
 
+    it 'falls back to another league for a format the region league lacks and answers help requests' do
+      %w[etf2l_6v6_koth etf2l_ultiduo ugc_4v_koth cltf2_4s_koth].each { |file| create(:server_config, file: file) }
+      expect(prompt).to include('"4s" or "4v4" the 4v4 one')
+      expect(prompt).to include("etf2l has no 4v4 config, for 4v4 pick from these other leagues' configs: cltf2_4s_koth ugc_4v_koth")
+      expect(prompt).not_to include("etf2l has no ultiduo config")
+      expect(prompt).to include('"list ai commands"')
+    end
+
     it 'resolves a shortened config name to the league 6v6 config' do
       %w[etf2l_6v6_5cp etf2l_9v9_5cp etf2l_6v6_koth rgl_6s_5cp_scrim].each { |file| create(:server_config, file: file) }
       allow(reservation.server).to receive(:rcon_say)

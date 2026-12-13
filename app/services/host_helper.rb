@@ -24,7 +24,7 @@ module HostHelper
 
   sig { params(output: String).returns(T::Boolean) }
   def self.refused?(output)
-    without_warnings(output).each_line.any? { |line| line.start_with?("sudo:", "Sorry, user ", "serveme-container:", "serveme-firewall:") }
+    without_warnings(output).each_line.any? { |line| line.start_with?("sudo:", "Sorry, user ", "serveme-container:", "serveme-firewall:", "serveme-ssh-gate:") }
   end
 
   sig { params(output: String).returns(String) }

@@ -1,0 +1,55 @@
+#!/usr/bin/python3 -I
+# Forced command for the app's keys in authorized_keys on a docker host:
+#   restrict,command="/usr/local/sbin/serveme-ssh-gate",from="..." ssh-rsa ...
+# Runs what the app sends without a shell, and only a helper call, an mtr or the host key lookup.
+import os
+import re
+import shlex
+import subprocess
+import sys
+
+PATH = "/usr/sbin:/usr/bin:/sbin:/bin"
+HELPERS = ("/usr/local/sbin/serveme-container", "/usr/local/sbin/serveme-firewall")
+HELPER_CALL = re.compile(r"if \[ -x (\S+) \]; then (.*?); else .*\nfi", re.S)
+MTR = re.compile(r"timeout [0-9]{1,4} mtr --raw -n -c [0-9]{1,3} [0-9A-Fa-f.:]{2,45}")
+FIXED = ("cat /etc/ssh/ssh_host_rsa_key.pub", "hostname")
+
+
+def refuse():
+    print("serveme-ssh-gate: refused", file=sys.stderr)
+    sys.exit(2)
+
+
+def run(argv, stdin=None):
+    env = {"PATH": PATH, "LC_ALL": "C"}
+    if stdin is None:
+        os.execvpe(argv[0], argv, env)
+    sys.exit(subprocess.run(argv, input=stdin.encode(), env=env).returncode)
+
+
+def helper_call(helper, call):
+    if helper not in HELPERS:
+        refuse()
+    if call == ":":
+        sys.exit(0)
+    try:
+        words = shlex.split(call)
+    except ValueError:
+        refuse()
+    sudo = ["sudo", "-n", helper]
+    if words[:3] == sudo and len(words) > 3:
+        run(words)
+    # printf '%s\n' <line>... | sudo -n <helper> <arg>...
+    pipe = max((i for i, word in enumerate(words) if words[i:i + 4] == ["|", *sudo]), default=None)
+    if words[:2] != ["printf", "%s\\n"] or pipe is None or len(words) <= pipe + 4:
+        refuse()
+    run(words[pipe + 1:], stdin="".join(line + "\n" for line in words[2:pipe]))
+
+
+command = os.environ.get("SSH_ORIGINAL_COMMAND", "")
+match = HELPER_CALL.fullmatch(command)
+if match:
+    helper_call(*match.groups())
+if command in FIXED or MTR.fullmatch(command):
+    run(command.split(" "))
+refuse()

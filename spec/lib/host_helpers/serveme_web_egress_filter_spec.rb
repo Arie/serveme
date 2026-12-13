@@ -18,12 +18,12 @@ describe "serveme-web-egress-filter" do
       "iptables -w 5 -I FORWARD 1 -s 172.16.0.0/12 -j SERVEME-APP-FORWARD",
       "iptables -w 5 -A SERVEME-APP-INPUT -p tcp -m tcp --dport 19999 -j REJECT --reject-with icmp-port-unreachable",
       "iptables -w 5 -I INPUT 1 -s 172.16.0.0/12 -j SERVEME-APP-INPUT",
-      "mkdir -p /sys/fs/cgroup/serveme-logdaemon.slice",
+      "mkdir -p /sys/fs/cgroup/serveme.slice/serveme-logdaemon.slice",
       "iptables -w 5 -A SERVEME-LOGDAEMON-EGRESS -o lo -p tcp -m multiport --dports 6379,40002 -j ACCEPT",
       "iptables -w 5 -A SERVEME-LOGDAEMON-EGRESS -j REJECT --reject-with icmp-port-unreachable",
-      "iptables -w 5 -I OUTPUT 1 -m cgroup --path serveme-logdaemon.slice -j SERVEME-LOGDAEMON-EGRESS",
+      "iptables -w 5 -I OUTPUT 1 -m cgroup --path serveme.slice/serveme-logdaemon.slice -j SERVEME-LOGDAEMON-EGRESS",
       "ip6tables -w 5 -A SERVEME-LOGDAEMON-EGRESS -j REJECT --reject-with icmp6-port-unreachable",
-      "ip6tables -w 5 -I OUTPUT 1 -m cgroup --path serveme-logdaemon.slice -j SERVEME-LOGDAEMON-EGRESS"
+      "ip6tables -w 5 -I OUTPUT 1 -m cgroup --path serveme.slice/serveme-logdaemon.slice -j SERVEME-LOGDAEMON-EGRESS"
     )
   end
 
@@ -35,11 +35,11 @@ describe "serveme-web-egress-filter" do
 
   # The stub keeps listing two jumps, so the failing delete is what ends the run
   it "removes the older cgroup jump after inserting the new one" do
-    jump = "-A OUTPUT -m cgroup --path \"serveme-logdaemon.slice\" -j SERVEME-LOGDAEMON-EGRESS\n"
+    jump = "-A OUTPUT -m cgroup --path \"serveme.slice/serveme-logdaemon.slice\" -j SERVEME-LOGDAEMON-EGRESS\n"
     outputs = { /\Aiptables -w 5 -S OUTPUT\z/ => "-P OUTPUT ACCEPT\n#{jump}#{jump}" }
     calls, = HostHelperRunner.run("serveme-web-egress-filter", outputs: outputs, fail_on: /\Aiptables -w 5 -D OUTPUT 2\z/)
     expect(calls.grep(/\Aiptables .* OUTPUT/).first(3)).to eq([
-      "iptables -w 5 -I OUTPUT 1 -m cgroup --path serveme-logdaemon.slice -j SERVEME-LOGDAEMON-EGRESS",
+      "iptables -w 5 -I OUTPUT 1 -m cgroup --path serveme.slice/serveme-logdaemon.slice -j SERVEME-LOGDAEMON-EGRESS",
       "iptables -w 5 -S OUTPUT",
       "iptables -w 5 -D OUTPUT 2"
     ])

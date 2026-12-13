@@ -8,7 +8,8 @@ export LC_ALL=C
 PATH=/usr/sbin:/usr/bin:/sbin:/bin
 
 bridges=172.16.0.0/12
-slice=serveme-logdaemon.slice
+# systemd nests a slice under the one named by the part before its dash
+cgroup=serveme.slice/serveme-logdaemon.slice
 reject='-j REJECT --reject-with icmp-port-unreachable'
 
 # Refills a chain only when it differs, so a run that changes nothing leaves no gap
@@ -26,13 +27,19 @@ fill() {
   done
 }
 
-# Makes a jump the first rule of a built-in chain
+# Puts a jump first in a built-in chain and removes the copies below it
+place() {
+  local table=$1 chain=$2 number
+  shift 2
+  $table -w 5 -I "$chain" 1 "$@"
+  while number=$($table -w 5 -S "$chain" | tail -n +2 | tr -d '"' | grep -nxF -- "-A $chain $*" | cut -d: -f1 | sed -n 2p) && [[ -n $number ]]; do
+    $table -w 5 -D "$chain" "$number"
+  done
+}
+
 first() {
   local table=$1 chain=$2
-  shift 2
-  [[ $($table -w 5 -S "$chain" | sed -n 2p | tr -d '"') == "-A $chain $*" ]] && return
-  while $table -w 5 -D "$chain" "$@" 2>/dev/null; do :; done
-  $table -w 5 -I "$chain" 1 "$@"
+  [[ $($table -w 5 -S "$chain" | sed -n 2p | tr -d '"') == "-A $chain ${*:3}" ]] || place "$@"
 }
 
 # The one tailnet service the app uses: SeaweedFS (reservation zips)
@@ -46,28 +53,19 @@ fill iptables SERVEME-APP-INPUT \
   "-p tcp -m tcp --dport 19999 $reject"
 first iptables INPUT -s "$bridges" -j SERVEME-APP-INPUT
 
-# A cgroup match binds to the cgroup that exists when the rule is inserted, so the jump is put in
-# again on every run, ahead of the old one, which is then removed.
-rebind() {
-  local table=$1 number
-  shift
-  $table -w 5 -I OUTPUT 1 "$@"
-  while number=$($table -w 5 -S OUTPUT | tail -n +2 | tr -d '"' | grep -nxF -- "-A OUTPUT $*" | cut -d: -f1 | sed -n 2p) && [[ -n $number ]]; do
-    $table -w 5 -D OUTPUT "$number"
-  done
-}
-
+# A cgroup match binds to the cgroup that exists when the rule is inserted, so that jump is put in
+# again on every run.
 # systemd only makes the slice's cgroup once a container is in it
-mkdir -p "/sys/fs/cgroup/$slice"
+mkdir -p "/sys/fs/cgroup/$cgroup"
 
 # The health check connects to 40002 from inside the container
 fill iptables SERVEME-LOGDAEMON-EGRESS \
   "-m conntrack --ctstate RELATED,ESTABLISHED -j ACCEPT" \
   "-o lo -p tcp -m multiport --dports 6379,40002 -j ACCEPT" \
   "$reject"
-rebind iptables -m cgroup --path "$slice" -j SERVEME-LOGDAEMON-EGRESS
+place iptables OUTPUT -m cgroup --path "$cgroup" -j SERVEME-LOGDAEMON-EGRESS
 
 fill ip6tables SERVEME-LOGDAEMON-EGRESS \
   "-m conntrack --ctstate RELATED,ESTABLISHED -j ACCEPT" \
   "-j REJECT --reject-with icmp6-port-unreachable"
-rebind ip6tables -m cgroup --path "$slice" -j SERVEME-LOGDAEMON-EGRESS
+place ip6tables OUTPUT -m cgroup --path "$cgroup" -j SERVEME-LOGDAEMON-EGRESS

@@ -856,18 +856,28 @@ class AiCommandHandler
     Rails.logger.error("[AI ##{reservation.id}] Could not save config #{name}: #{e.message}")
   end
 
+  OTHER_FORMAT_WORDS = %w[hl 9v9 highlander 4s 4v 7s ultiduo ud mm ulti ultitrio].freeze
+
   sig { params(name: String, known: T::Hash[String, String]).returns(T::Array[String]) }
   def closest_configs(name, known)
     words = name.split(/[^a-z0-9]+/).reject(&:empty?)
     return [] if words.empty?
 
-    matches = known.keys.select { |file| (words - file.split(/[^a-z0-9]+/)).empty? }
+    file_words = known.keys.index_with { |file| file.split(/[^a-z0-9]+/) }
+    matches = file_words.select { |_file, parts| (words - parts).empty? }.keys
+    if matches.empty?
+      subsets = file_words.select { |_file, parts| (parts - words).empty? }
+      most = subsets.values.map(&:size).max
+      matches = subsets.select { |_file, parts| parts.size == most }.keys
+    end
     matches = DidYouMean::SpellChecker.new(dictionary: known.keys).correct(name) if matches.empty?
 
     league = matches & league_configs.map(&:downcase)
     matches = league if league.any?
-    sixes = matches.select { |file| file.match?(/6v6|6s/) }
-    matches = sixes if sixes.any?
+    unless (words & OTHER_FORMAT_WORDS).any?
+      sixes = matches.select { |file| file.match?(/6v6|6s/) }
+      matches = sixes if sixes.any?
+    end
 
     matches.sort_by(&:length).filter_map { |file| known[file.to_s] }
   end

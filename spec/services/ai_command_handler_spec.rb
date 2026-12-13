@@ -901,6 +901,30 @@ RSpec.describe AiCommandHandler do
       expect(reservation.server).to have_received(:rcon_exec).with("exec etf2l_6v6_5cp")
     end
 
+    it 'drops a qualifier that has no config instead of switching format' do
+      %w[rgl_HL_koth rgl_HL_koth_bo5 rgl_6s_koth_scrim rgl_7s_koth].each { |file| create(:server_config, file: file) }
+      allow(reservation.server).to receive(:rcon_say)
+      allow(reservation.server).to receive(:rcon_exec)
+
+      handler.send(:process_ai_result,
+                   { "command" => "exec rgl_HL_koth_scrim", "response" => "Loading it.", "success" => true },
+                   "make it rgl hl koth scrim cfg")
+
+      expect(reservation.server).to have_received(:rcon_exec).with("exec rgl_HL_koth")
+    end
+
+    it 'does not pick a 6s config by spelling for a name in another format' do
+      %w[rgl_6s_koth_scrim rgl_7s_koth_scrim].each { |file| create(:server_config, file: file) }
+      allow(reservation.server).to receive(:rcon_say)
+      expect(reservation.server).not_to receive(:rcon_exec)
+
+      handler.send(:process_ai_result,
+                   { "command" => "exec rgl_hl_koth_scrin", "response" => "Loading it.", "success" => true },
+                   "hl koth scrim")
+
+      expect(reservation.server).to have_received(:rcon_say).with(/don't have a config called rgl_hl_koth_scrin/)
+    end
+
     it 'resolves a misspelled config name' do
       create(:server_config, file: 'etf2l_6v6_koth')
       allow(reservation.server).to receive(:rcon_say)

@@ -40,6 +40,7 @@ proxy:
 
 env:
   clear:
+    SERVEME_REGION: na
     SITE_HOST: na.serveme.tf
     SITE_URL:  https://na.serveme.tf
     STVTF_URL: https://na.stv.tf

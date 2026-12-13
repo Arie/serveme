@@ -12,6 +12,7 @@ proxy:
 
 env:
   clear:
+    SERVEME_REGION: au
     SITE_HOST: au.serveme.tf
     SITE_URL:  https://au.serveme.tf
     STVTF_URL: https://au.stv.tf

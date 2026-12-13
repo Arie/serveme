@@ -2,6 +2,11 @@
 # frozen_string_literal: true
 
 Serveme::Application.configure do
+  # Each region has its own credentials file and key, so one region's key opens nothing of the others.
+  if (region = ENV["SERVEME_REGION"].presence)
+    config.credentials.content_path = Rails.root.join("config/credentials/production.#{region}.yml.enc")
+  end
+
   # Settings specified here will take precedence over those in config/application.rb
 
   # Code is not reloaded between requests

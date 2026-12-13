@@ -13,6 +13,7 @@ proxy:
 
 env:
   clear:
+    SERVEME_REGION: sea
     SITE_HOST: sea.serveme.tf
     SITE_URL:  https://sea.serveme.tf
     STVTF_URL: https://sea.stv.tf

@@ -9,7 +9,7 @@ describe "serveme-web-egress-filter" do
   end
 
   it "puts its jumps first and fills its chains" do
-    calls, stderr, status = HostHelperRunner.run("serveme-web-egress-filter")
+    calls, stderr, status = HostHelperRunner.run("serveme-web-egress-filter", also_stub: %w[mkdir])
     expect([ stderr, status ]).to eq([ "", 0 ])
     expect(calls).to include(
       "iptables -w 5 -A SERVEME-APP-FORWARD -d 100.96.70.100/32 -p tcp -m tcp --dport 8333 -j RETURN",
@@ -35,7 +35,7 @@ describe "serveme-web-egress-filter" do
 
   it "leaves a chain alone that already holds its rules" do
     outputs = { /\Aiptables -w 5 -S SERVEME-APP-INPUT\z/ => "-N SERVEME-APP-INPUT\n-A SERVEME-APP-INPUT -p tcp -m tcp --dport 19999 -j REJECT --reject-with icmp-port-unreachable\n" }
-    calls, = HostHelperRunner.run("serveme-web-egress-filter", outputs: outputs)
+    calls, = HostHelperRunner.run("serveme-web-egress-filter", also_stub: %w[mkdir], outputs: outputs)
     expect(calls.grep(/SERVEME-APP-INPUT -p tcp|-F SERVEME-APP-INPUT/)).to eq([])
   end
 
@@ -43,7 +43,7 @@ describe "serveme-web-egress-filter" do
   it "removes the older cgroup jump after inserting the new one" do
     jump = "-A OUTPUT -m cgroup --path \"serveme.slice/serveme-logdaemon.slice\" -j SERVEME-LOGDAEMON-EGRESS\n"
     outputs = { /\Aiptables -w 5 -S OUTPUT\z/ => "-P OUTPUT ACCEPT\n#{jump}#{jump}" }
-    calls, = HostHelperRunner.run("serveme-web-egress-filter", outputs: outputs, fail_on: /\Aiptables -w 5 -D OUTPUT 2\z/)
+    calls, = HostHelperRunner.run("serveme-web-egress-filter", also_stub: %w[mkdir], outputs: outputs, fail_on: /\Aiptables -w 5 -D OUTPUT 2\z/)
     expect(calls.grep(/\Aiptables .* OUTPUT/).first(3)).to eq([
       "iptables -w 5 -I OUTPUT 1 -m cgroup --path serveme.slice/serveme-logdaemon.slice -j SERVEME-LOGDAEMON-EGRESS",
       "iptables -w 5 -S OUTPUT",

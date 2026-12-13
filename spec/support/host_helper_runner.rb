@@ -5,15 +5,15 @@ require "open3"
 require "tmpdir"
 
 module HostHelperRunner
-  STUBBED = %w[iptables ip6tables docker timeout sleep mkdir].freeze
+  STUBBED = %w[iptables ip6tables docker timeout sleep].freeze
 
   # script is a helper's name or a path from the repository root
-  def self.run(script, *args, stdin: "", fail_on: nil, fail_limit: nil, outputs: {}, remove_on: {}, signal_on: {}, base: nil)
+  def self.run(script, *args, stdin: "", fail_on: nil, fail_limit: nil, outputs: {}, remove_on: {}, signal_on: {}, base: nil, also_stub: [])
     Dir.mktmpdir do |dir|
       log = File.join(dir, "calls.log")
       stubs = File.join(dir, "stubs")
       Dir.mkdir(stubs)
-      STUBBED.each { |name| write_executable(File.join(stubs, name), stub(name, log, fail_on, fail_limit, outputs, remove_on, signal_on)) }
+      (STUBBED + also_stub).each { |name| write_executable(File.join(stubs, name), stub(name, log, fail_on, fail_limit, outputs, remove_on, signal_on)) }
 
       copy = File.join(dir, File.basename(script))
       write_executable(copy, sandboxed(script, stubs, base))

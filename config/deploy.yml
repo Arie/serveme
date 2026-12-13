@@ -40,66 +40,77 @@ env:
     MAPS_DIR: /rails/tmp/maps
     OTEL_EXPORTER_OTLP_ENDPOINT: http://host.docker.internal:4318
     RUBY_ZJIT_ENABLE: "1"
-  secret:
-    - RAILS_MASTER_KEY
-    - DATABASE_URL
-    - REDIS_URL
-    - STVTF_TOKEN_KEY
 
 ssh:
   user: kamal
   keys: ["~/.ssh/id_kamal"]
 
+# Secrets and volumes are listed per role, not at the top level, so logdaemon
+# (open to the internet) gets Redis and the streaming logs and nothing else.
+# A role that only exists in a destination file (sidekiq2) has to repeat them.
+#
 # Per-destination supplies `hosts` per role and may add `sidekiq2:`.
 # `add-host: host.docker.internal:host-gateway` lets containers reach
 # the host's Postgres/Redis/otelcol via the bridge gateway.
+#
+# /rails/log is bound to the host so production.log persists across
+# container churn and the existing logrotate (52w archives) keeps working.
+# The streaming bind is nested because on EU log/streaming is a symlink.
 servers:
   web:
-    options:
+    env: &app_env
+      secret:
+        - RAILS_MASTER_KEY
+        - DATABASE_URL
+        - REDIS_URL
+        - STVTF_TOKEN_KEY
+    options: &app_options
       add-host: host.docker.internal:host-gateway
+      cap-drop: ALL
+      security-opt: no-new-privileges
+      volume:
+        - "/var/www/serveme/shared/server_logs:/rails/server_logs"
+        - "/var/www/serveme/shared/log:/rails/log"
+        - "/var/www/serveme/shared/log/streaming:/rails/log/streaming"
+        - "/var/www/serveme/shared/public/uploads:/rails/uploads"
+        - "/var/www/serveme/shared/public/system:/rails/public/system"
+        - "/etc/serveme/paypal.yml:/rails/config/paypal.yml:ro"
+        - "/etc/serveme/cacert.pem:/rails/config/cacert.pem:ro"
+        - "/etc/serveme/GeoLite2-City.mmdb:/rails/doc/GeoLite2-City.mmdb:ro"
+        - "/etc/serveme/GeoLite2-ASN.mmdb:/rails/doc/GeoLite2-ASN.mmdb:ro"
+        - "/etc/serveme/ssh:/home/rails/.ssh:ro"
   sidekiq:
     cmd: bundle exec sidekiq -c 10
     proxy: false
-    options:
-      add-host: host.docker.internal:host-gateway
+    env: *app_env
+    options: *app_options
   discord_bot:
     cmd: bundle exec ruby discord_bot/bot.rb
     proxy: false
-    options:
-      add-host: host.docker.internal:host-gateway
+    env: *app_env
+    options: *app_options
   # Listens on UDP/40001 for srcds log packets. network: host so
   # SO_REUSEPORT propagates to the kernel — old and new containers can
   # bind 40001 concurrently during a deploy and the kernel hashes
-  # incoming datagrams between them (no packet loss). REDIS_URL is
-  # overridden because host.docker.internal isn't routable in host
-  # network mode; 127.0.0.1 reaches the host's redis directly.
+  # incoming datagrams between them (no packet loss). Its REDIS_URL is
+  # a secret of its own because host.docker.internal isn't routable in
+  # host network mode; 127.0.0.1 reaches the host's redis directly.
   logdaemon:
     cmd: bundle exec ruby script/logdaemon
     proxy: false
+    env:
+      secret:
+        - REDIS_URL:LOGDAEMON_REDIS_URL
     options:
       network: host
+      cap-drop: ALL
+      security-opt: no-new-privileges
       health-cmd: "bash -c '> /dev/tcp/127.0.0.1/40002'"
       health-interval: 5s
       health-timeout: 3s
       health-retries: 3
-    env:
-      clear:
-        REDIS_URL: redis://127.0.0.1:6379/0
-
-# /rails/log is bound to the host so production.log persists across
-# container churn and the existing logrotate (52w archives) keeps working.
-# EU overrides this full list — its server_logs and log/streaming under
-# /var/www/serveme/shared/ are symlinks and Docker can't bind across.
-volumes:
-  - "/var/www/serveme/shared/server_logs:/rails/server_logs"
-  - "/var/www/serveme/shared/log:/rails/log"
-  - "/var/www/serveme/shared/public/uploads:/rails/uploads"
-  - "/var/www/serveme/shared/public/system:/rails/public/system"
-  - "/etc/serveme/paypal.yml:/rails/config/paypal.yml:ro"
-  - "/etc/serveme/cacert.pem:/rails/config/cacert.pem:ro"
-  - "/etc/serveme/GeoLite2-City.mmdb:/rails/doc/GeoLite2-City.mmdb:ro"
-  - "/etc/serveme/GeoLite2-ASN.mmdb:/rails/doc/GeoLite2-ASN.mmdb:ro"
-  - "/etc/serveme/.ssh:/home/rails/.ssh:ro"
+      volume:
+        - "/var/www/serveme/shared/log/streaming:/rails/log/streaming"
 
 proxy:
   ssl: true

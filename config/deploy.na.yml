@@ -3,13 +3,33 @@
 # subdomains (chi1, tc2-chi1) are served by deploy.ws-echo-cloud.yml.
 servers:
   web: { hosts: [direct.na.serveme.tf] }
-  sidekiq: &sk { hosts: [direct.na.serveme.tf] }
+  sidekiq: { hosts: [direct.na.serveme.tf] }
+  # Only defined here, so it repeats the env and options of deploy.yml's sidekiq.
   sidekiq2:
-    <<: *sk
+    hosts: [direct.na.serveme.tf]
     cmd: bundle exec sidekiq -c 10
     proxy: false
+    env:
+      secret:
+        - RAILS_MASTER_KEY
+        - DATABASE_URL
+        - REDIS_URL
+        - STVTF_TOKEN_KEY
     options:
       add-host: host.docker.internal:host-gateway
+      cap-drop: ALL
+      security-opt: no-new-privileges
+      volume:
+        - "/var/www/serveme/shared/server_logs:/rails/server_logs"
+        - "/var/www/serveme/shared/log:/rails/log"
+        - "/var/www/serveme/shared/log/streaming:/rails/log/streaming"
+        - "/var/www/serveme/shared/public/uploads:/rails/uploads"
+        - "/var/www/serveme/shared/public/system:/rails/public/system"
+        - "/etc/serveme/paypal.yml:/rails/config/paypal.yml:ro"
+        - "/etc/serveme/cacert.pem:/rails/config/cacert.pem:ro"
+        - "/etc/serveme/GeoLite2-City.mmdb:/rails/doc/GeoLite2-City.mmdb:ro"
+        - "/etc/serveme/GeoLite2-ASN.mmdb:/rails/doc/GeoLite2-ASN.mmdb:ro"
+        - "/etc/serveme/ssh:/home/rails/.ssh:ro"
   discord_bot: { hosts: [direct.na.serveme.tf] }
   logdaemon: { hosts: [direct.na.serveme.tf] }
 

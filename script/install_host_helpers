@@ -6,11 +6,12 @@ require_relative "../lib/host_helper_install"
 
 module HostHelperOperator
   USAGE = <<~TEXT
-    usage: script/install_host_helpers <install|lock|unlock|uninstall|status> <admin@host> <app_user>... [--print]
+    usage: script/install_host_helpers <install|lock|unlock|uninstall|status|gate|ungate> <admin@host> <app_user>... [--print]
+    gate puts the forced command on the serveme-app-* and serveme-cloud-* keys of those users, ungate takes it off
     unlock restores every user any lock on that host touched, not only the listed ones
     install a new helper verb on every host before deploying an app that uses it
   TEXT
-  PHASES = %w[install lock unlock uninstall status].freeze
+  PHASES = %w[install lock unlock uninstall status gate ungate].freeze
 
   COMMON = <<~'SH'
     fail() { echo "ERROR: $*" >&2; exit 1; }
@@ -312,6 +313,36 @@ module HostHelperOperator
     [ "$failed" -eq 0 ] || exit 1
   SH
 
+  KEYS = <<~'SH'
+    gate=/usr/local/sbin/serveme-ssh-gate
+    app_key=' serveme-(app|cloud)-[a-z0-9-]+$'
+    keys_of() {
+      local file
+      file=$(getent passwd "$1" | cut -d: -f6)/.ssh/authorized_keys
+      [ -f "$file" ] || fail "$1 has no authorized_keys, nothing changed"
+      printf '%s' "$file"
+    }
+    for user in "${users[@]}"; do keys_of "$user" >/dev/null; done
+  SH
+
+  GATE = <<~'SH'
+    for user in "${users[@]}"; do
+      keys=$(keys_of "$user")
+      cp -p "$keys" "$keys.bak-gate"
+      sed -i -E "/$app_key/{ /^restrict,command=/! { s#^(ssh-|ecdsa-|sk-)#restrict,command=\"$gate\" \1#; t; s#^#restrict,command=\"$gate\",#; } }" "$keys"
+      echo "$user: $(grep -cE "^restrict,command=\"$gate\"[ ,].*$app_key" "$keys") of $(grep -cE "$app_key" "$keys") app keys gated"
+    done
+  SH
+
+  UNGATE = <<~'SH'
+    for user in "${users[@]}"; do
+      keys=$(keys_of "$user")
+      cp -p "$keys" "$keys.bak-ungate"
+      sed -i -E "/$app_key/ s#^restrict,command=\"$gate\"[ ,]##" "$keys"
+      echo "$user: $(grep -cE "^restrict,command=\"$gate\"[ ,].*$app_key" "$keys") of $(grep -cE "$app_key" "$keys") app keys gated"
+    done
+  SH
+
   def self.script(phase, users)
     helpers = HostHelperInstall::HELPERS.map { |name| "#{HostHelperInstall::INSTALL_DIR}/#{name}" }
     paths = "helpers=(#{helpers.join(' ')})\n"
@@ -320,6 +351,8 @@ module HostHelperOperator
     when "lock" then paths + CHANGES + PROCESSES + SETENV + LOCK
     when "unlock" then CHANGES + UNLOCK
     when "uninstall" then paths + CHANGES + UNINSTALL
+    when "gate" then KEYS + HostHelperInstall.gate_script + GATE
+    when "ungate" then KEYS + UNGATE
     else paths + PROCESSES + SETENV + STATUS
     end
 

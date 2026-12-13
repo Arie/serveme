@@ -188,6 +188,25 @@ PREP_SCRIPT = <<~'SH'
   fi
   sudo netfilter-persistent save >/dev/null
 
+  echo "==> container egress filter"
+  sudo install -m 755 -o root -g root __EGRESS_PATH__ /usr/local/sbin/serveme-web-egress-filter
+  for slice in logdaemon stvtf; do
+    printf '[Unit]\nDescription=serveme %s containers\n[Slice]\n' "$slice" | sudo tee "/etc/systemd/system/serveme-$slice.slice" >/dev/null
+  done
+  printf '%s\n' '[Unit]' 'Description=serveme web host egress filter' \
+    'Requires=serveme-logdaemon.slice serveme-stvtf.slice' \
+    'After=network-online.target docker.service tailscaled.service serveme-logdaemon.slice serveme-stvtf.slice' \
+    'Wants=network-online.target' '[Service]' 'Type=oneshot' 'ExecStart=/usr/local/sbin/serveme-web-egress-filter' \
+    '[Install]' 'WantedBy=multi-user.target' | sudo tee /etc/systemd/system/serveme-web-egress-filter.service >/dev/null
+  printf '%s\n' '[Unit]' 'Description=Re-apply the serveme web host egress filter' \
+    '[Timer]' 'OnBootSec=30s' 'OnUnitActiveSec=5min' '[Install]' 'WantedBy=timers.target' |
+    sudo tee /etc/systemd/system/serveme-web-egress-filter.timer >/dev/null
+  sudo systemctl daemon-reload
+  sudo systemctl start serveme-logdaemon.slice serveme-stvtf.slice
+  sudo systemctl enable -q serveme-web-egress-filter.service
+  sudo systemctl enable -q --now serveme-web-egress-filter.timer
+  sudo systemctl start serveme-web-egress-filter.service
+
   echo "==> logdaemon receive buffer"
   echo "net.core.rmem_max = 4194304" | sudo tee /etc/sysctl.d/60-serveme-logdaemon.conf >/dev/null
   sudo sysctl -q -p /etc/sysctl.d/60-serveme-logdaemon.conf
@@ -219,20 +238,23 @@ hosts.each do |host|
 
   pubkey_remote  = "/tmp/kamal-host-prep.id_kamal.pub.#{$$}"
   sudoers_remote = "/tmp/kamal-host-prep.sudoers.#{$$}"
+  egress_remote  = "/tmp/kamal-host-prep.egress.#{$$}"
 
   run!("scp", *ssh_opts, pubkey_path,   "#{admin_user}@#{host}:#{pubkey_remote}")
   run!("scp", *ssh_opts, sudoers_local, "#{admin_user}@#{host}:#{sudoers_remote}")
+  run!("scp", *ssh_opts, File.expand_path("../config/host_helpers/serveme-web-egress-filter", __dir__), "#{admin_user}@#{host}:#{egress_remote}")
 
   script = PREP_SCRIPT
     .gsub("__KAMAL_USER__",   kamal_user)
     .gsub("__PG_USER__",      pg_user)
     .gsub("__PUBKEY_PATH__",  pubkey_remote)
     .gsub("__SUDOERS_PATH__", sudoers_remote)
+    .gsub("__EGRESS_PATH__",  egress_remote)
     .gsub("__DEST__",         destination)
 
   run!("ssh", *ssh_opts, "#{admin_user}@#{host}", script)
   run!("ssh", *ssh_opts, "#{admin_user}@#{host}",
-       "rm -f #{[pubkey_remote, sudoers_remote].map(&:shellescape).join(' ')}")
+       "rm -f #{[pubkey_remote, sudoers_remote, egress_remote].map(&:shellescape).join(' ')}")
 end
 
 File.unlink(sudoers_local)

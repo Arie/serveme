@@ -23,13 +23,45 @@ describe "script/install_host_helpers" do
   end
 
   describe "arguments" do
-    %w[install lock unlock uninstall status].each do |phase|
+    %w[install lock unlock uninstall status gate ungate].each do |phase|
       it "prints valid bash for #{phase} that bash must read completely before running" do
         script = remote_script(phase, "tf2", "serveme")
         expect(Open3.capture3("bash", "-n", stdin_data: script).last).to be_success
 
         truncated = script.lines[0...-1].join
         expect(Open3.capture3("bash", "-n", stdin_data: truncated).last).not_to be_success
+      end
+    end
+
+    it "gates and ungates only the app's own keys" do
+      Dir.mktmpdir do |dir|
+        keys = File.join(dir, ".ssh", "authorized_keys")
+        FileUtils.mkdir_p(File.dirname(keys))
+        lines = [
+          "ssh-rsa AAAA1 arie@laptop",
+          'from="1.2.3.4" ssh-rsa AAAA2 serveme-app-eu-rsa4096-2026',
+          "ssh-rsa AAAA3 serveme-cloud-eu-rsa4096-2026"
+        ]
+        stubs = <<~SH
+          getent() { echo "tf2:x:1000:1000::#{dir}:/bin/bash"; }
+          id() { echo 1000; }
+          chown() { :; }
+        SH
+        run = lambda do |phase|
+          script = remote_script(phase, "tf2").sub("/usr/local/sbin/serveme-ssh-gate.new", "#{dir}/gate.new").gsub("mv -f /usr/local/sbin/serveme-ssh-gate.new /usr/local/sbin/serveme-ssh-gate", "true").gsub("/usr/local/sbin/serveme-ssh-gate.new", "#{dir}/gate.new")
+          out, err, status = Open3.capture3("bash", stdin_data: script.sub("set -euo pipefail\n", "set -euo pipefail\n#{stubs}"))
+          raise err unless status.success?
+
+          out
+        end
+
+        File.write(keys, lines.join("\n") + "\n")
+        expect(run.call("gate")).to include("tf2: 2 of 2 app keys gated")
+        gate = 'restrict,command="/usr/local/sbin/serveme-ssh-gate"'
+        expect(File.read(keys).lines.map(&:chomp)).to eq([ lines[0], "#{gate},#{lines[1]}", "#{gate} #{lines[2]}" ])
+        expect(run.call("gate")).to include("tf2: 2 of 2 app keys gated")
+        expect(run.call("ungate")).to include("tf2: 0 of 2 app keys gated")
+        expect(File.read(keys).lines.map(&:chomp)).to eq(lines)
       end
     end
 

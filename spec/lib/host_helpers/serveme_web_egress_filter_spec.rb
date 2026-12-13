@@ -23,7 +23,13 @@ describe "serveme-web-egress-filter" do
       "iptables -w 5 -A SERVEME-LOGDAEMON-EGRESS -j REJECT --reject-with icmp-port-unreachable",
       "iptables -w 5 -I OUTPUT 1 -m cgroup --path serveme.slice/serveme-logdaemon.slice -j SERVEME-LOGDAEMON-EGRESS",
       "ip6tables -w 5 -A SERVEME-LOGDAEMON-EGRESS -j REJECT --reject-with icmp6-port-unreachable",
-      "ip6tables -w 5 -I OUTPUT 1 -m cgroup --path serveme.slice/serveme-logdaemon.slice -j SERVEME-LOGDAEMON-EGRESS"
+      "ip6tables -w 5 -I OUTPUT 1 -m cgroup --path serveme.slice/serveme-logdaemon.slice -j SERVEME-LOGDAEMON-EGRESS",
+      "mkdir -p /sys/fs/cgroup/serveme.slice/serveme-stvtf.slice",
+      "iptables -w 5 -A SERVEME-STVTF-EGRESS -o tailscale0 -j REJECT --reject-with icmp-port-unreachable",
+      "iptables -w 5 -A SERVEME-STVTF-EGRESS -p udp -m udp --sport 28100:28119 -j ACCEPT",
+      "iptables -w 5 -A SERVEME-STVTF-EGRESS -j REJECT --reject-with icmp-port-unreachable",
+      "iptables -w 5 -I OUTPUT 1 -m cgroup --path serveme.slice/serveme-stvtf.slice -j SERVEME-STVTF-EGRESS",
+      "ip6tables -w 5 -I OUTPUT 1 -m cgroup --path serveme.slice/serveme-stvtf.slice -j SERVEME-STVTF-EGRESS"
     )
   end
 

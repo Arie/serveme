@@ -83,7 +83,7 @@ describe "script/install_image_builder" do
 
     expect(script).to include(
       "install -d -o root -g root -m 0755 /var/lib/serveme-builder\n",
-      "install -d -o 1000 -g 1000 -m 0700 /var/lib/serveme-builder/spool\n",
+      "install -d -o 52001 -g 52001 -m 0700 /var/lib/serveme-builder/spool\n",
       "install -d -o root -g root -m 0755 /var/lib/serveme-builder/results\n",
       "install -d -o root -g root -m 0700 /etc/serveme-builder/docker\n"
     )

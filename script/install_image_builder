@@ -18,7 +18,7 @@ module ImageBuilderOperator
   # The spool belongs to the app: never recurse into it or read from it
   DIRECTORIES = <<~SH
     install -d -o root -g root -m 0755 /var/lib/serveme-builder
-    install -d -o 1000 -g 1000 -m 0700 /var/lib/serveme-builder/spool
+    install -d -o 52001 -g 52001 -m 0700 /var/lib/serveme-builder/spool
     install -d -o root -g root -m 0755 /var/lib/serveme-builder/results
     install -d -o root -g root -m 0755 /etc/serveme-builder
     install -d -o root -g root -m 0700 /etc/serveme-builder/docker
@@ -60,7 +60,7 @@ module ImageBuilderOperator
       [ "$found" = "$2 directory" ] || warn "$1 should be a directory with $2"
     }
     directory /var/lib/serveme-builder "0:0 755"
-    directory /var/lib/serveme-builder/spool "1000:1000 700"
+    directory /var/lib/serveme-builder/spool "52001:52001 700"
     directory /var/lib/serveme-builder/results "0:0 755"
 
     credential=/etc/serveme-builder/docker/config.json

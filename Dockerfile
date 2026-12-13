@@ -109,11 +109,12 @@ COPY --from=build --link /var/cache/bootsnap /var/cache/bootsnap
 COPY --from=build --link --exclude=public/assets /rails /rails
 
 # Run and own only the runtime files as a non-root user for security
-RUN groupadd --system --gid 1000 rails && \
-    useradd rails --uid 1000 --gid 1000 --create-home --shell /bin/bash && \
+# UID 52001 is reserved as `serveme-app` on the web hosts, so it matches no login account there
+RUN groupadd --system --gid 52001 rails && \
+    useradd rails --uid 52001 --gid 52001 --create-home --shell /bin/bash && \
     mkdir -p db log storage tmp uploads && \
     chown -R rails:rails db log storage tmp uploads
-USER 1000:1000
+USER 52001:52001
 
 ENTRYPOINT ["/rails/bin/docker-entrypoint"]
 

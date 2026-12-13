@@ -10,7 +10,7 @@
 #
 # ENV:
 #   DEPLOY_SSH_USER=<user>   Also rsyncs /home/<user>/.ssh/ on the host
-#                            into /etc/serveme/.ssh/ for the rails container.
+#                            into /etc/serveme/ssh/ for the rails container.
 
 require "yaml"
 require "shellwords"
@@ -76,7 +76,7 @@ hosts.each do |host|
   end
 
   if (deploy_ssh_user = ENV["DEPLOY_SSH_USER"])
-    puts "    -> /etc/serveme/.ssh/ (rsync from /home/#{deploy_ssh_user}/.ssh/, owned UID 1000)"
+    puts "    -> /etc/serveme/ssh/ (rsync from /home/#{deploy_ssh_user}/.ssh/, owned UID 52001)"
     # ControlMaster needs a writable ControlPath; the bind mount is ro.
     # Prepend a `Host *` block (first match wins) before existing config.
     override_path = "/tmp/kamal-bootstrap.ssh-override.#{$$}"
@@ -95,16 +95,16 @@ hosts.each do |host|
     # silently fail outside sudo.
     cmd = <<~SH
       sudo bash -eu <<'INNER'
-      rsync -a --delete --exclude=cm_socket /home/#{deploy_ssh_user.shellescape}/.ssh/ /etc/serveme/.ssh/
-      cp #{override_path.shellescape} /etc/serveme/.ssh/config.new
-      if [ -f /etc/serveme/.ssh/config ]; then
-        cat /etc/serveme/.ssh/config >> /etc/serveme/.ssh/config.new
+      rsync -a --delete --exclude=cm_socket /home/#{deploy_ssh_user.shellescape}/.ssh/ /etc/serveme/ssh/
+      cp #{override_path.shellescape} /etc/serveme/ssh/config.new
+      if [ -f /etc/serveme/ssh/config ]; then
+        cat /etc/serveme/ssh/config >> /etc/serveme/ssh/config.new
       fi
-      mv /etc/serveme/.ssh/config.new /etc/serveme/.ssh/config
-      chown -R 1000:1000 /etc/serveme/.ssh
-      chmod 700 /etc/serveme/.ssh
-      find /etc/serveme/.ssh -type f -exec chmod 600 {} +
-      find /etc/serveme/.ssh -name '*.pub' -exec chmod 644 {} +
+      mv /etc/serveme/ssh/config.new /etc/serveme/ssh/config
+      chown -R 52001:52001 /etc/serveme/ssh
+      chmod 700 /etc/serveme/ssh
+      find /etc/serveme/ssh -type f -exec chmod 600 {} +
+      find /etc/serveme/ssh -name '*.pub' -exec chmod 644 {} +
       INNER
       rm -f #{override_path.shellescape}
     SH

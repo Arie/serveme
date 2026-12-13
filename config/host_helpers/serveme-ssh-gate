@@ -1,7 +1,5 @@
 #!/usr/bin/python3 -I
-# Forced command for the app's keys in authorized_keys on a docker host:
-#   restrict,command="/usr/local/sbin/serveme-ssh-gate",from="..." ssh-rsa ...
-# Runs what the app sends without a shell, and only a helper call, an mtr or the host key lookup.
+# authorized_keys: restrict,command="/usr/local/sbin/serveme-ssh-gate",from="..." ssh-rsa ...
 import os
 import re
 import shlex
@@ -24,7 +22,7 @@ def run(argv, stdin=None):
     env = {"PATH": PATH, "LC_ALL": "C"}
     if stdin is None:
         os.execvpe(argv[0], argv, env)
-    sys.exit(subprocess.run(argv, input=stdin.encode(), env=env).returncode)
+    sys.exit(subprocess.run(argv, input=stdin.encode(errors="surrogateescape"), env=env).returncode)
 
 
 def helper_call(helper, call):

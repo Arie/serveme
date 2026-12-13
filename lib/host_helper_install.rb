@@ -34,7 +34,6 @@ module HostHelperInstall
     SH
   end
 
-  # The forced command for the app's own SSH keys: helper calls only, no shell.
   def self.gate_script
     path = "#{INSTALL_DIR}/#{GATE}"
     <<~SH

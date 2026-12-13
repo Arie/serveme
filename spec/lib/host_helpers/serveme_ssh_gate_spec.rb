@@ -8,7 +8,6 @@ require "tmpdir"
 describe "serveme-ssh-gate" do
   let(:source) { Rails.root.join("config/host_helpers/serveme-ssh-gate") }
 
-  # Returns what the stubbed binaries were called with ("argv|stdin"), stderr and the exit status
   define_method(:gate) do |command|
     Dir.mktmpdir do |dir|
       log = File.join(dir, "calls.log")

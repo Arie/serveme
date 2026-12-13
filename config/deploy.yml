@@ -45,9 +45,7 @@ ssh:
   user: kamal
   keys: ["~/.ssh/id_kamal"]
 
-# Secrets and volumes are listed per role, not at the top level, so logdaemon
-# (open to the internet) gets Redis and the streaming logs and nothing else.
-# A role that only exists in a destination file (sidekiq2) has to repeat them.
+# Per-role secrets/volumes; destination-only roles repeat them (arrays replace, not merge).
 #
 # Per-destination supplies `hosts` per role and may add `sidekiq2:`.
 # `add-host: host.docker.internal:host-gateway` lets containers reach
@@ -96,9 +94,7 @@ servers:
   # Listens on UDP/40001 for srcds log packets. network: host so
   # SO_REUSEPORT propagates to the kernel — old and new containers can
   # bind 40001 concurrently during a deploy and the kernel hashes
-  # incoming datagrams between them (no packet loss). Its REDIS_URL is
-  # a secret of its own because host.docker.internal isn't routable in
-  # host network mode; 127.0.0.1 reaches the host's redis directly.
+  # incoming datagrams between them (no packet loss).
   logdaemon:
     cmd: bundle exec ruby script/logdaemon
     proxy: false
@@ -107,7 +103,6 @@ servers:
         - REDIS_URL:LOGDAEMON_REDIS_URL
     options:
       network: host
-      # config/host_helpers/serveme-web-egress-filter allows this slice Redis only
       cgroup-parent: serveme-logdaemon.slice
       cap-drop: ALL
       security-opt: no-new-privileges

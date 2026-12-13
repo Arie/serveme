@@ -425,8 +425,9 @@ class DockerHostSetupService
       touch "$auth_keys"
       managed_keys=( '#{pub_key}' )
       #{"managed_keys+=( '#{cloud_pub_key}' )" if cloud_pub_key}
+      #{HostHelperInstall.gate_script}
       for key in "${managed_keys[@]}"; do
-        grep -qxF "$key" "$auth_keys" || echo "$key" >> "$auth_keys"
+        grep -qF "$key" "$auth_keys" || echo "restrict,command=\\"#{HostHelperInstall::INSTALL_DIR}/#{HostHelperInstall::GATE}\\" $key" >> "$auth_keys"
       done
       chmod 600 "$auth_keys"
       chown -R #{username}:#{username} /home/#{username}/.ssh

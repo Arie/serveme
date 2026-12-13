@@ -33,6 +33,20 @@ describe "serveme-web-egress-filter" do
     )
   end
 
+  it "fills each chain before it places the jump to it" do
+    calls, = HostHelperRunner.run("serveme-web-egress-filter", also_stub: %w[mkdir])
+    [ %w[iptables SERVEME-APP-FORWARD], %w[iptables SERVEME-APP-INPUT], %w[iptables SERVEME-LOGDAEMON-EGRESS], %w[ip6tables SERVEME-LOGDAEMON-EGRESS],
+      %w[iptables SERVEME-STVTF-EGRESS], %w[ip6tables SERVEME-STVTF-EGRESS] ].each do |table, chain|
+      own = calls.grep(/\A#{table} /)
+      expect(own.rindex { |call| call.include?("-A #{chain} ") }).to be < own.index { |call| call.match?(/-I \w+ 1 .*-j #{chain}\z/) }
+    end
+  end
+
+  it "lets logdaemon answer on loopback only" do
+    calls, = HostHelperRunner.run("serveme-web-egress-filter", also_stub: %w[mkdir])
+    expect(calls.grep(/SERVEME-LOGDAEMON-EGRESS .*ESTABLISHED/)).to all(include("-o lo -m conntrack"))
+  end
+
   it "leaves a chain alone that already holds its rules" do
     outputs = { /\Aiptables -w 5 -S SERVEME-APP-INPUT\z/ => "-N SERVEME-APP-INPUT\n-A SERVEME-APP-INPUT -p tcp -m tcp --dport 19999 -j REJECT --reject-with icmp-port-unreachable\n" }
     calls, = HostHelperRunner.run("serveme-web-egress-filter", also_stub: %w[mkdir], outputs: outputs)

@@ -1,20 +1,14 @@
 #!/bin/bash
-# Web hosts: keeps the app's containers off the tailnet, the cloud metadata service and netdata,
-# and gives logdaemon (host network, open to the internet) nothing but Redis.
-# The stv.tf relay (host network too) keeps DNS, HTTPS and its own UDP replies.
-# Run at boot and every few minutes by serveme-web-egress-filter.timer; tailscale puts its own
-# FORWARD jump first whenever it restarts, and that one accepts everything bound for the tailnet.
+# Run by serveme-web-egress-filter.timer; tailscale re-inserts its FORWARD jump on restart
 set -euo pipefail
 export LC_ALL=C
 PATH=/usr/sbin:/usr/bin:/sbin:/bin
 
 bridges=172.16.0.0/12
-# systemd nests a slice under the one named by the part before its dash
 cgroup=serveme.slice/serveme-logdaemon.slice
 stvtf=serveme.slice/serveme-stvtf.slice
 reject='-j REJECT --reject-with icmp-port-unreachable'
 
-# Refills a chain only when it differs, so a run that changes nothing leaves no gap
 fill() {
   local table=$1 chain=$2 rule wanted current
   shift 2
@@ -29,7 +23,6 @@ fill() {
   done
 }
 
-# Puts a jump first in a built-in chain and removes the copies below it
 place() {
   local table=$1 chain=$2 number
   shift 2
@@ -55,25 +48,20 @@ fill iptables SERVEME-APP-INPUT \
   "-p tcp -m tcp --dport 19999 $reject"
 first iptables INPUT -s "$bridges" -j SERVEME-APP-INPUT
 
-# A cgroup match binds to the cgroup that exists when the rule is inserted, so that jump is put in
-# again on every run.
-# systemd only makes the slice's cgroup once a container is in it
+# A cgroup match binds to the cgroup existing at insert time, so those jumps are placed every run
 mkdir -p "/sys/fs/cgroup/$cgroup"
 
-# The health check connects to 40002 from inside the container
 fill iptables SERVEME-LOGDAEMON-EGRESS \
-  "-m conntrack --ctstate RELATED,ESTABLISHED -j ACCEPT" \
+  "-o lo -m conntrack --ctstate RELATED,ESTABLISHED -j ACCEPT" \
   "-o lo -p tcp -m multiport --dports 6379,40002 -j ACCEPT" \
   "$reject"
 place iptables OUTPUT -m cgroup --path "$cgroup" -j SERVEME-LOGDAEMON-EGRESS
 
 fill ip6tables SERVEME-LOGDAEMON-EGRESS \
-  "-m conntrack --ctstate RELATED,ESTABLISHED -j ACCEPT" \
+  "-o lo -m conntrack --ctstate RELATED,ESTABLISHED -j ACCEPT" \
   "-j REJECT --reject-with icmp6-port-unreachable"
 place ip6tables OUTPUT -m cgroup --path "$cgroup" -j SERVEME-LOGDAEMON-EGRESS
 
-# The relay needs DNS (the systemd stub or MagicDNS, depending on the host), Sentry over HTTPS and
-# replies from its own UDP ports
 reject6='-j REJECT --reject-with icmp6-port-unreachable'
 mkdir -p "/sys/fs/cgroup/$stvtf"
 
@@ -83,16 +71,16 @@ fill iptables SERVEME-STVTF-EGRESS \
   "-d 127.0.0.53/32 -o lo -p tcp -m tcp --dport 53 -j ACCEPT" \
   "-d 100.100.100.100/32 -p udp -m udp --dport 53 -j ACCEPT" \
   "-d 100.100.100.100/32 -p tcp -m tcp --dport 53 -j ACCEPT" \
-  "-o lo $reject" \
   "-o tailscale0 $reject" \
   "-d 100.64.0.0/10 $reject" \
   "-d 169.254.0.0/16 $reject" \
+  "-p udp -m udp --sport 28100:28119 -j ACCEPT" \
+  "-o lo $reject" \
   "-d 10.0.0.0/8 $reject" \
   "-d 172.16.0.0/12 $reject" \
   "-d 192.168.0.0/16 $reject" \
   "-d 127.0.0.0/8 $reject" \
   "-d 224.0.0.0/3 $reject" \
-  "-p udp -m udp --sport 28100:28119 -j ACCEPT" \
   "-p tcp -m tcp --dport 443 -j ACCEPT" \
   "$reject"
 place iptables OUTPUT -m cgroup --path "$stvtf" -j SERVEME-STVTF-EGRESS

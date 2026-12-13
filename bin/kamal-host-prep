@@ -6,10 +6,8 @@
 #
 # Steps: install Docker, create the `kamal` user (NOPASSWD sudo, docker
 # group, id_kamal authorized_keys), bind Postgres (plus pg_hba) and Redis to
-# loopback and the docker bridge and give both a password kept in
-# /etc/serveme-secrets (read by .kamal/secrets.<destination>), flip otelcol's
-# bind, filter host service ports (IPv4 and IPv6), reserve the container's
-# UID, create /etc/serveme/.
+# loopback and the docker bridge, flip otelcol's bind, filter host service
+# ports (IPv4 and IPv6), create /etc/serveme/.
 #
 # Does NOT touch the nginx vhost — that's a manual cutover step.
 #
@@ -117,10 +115,13 @@ PREP_SCRIPT = <<~'SH'
       sudo cp "$PG_CONF" "$PG_CONF.kamal-bak.$(date +%s)"
       sudo sed -i -E "s|^[#[:space:]]*listen_addresses[[:space:]]*=.*$|listen_addresses = 'localhost,172.17.0.1'|" "$PG_CONF"
     fi
-    sudo -u postgres psql -qAt -c "ALTER ROLE __PG_USER__ PASSWORD '$(sudo cat /etc/serveme-secrets/db_password)'"
+    printf "ALTER ROLE __PG_USER__ PASSWORD '%s'\n" "$(sudo cat /etc/serveme-secrets/db_password)" |
+      sudo -u postgres psql -qAt -c "SET password_encryption = 'scram-sha-256'" -f -
     HBA_LINE="host serveme_production __PG_USER__ 172.16.0.0/12 scram-sha-256"
-    if ! sudo grep -qF "$HBA_LINE" "$PG_HBA"; then
+    BRIDGE_RULE='^host[[:space:]]+serveme_production[[:space:]]+__PG_USER__[[:space:]]+172\.16\.0\.0/12[[:space:]]'
+    if [ "$(sudo grep -E "$BRIDGE_RULE" "$PG_HBA" | sed 's/[[:space:]]*#.*//')" != "$HBA_LINE" ]; then
       sudo cp "$PG_HBA" "$PG_HBA.kamal-bak.$(date +%s)"
+      sudo sed -i -E "/$BRIDGE_RULE/d" "$PG_HBA"
       echo "$HBA_LINE  # kamal docker bridge" | sudo tee -a "$PG_HBA" >/dev/null
     fi
     sudo systemctl restart "postgresql@${PG_VER}-main"
@@ -138,10 +139,18 @@ PREP_SCRIPT = <<~'SH'
     sudo sed -i -E 's|^protected-mode yes$|protected-mode no|' "$REDIS_CONF"
     sudo sed -i -E '/^requirepass /d' "$REDIS_CONF"
     echo "requirepass $(sudo cat /etc/serveme-secrets/redis_password)" | sudo tee -a "$REDIS_CONF" >/dev/null
-    # logdaemon is open to the internet: it gets the few keys and commands it uses
-    sudo sed -i -E '/^user logdaemon /d' "$REDIS_CONF"
-    echo "user logdaemon on #$(sudo cat /etc/serveme-secrets/redis_logdaemon_password | tr -d '\n' | sha256sum | cut -d' ' -f1) resetkeys ~active_logsecrets ~log_listeners:* ~queue:default ~queues resetchannels -@all +smembers +exists +lpush +sadd +hello +auth +ping +select +client|setname +client|setinfo" | sudo tee -a "$REDIS_CONF" >/dev/null
     sudo systemctl restart redis-server 2>/dev/null || sudo systemctl restart redis
+    # Older Redis refuses to start on ACL words it does not know, so only keep what this one takes
+    LOGDAEMON_ACL="on #$(sudo cat /etc/serveme-secrets/redis_logdaemon_password | tr -d '\n' | sha256sum | cut -d' ' -f1) resetkeys ~active_logsecrets ~log_listeners:* ~queue:default ~queues -@all +smembers +exists +lpush +sadd +hello +auth +ping +select +client|setname"
+    redis_admin() { REDISCLI_AUTH=$(sudo cat /etc/serveme-secrets/redis_password) redis-cli "$@"; }
+    redis_admin acl setuser logdaemon reset >/dev/null
+    # shellcheck disable=SC2086
+    redis_admin acl setuser logdaemon $LOGDAEMON_ACL >/dev/null
+    for word in resetchannels '+client|setinfo'; do
+      if [ "$(redis_admin acl setuser logdaemon "$word")" = OK ]; then LOGDAEMON_ACL="$LOGDAEMON_ACL $word"; fi
+    done
+    sudo sed -i -E '/^user logdaemon /d' "$REDIS_CONF"
+    echo "user logdaemon $LOGDAEMON_ACL" | sudo tee -a "$REDIS_CONF" >/dev/null
   else
     echo "    $REDIS_CONF not found; skipping"
   fi
@@ -214,6 +223,10 @@ PREP_SCRIPT = <<~'SH'
   echo "==> container user"
   getent group serveme-app >/dev/null || sudo groupadd -g 52001 serveme-app
   getent passwd serveme-app >/dev/null || sudo useradd -u 52001 -g 52001 -M -d /nonexistent -s /usr/sbin/nologin serveme-app
+  for dir in log log/streaming server_logs public/uploads public/system; do
+    sudo install -d -m 2775 -o 52001 -g 52001 "/var/www/serveme/shared/$dir"
+  done
+  sudo chown -R -L 52001:52001 /var/www/serveme/shared/log /var/www/serveme/shared/server_logs /var/www/serveme/shared/public
 
   echo "==> /etc/serveme/"
   sudo install -d -m 755 -o root -g root /etc/serveme

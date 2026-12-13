@@ -109,7 +109,7 @@ COPY --from=build --link /var/cache/bootsnap /var/cache/bootsnap
 COPY --from=build --link --exclude=public/assets /rails /rails
 
 # Run and own only the runtime files as a non-root user for security
-# UID 52001 is reserved as `serveme-app` on the web hosts, so it matches no login account there
+# serveme-app on web hosts
 RUN groupadd --system --gid 52001 rails && \
     useradd rails --uid 52001 --gid 52001 --create-home --shell /bin/bash && \
     mkdir -p db log storage tmp uploads && \

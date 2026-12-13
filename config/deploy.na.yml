@@ -4,7 +4,6 @@
 servers:
   web: { hosts: [direct.na.serveme.tf] }
   sidekiq: { hosts: [direct.na.serveme.tf] }
-  # Only defined here, so it repeats the env and options of deploy.yml's sidekiq.
   sidekiq2:
     hosts: [direct.na.serveme.tf]
     cmd: bundle exec sidekiq -c 10

@@ -5,7 +5,6 @@
 # Inherits `discord_bot` from base but doesn't run one — suppress error.
 allow_empty_roles: true
 
-# The volume lists replace the ones in deploy.yml.
 servers:
   web:
     hosts: [192.168.1.248]

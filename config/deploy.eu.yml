@@ -4,8 +4,7 @@
 servers:
   web: { hosts: [new.fakkelbrigade.eu] }
   # Image build requests and results; script/install_image_builder creates the
-  # directories on the host. The volume list replaces the one in deploy.yml, so
-  # it repeats that list before the two builder directories. sidekiq2 inherits this.
+  # directories on the host.
   sidekiq: &sk
     hosts: [new.fakkelbrigade.eu]
     options:

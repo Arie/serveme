@@ -343,7 +343,8 @@ describe DockerHostSetupService do
       expect(script).to include("touch \"$auth_keys\"")
       expect(script).to include("managed_keys=( 'ssh-ed25519 LOCAL operator@admin' )")
       expect(script).to include("managed_keys+=( 'ssh-ed25519 CLOUD cloud@worker' )")
-      expect(script).to include('grep -qxF "$key" "$auth_keys" || echo "$key" >> "$auth_keys"')
+      expect(script).to include('grep -qF "$key" "$auth_keys" || echo "restrict,command=\"/usr/local/sbin/serveme-ssh-gate\" $key" >> "$auth_keys"')
+      expect(script.index("/usr/local/sbin/serveme-ssh-gate.new /usr/local/sbin/serveme-ssh-gate")).to be < script.index('for key in "${managed_keys[@]}"')
       expect(script).not_to include("> /home/tf2/.ssh/authorized_keys")
     end
 

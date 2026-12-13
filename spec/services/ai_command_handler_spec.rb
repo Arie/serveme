@@ -881,6 +881,19 @@ RSpec.describe AiCommandHandler do
                    "koth cfg")
     end
 
+    it "tells the model the reservation's current config and to keep its league and format" do
+      reservation.server_config = build_stubbed(:server_config, file: 'etf2l_9v9_koth')
+      status = handler.send(:build_openai_messages, "vigil").find { |m| m[:content].to_s.start_with?("Current Server Status") }
+
+      expect(status[:content]).to end_with("This reservation's current config: etf2l_9v9_koth")
+      expect(prompt).to include("keeps the league and format of the reservation's current config")
+    end
+
+    it 'slaps only the sender, and only for abuse aimed at the assistant' do
+      expect(prompt).to include("sm_slap #<their userid> 0")
+      expect(prompt).to include('"this map is shit", "bob is such a noob"')
+    end
+
     it 'falls back to another league for a format the region league lacks and answers help requests' do
       %w[etf2l_6v6_koth etf2l_ultiduo ugc_4v_koth cltf2_4s_koth].each { |file| create(:server_config, file: file) }
       expect(prompt).to include('"4s" or "4v4" the 4v4 one')

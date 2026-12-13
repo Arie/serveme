@@ -1,0 +1,73 @@
+#!/bin/bash
+# Web hosts: keeps the app's containers off the tailnet, the cloud metadata service and netdata,
+# and gives logdaemon (host network, open to the internet) nothing but Redis.
+# Run at boot and every few minutes by serveme-web-egress-filter.timer; tailscale puts its own
+# FORWARD jump first whenever it restarts, and that one accepts everything bound for the tailnet.
+set -euo pipefail
+export LC_ALL=C
+PATH=/usr/sbin:/usr/bin:/sbin:/bin
+
+bridges=172.16.0.0/12
+slice=serveme-logdaemon.slice
+reject='-j REJECT --reject-with icmp-port-unreachable'
+
+# Refills a chain only when it differs, so a run that changes nothing leaves no gap
+fill() {
+  local table=$1 chain=$2 rule wanted current
+  shift 2
+  wanted=$(printf -- "-A $chain %s\n" "$@")
+  $table -w 5 -N "$chain" 2>/dev/null || true
+  current=$($table -w 5 -S "$chain" | tail -n +2 | tr -d '"')
+  [[ $current == "$wanted" ]] && return
+  $table -w 5 -F "$chain"
+  for rule in "$@"; do
+    # shellcheck disable=SC2086
+    $table -w 5 -A "$chain" $rule
+  done
+}
+
+# Makes a jump the first rule of a built-in chain
+first() {
+  local table=$1 chain=$2
+  shift 2
+  [[ $($table -w 5 -S "$chain" | sed -n 2p | tr -d '"') == "-A $chain $*" ]] && return
+  while $table -w 5 -D "$chain" "$@" 2>/dev/null; do :; done
+  $table -w 5 -I "$chain" 1 "$@"
+}
+
+# The one tailnet service the app uses: SeaweedFS (reservation zips)
+fill iptables SERVEME-APP-FORWARD \
+  "-d 100.96.70.100/32 -p tcp -m tcp --dport 8333 -j RETURN" \
+  "-o tailscale0 $reject" \
+  "-d 169.254.0.0/16 $reject"
+first iptables FORWARD -s "$bridges" -j SERVEME-APP-FORWARD
+
+fill iptables SERVEME-APP-INPUT \
+  "-p tcp -m tcp --dport 19999 $reject"
+first iptables INPUT -s "$bridges" -j SERVEME-APP-INPUT
+
+# A cgroup match binds to the cgroup that exists when the rule is inserted, so the jump is put in
+# again on every run, ahead of the old one, which is then removed.
+rebind() {
+  local table=$1 number
+  shift
+  $table -w 5 -I OUTPUT 1 "$@"
+  while number=$($table -w 5 -S OUTPUT | tail -n +2 | tr -d '"' | grep -nxF -- "-A OUTPUT $*" | cut -d: -f1 | sed -n 2p) && [[ -n $number ]]; do
+    $table -w 5 -D OUTPUT "$number"
+  done
+}
+
+# systemd only makes the slice's cgroup once a container is in it
+mkdir -p "/sys/fs/cgroup/$slice"
+
+# The health check connects to 40002 from inside the container
+fill iptables SERVEME-LOGDAEMON-EGRESS \
+  "-m conntrack --ctstate RELATED,ESTABLISHED -j ACCEPT" \
+  "-o lo -p tcp -m multiport --dports 6379,40002 -j ACCEPT" \
+  "$reject"
+rebind iptables -m cgroup --path "$slice" -j SERVEME-LOGDAEMON-EGRESS
+
+fill ip6tables SERVEME-LOGDAEMON-EGRESS \
+  "-m conntrack --ctstate RELATED,ESTABLISHED -j ACCEPT" \
+  "-j REJECT --reject-with icmp6-port-unreachable"
+rebind ip6tables -m cgroup --path "$slice" -j SERVEME-LOGDAEMON-EGRESS

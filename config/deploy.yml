@@ -103,6 +103,8 @@ servers:
         - REDIS_URL:LOGDAEMON_REDIS_URL
     options:
       network: host
+      # config/host_helpers/serveme-web-egress-filter allows this slice Redis only
+      cgroup-parent: serveme-logdaemon.slice
       cap-drop: ALL
       security-opt: no-new-privileges
       health-cmd: "bash -c '> /dev/tcp/127.0.0.1/40002'"

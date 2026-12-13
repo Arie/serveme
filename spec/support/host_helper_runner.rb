@@ -5,7 +5,7 @@ require "open3"
 require "tmpdir"
 
 module HostHelperRunner
-  STUBBED = %w[iptables docker timeout sleep].freeze
+  STUBBED = %w[iptables ip6tables docker timeout sleep mkdir].freeze
 
   # script is a helper's name or a path from the repository root
   def self.run(script, *args, stdin: "", fail_on: nil, fail_limit: nil, outputs: {}, remove_on: {}, signal_on: {}, base: nil)

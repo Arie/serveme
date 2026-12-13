@@ -87,7 +87,11 @@ servers:
   discord_bot:
     cmd: bundle exec ruby discord_bot/bot.rb
     proxy: false
-    env: *app_env
+    env:
+      secret:
+        - RAILS_MASTER_KEY
+        - DATABASE_URL
+        - REDIS_URL
     options: *app_options
   # Listens on UDP/40001 for srcds log packets. network: host so
   # SO_REUSEPORT propagates to the kernel — old and new containers can

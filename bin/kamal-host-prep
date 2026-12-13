@@ -95,7 +95,7 @@ PREP_SCRIPT = <<~'SH'
 
   echo "==> /etc/serveme-secrets"
   sudo install -d -m 700 -o root -g root /etc/serveme-secrets
-  for name in db_password redis_password; do
+  for name in db_password redis_password redis_logdaemon_password; do
     sudo test -s "/etc/serveme-secrets/$name" || sudo sh -c "umask 077; openssl rand -hex 32 > /etc/serveme-secrets/$name"
   done
 
@@ -138,6 +138,9 @@ PREP_SCRIPT = <<~'SH'
     sudo sed -i -E 's|^protected-mode yes$|protected-mode no|' "$REDIS_CONF"
     sudo sed -i -E '/^requirepass /d' "$REDIS_CONF"
     echo "requirepass $(sudo cat /etc/serveme-secrets/redis_password)" | sudo tee -a "$REDIS_CONF" >/dev/null
+    # logdaemon is open to the internet: it gets the few keys and commands it uses
+    sudo sed -i -E '/^user logdaemon /d' "$REDIS_CONF"
+    echo "user logdaemon on #$(sudo cat /etc/serveme-secrets/redis_logdaemon_password | tr -d '\n' | sha256sum | cut -d' ' -f1) resetkeys ~active_logsecrets ~log_listeners:* ~queue:default ~queues resetchannels -@all +smembers +exists +lpush +sadd +hello +auth +ping +select +client|setname +client|setinfo" | sudo tee -a "$REDIS_CONF" >/dev/null
     sudo systemctl restart redis-server 2>/dev/null || sudo systemctl restart redis
   else
     echo "    $REDIS_CONF not found; skipping"

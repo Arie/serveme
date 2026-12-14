@@ -9,17 +9,15 @@
 # Add double dispatch to Integer
 # ++
 #
-# pkg:gem/openssl#lib/openssl/bn.rb:33
+# pkg:gem/openssl#lib/openssl/bn.rb:41
 class Integer < ::Numeric
   # Casts an Integer as an OpenSSL::BN
   #
   # See `man bn` for more info.
   #
-  # pkg:gem/openssl#lib/openssl/bn.rb:37
+  # pkg:gem/openssl#lib/openssl/bn.rb:45
   def to_bn; end
 end
-
-Integer::GMP_VERSION = T.let(T.unsafe(nil), String)
 
 # --
 #
@@ -89,7 +87,7 @@ module OpenSSL
   #   OpenSSL::Digest("Foo")
   #   # => NameError: wrong constant name Foo
   #
-  # pkg:gem/openssl#lib/openssl/digest.rb:63
+  # pkg:gem/openssl#lib/openssl/digest.rb:71
   def Digest(name); end
 
   # pkg:gem/openssl#lib/openssl.rb:13
@@ -108,7 +106,7 @@ module OpenSSL
   def fips_mode=(_arg0); end
 
   class << self
-    # pkg:gem/openssl#lib/openssl/digest.rb:67
+    # pkg:gem/openssl#lib/openssl/digest.rb:75
     def Digest(name); end
 
     # pkg:gem/openssl#lib/openssl.rb:13
@@ -505,6 +503,12 @@ class OpenSSL::BN
   # pkg:gem/openssl#lib/openssl.rb:13
   def lshift!(_arg0); end
 
+  # pkg:gem/openssl#lib/openssl/bn.rb:27
+  def marshal_dump; end
+
+  # pkg:gem/openssl#lib/openssl/bn.rb:31
+  def marshal_load(integer); end
+
   # pkg:gem/openssl#lib/openssl.rb:13
   def mask_bits!(_arg0); end
 
@@ -622,18 +626,18 @@ module OpenSSL::Buffering
 
   # Creates an instance of OpenSSL's buffering IO module.
   #
-  # pkg:gem/openssl#lib/openssl/buffering.rb:59
+  # pkg:gem/openssl#lib/openssl/buffering.rb:56
   def initialize(*); end
 
   # Writes _s_ to the stream.  _s_ will be converted to a String using
   # +.to_s+ method.
   #
-  # pkg:gem/openssl#lib/openssl/buffering.rb:440
+  # pkg:gem/openssl#lib/openssl/buffering.rb:509
   def <<(s); end
 
   # Closes the SSLSocket and flushes any unwritten data.
   #
-  # pkg:gem/openssl#lib/openssl/buffering.rb:501
+  # pkg:gem/openssl#lib/openssl/buffering.rb:585
   def close; end
 
   # Executes the block for every line in the stream where lines are separated
@@ -641,29 +645,34 @@ module OpenSSL::Buffering
   #
   # See also #gets
   #
-  # pkg:gem/openssl#lib/openssl/buffering.rb:262
-  def each(eol = T.unsafe(nil)); end
+  # pkg:gem/openssl#lib/openssl/buffering.rb:302
+  def each(eol = T.unsafe(nil), limit = T.unsafe(nil), chomp: T.unsafe(nil)); end
 
   # Calls the given block once for each byte in the stream.
   #
-  # pkg:gem/openssl#lib/openssl/buffering.rb:303
+  # pkg:gem/openssl#lib/openssl/buffering.rb:355
   def each_byte; end
 
-  # pkg:gem/openssl#lib/openssl/buffering.rb:267
-  def each_line(eol = T.unsafe(nil)); end
+  # Calls the given block once for each character in the stream.
+  #
+  # pkg:gem/openssl#lib/openssl/buffering.rb:344
+  def each_char; end
 
-  # pkg:gem/openssl#lib/openssl/buffering.rb:338
+  # pkg:gem/openssl#lib/openssl/buffering.rb:313
+  def each_line(eol = T.unsafe(nil), limit = T.unsafe(nil), chomp: T.unsafe(nil)); end
+
+  # pkg:gem/openssl#lib/openssl/buffering.rb:408
   def eof; end
 
   # Returns true if the stream is at file which means there is no more data to
   # be read.
   #
-  # pkg:gem/openssl#lib/openssl/buffering.rb:334
+  # pkg:gem/openssl#lib/openssl/buffering.rb:404
   def eof?; end
 
   # Flushes buffered data to the SSLSocket.
   #
-  # pkg:gem/openssl#lib/openssl/buffering.rb:489
+  # pkg:gem/openssl#lib/openssl/buffering.rb:573
   def flush; end
 
   # call-seq:
@@ -671,33 +680,34 @@ module OpenSSL::Buffering
   #
   # Get the next 8bit byte from `ssl`.  Returns `nil` on EOF
   #
-  # pkg:gem/openssl#lib/openssl/buffering.rb:102
+  # pkg:gem/openssl#lib/openssl/buffering.rb:97
   def getbyte; end
 
   # Reads one character from the stream.  Returns nil if called at end of
   # file.
   #
-  # pkg:gem/openssl#lib/openssl/buffering.rb:296
+  # pkg:gem/openssl#lib/openssl/buffering.rb:337
   def getc; end
 
   # Reads the next "line" from the stream.  Lines are separated by _eol_.  If
   # _limit_ is provided the result will not be longer than the given number of
   # bytes.
   #
-  # _eol_ may be a String or Regexp.
+  # _eol_ may be a String or Regexp. _eol_ defaults to +$/+.
   #
-  # Unlike IO#gets the line read will not be assigned to +$_+.
+  # Note that Regexp _eol_ is an extension to the standard IO#gets. This mode
+  # is incompatible with _chomp_ option.
   #
-  # Unlike IO#gets the separator must be provided if a limit is provided.
+  # Unlike IO#gets, the line read will not be assigned to +$_+.
   #
-  # pkg:gem/openssl#lib/openssl/buffering.rb:234
+  # pkg:gem/openssl#lib/openssl/buffering.rb:215
   def gets(eol = T.unsafe(nil), limit = T.unsafe(nil), chomp: T.unsafe(nil)); end
 
   # Writes _args_ to the stream.
   #
   # See IO#print for full details.
   #
-  # pkg:gem/openssl#lib/openssl/buffering.rb:468
+  # pkg:gem/openssl#lib/openssl/buffering.rb:552
   def print(*args); end
 
   # Formats and writes to the stream converting parameters under control of
@@ -705,14 +715,21 @@ module OpenSSL::Buffering
   #
   # See Kernel#sprintf for format string details.
   #
-  # pkg:gem/openssl#lib/openssl/buffering.rb:481
+  # pkg:gem/openssl#lib/openssl/buffering.rb:565
   def printf(s, *args); end
 
-  # Writes _args_ to the stream along with a record separator.
+  # Writes character _ch_ to the stream.
+  #
+  # See IO#putc for full details.
+  #
+  # pkg:gem/openssl#lib/openssl/buffering.rb:542
+  def putc(ch); end
+
+  # Writes _args_ to the stream along with a newline.
   #
   # See IO#puts for full details.
   #
-  # pkg:gem/openssl#lib/openssl/buffering.rb:450
+  # pkg:gem/openssl#lib/openssl/buffering.rb:519
   def puts(*args); end
 
   # Reads _size_ bytes from the stream.  If _buf_ is provided it must
@@ -720,7 +737,7 @@ module OpenSSL::Buffering
   #
   # See IO#read for full details.
   #
-  # pkg:gem/openssl#lib/openssl/buffering.rb:118
+  # pkg:gem/openssl#lib/openssl/buffering.rb:113
   def read(size = T.unsafe(nil), buf = T.unsafe(nil)); end
 
   # Reads at most _maxlen_ bytes in the non-blocking manner.
@@ -740,10 +757,10 @@ module OpenSSL::Buffering
   #   begin
   #     result = ssl.read_nonblock(maxlen)
   #   rescue IO::WaitReadable
-  #     IO.select([io])
+  #     ssl.wait_readable
   #     retry
   #   rescue IO::WaitWritable
-  #     IO.select(nil, [io])
+  #     ssl.wait_writable
   #     retry
   #   end
   #
@@ -756,70 +773,74 @@ module OpenSSL::Buffering
   # return the symbol +:wait_writable+ or +:wait_readable+ instead. At EOF,
   # it will return +nil+ instead of raising EOFError.
   #
-  # pkg:gem/openssl#lib/openssl/buffering.rb:203
+  # pkg:gem/openssl#lib/openssl/buffering.rb:187
   def read_nonblock(maxlen, buf = T.unsafe(nil), exception: T.unsafe(nil)); end
 
   # Get the next 8bit byte. Raises EOFError on EOF
   #
-  # pkg:gem/openssl#lib/openssl/buffering.rb:107
+  # pkg:gem/openssl#lib/openssl/buffering.rb:102
   def readbyte; end
 
   # Reads a one-character string from the stream.  Raises an EOFError at end
   # of file.
   #
-  # pkg:gem/openssl#lib/openssl/buffering.rb:313
+  # pkg:gem/openssl#lib/openssl/buffering.rb:367
   def readchar; end
 
   # Reads a line from the stream which is separated by _eol_.
   #
   # Raises EOFError if at end of file.
   #
-  # pkg:gem/openssl#lib/openssl/buffering.rb:287
-  def readline(eol = T.unsafe(nil)); end
+  # pkg:gem/openssl#lib/openssl/buffering.rb:329
+  def readline(eol = T.unsafe(nil), limit = T.unsafe(nil), chomp: T.unsafe(nil)); end
 
   # Reads lines from the stream which are separated by _eol_.
   #
   # See also #gets
   #
-  # pkg:gem/openssl#lib/openssl/buffering.rb:274
-  def readlines(eol = T.unsafe(nil)); end
+  # pkg:gem/openssl#lib/openssl/buffering.rb:320
+  def readlines(eol = T.unsafe(nil), limit = T.unsafe(nil), chomp: T.unsafe(nil)); end
 
   # Reads at most _maxlen_ bytes from the stream.  If _buf_ is provided it
   # must reference a string which will receive the data.
   #
   # See IO#readpartial for full details.
   #
-  # pkg:gem/openssl#lib/openssl/buffering.rb:145
+  # pkg:gem/openssl#lib/openssl/buffering.rb:137
   def readpartial(maxlen, buf = T.unsafe(nil)); end
 
   # The "sync mode" of the SSLSocket.
   #
   # See IO#sync for full details.
   #
-  # pkg:gem/openssl#lib/openssl/buffering.rb:49
+  # pkg:gem/openssl#lib/openssl/buffering.rb:46
   def sync; end
 
   # The "sync mode" of the SSLSocket.
   #
   # See IO#sync for full details.
   #
-  # pkg:gem/openssl#lib/openssl/buffering.rb:49
+  # pkg:gem/openssl#lib/openssl/buffering.rb:46
   def sync=(_arg0); end
+
+  # Pushes byte _c_ back onto the stream such that a subsequent buffered byte
+  # read will return it.
+  #
+  # pkg:gem/openssl#lib/openssl/buffering.rb:391
+  def ungetbyte(c); end
 
   # Pushes character _c_ back onto the stream such that a subsequent buffered
   # character read will return it.
   #
-  # Unlike IO#getc multiple bytes may be pushed back onto the stream.
-  #
   # Has no effect on unbuffered reads (such as #sysread).
   #
-  # pkg:gem/openssl#lib/openssl/buffering.rb:326
+  # pkg:gem/openssl#lib/openssl/buffering.rb:378
   def ungetc(c); end
 
   # Writes _s_ to the stream.  If the argument is not a String it will be
   # converted using +.to_s+ method.  Returns the number of bytes written.
   #
-  # pkg:gem/openssl#lib/openssl/buffering.rb:387
+  # pkg:gem/openssl#lib/openssl/buffering.rb:453
   def write(*s); end
 
   # Writes _s_ in the non-blocking manner.
@@ -843,10 +864,10 @@ module OpenSSL::Buffering
   #   begin
   #     result = ssl.write_nonblock(str)
   #   rescue IO::WaitReadable
-  #     IO.select([io])
+  #     ssl.wait_readable
   #     retry
   #   rescue IO::WaitWritable
-  #     IO.select(nil, [io])
+  #     ssl.wait_writable
   #     retry
   #   end
   #
@@ -858,32 +879,39 @@ module OpenSSL::Buffering
   # that write_nonblock should not raise an IO::Wait*able exception, but
   # return the symbol +:wait_writable+ or +:wait_readable+ instead.
   #
-  # pkg:gem/openssl#lib/openssl/buffering.rb:431
+  # pkg:gem/openssl#lib/openssl/buffering.rb:500
   def write_nonblock(s, exception: T.unsafe(nil)); end
 
   private
 
   # Consumes _size_ bytes from the buffer
   #
-  # pkg:gem/openssl#lib/openssl/buffering.rb:87
+  # pkg:gem/openssl#lib/openssl/buffering.rb:82
   def consume_rbuff(size = T.unsafe(nil)); end
 
   # Writes _s_ to the buffer.  When the buffer is full or #sync is true the
   # buffer is flushed to the underlying socket.
   #
-  # pkg:gem/openssl#lib/openssl/buffering.rb:349
+  # pkg:gem/openssl#lib/openssl/buffering.rb:419
   def do_write(s); end
 
   # Fills the buffer from the underlying SSLSocket
   #
-  # pkg:gem/openssl#lib/openssl/buffering.rb:74
+  # pkg:gem/openssl#lib/openssl/buffering.rb:71
   def fill_rbuff; end
-end
 
-# A buffer which will retain binary encoding.
-#
-# pkg:gem/openssl#lib/openssl/buffering.rb:26
-class OpenSSL::Buffering::Buffer < ::String; end
+  # pkg:gem/openssl#lib/openssl/buffering.rb:266
+  def gets_regexp(eol, limit); end
+
+  # pkg:gem/openssl#lib/openssl/buffering.rb:282
+  def gets_slurp(limit); end
+
+  # pkg:gem/openssl#lib/openssl/buffering.rb:241
+  def gets_string(eol, limit, chomp); end
+
+  # pkg:gem/openssl#lib/openssl/buffering.rb:288
+  def swallow_newlines; end
+end
 
 # pkg:gem/openssl#lib/openssl.rb:13
 class OpenSSL::Cipher
@@ -1122,11 +1150,17 @@ class OpenSSL::Digest < ::Digest::Class
   # pkg:gem/openssl#lib/openssl.rb:13
   def digest_length; end
 
+  # pkg:gem/openssl#lib/openssl/digest.rb:55
+  def inspect; end
+
   # pkg:gem/openssl#lib/openssl.rb:13
   def name; end
 
   # pkg:gem/openssl#lib/openssl.rb:13
   def reset; end
+
+  # pkg:gem/openssl#lib/openssl.rb:13
+  def squeeze(_arg0); end
 
   # pkg:gem/openssl#lib/openssl.rb:13
   def update(_arg0); end
@@ -1163,10 +1197,10 @@ end
 # This class is only provided for backwards compatibility.
 # Use OpenSSL::Digest instead.
 #
-# pkg:gem/openssl#lib/openssl/digest.rb:48
+# pkg:gem/openssl#lib/openssl/digest.rb:52
 class OpenSSL::Digest::Digest < ::OpenSSL::Digest; end
 
-# pkg:gem/openssl#lib/openssl/digest.rb:30
+# pkg:gem/openssl#lib/openssl/digest.rb:45
 class OpenSSL::Digest::MD4 < ::OpenSSL::Digest
   # pkg:gem/openssl#lib/openssl/digest.rb:31
   def initialize(data = T.unsafe(nil)); end
@@ -1175,12 +1209,12 @@ class OpenSSL::Digest::MD4 < ::OpenSSL::Digest
     # pkg:gem/openssl#lib/openssl/digest.rb:37
     def digest(data); end
 
-    # pkg:gem/openssl#lib/openssl/digest.rb:38
+    # pkg:gem/openssl#lib/openssl/digest.rb:37
     def hexdigest(data); end
   end
 end
 
-# pkg:gem/openssl#lib/openssl/digest.rb:30
+# pkg:gem/openssl#lib/openssl/digest.rb:45
 class OpenSSL::Digest::MD5 < ::OpenSSL::Digest
   # pkg:gem/openssl#lib/openssl/digest.rb:31
   def initialize(data = T.unsafe(nil)); end
@@ -1189,12 +1223,12 @@ class OpenSSL::Digest::MD5 < ::OpenSSL::Digest
     # pkg:gem/openssl#lib/openssl/digest.rb:37
     def digest(data); end
 
-    # pkg:gem/openssl#lib/openssl/digest.rb:38
+    # pkg:gem/openssl#lib/openssl/digest.rb:37
     def hexdigest(data); end
   end
 end
 
-# pkg:gem/openssl#lib/openssl/digest.rb:30
+# pkg:gem/openssl#lib/openssl/digest.rb:45
 class OpenSSL::Digest::RIPEMD160 < ::OpenSSL::Digest
   # pkg:gem/openssl#lib/openssl/digest.rb:31
   def initialize(data = T.unsafe(nil)); end
@@ -1203,12 +1237,12 @@ class OpenSSL::Digest::RIPEMD160 < ::OpenSSL::Digest
     # pkg:gem/openssl#lib/openssl/digest.rb:37
     def digest(data); end
 
-    # pkg:gem/openssl#lib/openssl/digest.rb:38
+    # pkg:gem/openssl#lib/openssl/digest.rb:37
     def hexdigest(data); end
   end
 end
 
-# pkg:gem/openssl#lib/openssl/digest.rb:30
+# pkg:gem/openssl#lib/openssl/digest.rb:45
 class OpenSSL::Digest::SHA1 < ::OpenSSL::Digest
   # pkg:gem/openssl#lib/openssl/digest.rb:31
   def initialize(data = T.unsafe(nil)); end
@@ -1217,12 +1251,12 @@ class OpenSSL::Digest::SHA1 < ::OpenSSL::Digest
     # pkg:gem/openssl#lib/openssl/digest.rb:37
     def digest(data); end
 
-    # pkg:gem/openssl#lib/openssl/digest.rb:38
+    # pkg:gem/openssl#lib/openssl/digest.rb:37
     def hexdigest(data); end
   end
 end
 
-# pkg:gem/openssl#lib/openssl/digest.rb:30
+# pkg:gem/openssl#lib/openssl/digest.rb:45
 class OpenSSL::Digest::SHA224 < ::OpenSSL::Digest
   # pkg:gem/openssl#lib/openssl/digest.rb:31
   def initialize(data = T.unsafe(nil)); end
@@ -1231,12 +1265,12 @@ class OpenSSL::Digest::SHA224 < ::OpenSSL::Digest
     # pkg:gem/openssl#lib/openssl/digest.rb:37
     def digest(data); end
 
-    # pkg:gem/openssl#lib/openssl/digest.rb:38
+    # pkg:gem/openssl#lib/openssl/digest.rb:37
     def hexdigest(data); end
   end
 end
 
-# pkg:gem/openssl#lib/openssl/digest.rb:30
+# pkg:gem/openssl#lib/openssl/digest.rb:45
 class OpenSSL::Digest::SHA256 < ::OpenSSL::Digest
   # pkg:gem/openssl#lib/openssl/digest.rb:31
   def initialize(data = T.unsafe(nil)); end
@@ -1245,12 +1279,12 @@ class OpenSSL::Digest::SHA256 < ::OpenSSL::Digest
     # pkg:gem/openssl#lib/openssl/digest.rb:37
     def digest(data); end
 
-    # pkg:gem/openssl#lib/openssl/digest.rb:38
+    # pkg:gem/openssl#lib/openssl/digest.rb:37
     def hexdigest(data); end
   end
 end
 
-# pkg:gem/openssl#lib/openssl/digest.rb:30
+# pkg:gem/openssl#lib/openssl/digest.rb:45
 class OpenSSL::Digest::SHA384 < ::OpenSSL::Digest
   # pkg:gem/openssl#lib/openssl/digest.rb:31
   def initialize(data = T.unsafe(nil)); end
@@ -1259,12 +1293,12 @@ class OpenSSL::Digest::SHA384 < ::OpenSSL::Digest
     # pkg:gem/openssl#lib/openssl/digest.rb:37
     def digest(data); end
 
-    # pkg:gem/openssl#lib/openssl/digest.rb:38
+    # pkg:gem/openssl#lib/openssl/digest.rb:37
     def hexdigest(data); end
   end
 end
 
-# pkg:gem/openssl#lib/openssl/digest.rb:30
+# pkg:gem/openssl#lib/openssl/digest.rb:45
 class OpenSSL::Digest::SHA512 < ::OpenSSL::Digest
   # pkg:gem/openssl#lib/openssl/digest.rb:31
   def initialize(data = T.unsafe(nil)); end
@@ -1273,7 +1307,7 @@ class OpenSSL::Digest::SHA512 < ::OpenSSL::Digest
     # pkg:gem/openssl#lib/openssl/digest.rb:37
     def digest(data); end
 
-    # pkg:gem/openssl#lib/openssl/digest.rb:38
+    # pkg:gem/openssl#lib/openssl/digest.rb:37
     def hexdigest(data); end
   end
 end
@@ -1374,6 +1408,67 @@ class OpenSSL::HMAC
     # pkg:gem/openssl#lib/openssl/hmac.rb:54
     def hexdigest(digest, key, data); end
   end
+end
+
+# pkg:gem/openssl#lib/openssl.rb:13
+module OpenSSL::HPKE
+  private
+
+  # pkg:gem/openssl#lib/openssl.rb:13
+  def keygen(_arg0); end
+
+  class << self
+    # pkg:gem/openssl#lib/openssl.rb:13
+    def keygen(_arg0); end
+  end
+end
+
+# pkg:gem/openssl#lib/openssl.rb:13
+class OpenSSL::HPKE::Context
+  # pkg:gem/openssl#lib/openssl.rb:13
+  def export(_arg0, _arg1); end
+end
+
+# pkg:gem/openssl#lib/openssl.rb:13
+class OpenSSL::HPKE::Context::Receiver < ::OpenSSL::HPKE::Context
+  # pkg:gem/openssl#lib/openssl.rb:13
+  def initialize(_arg0); end
+
+  # pkg:gem/openssl#lib/openssl.rb:13
+  def decap(_arg0, _arg1, _arg2); end
+
+  # pkg:gem/openssl#lib/openssl.rb:13
+  def open(_arg0, _arg1); end
+end
+
+# pkg:gem/openssl#lib/openssl.rb:13
+class OpenSSL::HPKE::Context::Sender < ::OpenSSL::HPKE::Context
+  # pkg:gem/openssl#lib/openssl.rb:13
+  def initialize(_arg0); end
+
+  # pkg:gem/openssl#lib/openssl.rb:13
+  def encap(_arg0, _arg1); end
+
+  # pkg:gem/openssl#lib/openssl.rb:13
+  def seal(_arg0, _arg1); end
+end
+
+# pkg:gem/openssl#lib/openssl.rb:13
+class OpenSSL::HPKE::HPKEError < ::OpenSSL::OpenSSLError; end
+
+# pkg:gem/openssl#lib/openssl.rb:13
+class OpenSSL::HPKE::Suite
+  # pkg:gem/openssl#lib/openssl.rb:13
+  def initialize(_arg0, _arg1, _arg2); end
+
+  # pkg:gem/openssl#lib/openssl.rb:13
+  def aead_id; end
+
+  # pkg:gem/openssl#lib/openssl.rb:13
+  def kdf_id; end
+
+  # pkg:gem/openssl#lib/openssl.rb:13
+  def kem_id; end
 end
 
 # pkg:gem/openssl#lib/openssl.rb:13
@@ -2395,13 +2490,22 @@ class OpenSSL::PKey::PKey
   def compare?(_arg0); end
 
   # pkg:gem/openssl#lib/openssl.rb:13
+  def decapsulate(_arg0); end
+
+  # pkg:gem/openssl#lib/openssl.rb:13
   def decrypt(*_arg0); end
 
   # pkg:gem/openssl#lib/openssl.rb:13
   def derive(*_arg0); end
 
   # pkg:gem/openssl#lib/openssl.rb:13
+  def encapsulate; end
+
+  # pkg:gem/openssl#lib/openssl.rb:13
   def encrypt(*_arg0); end
+
+  # pkg:gem/openssl#lib/openssl.rb:13
+  def get_param(_arg0); end
 
   # pkg:gem/openssl#lib/openssl.rb:13
   def inspect; end
@@ -2703,41 +2807,83 @@ end
 module OpenSSL::SSL
   private
 
-  # pkg:gem/openssl#lib/openssl/ssl.rb:249
+  # pkg:gem/openssl#lib/openssl/ssl.rb:276
   def verify_certificate_identity(cert, hostname); end
 
-  # pkg:gem/openssl#lib/openssl/ssl.rb:282
+  # pkg:gem/openssl#lib/openssl/ssl.rb:319
   def verify_hostname(hostname, san); end
 
-  # pkg:gem/openssl#lib/openssl/ssl.rb:315
+  # pkg:gem/openssl#lib/openssl/ssl.rb:352
   def verify_wildcard(domain_component, san_component); end
 
   class << self
-    # pkg:gem/openssl#lib/openssl/ssl.rb:280
+    # pkg:gem/openssl#lib/openssl/ssl.rb:317
     def verify_certificate_identity(cert, hostname); end
 
-    # pkg:gem/openssl#lib/openssl/ssl.rb:313
+    # pkg:gem/openssl#lib/openssl/ssl.rb:350
     def verify_hostname(hostname, san); end
 
-    # pkg:gem/openssl#lib/openssl/ssl.rb:331
+    # pkg:gem/openssl#lib/openssl/ssl.rb:368
     def verify_wildcard(domain_component, san_component); end
   end
+end
+
+OpenSSL::SSL::DTLS1_2_VERSION = T.let(T.unsafe(nil), Integer)
+OpenSSL::SSL::DTLS1_VERSION = T.let(T.unsafe(nil), Integer)
+
+# pkg:gem/openssl#lib/openssl.rb:13
+class OpenSSL::SSL::DTLSSocket < ::OpenSSL::SSL::SSLSocket
+  # pkg:gem/openssl#lib/openssl/ssl.rb:702
+  def initialize(io, context = T.unsafe(nil), **kwargs); end
+
+  # pkg:gem/openssl#lib/openssl.rb:13
+  def event_timeout; end
+
+  # pkg:gem/openssl#lib/openssl.rb:13
+  def handle_events; end
+
+  # pkg:gem/openssl#lib/openssl.rb:13
+  def mtu=(_arg0); end
+
+  # pkg:gem/openssl#lib/openssl.rb:13
+  def srtp_profile; end
+
+  private
+
+  # Works as SSLSocket#blocking, but also wakes up when #event_timeout
+  # expires, and calls #handle_events before retrying.
+  #
+  # _timeout_ applies to the whole operation and is not extended by a
+  # retransmission. A wait can end without progress, when the timer
+  # expires or a datagram that DTLS discards arrives, so the deadline is
+  # checked after each wait.
+  #
+  # pkg:gem/openssl#lib/openssl/ssl.rb:713
+  def blocking(timeout = T.unsafe(nil)); end
 end
 
 OpenSSL::SSL::OP_ALLOW_CLIENT_RENEGOTIATION = T.let(T.unsafe(nil), Integer)
 OpenSSL::SSL::OP_ALLOW_NO_DHE_KEX = T.let(T.unsafe(nil), Integer)
 OpenSSL::SSL::OP_ALLOW_UNSAFE_LEGACY_RENEGOTIATION = T.let(T.unsafe(nil), Integer)
+OpenSSL::SSL::OP_CISCO_ANYCONNECT = T.let(T.unsafe(nil), Integer)
 OpenSSL::SSL::OP_CLEANSE_PLAINTEXT = T.let(T.unsafe(nil), Integer)
+OpenSSL::SSL::OP_COOKIE_EXCHANGE = T.let(T.unsafe(nil), Integer)
 OpenSSL::SSL::OP_CRYPTOPRO_TLSEXT_BUG = T.let(T.unsafe(nil), Integer)
 OpenSSL::SSL::OP_DISABLE_TLSEXT_CA_NAMES = T.let(T.unsafe(nil), Integer)
 OpenSSL::SSL::OP_ENABLE_KTLS = T.let(T.unsafe(nil), Integer)
+OpenSSL::SSL::OP_ENABLE_KTLS_TX_ZEROCOPY_SENDFILE = T.let(T.unsafe(nil), Integer)
 OpenSSL::SSL::OP_ENABLE_MIDDLEBOX_COMPAT = T.let(T.unsafe(nil), Integer)
 OpenSSL::SSL::OP_IGNORE_UNEXPECTED_EOF = T.let(T.unsafe(nil), Integer)
 OpenSSL::SSL::OP_LEGACY_SERVER_CONNECT = T.let(T.unsafe(nil), Integer)
 OpenSSL::SSL::OP_NO_ANTI_REPLAY = T.let(T.unsafe(nil), Integer)
 OpenSSL::SSL::OP_NO_ENCRYPT_THEN_MAC = T.let(T.unsafe(nil), Integer)
+OpenSSL::SSL::OP_NO_EXTENDED_MASTER_SECRET = T.let(T.unsafe(nil), Integer)
+OpenSSL::SSL::OP_NO_QUERY_MTU = T.let(T.unsafe(nil), Integer)
 OpenSSL::SSL::OP_NO_RENEGOTIATION = T.let(T.unsafe(nil), Integer)
+OpenSSL::SSL::OP_NO_RX_CERTIFICATE_COMPRESSION = T.let(T.unsafe(nil), Integer)
 OpenSSL::SSL::OP_NO_TLSv1_3 = T.let(T.unsafe(nil), Integer)
+OpenSSL::SSL::OP_NO_TX_CERTIFICATE_COMPRESSION = T.let(T.unsafe(nil), Integer)
+OpenSSL::SSL::OP_PREFER_NO_DHE_KEX = T.let(T.unsafe(nil), Integer)
 OpenSSL::SSL::OP_PRIORITIZE_CHACHA = T.let(T.unsafe(nil), Integer)
 OpenSSL::SSL::OP_SAFARI_ECDHE_ECDSA_BUG = T.let(T.unsafe(nil), Integer)
 OpenSSL::SSL::OP_TLSEXT_PADDING = T.let(T.unsafe(nil), Integer)
@@ -2757,7 +2903,9 @@ class OpenSSL::SSL::SSLContext
   # that this form is deprecated. New applications should use #min_version=
   # and #max_version= as necessary.
   #
-  # pkg:gem/openssl#lib/openssl/ssl.rb:94
+  # For DTLS contexts, use SSLContext.dtls instead.
+  #
+  # pkg:gem/openssl#lib/openssl/ssl.rb:122
   def initialize(version = T.unsafe(nil)); end
 
   # pkg:gem/openssl#lib/openssl.rb:13
@@ -2892,22 +3040,74 @@ class OpenSSL::SSL::SSLContext
   # pkg:gem/openssl#lib/openssl.rb:13
   def security_level=(_arg0); end
 
-  # A callback invoked at connect time to distinguish between multiple
-  # server names.
+  # A callback invoked during the server-side handshake when the client
+  # sends the Server Name Indication (SNI) extension.
   #
-  # The callback is invoked with an SSLSocket and a server name.  The
-  # callback must return an SSLContext for the server name or nil.
+  # The callback is invoked with an SSLSocket and the server name requested
+  # by the client as a String.
   #
-  # pkg:gem/openssl#lib/openssl/ssl.rb:82
+  # A typical use case is to select the appropriate server certificate.
+  # The callback can use SSLSocket#add_certificate to add certificates and
+  # their corresponding private keys. It should return +nil+ to continue
+  # the handshake and notify the client that the server name is accepted.
+  #
+  # Alternatively, the callback can return an SSLContext to switch the
+  # context used for the connection. However, doing so is discouraged
+  # because the underlying \OpenSSL API SSL_set_SSL_CTX() has complex and
+  # inconsistent semantics.
+  #
+  # See also the man page SSL_CTX_set_tlsext_servername_callback(3).
+  #
+  # === Example
+  #   ctx = OpenSSL::SSL::SSLContext.new
+  #   ctx.servername_cb = proc do |ssl_socket, server_name|
+  #     if server_name == "example.com"
+  #       cert = OpenSSL::X509::Certificate.new(File.read("cert.pem"))
+  #       privkey = OpenSSL::PKey.read(File.read("cert_privkey.pem"))
+  #       ssl_socket.add_certificate(cert, privkey)
+  #     else
+  #       # Aborts the handshake with an "unrecognized_name" alert.
+  #       raise "unknown SNI hostname: #{server_name}"
+  #     end
+  #     nil
+  #   end
+  #
+  # pkg:gem/openssl#lib/openssl/ssl.rb:108
   def servername_cb; end
 
-  # A callback invoked at connect time to distinguish between multiple
-  # server names.
+  # A callback invoked during the server-side handshake when the client
+  # sends the Server Name Indication (SNI) extension.
   #
-  # The callback is invoked with an SSLSocket and a server name.  The
-  # callback must return an SSLContext for the server name or nil.
+  # The callback is invoked with an SSLSocket and the server name requested
+  # by the client as a String.
   #
-  # pkg:gem/openssl#lib/openssl/ssl.rb:82
+  # A typical use case is to select the appropriate server certificate.
+  # The callback can use SSLSocket#add_certificate to add certificates and
+  # their corresponding private keys. It should return +nil+ to continue
+  # the handshake and notify the client that the server name is accepted.
+  #
+  # Alternatively, the callback can return an SSLContext to switch the
+  # context used for the connection. However, doing so is discouraged
+  # because the underlying \OpenSSL API SSL_set_SSL_CTX() has complex and
+  # inconsistent semantics.
+  #
+  # See also the man page SSL_CTX_set_tlsext_servername_callback(3).
+  #
+  # === Example
+  #   ctx = OpenSSL::SSL::SSLContext.new
+  #   ctx.servername_cb = proc do |ssl_socket, server_name|
+  #     if server_name == "example.com"
+  #       cert = OpenSSL::X509::Certificate.new(File.read("cert.pem"))
+  #       privkey = OpenSSL::PKey.read(File.read("cert_privkey.pem"))
+  #       ssl_socket.add_certificate(cert, privkey)
+  #     else
+  #       # Aborts the handshake with an "unrecognized_name" alert.
+  #       raise "unknown SNI hostname: #{server_name}"
+  #     end
+  #     nil
+  #   end
+  #
+  # pkg:gem/openssl#lib/openssl/ssl.rb:108
   def servername_cb=(_arg0); end
 
   # pkg:gem/openssl#lib/openssl.rb:13
@@ -2967,7 +3167,7 @@ class OpenSSL::SSL::SSLContext
   # cert_store are not set then the system default certificate store is
   # used.
   #
-  # pkg:gem/openssl#lib/openssl/ssl.rb:112
+  # pkg:gem/openssl#lib/openssl/ssl.rb:140
   def set_params(params = T.unsafe(nil)); end
 
   # pkg:gem/openssl#lib/openssl.rb:13
@@ -2975,6 +3175,9 @@ class OpenSSL::SSL::SSLContext
 
   # pkg:gem/openssl#lib/openssl.rb:13
   def sigalgs=(_arg0); end
+
+  # pkg:gem/openssl#lib/openssl.rb:13
+  def srtp_profiles=(_arg0); end
 
   # pkg:gem/openssl#lib/openssl.rb:13
   def ssl_timeout; end
@@ -2997,7 +3200,7 @@ class OpenSSL::SSL::SSLContext
   # the context. As of Ruby/OpenSSL 2.1, this accessor method is
   # implemented to call #min_version= and #max_version= instead.
   #
-  # pkg:gem/openssl#lib/openssl/ssl.rb:145
+  # pkg:gem/openssl#lib/openssl/ssl.rb:173
   def ssl_version=(meth); end
 
   # pkg:gem/openssl#lib/openssl.rb:13
@@ -3038,15 +3241,20 @@ class OpenSSL::SSL::SSLContext
 
   # pkg:gem/openssl#lib/openssl.rb:13
   def verify_mode=(_arg0); end
+
+  class << self
+    # pkg:gem/openssl#lib/openssl.rb:13
+    def dtls; end
+  end
 end
 
 # The list of available SSL/TLS methods. This constant is only provided
 # for backwards compatibility.
 #
-# pkg:gem/openssl#lib/openssl/ssl.rb:170
+# pkg:gem/openssl#lib/openssl/ssl.rb:198
 OpenSSL::SSL::SSLContext::METHODS = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/openssl#lib/openssl/ssl.rb:158
+# pkg:gem/openssl#lib/openssl/ssl.rb:186
 OpenSSL::SSL::SSLContext::METHODS_MAP = T.let(T.unsafe(nil), Hash)
 
 # pkg:gem/openssl#lib/openssl.rb:13
@@ -3061,7 +3269,11 @@ end
 
 # SSLServer represents a TCP/IP server socket with Secure Sockets Layer.
 #
-# pkg:gem/openssl#lib/openssl/ssl.rb:478
+# *Deprecated.* Use TCPServer or Socket to accept a TCP connection, and
+# then wrap it with OpenSSL::SSL::SSLSocket.
+# See also OpenSSL::SSL::SSLSocket#accept.
+#
+# pkg:gem/openssl#lib/openssl/ssl.rb:754
 class OpenSSL::SSL::SSLServer
   include ::OpenSSL::SSL::SocketForwarder
 
@@ -3069,42 +3281,54 @@ class OpenSSL::SSL::SSLServer
   # * _srv_ is an instance of TCPServer.
   # * _ctx_ is an instance of OpenSSL::SSL::SSLContext.
   #
-  # pkg:gem/openssl#lib/openssl/ssl.rb:486
+  # pkg:gem/openssl#lib/openssl/ssl.rb:768
   def initialize(svr, ctx); end
 
   # Works similar to TCPServer#accept.
   #
-  # pkg:gem/openssl#lib/openssl/ssl.rb:514
+  # *NOTE*: SSLServer is deprecated. See #start_immediately for details.
+  #
+  # pkg:gem/openssl#lib/openssl/ssl.rb:798
   def accept; end
 
   # See IO#close for details.
   #
-  # pkg:gem/openssl#lib/openssl/ssl.rb:535
+  # pkg:gem/openssl#lib/openssl/ssl.rb:819
   def close; end
 
   # See TCPServer#listen for details.
   #
-  # pkg:gem/openssl#lib/openssl/ssl.rb:504
+  # pkg:gem/openssl#lib/openssl/ssl.rb:786
   def listen(backlog = T.unsafe(nil)); end
 
   # See BasicSocket#shutdown for details.
   #
-  # pkg:gem/openssl#lib/openssl/ssl.rb:509
+  # pkg:gem/openssl#lib/openssl/ssl.rb:791
   def shutdown(how = T.unsafe(nil)); end
 
-  # When true then #accept works exactly the same as TCPServer#accept
+  # When set to +true+, #accept will immediately perform the SSL/TLS
+  # handshake after accepting a TCP connection. Defaults to +true+.
   #
-  # pkg:gem/openssl#lib/openssl/ssl.rb:481
+  # *NOTE*: #accept performs the SSL/TLS handshake synchronously. A slow
+  # client can therefore prevent the server from accepting new connections
+  # indefinitely. For this reason, SSLServer is deprecated.
+  #
+  # pkg:gem/openssl#lib/openssl/ssl.rb:763
   def start_immediately; end
 
-  # When true then #accept works exactly the same as TCPServer#accept
+  # When set to +true+, #accept will immediately perform the SSL/TLS
+  # handshake after accepting a TCP connection. Defaults to +true+.
   #
-  # pkg:gem/openssl#lib/openssl/ssl.rb:481
+  # *NOTE*: #accept performs the SSL/TLS handshake synchronously. A slow
+  # client can therefore prevent the server from accepting new connections
+  # indefinitely. For this reason, SSLServer is deprecated.
+  #
+  # pkg:gem/openssl#lib/openssl/ssl.rb:763
   def start_immediately=(_arg0); end
 
   # Returns the TCPServer passed to the SSLServer when initialized.
   #
-  # pkg:gem/openssl#lib/openssl/ssl.rb:499
+  # pkg:gem/openssl#lib/openssl/ssl.rb:781
   def to_io; end
 end
 
@@ -3117,11 +3341,44 @@ class OpenSSL::SSL::SSLSocket
   # pkg:gem/openssl#lib/openssl.rb:13
   def initialize(*_arg0); end
 
-  # pkg:gem/openssl#lib/openssl.rb:13
-  def accept; end
+  # :call-seq:
+  #    ssl.accept(timeout: ssl.timeout) -> self
+  #
+  # Waits for a SSL/TLS client to initiate a handshake.
+  #
+  # If _timeout_ is specified, and if the handshake does not complete
+  # within _timeout_ seconds, IO::TimeoutError is raised.
+  #
+  # pkg:gem/openssl#lib/openssl/ssl.rb:504
+  def accept(timeout: T.unsafe(nil)); end
+
+  # :call-seq:
+  #    ssl.accept_nonblock -> self
+  #    ssl.accept_nonblock(exception: false) -> self, :wait_readable, or :wait_writable
+  #
+  # Initiates the SSL/TLS handshake as a server in non-blocking manner.
+  #
+  #   # emulates blocking accept
+  #   begin
+  #     ssl.accept_nonblock
+  #   rescue IO::WaitReadable
+  #     ssl.wait_readable
+  #     retry
+  #   rescue IO::WaitWritable
+  #     ssl.wait_writable
+  #     retry
+  #   end
+  #
+  # By specifying a keyword argument _exception_ to +false+, you can
+  # indicate that accept_nonblock should not raise an IO::WaitReadable or
+  # IO::WaitWritable exception, but return the symbol +:wait_readable+ or
+  # +:wait_writable+ instead.
+  #
+  # pkg:gem/openssl#lib/openssl/ssl.rb:529
+  def accept_nonblock(exception: T.unsafe(nil)); end
 
   # pkg:gem/openssl#lib/openssl.rb:13
-  def accept_nonblock(*_arg0); end
+  def add_certificate(*_arg0); end
 
   # pkg:gem/openssl#lib/openssl.rb:13
   def alpn_protocol; end
@@ -3139,7 +3396,7 @@ class OpenSSL::SSL::SSLSocket
   # This method is ignored by OpenSSL as there is no reasonable way to
   # implement it, but exists for compatibility with IO.
   #
-  # pkg:gem/openssl#lib/openssl/ssl.rb:400
+  # pkg:gem/openssl#lib/openssl/ssl.rb:620
   def close_read; end
 
   # Closes the stream for writing. The behavior of this method depends on
@@ -3157,18 +3414,52 @@ class OpenSSL::SSL::SSLSocket
   # completely shut down. On TLS 1.3, the connection will remain open for
   # reading only.
   #
-  # pkg:gem/openssl#lib/openssl/ssl.rb:419
+  # If the underlying socket is not writable, the alert may not be sent,
+  # because #close_write cannot block. See #ssl_shutdown if you need strict
+  # guarantees.
+  #
+  # pkg:gem/openssl#lib/openssl/ssl.rb:643
   def close_write; end
 
-  # pkg:gem/openssl#lib/openssl.rb:13
-  def connect; end
+  # :call-seq:
+  #    ssl.connect(timeout: ssl.timeout) -> self
+  #
+  # Initiates an SSL/TLS handshake with a server.
+  #
+  # If _timeout_ is specified, and if the handshake does not complete
+  # within _timeout_ seconds, IO::TimeoutError is raised.
+  #
+  # pkg:gem/openssl#lib/openssl/ssl.rb:466
+  def connect(timeout: T.unsafe(nil)); end
 
-  # pkg:gem/openssl#lib/openssl.rb:13
-  def connect_nonblock(*_arg0); end
+  # :call-seq:
+  #    ssl.connect_nonblock -> self
+  #    ssl.connect_nonblock(exception: false) -> self, :wait_readable, or :wait_writable
+  #
+  # Initiates the SSL/TLS handshake as a client in non-blocking manner.
+  #
+  #   # emulates blocking connect
+  #   begin
+  #     ssl.connect_nonblock
+  #   rescue IO::WaitReadable
+  #     ssl.wait_readable
+  #     retry
+  #   rescue IO::WaitWritable
+  #     ssl.wait_writable
+  #     retry
+  #   end
+  #
+  # By specifying a keyword argument _exception_ to +false+, you can
+  # indicate that connect_nonblock should not raise an IO::WaitReadable or
+  # IO::WaitWritable exception, but return the symbol +:wait_readable+ or
+  # +:wait_writable+ instead.
+  #
+  # pkg:gem/openssl#lib/openssl/ssl.rb:491
+  def connect_nonblock(exception: T.unsafe(nil)); end
 
   # The SSLContext object used in this connection.
   #
-  # pkg:gem/openssl#lib/openssl/ssl.rb:344
+  # pkg:gem/openssl#lib/openssl/ssl.rb:377
   def context; end
 
   # pkg:gem/openssl#lib/openssl.rb:13
@@ -3177,16 +3468,23 @@ class OpenSSL::SSL::SSLSocket
   # pkg:gem/openssl#lib/openssl.rb:13
   def finished_message; end
 
-  # pkg:gem/openssl#lib/openssl/ssl.rb:337
+  # pkg:gem/openssl#lib/openssl.rb:13
+  def group; end
+
+  # pkg:gem/openssl#lib/openssl/ssl.rb:374
   def hostname; end
 
   # pkg:gem/openssl#lib/openssl.rb:13
   def hostname=(_arg0); end
 
-  # The underlying IO object.
-  #
-  # pkg:gem/openssl#lib/openssl/ssl.rb:340
+  # pkg:gem/openssl#lib/openssl.rb:13
   def io; end
+
+  # pkg:gem/openssl#lib/openssl.rb:13
+  def max_version=(_arg0); end
+
+  # pkg:gem/openssl#lib/openssl.rb:13
+  def min_version=(_arg0); end
 
   # pkg:gem/openssl#lib/openssl.rb:13
   def npn_protocol; end
@@ -3201,6 +3499,9 @@ class OpenSSL::SSL::SSLSocket
   def peer_finished_message; end
 
   # pkg:gem/openssl#lib/openssl.rb:13
+  def peer_sigalg; end
+
+  # pkg:gem/openssl#lib/openssl.rb:13
   def pending; end
 
   # call-seq:
@@ -3211,7 +3512,7 @@ class OpenSSL::SSL::SSLSocket
   # This method MUST be called after calling #connect to ensure that the
   # hostname of a remote peer has been verified.
   #
-  # pkg:gem/openssl#lib/openssl/ssl.rb:370
+  # pkg:gem/openssl#lib/openssl/ssl.rb:590
   def post_connection_check(hostname); end
 
   # call-seq:
@@ -3220,7 +3521,7 @@ class OpenSSL::SSL::SSLSocket
   # Returns the SSLSession object currently used, or nil if the session is
   # not established.
   #
-  # pkg:gem/openssl#lib/openssl/ssl.rb:391
+  # pkg:gem/openssl#lib/openssl/ssl.rb:611
   def session; end
 
   # call-seq:
@@ -3236,6 +3537,12 @@ class OpenSSL::SSL::SSLSocket
   def session_reused?; end
 
   # pkg:gem/openssl#lib/openssl.rb:13
+  def sigalg; end
+
+  # pkg:gem/openssl#lib/openssl.rb:13
+  def ssl_shutdown; end
+
+  # pkg:gem/openssl#lib/openssl.rb:13
   def ssl_version; end
 
   # pkg:gem/openssl#lib/openssl.rb:13
@@ -3244,36 +3551,58 @@ class OpenSSL::SSL::SSLSocket
   # Whether to close the underlying socket as well, when the SSL/TLS
   # connection is shut down. This defaults to +false+.
   #
-  # pkg:gem/openssl#lib/openssl/ssl.rb:348
+  # pkg:gem/openssl#lib/openssl/ssl.rb:381
   def sync_close; end
 
   # Whether to close the underlying socket as well, when the SSL/TLS
   # connection is shut down. This defaults to +false+.
   #
-  # pkg:gem/openssl#lib/openssl/ssl.rb:348
+  # pkg:gem/openssl#lib/openssl/ssl.rb:381
   def sync_close=(_arg0); end
 
   # call-seq:
   #    ssl.sysclose => nil
   #
-  # Sends "close notify" to the peer and tries to shut down the SSL
+  # Tries to send "close notify" to the peer and shut down the SSL/TLS
   # connection gracefully.
+  #
+  # If the underlying socket is not writable, the alert may not be sent,
+  # because #sysclose cannot block. See #ssl_shutdown if you need strict
+  # guarantees.
   #
   # If sync_close is set to +true+, the underlying IO is also closed.
   #
-  # pkg:gem/openssl#lib/openssl/ssl.rb:357
+  # pkg:gem/openssl#lib/openssl/ssl.rb:394
   def sysclose; end
 
-  # pkg:gem/openssl#lib/openssl.rb:13
-  def sysread(*_arg0); end
+  # :call-seq:
+  #    ssl.sysread(length) -> string
+  #    ssl.sysread(length, buffer) -> buffer
+  #
+  # Reads _length_ bytes from the SSL connection.  If a pre-allocated
+  # _buffer_ is provided the data will be written into it.
+  #
+  # pkg:gem/openssl#lib/openssl/ssl.rb:541
+  def sysread(length, buffer = T.unsafe(nil)); end
 
-  # pkg:gem/openssl#lib/openssl.rb:13
-  def syswrite(_arg0); end
+  # :call-seq:
+  #    ssl.syswrite(string) -> Integer
+  #
+  # Writes _string_ to the SSL connection.
+  #
+  # pkg:gem/openssl#lib/openssl/ssl.rb:568
+  def syswrite(string); end
+
+  # pkg:gem/openssl#lib/openssl/ssl.rb:407
+  def timeout; end
+
+  # pkg:gem/openssl#lib/openssl/ssl.rb:415
+  def timeout=(value); end
 
   # pkg:gem/openssl#lib/openssl.rb:13
   def tmp_key; end
 
-  # pkg:gem/openssl#lib/openssl/ssl.rb:341
+  # pkg:gem/openssl#lib/openssl.rb:13
   def to_io; end
 
   # pkg:gem/openssl#lib/openssl.rb:13
@@ -3281,25 +3610,55 @@ class OpenSSL::SSL::SSLSocket
 
   private
 
-  # pkg:gem/openssl#lib/openssl/ssl.rb:431
-  def client_cert_cb; end
+  # pkg:gem/openssl#lib/openssl/ssl.rb:424
+  def blocking(timeout = T.unsafe(nil)); end
 
-  # pkg:gem/openssl#lib/openssl/ssl.rb:439
-  def session_get_cb; end
-
-  # pkg:gem/openssl#lib/openssl/ssl.rb:435
-  def session_new_cb; end
+  # pkg:gem/openssl#lib/openssl/ssl.rb:449
+  def check_nonblock(ret); end
 
   # pkg:gem/openssl#lib/openssl.rb:13
+  def ssl_accept; end
+
+  # pkg:gem/openssl#lib/openssl.rb:13
+  def ssl_connect; end
+
+  # pkg:gem/openssl#lib/openssl.rb:13
+  def ssl_read(_arg0, _arg1); end
+
+  # pkg:gem/openssl#lib/openssl.rb:13
+  def ssl_write(_arg0); end
+
+  # This has always been a private method, but we keep it for one release
+  # cycle because removing it appears to break some gems.
+  #
+  # Please instead use #close_write or #ssl_shutdown.
+  #
+  # pkg:gem/openssl#lib/openssl/ssl.rb:653
   def stop; end
 
   # pkg:gem/openssl#lib/openssl.rb:13
-  def sysread_nonblock(*_arg0); end
+  def string_new_capacity(_arg0); end
 
-  # pkg:gem/openssl#lib/openssl.rb:13
-  def syswrite_nonblock(*_arg0); end
+  # :call-seq:
+  #    ssl.sysread_nonblock(length) -> string
+  #    ssl.sysread_nonblock(length, buffer) -> buffer
+  #    ssl.sysread_nonblock(length, buffer, exception: false) -> buffer, nil, :wait_readable, or :wait_writable
+  #
+  # A non-blocking version of #sysread.
+  #
+  # pkg:gem/openssl#lib/openssl/ssl.rb:554
+  def sysread_nonblock(length, buffer = T.unsafe(nil), exception: T.unsafe(nil)); end
 
-  # pkg:gem/openssl#lib/openssl/ssl.rb:425
+  # :call-seq:
+  #    ssl.syswrite_nonblock(string) -> Integer
+  #    ssl.syswrite_nonblock(string, exception: false) -> Integer, :wait_readable, or :wait_writable
+  #
+  # Writes _string_ to the SSL connection in a non-blocking manner.
+  #
+  # pkg:gem/openssl#lib/openssl/ssl.rb:577
+  def syswrite_nonblock(string, exception: T.unsafe(nil)); end
+
+  # pkg:gem/openssl#lib/openssl/ssl.rb:661
   def using_anon_cipher?; end
 
   class << self
@@ -3324,10 +3683,15 @@ class OpenSSL::SSL::SSLSocket
     #   sock = OpenSSL::SSL::SSLSocket.open('localhost', 443, context: ctx)
     #   sock.connect # Initiates a connection to localhost:443 with SSLContext
     #
-    # pkg:gem/openssl#lib/openssl/ssl.rb:465
+    # pkg:gem/openssl#lib/openssl/ssl.rb:689
     def open(remote_host, remote_port, local_host = T.unsafe(nil), local_port = T.unsafe(nil), context: T.unsafe(nil)); end
   end
 end
+
+# Ruby 3.2
+#
+# pkg:gem/openssl#lib/openssl/ssl.rb:404
+OpenSSL::SSL::SSLSocket::IO_TimeoutError = IO::TimeoutError
 
 # pkg:gem/openssl#lib/openssl.rb:13
 class OpenSSL::SSL::Session
@@ -3367,59 +3731,65 @@ class OpenSSL::SSL::Session
   def initialize_copy(_arg0); end
 end
 
-# pkg:gem/openssl#lib/openssl/ssl.rb:176
+# pkg:gem/openssl#lib/openssl/ssl.rb:204
 module OpenSSL::SSL::SocketForwarder
-  # pkg:gem/openssl#lib/openssl/ssl.rb:182
+  # pkg:gem/openssl#lib/openssl/ssl.rb:210
   def addr; end
 
-  # pkg:gem/openssl#lib/openssl/ssl.rb:218
+  # pkg:gem/openssl#lib/openssl/ssl.rb:246
   def close_on_exec=(value); end
 
-  # pkg:gem/openssl#lib/openssl/ssl.rb:222
+  # pkg:gem/openssl#lib/openssl/ssl.rb:250
   def close_on_exec?; end
 
-  # pkg:gem/openssl#lib/openssl/ssl.rb:210
+  # pkg:gem/openssl#lib/openssl/ssl.rb:238
   def closed?; end
 
-  # pkg:gem/openssl#lib/openssl/ssl.rb:214
+  # pkg:gem/openssl#lib/openssl/ssl.rb:242
   def do_not_reverse_lookup=(flag); end
 
-  # pkg:gem/openssl#lib/openssl/ssl.rb:206
+  # pkg:gem/openssl#lib/openssl/ssl.rb:234
   def fcntl(*args); end
 
   # The file descriptor for the socket.
   #
-  # pkg:gem/openssl#lib/openssl/ssl.rb:178
+  # pkg:gem/openssl#lib/openssl/ssl.rb:206
   def fileno; end
 
-  # pkg:gem/openssl#lib/openssl/ssl.rb:202
+  # pkg:gem/openssl#lib/openssl/ssl.rb:230
   def getsockopt(level, optname); end
 
-  # pkg:gem/openssl#lib/openssl/ssl.rb:190
+  # pkg:gem/openssl#lib/openssl/ssl.rb:218
   def local_address; end
 
-  # pkg:gem/openssl#lib/openssl/ssl.rb:186
+  # pkg:gem/openssl#lib/openssl/ssl.rb:214
   def peeraddr; end
 
-  # pkg:gem/openssl#lib/openssl/ssl.rb:194
+  # pkg:gem/openssl#lib/openssl/ssl.rb:222
   def remote_address; end
 
-  # pkg:gem/openssl#lib/openssl/ssl.rb:198
+  # pkg:gem/openssl#lib/openssl/ssl.rb:226
   def setsockopt(level, optname, optval); end
 
-  # pkg:gem/openssl#lib/openssl/ssl.rb:239
-  def timeout; end
-
-  # pkg:gem/openssl#lib/openssl/ssl.rb:243
-  def timeout=(value); end
-
-  # pkg:gem/openssl#lib/openssl/ssl.rb:226
+  # Calls IO#wait on the underlying socket.
+  #
+  # Note that this method may block even when there is data immediately
+  # available to read, unlike IO#wait_readable.
+  #
+  # pkg:gem/openssl#lib/openssl/ssl.rb:258
   def wait(*args); end
 
-  # pkg:gem/openssl#lib/openssl/ssl.rb:230
+  # Calls IO#wait_readable on the underlying socket.
+  #
+  # Note that this method may block even when there is data immediately
+  # available to read, unlike IO#wait_readable.
+  #
+  # pkg:gem/openssl#lib/openssl/ssl.rb:266
   def wait_readable(*args); end
 
-  # pkg:gem/openssl#lib/openssl/ssl.rb:234
+  # Calls IO#wait_writable on the underlying socket.
+  #
+  # pkg:gem/openssl#lib/openssl/ssl.rb:271
   def wait_writable(*args); end
 end
 
@@ -3641,6 +4011,9 @@ class OpenSSL::X509::CRL
 
   # pkg:gem/openssl#lib/openssl.rb:13
   def add_revoked(_arg0); end
+
+  # pkg:gem/openssl#lib/openssl.rb:13
+  def by_serial(_arg0); end
 
   # pkg:gem/openssl#lib/openssl.rb:13
   def extensions; end
@@ -4233,10 +4606,16 @@ class OpenSSL::X509::Store
   def chain; end
 
   # pkg:gem/openssl#lib/openssl.rb:13
+  def clear_flags(*_arg0); end
+
+  # pkg:gem/openssl#lib/openssl.rb:13
   def error; end
 
   # pkg:gem/openssl#lib/openssl.rb:13
   def error_string; end
+
+  # pkg:gem/openssl#lib/openssl.rb:13
+  def flags; end
 
   # pkg:gem/openssl#lib/openssl.rb:13
   def flags=(_arg0); end
@@ -4275,6 +4654,9 @@ class OpenSSL::X509::StoreContext
   def cleanup; end
 
   # pkg:gem/openssl#lib/openssl.rb:13
+  def clear_flags(*_arg0); end
+
+  # pkg:gem/openssl#lib/openssl.rb:13
   def current_cert; end
 
   # pkg:gem/openssl#lib/openssl.rb:13
@@ -4291,6 +4673,9 @@ class OpenSSL::X509::StoreContext
 
   # pkg:gem/openssl#lib/openssl.rb:13
   def error_string; end
+
+  # pkg:gem/openssl#lib/openssl.rb:13
+  def flags; end
 
   # pkg:gem/openssl#lib/openssl.rb:13
   def flags=(_arg0); end

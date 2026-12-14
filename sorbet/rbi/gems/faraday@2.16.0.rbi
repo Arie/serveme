@@ -31,24 +31,24 @@ module Faraday
     #   Updates default adapter while resetting {.default_connection}.
     #   @return [Symbol] the new default_adapter.
     #
-    # pkg:gem/faraday#lib/faraday.rb:56
+    # pkg:gem/faraday#lib/faraday.rb:59
     def default_adapter; end
 
     # Documented elsewhere, see default_adapter reader
     #
-    # pkg:gem/faraday#lib/faraday.rb:103
+    # pkg:gem/faraday#lib/faraday.rb:106
     def default_adapter=(adapter); end
 
     # Option for the default_adapter
     #   @return [Hash] default_adapter options
     #
-    # pkg:gem/faraday#lib/faraday.rb:60
+    # pkg:gem/faraday#lib/faraday.rb:63
     def default_adapter_options; end
 
     # Option for the default_adapter
     #   @return [Hash] default_adapter options
     #
-    # pkg:gem/faraday#lib/faraday.rb:60
+    # pkg:gem/faraday#lib/faraday.rb:63
     def default_adapter_options=(_arg0); end
 
     # Documented below, see default_connection
@@ -62,7 +62,7 @@ module Faraday
     #   access the Faraday constant directly, such as
     #   <code>Faraday.get "https://faraday.com"</code>.
     #
-    # pkg:gem/faraday#lib/faraday.rb:121
+    # pkg:gem/faraday#lib/faraday.rb:124
     def default_connection; end
 
     # Documented below, see default_connection
@@ -76,56 +76,56 @@ module Faraday
     #   access the Faraday constant directly, such as
     #   <code>Faraday.get "https://faraday.com"</code>.
     #
-    # pkg:gem/faraday#lib/faraday.rb:63
+    # pkg:gem/faraday#lib/faraday.rb:66
     def default_connection=(_arg0); end
 
     # Gets the default connection options used when calling {Faraday#new}.
     #
     # @return [Faraday::ConnectionOptions]
     #
-    # pkg:gem/faraday#lib/faraday.rb:128
+    # pkg:gem/faraday#lib/faraday.rb:131
     def default_connection_options; end
 
     # Sets the default options used when calling {Faraday#new}.
     #
     # @param options [Hash, Faraday::ConnectionOptions]
     #
-    # pkg:gem/faraday#lib/faraday.rb:135
+    # pkg:gem/faraday#lib/faraday.rb:138
     def default_connection_options=(options); end
 
-    # pkg:gem/faraday#lib/faraday.rb:150
+    # pkg:gem/faraday#lib/faraday.rb:153
     def delete(url = T.unsafe(nil), params = T.unsafe(nil), headers = T.unsafe(nil), &block); end
 
-    # pkg:gem/faraday#lib/faraday.rb:150
+    # pkg:gem/faraday#lib/faraday.rb:153
     def get(url = T.unsafe(nil), params = T.unsafe(nil), headers = T.unsafe(nil), &block); end
 
-    # pkg:gem/faraday#lib/faraday.rb:150
+    # pkg:gem/faraday#lib/faraday.rb:153
     def head(url = T.unsafe(nil), params = T.unsafe(nil), headers = T.unsafe(nil), &block); end
 
     # Tells Faraday to ignore the environment proxy (http_proxy).
     # Defaults to `false`.
     # @return [Boolean]
     #
-    # pkg:gem/faraday#lib/faraday.rb:68
+    # pkg:gem/faraday#lib/faraday.rb:71
     def ignore_env_proxy; end
 
     # Tells Faraday to ignore the environment proxy (http_proxy).
     # Defaults to `false`.
     # @return [Boolean]
     #
-    # pkg:gem/faraday#lib/faraday.rb:68
+    # pkg:gem/faraday#lib/faraday.rb:71
     def ignore_env_proxy=(_arg0); end
 
     # Gets or sets the path that the Faraday libs are loaded from.
     # @return [String]
     #
-    # pkg:gem/faraday#lib/faraday.rb:47
+    # pkg:gem/faraday#lib/faraday.rb:50
     def lib_path; end
 
     # Gets or sets the path that the Faraday libs are loaded from.
     # @return [String]
     #
-    # pkg:gem/faraday#lib/faraday.rb:47
+    # pkg:gem/faraday#lib/faraday.rb:50
     def lib_path=(_arg0); end
 
     # Initializes a new {Connection}.
@@ -156,19 +156,19 @@ module Faraday
     #               params: { page: 1 }
     #   # => Faraday::Connection to http://faraday.com?page=1
     #
-    # pkg:gem/faraday#lib/faraday.rb:97
+    # pkg:gem/faraday#lib/faraday.rb:100
     def new(url = T.unsafe(nil), options = T.unsafe(nil), &block); end
 
-    # pkg:gem/faraday#lib/faraday.rb:162
+    # pkg:gem/faraday#lib/faraday.rb:165
     def patch(url = T.unsafe(nil), body = T.unsafe(nil), headers = T.unsafe(nil), &block); end
 
-    # pkg:gem/faraday#lib/faraday.rb:162
+    # pkg:gem/faraday#lib/faraday.rb:165
     def post(url = T.unsafe(nil), body = T.unsafe(nil), headers = T.unsafe(nil), &block); end
 
-    # pkg:gem/faraday#lib/faraday.rb:162
+    # pkg:gem/faraday#lib/faraday.rb:165
     def put(url = T.unsafe(nil), body = T.unsafe(nil), headers = T.unsafe(nil), &block); end
 
-    # pkg:gem/faraday#lib/faraday.rb:108
+    # pkg:gem/faraday#lib/faraday.rb:111
     def respond_to_missing?(symbol, include_private = T.unsafe(nil)); end
 
     # The root path that Faraday is being loaded from.
@@ -177,7 +177,7 @@ module Faraday
     #
     # @return [String]
     #
-    # pkg:gem/faraday#lib/faraday.rb:43
+    # pkg:gem/faraday#lib/faraday.rb:46
     def root_path; end
 
     # The root path that Faraday is being loaded from.
@@ -186,10 +186,10 @@ module Faraday
     #
     # @return [String]
     #
-    # pkg:gem/faraday#lib/faraday.rb:43
+    # pkg:gem/faraday#lib/faraday.rb:46
     def root_path=(_arg0); end
 
-    # pkg:gem/faraday#lib/faraday.rb:150
+    # pkg:gem/faraday#lib/faraday.rb:153
     def trace(url = T.unsafe(nil), params = T.unsafe(nil), headers = T.unsafe(nil), &block); end
 
     private
@@ -197,7 +197,7 @@ module Faraday
     # Internal: Proxies method calls on the Faraday constant to
     # .default_connection.
     #
-    # pkg:gem/faraday#lib/faraday.rb:176
+    # pkg:gem/faraday#lib/faraday.rb:179
     def method_missing(name, *args, &block); end
   end
 end
@@ -329,158 +329,161 @@ Faraday::Adapter::TIMEOUT_KEYS = T.let(T.unsafe(nil), Hash)
 #   resp = test.post '/foo', JSON.dump(name: 'YK', created_at: Time.now)
 #   resp.status # => 200
 #
-# pkg:gem/faraday#lib/faraday/adapter/test.rb:62
+# pkg:gem/faraday#lib/faraday/adapter/test.rb:63
 class Faraday::Adapter::Test < ::Faraday::Adapter
-  # pkg:gem/faraday#lib/faraday/adapter/test.rb:266
+  # pkg:gem/faraday#lib/faraday/adapter/test.rb:285
   def initialize(app, stubs = T.unsafe(nil), &block); end
 
   # @param env [Faraday::Env]
   #
-  # pkg:gem/faraday#lib/faraday/adapter/test.rb:277
+  # pkg:gem/faraday#lib/faraday/adapter/test.rb:296
   def call(env); end
 
-  # pkg:gem/faraday#lib/faraday/adapter/test.rb:272
+  # pkg:gem/faraday#lib/faraday/adapter/test.rb:291
   def configure; end
 
-  # pkg:gem/faraday#lib/faraday/adapter/test.rb:63
+  # pkg:gem/faraday#lib/faraday/adapter/test.rb:64
   def stubs; end
 
-  # pkg:gem/faraday#lib/faraday/adapter/test.rb:63
+  # pkg:gem/faraday#lib/faraday/adapter/test.rb:64
   def stubs=(_arg0); end
 end
 
 # Stub request
 #
-# pkg:gem/faraday#lib/faraday/adapter/test.rb:195
+# pkg:gem/faraday#lib/faraday/adapter/test.rb:196
 class Faraday::Adapter::Test::Stub < ::Struct
-  # pkg:gem/faraday#lib/faraday/adapter/test.rb:195
+  # pkg:gem/faraday#lib/faraday/adapter/test.rb:196
   def block; end
 
-  # pkg:gem/faraday#lib/faraday/adapter/test.rb:195
+  # pkg:gem/faraday#lib/faraday/adapter/test.rb:196
   def block=(_); end
 
-  # pkg:gem/faraday#lib/faraday/adapter/test.rb:195
+  # pkg:gem/faraday#lib/faraday/adapter/test.rb:196
   def body; end
 
-  # pkg:gem/faraday#lib/faraday/adapter/test.rb:195
+  # pkg:gem/faraday#lib/faraday/adapter/test.rb:196
   def body=(_); end
 
-  # pkg:gem/faraday#lib/faraday/adapter/test.rb:250
+  # pkg:gem/faraday#lib/faraday/adapter/test.rb:253
   def body_match?(request_body); end
 
-  # pkg:gem/faraday#lib/faraday/adapter/test.rb:195
+  # pkg:gem/faraday#lib/faraday/adapter/test.rb:196
   def headers; end
 
-  # pkg:gem/faraday#lib/faraday/adapter/test.rb:195
+  # pkg:gem/faraday#lib/faraday/adapter/test.rb:196
   def headers=(_); end
 
-  # pkg:gem/faraday#lib/faraday/adapter/test.rb:235
+  # pkg:gem/faraday#lib/faraday/adapter/test.rb:236
   def headers_match?(request_headers); end
 
-  # pkg:gem/faraday#lib/faraday/adapter/test.rb:195
+  # pkg:gem/faraday#lib/faraday/adapter/test.rb:196
   def host; end
 
-  # pkg:gem/faraday#lib/faraday/adapter/test.rb:195
+  # pkg:gem/faraday#lib/faraday/adapter/test.rb:196
   def host=(_); end
 
-  # pkg:gem/faraday#lib/faraday/adapter/test.rb:197
+  # pkg:gem/faraday#lib/faraday/adapter/test.rb:272
+  def json_body_match?(request_body); end
+
+  # pkg:gem/faraday#lib/faraday/adapter/test.rb:198
   def matches?(env); end
 
-  # pkg:gem/faraday#lib/faraday/adapter/test.rb:222
+  # pkg:gem/faraday#lib/faraday/adapter/test.rb:223
   def params_match?(env); end
 
-  # pkg:gem/faraday#lib/faraday/adapter/test.rb:195
+  # pkg:gem/faraday#lib/faraday/adapter/test.rb:196
   def path; end
 
-  # pkg:gem/faraday#lib/faraday/adapter/test.rb:195
+  # pkg:gem/faraday#lib/faraday/adapter/test.rb:196
   def path=(_); end
 
-  # pkg:gem/faraday#lib/faraday/adapter/test.rb:213
+  # pkg:gem/faraday#lib/faraday/adapter/test.rb:214
   def path_match?(request_path, meta); end
 
-  # pkg:gem/faraday#lib/faraday/adapter/test.rb:195
+  # pkg:gem/faraday#lib/faraday/adapter/test.rb:196
   def query; end
 
-  # pkg:gem/faraday#lib/faraday/adapter/test.rb:195
+  # pkg:gem/faraday#lib/faraday/adapter/test.rb:196
   def query=(_); end
 
-  # pkg:gem/faraday#lib/faraday/adapter/test.rb:195
+  # pkg:gem/faraday#lib/faraday/adapter/test.rb:196
   def strict_mode; end
 
-  # pkg:gem/faraday#lib/faraday/adapter/test.rb:195
+  # pkg:gem/faraday#lib/faraday/adapter/test.rb:196
   def strict_mode=(_); end
 
-  # pkg:gem/faraday#lib/faraday/adapter/test.rb:261
+  # pkg:gem/faraday#lib/faraday/adapter/test.rb:280
   def to_s; end
 
   class << self
-    # pkg:gem/faraday#lib/faraday/adapter/test.rb:195
+    # pkg:gem/faraday#lib/faraday/adapter/test.rb:196
     def [](*_arg0); end
 
-    # pkg:gem/faraday#lib/faraday/adapter/test.rb:195
+    # pkg:gem/faraday#lib/faraday/adapter/test.rb:196
     def inspect; end
 
-    # pkg:gem/faraday#lib/faraday/adapter/test.rb:195
+    # pkg:gem/faraday#lib/faraday/adapter/test.rb:196
     def keyword_init?; end
 
-    # pkg:gem/faraday#lib/faraday/adapter/test.rb:195
+    # pkg:gem/faraday#lib/faraday/adapter/test.rb:196
     def members; end
 
-    # pkg:gem/faraday#lib/faraday/adapter/test.rb:195
+    # pkg:gem/faraday#lib/faraday/adapter/test.rb:196
     def new(*_arg0); end
   end
 end
 
 # A stack of Stubs
 #
-# pkg:gem/faraday#lib/faraday/adapter/test.rb:66
+# pkg:gem/faraday#lib/faraday/adapter/test.rb:67
 class Faraday::Adapter::Test::Stubs
-  # pkg:gem/faraday#lib/faraday/adapter/test.rb:70
+  # pkg:gem/faraday#lib/faraday/adapter/test.rb:71
   def initialize(strict_mode: T.unsafe(nil)); end
 
   # Removes all stubs, including the ones that have already been consumed.
   #
-  # pkg:gem/faraday#lib/faraday/adapter/test.rb:131
+  # pkg:gem/faraday#lib/faraday/adapter/test.rb:132
   def clear; end
 
-  # pkg:gem/faraday#lib/faraday/adapter/test.rb:122
+  # pkg:gem/faraday#lib/faraday/adapter/test.rb:123
   def delete(path, headers = T.unsafe(nil), &block); end
 
-  # pkg:gem/faraday#lib/faraday/adapter/test.rb:79
+  # pkg:gem/faraday#lib/faraday/adapter/test.rb:80
   def empty?; end
 
-  # pkg:gem/faraday#lib/faraday/adapter/test.rb:102
+  # pkg:gem/faraday#lib/faraday/adapter/test.rb:103
   def get(path, headers = T.unsafe(nil), &block); end
 
-  # pkg:gem/faraday#lib/faraday/adapter/test.rb:106
+  # pkg:gem/faraday#lib/faraday/adapter/test.rb:107
   def head(path, headers = T.unsafe(nil), &block); end
 
   # @param env [Faraday::Env]
   #
-  # pkg:gem/faraday#lib/faraday/adapter/test.rb:84
+  # pkg:gem/faraday#lib/faraday/adapter/test.rb:85
   def match(env); end
 
-  # pkg:gem/faraday#lib/faraday/adapter/test.rb:126
+  # pkg:gem/faraday#lib/faraday/adapter/test.rb:127
   def options(path, headers = T.unsafe(nil), &block); end
 
-  # pkg:gem/faraday#lib/faraday/adapter/test.rb:118
+  # pkg:gem/faraday#lib/faraday/adapter/test.rb:119
   def patch(path, body = T.unsafe(nil), headers = T.unsafe(nil), &block); end
 
-  # pkg:gem/faraday#lib/faraday/adapter/test.rb:110
+  # pkg:gem/faraday#lib/faraday/adapter/test.rb:111
   def post(path, body = T.unsafe(nil), headers = T.unsafe(nil), &block); end
 
-  # pkg:gem/faraday#lib/faraday/adapter/test.rb:114
+  # pkg:gem/faraday#lib/faraday/adapter/test.rb:115
   def put(path, body = T.unsafe(nil), headers = T.unsafe(nil), &block); end
 
   # Set strict_mode. If the value is true, this adapter tries to find matched requests strictly,
   # which means that all of a path, parameters, and headers must be the same as an actual request.
   #
-  # pkg:gem/faraday#lib/faraday/adapter/test.rb:155
+  # pkg:gem/faraday#lib/faraday/adapter/test.rb:156
   def strict_mode=(value); end
 
   # Raises an error if any of the stubbed calls have not been made.
   #
-  # pkg:gem/faraday#lib/faraday/adapter/test.rb:139
+  # pkg:gem/faraday#lib/faraday/adapter/test.rb:140
   def verify_stubbed_calls; end
 
   protected
@@ -488,14 +491,14 @@ class Faraday::Adapter::Test::Stubs
   # @param stack [Hash]
   # @param env [Faraday::Env]
   #
-  # pkg:gem/faraday#lib/faraday/adapter/test.rb:185
+  # pkg:gem/faraday#lib/faraday/adapter/test.rb:186
   def matches?(stack, env); end
 
-  # pkg:gem/faraday#lib/faraday/adapter/test.rb:166
+  # pkg:gem/faraday#lib/faraday/adapter/test.rb:167
   def new_stub(request_method, path, headers = T.unsafe(nil), body = T.unsafe(nil), &block); end
 end
 
-# pkg:gem/faraday#lib/faraday/adapter/test.rb:67
+# pkg:gem/faraday#lib/faraday/adapter/test.rb:68
 class Faraday::Adapter::Test::Stubs::NotFound < ::StandardError; end
 
 # AdapterRegistry registers adapter class names so they can be looked up by a
@@ -515,20 +518,271 @@ end
 
 # Raised by Faraday::Response::RaiseError in case of a 400 response.
 #
-# pkg:gem/faraday#lib/faraday/error.rb:157
+# pkg:gem/faraday#lib/faraday/error.rb:160
 class Faraday::BadRequestError < ::Faraday::ClientError; end
 
-# pkg:gem/faraday#lib/faraday.rb:35
+# Abstract base class for Options-like classes.
+#
+# Provides common functionality for nested coercion, deep merging, and duplication.
+# Subclasses define:
+# - +MEMBERS+: Array of attribute names (symbols). Each member needs a public
+#   reader and writer (e.g. +attr_accessor+). {#update}, {#merge!} and
+#   {#to_hash} read and write attributes only through them, so subclasses can
+#   override them. {#deep_dup} copies the instance variables instead, like
+#   +dup+, see there.
+# - +COERCIONS+ (optional): Hash mapping attribute names to either a Class
+#   (coerced with +Class.from(value)+) or a Proc (coerced with +proc.call(value)+).
+#   +nil+ values are never coerced.
+#
+# Keys can be Symbols or Strings. Assigning an unknown key raises
+# +NoMethodError+, like {Options} does. +nil+ values are skipped by
+# {#initialize}, {#update} and {#merge!} so they never overwrite an existing
+# value, while +false+ does. {#to_hash} skips +nil+ values too.
+#
+# @example Creating a subclass
+#   class MyOptions < Faraday::BaseOptions
+#     MEMBERS = [:timeout, :open_timeout].freeze
+#
+#     attr_accessor :timeout, :open_timeout
+#   end
+#
+#   options = MyOptions.new(timeout: 10)
+#   options.timeout # => 10
+#
+# @example With nested coercion
+#   class ProxyOptions < Faraday::BaseOptions
+#     MEMBERS = [:uri].freeze
+#     COERCIONS = { uri: ->(value) { Faraday::Utils.URI(value) } }.freeze
+#
+#     attr_accessor :uri
+#   end
+#
+# @see OptionsLike
+#
+# pkg:gem/faraday#lib/faraday/base_options.rb:41
+class Faraday::BaseOptions
+  include ::Faraday::OptionsLike
+
+  # Initialize a new instance with the given options.
+  #
+  # @param options [Hash, #to_hash, nil] options to initialize with. Keyword
+  #   arguments are passed as a Hash.
+  # @raise [NoMethodError] if a key is not a member
+  #
+  # @example
+  #   options = MyOptions.new(timeout: 10, open_timeout: 5)
+  #   options = MyOptions.new({ 'timeout' => 10 })
+  #
+  # pkg:gem/faraday#lib/faraday/base_options.rb:110
+  def initialize(options = T.unsafe(nil)); end
+
+  # Create a deep duplicate of this instance.
+  #
+  # The copy is made with +dup+, then the instance variable of each member
+  # (+@timeout+ for +timeout+) is replaced with a deep copy, see
+  # {Utils.deep_dup}. The readers and writers are not called. Other
+  # instance variables are copied by +dup+ and stay shared with the
+  # original, so a subclass that keeps other mutable state copies it in
+  # +initialize_copy+, as for any Ruby object.
+  #
+  # @return [BaseOptions] a new instance with deeply duplicated values
+  #
+  # @example
+  #   original = MyOptions.new(timeout: 10)
+  #   copy = original.deep_dup
+  #   copy.timeout = 20
+  #   original.timeout # => 10 (unchanged)
+  #
+  # pkg:gem/faraday#lib/faraday/base_options.rb:180
+  def deep_dup; end
+
+  # Whether no member is set, like +empty?+ of the legacy {Options}
+  # Structs, e.g. +conn.ssl.empty?+. A member set to +false+ counts as set.
+  #
+  # @deprecated Slated for removal in Faraday 3.0, use +to_hash.empty?+
+  #   instead. There is no runtime warning yet.
+  # @return [Boolean] true if every member is +nil+
+  #
+  # pkg:gem/faraday#lib/faraday/base_options.rb:209
+  def empty?; end
+
+  # Inspect the instance.
+  #
+  # @return [String] human-readable representation
+  #
+  # @example
+  #   options = MyOptions.new(timeout: 10)
+  #   options.inspect # => "#<MyOptions timeout=10>"
+  #
+  # pkg:gem/faraday#lib/faraday/base_options.rb:233
+  def inspect; end
+
+  # Non-destructive merge.
+  #
+  # Creates a deep copy and merges the given hash/instance into it.
+  #
+  # @param obj [Hash, #to_hash] the values to merge
+  # @return [BaseOptions] a new instance with merged values
+  #
+  # @example
+  #   options = MyOptions.new(timeout: 10)
+  #   new_options = options.merge(timeout: 20)
+  #   options.timeout # => 10 (unchanged)
+  #   new_options.timeout # => 20
+  #
+  # pkg:gem/faraday#lib/faraday/base_options.rb:141
+  def merge(obj); end
+
+  # Destructive merge.
+  #
+  # Like {#update}, but Hash and {OptionsLike} values are deep-merged into
+  # the existing Hash or {OptionsLike} value of the same member, see
+  # {Utils.deep_merge}. Nested values of the receiver are replaced, not mutated.
+  #
+  # @param obj [Hash, #to_hash] the values to merge
+  # @return [BaseOptions] self
+  # @raise [NoMethodError] if a key is not a member
+  #
+  # @example
+  #   options = MyOptions.new(timeout: 10)
+  #   options.merge!(timeout: 20)
+  #   options.timeout # => 20
+  #
+  # pkg:gem/faraday#lib/faraday/base_options.rb:159
+  def merge!(obj); end
+
+  # Every member and its value, +nil+ included, like +to_h+ of the legacy
+  # {Options} Structs. Nested options stay objects. {#to_hash} leaves out
+  # +nil+ values and converts nested options to hashes.
+  #
+  # @deprecated Slated for removal in Faraday 3.0, use {#to_hash} instead.
+  #   There is no runtime warning yet.
+  # @yield [key, value] optional, returns the pair to use, like +Hash#to_h+
+  # @return [Hash] a Hash with symbol keys
+  #
+  # pkg:gem/faraday#lib/faraday/base_options.rb:221
+  def to_h(&block); end
+
+  # Convert to a hash.
+  #
+  # Members that are +nil+ are skipped, and nested {OptionsLike} values are
+  # converted to hashes too.
+  #
+  # @return [Hash] hash representation with symbol keys
+  #
+  # @example
+  #   options = MyOptions.new(timeout: 10)
+  #   options.to_hash # => { timeout: 10 }
+  #
+  # pkg:gem/faraday#lib/faraday/base_options.rb:196
+  def to_hash; end
+
+  # Update this instance with values from another hash/instance.
+  #
+  # @param obj [Hash, #to_hash] the values to update with
+  # @return [BaseOptions] self
+  # @raise [NoMethodError] if a key is not a member
+  #
+  # @example
+  #   options = MyOptions.new(timeout: 10)
+  #   options.update(timeout: 20, open_timeout: 5)
+  #   options.timeout # => 20
+  #
+  # pkg:gem/faraday#lib/faraday/base_options.rb:124
+  def update(obj); end
+
+  private
+
+  # Coerce a value based on the COERCIONS configuration.
+  #
+  # pkg:gem/faraday#lib/faraday/base_options.rb:272
+  def coerce(key, value); end
+
+  # Replaces the value of each member with a deep copy, see {#deep_dup}.
+  #
+  # pkg:gem/faraday#lib/faraday/base_options.rb:258
+  def deep_copy_members; end
+
+  # Yields each non-nil pair of +obj+ with a Symbol key.
+  #
+  # pkg:gem/faraday#lib/faraday/base_options.rb:241
+  def each_option(obj); end
+
+  # pkg:gem/faraday#lib/faraday/base_options.rb:265
+  def merge_value(current, value); end
+
+  # pkg:gem/faraday#lib/faraday/base_options.rb:253
+  def write(key, value); end
+
+  class << self
+    # Create new instance from hash or existing instance.
+    #
+    # @param value [nil, Hash, OptionsLike, #to_hash] the value to convert
+    # @return [BaseOptions] a new instance, a deep copy if the value is
+    #   already an instance of this class, so the caller's object is never shared
+    # @raise [ArgumentError] if the value is not supported
+    #
+    # @example
+    #   MyOptions.from(nil) # => empty MyOptions instance
+    #   MyOptions.from(timeout: 10) # => MyOptions with timeout=10
+    #   existing = MyOptions.new(timeout: 10)
+    #   MyOptions.from(existing) # => deep copy of existing
+    #
+    # pkg:gem/faraday#lib/faraday/base_options.rb:74
+    def from(value); end
+
+    # The instance variable of each member, e.g. +[:@timeout]+, see
+    # {#deep_dup}.
+    #
+    # @api private
+    # @return [Array<Symbol>]
+    #
+    # pkg:gem/faraday#lib/faraday/base_options.rb:96
+    def member_ivars; end
+
+    # The writer of each member, e.g. +{ timeout: :timeout= }+. Built once
+    # per class, because building the name on each write allocates a String.
+    #
+    # @api private
+    # @return [Hash{Symbol => Symbol}]
+    #
+    # pkg:gem/faraday#lib/faraday/base_options.rb:87
+    def member_writers; end
+
+    # The member names, like +members+ of the legacy {Options} Structs.
+    # Gems use it to check what this Faraday version supports, e.g.
+    # +Faraday::SSLOptions.members.include?(:verify_hostname)+.
+    #
+    # @deprecated Slated for removal in Faraday 3.0, use +MEMBERS+, or
+    #   +method_defined?+ to check for a member. There is no runtime warning yet.
+    # @return [Array<Symbol>] a new Array, so the caller can change it
+    #
+    # pkg:gem/faraday#lib/faraday/base_options.rb:58
+    def members; end
+  end
+end
+
+# The coercion of each attribute that has one. Subclasses can override it.
+#
+# pkg:gem/faraday#lib/faraday/base_options.rb:48
+Faraday::BaseOptions::COERCIONS = T.let(T.unsafe(nil), Hash)
+
+# The attribute names, in order. Subclasses override it.
+#
+# pkg:gem/faraday#lib/faraday/base_options.rb:45
+Faraday::BaseOptions::MEMBERS = T.let(T.unsafe(nil), Array)
+
+# pkg:gem/faraday#lib/faraday.rb:38
 Faraday::CONTENT_TYPE = T.let(T.unsafe(nil), String)
 
 # Faraday client error class. Represents 4xx status responses.
 #
-# pkg:gem/faraday#lib/faraday/error.rb:153
+# pkg:gem/faraday#lib/faraday/error.rb:156
 class Faraday::ClientError < ::Faraday::Error; end
 
 # Raised by Faraday::Response::RaiseError in case of a 409 response.
 #
-# pkg:gem/faraday#lib/faraday/error.rb:181
+# pkg:gem/faraday#lib/faraday/error.rb:184
 class Faraday::ConflictError < ::Faraday::ClientError; end
 
 # Connection objects manage the default properties and the middleware
@@ -888,117 +1142,139 @@ Faraday::Connection::USER_AGENT = T.let(T.unsafe(nil), String)
 
 # A unified error for failed connections.
 #
-# pkg:gem/faraday#lib/faraday/error.rb:215
+# pkg:gem/faraday#lib/faraday/error.rb:218
 class Faraday::ConnectionFailed < ::Faraday::Error; end
 
-# @!parse
-#   # ConnectionOptions contains the configurable properties for a Faraday
-#   # connection object.
-#   #
-#   # @!attribute request
-#   #   @return [RequestOptions] default request options for the connection
-#   #
-#   # @!attribute proxy
-#   #   @return [ProxyOptions] proxy options for the connection
-#   #
-#   # @!attribute ssl
-#   #   @return [SSLOptions] SSL options for the connection
-#   #
-#   # @!attribute builder
-#   #   @return [RackBuilder] the middleware stack builder for the connection
-#   #
-#   # @!attribute url
-#   #   @return [String, URI] the base URL for the connection
-#   #
-#   # @!attribute parallel_manager
-#   #   @return [Object] manager used when the connection runs in parallel mode
-#   #
-#   # @!attribute params
-#   #   @return [Hash] default query parameters for the connection
-#   #
-#   # @!attribute headers
-#   #   @return [Hash] default headers for the connection
-#   #
-#   # @!attribute builder_class
-#   #   @return [Class] the class used to build the middleware stack
-#   class ConnectionOptions < Options; end
+# ConnectionOptions contains the configurable properties for a Faraday
+# connection object.
 #
-# pkg:gem/faraday#lib/faraday/options/connection_options.rb:35
-class Faraday::ConnectionOptions < ::Faraday::Options
-  # pkg:gem/faraday#lib/faraday/options/connection_options.rb:35
+# The +request+, +ssl+ and +proxy+ values are coerced by {.from}, {#update}
+# and {#merge}. +false+ means "not set" for these members, like the legacy
+# Struct did: {.from}, {#update} and {#merge} skip it and keep the current
+# value. The writers keep the assigned value as it is.
+#
+# The +request+, +ssl+ and +builder_class+ readers assign a default when no
+# value is set, so {#to_hash} always includes them.
+#
+# pkg:gem/faraday#lib/faraday/options/connection_options.rb:14
+class Faraday::ConnectionOptions < ::Faraday::BaseOptions
+  # @return [RackBuilder] the middleware stack builder for the connection
+  #
+  # pkg:gem/faraday#lib/faraday/options/connection_options.rb:29
   def builder; end
 
-  # pkg:gem/faraday#lib/faraday/options/connection_options.rb:35
-  def builder=(_); end
+  # @return [RackBuilder] the middleware stack builder for the connection
+  #
+  # pkg:gem/faraday#lib/faraday/options/connection_options.rb:29
+  def builder=(_arg0); end
 
-  # pkg:gem/faraday#lib/faraday/options/connection_options.rb:35
+  # @return [Class] the class used to build the middleware stack.
+  #   {RackBuilder} is assigned when none is set.
+  #
+  # pkg:gem/faraday#lib/faraday/options/connection_options.rb:59
   def builder_class; end
 
-  # pkg:gem/faraday#lib/faraday/options/connection_options.rb:35
-  def builder_class=(_); end
+  # @return [Class] the class used to build the middleware stack.
+  #   {RackBuilder} is assigned when none is set.
+  #
+  # pkg:gem/faraday#lib/faraday/options/connection_options.rb:43
+  def builder_class=(_arg0); end
 
-  # pkg:gem/faraday#lib/faraday/options/connection_options.rb:35
+  # @return [Hash] default headers for the connection
+  #
+  # pkg:gem/faraday#lib/faraday/options/connection_options.rb:41
   def headers; end
 
-  # pkg:gem/faraday#lib/faraday/options/connection_options.rb:35
-  def headers=(_); end
+  # @return [Hash] default headers for the connection
+  #
+  # pkg:gem/faraday#lib/faraday/options/connection_options.rb:41
+  def headers=(_arg0); end
 
-  # pkg:gem/faraday#lib/faraday/options/connection_options.rb:46
+  # Builds a new middleware stack with {#builder_class}.
+  #
+  # @param block [Proc, nil] the block passed to the builder
+  # @return [RackBuilder]
+  #
+  # pkg:gem/faraday#lib/faraday/options/connection_options.rb:67
   def new_builder(block); end
 
+  # @return [Object] manager used when the connection runs in parallel mode
+  #
   # pkg:gem/faraday#lib/faraday/options/connection_options.rb:35
   def parallel_manager; end
 
+  # @return [Object] manager used when the connection runs in parallel mode
+  #
   # pkg:gem/faraday#lib/faraday/options/connection_options.rb:35
-  def parallel_manager=(_); end
+  def parallel_manager=(_arg0); end
 
-  # pkg:gem/faraday#lib/faraday/options/connection_options.rb:35
+  # @return [Hash] default query parameters for the connection
+  #
+  # pkg:gem/faraday#lib/faraday/options/connection_options.rb:38
   def params; end
 
-  # pkg:gem/faraday#lib/faraday/options/connection_options.rb:35
-  def params=(_); end
+  # @return [Hash] default query parameters for the connection
+  #
+  # pkg:gem/faraday#lib/faraday/options/connection_options.rb:38
+  def params=(_arg0); end
 
-  # pkg:gem/faraday#lib/faraday/options/connection_options.rb:35
+  # @return [ProxyOptions, nil] proxy options for the connection
+  #
+  # pkg:gem/faraday#lib/faraday/options/connection_options.rb:26
   def proxy; end
 
-  # pkg:gem/faraday#lib/faraday/options/connection_options.rb:35
-  def proxy=(_); end
+  # @return [ProxyOptions, nil] proxy options for the connection
+  #
+  # pkg:gem/faraday#lib/faraday/options/connection_options.rb:26
+  def proxy=(_arg0); end
 
-  # pkg:gem/faraday#lib/faraday/options/connection_options.rb:35
+  # @return [RequestOptions] default request options for the connection.
+  #   A new instance is assigned when none is set.
+  #
+  # pkg:gem/faraday#lib/faraday/options/connection_options.rb:47
   def request; end
 
-  # pkg:gem/faraday#lib/faraday/options/connection_options.rb:35
-  def request=(_); end
+  # @return [RequestOptions] default request options for the connection.
+  #   A new instance is assigned when none is set.
+  #
+  # pkg:gem/faraday#lib/faraday/options/connection_options.rb:43
+  def request=(_arg0); end
 
-  # pkg:gem/faraday#lib/faraday/options/connection_options.rb:35
+  # @return [SSLOptions] SSL options for the connection.
+  #   A new instance is assigned when none is set.
+  #
+  # pkg:gem/faraday#lib/faraday/options/connection_options.rb:53
   def ssl; end
 
-  # pkg:gem/faraday#lib/faraday/options/connection_options.rb:35
-  def ssl=(_); end
+  # @return [SSLOptions] SSL options for the connection.
+  #   A new instance is assigned when none is set.
+  #
+  # pkg:gem/faraday#lib/faraday/options/connection_options.rb:43
+  def ssl=(_arg0); end
 
-  # pkg:gem/faraday#lib/faraday/options/connection_options.rb:35
+  # @return [String, URI] the base URL for the connection
+  #
+  # pkg:gem/faraday#lib/faraday/options/connection_options.rb:32
   def url; end
 
-  # pkg:gem/faraday#lib/faraday/options/connection_options.rb:35
-  def url=(_); end
+  # @return [String, URI] the base URL for the connection
+  #
+  # pkg:gem/faraday#lib/faraday/options/connection_options.rb:32
+  def url=(_arg0); end
 
-  class << self
-    # pkg:gem/faraday#lib/faraday/options/connection_options.rb:35
-    def [](*_arg0); end
+  private
 
-    # pkg:gem/faraday#lib/faraday/options/connection_options.rb:35
-    def inspect; end
-
-    # pkg:gem/faraday#lib/faraday/options/connection_options.rb:35
-    def keyword_init?; end
-
-    # pkg:gem/faraday#lib/faraday/options/connection_options.rb:35
-    def members; end
-
-    # pkg:gem/faraday#lib/faraday/options/connection_options.rb:35
-    def new(*_arg0); end
-  end
+  # Skips +false+ for the coerced members, see the class documentation.
+  #
+  # pkg:gem/faraday#lib/faraday/options/connection_options.rb:74
+  def write(key, value); end
 end
+
+# pkg:gem/faraday#lib/faraday/options/connection_options.rb:19
+Faraday::ConnectionOptions::COERCIONS = T.let(T.unsafe(nil), Hash)
+
+# pkg:gem/faraday#lib/faraday/options/connection_options.rb:15
+Faraday::ConnectionOptions::MEMBERS = T.let(T.unsafe(nil), Array)
 
 # Sub-module for decoding query-string into parameters.
 #
@@ -1015,8 +1291,16 @@ module Faraday::DecodeMethods
 
   protected
 
-  # pkg:gem/faraday#lib/faraday/encoders/nested_params_encoder.rb:146
+  # pkg:gem/faraday#lib/faraday/encoders/nested_params_encoder.rb:160
   def add_to_context(is_array, context, value, subkey); end
+
+  # Returns the hash in the array that the remaining subkeys go into.
+  # Like Rack::Utils.parse_nested_query, this is the last element of the
+  # array if it is a hash that does not yet hold the full path of the
+  # remaining subkeys. Otherwise the subkeys start a new hash.
+  #
+  # pkg:gem/faraday#lib/faraday/encoders/nested_params_encoder.rb:143
+  def array_entry(array, subkeys); end
 
   # pkg:gem/faraday#lib/faraday/encoders/nested_params_encoder.rb:107
   def decode_pair(key, value, context); end
@@ -1025,19 +1309,22 @@ module Faraday::DecodeMethods
   # FIXME: this is not compatible with Rack::Utils.parse_nested_query
   # @!visibility private
   #
-  # pkg:gem/faraday#lib/faraday/encoders/nested_params_encoder.rb:159
+  # pkg:gem/faraday#lib/faraday/encoders/nested_params_encoder.rb:173
   def dehash(hash, depth); end
 
-  # pkg:gem/faraday#lib/faraday/encoders/nested_params_encoder.rb:141
-  def match_context(context, subkey); end
+  # A path that goes through an array never matches, because the array
+  # takes one more value instead, as in Rack.
+  #
+  # pkg:gem/faraday#lib/faraday/encoders/nested_params_encoder.rb:150
+  def key_path?(hash, subkeys); end
 
-  # pkg:gem/faraday#lib/faraday/encoders/nested_params_encoder.rb:131
+  # pkg:gem/faraday#lib/faraday/encoders/nested_params_encoder.rb:129
   def new_context(subkey, is_array, context); end
 
-  # pkg:gem/faraday#lib/faraday/encoders/nested_params_encoder.rb:121
+  # pkg:gem/faraday#lib/faraday/encoders/nested_params_encoder.rb:122
   def prepare_context(context, subkey, is_array, last_subkey); end
 
-  # pkg:gem/faraday#lib/faraday/encoders/nested_params_encoder.rb:150
+  # pkg:gem/faraday#lib/faraday/encoders/nested_params_encoder.rb:164
   def validate_params_depth!(depth); end
 end
 
@@ -1069,224 +1356,354 @@ module Faraday::EncodeMethods
   def encode_pair(parent, value); end
 end
 
-# @!parse
-#   # @!attribute method
-#   #   @return [Symbol] HTTP method (`:get`, `:post`)
-#   #
-#   # @!attribute body
-#   #   @return [String] The request body that will eventually be converted to a
-#   #   string.
-#   #
-#   # @!attribute url
-#   #   @return [URI] URI instance for the current request.
-#   #
-#   # @!attribute request
-#   #   @return [Hash] options for configuring the request.
-#   #   Options for configuring the request.
-#   #
-#   #   - `:timeout`       - time limit for the entire request (Integer in
-#   #                        seconds)
-#   #   - `:open_timeout`  - time limit for just the connection phase (e.g.
-#   #                        handshake) (Integer in seconds)
-#   #   - `:read_timeout`  - time limit for the first response byte received from
-#   #                        the server (Integer in seconds)
-#   #   - `:write_timeout` - time limit for the client to send the request to the
-#   #                        server (Integer in seconds)
-#   #   - `:on_data`       - Proc for streaming
-#   #   - `:proxy`         - Hash of proxy options
-#   #       - `:uri`         - Proxy server URI
-#   #       - `:user`        - Proxy server username
-#   #       - `:password`    - Proxy server password
-#   #
-#   # @!attribute request_headers
-#   #   @return [Hash] HTTP Headers to be sent to the server.
-#   #
-#   # @!attribute ssl
-#   #   @return [Hash] options for configuring SSL requests
-#   #
-#   # @!attribute parallel_manager
-#   #   @return [Object] sent if the connection is in parallel mode
-#   #
-#   # @!attribute params
-#   #   @return [Hash]
-#   #
-#   # @!attribute response
-#   #   @return [Response]
-#   #
-#   # @!attribute response_headers
-#   #   @return [Hash] HTTP headers from the server
-#   #
-#   # @!attribute status
-#   #   @return [Integer] HTTP response status code
-#   #
-#   # @!attribute reason_phrase
-#   #   @return [String]
-#   class Env < Options; end
+# Env holds the state of one request and its response while it goes through
+# the middleware stack.
 #
-# pkg:gem/faraday#lib/faraday/options/env.rb:57
-class Faraday::Env < ::Faraday::Options
+# Middleware reads and writes it with the accessors or with {#[]} and
+# {#[]=}. Keys that are not members are kept as custom members, see
+# {#custom_members}.
+#
+# The +body+ key means the request body until the response has a status,
+# and the response body after that, see {#body}. {#[]}, {#[]=} and
+# {#delete} accept it as the Symbol +:body+ only, like the legacy Struct:
+# the String +'body'+ is a custom member there. {.new}, {.from}, {#update},
+# {#merge} and {#merge!} accept both.
+#
+# {.new}, {.from}, {#update}, {#merge} and {#merge!} coerce +request+ to
+# {RequestOptions}, +ssl+ to {SSLOptions}, and +request_headers+ and
+# +response_headers+ to {Utils::Headers}. +false+ means "not set" for these
+# members: they skip it and keep the current value. They store a copy of
+# other Hash values, and {#merge} and {#merge!} replace them instead of
+# merging them. The writers and {#[]=} keep the assigned value as it is.
+#
+# pkg:gem/faraday#lib/faraday/options/env.rb:23
+class Faraday::Env < ::Faraday::BaseOptions
   extend ::Forwardable
 
-  # pkg:gem/faraday#lib/faraday/options/env.rb:89
+  # @param key [Object] a member, +:body+ or a custom member
+  # @return [Object] the value, or +nil+ if a custom member is not set
+  #
+  # pkg:gem/faraday#lib/faraday/options/env.rb:126
   def [](key); end
 
-  # pkg:gem/faraday#lib/faraday/options/env.rb:101
+  # @param key [Object] a member, +:body+ or a custom member
+  # @param value [Object] the value, which is not coerced
+  #
+  # pkg:gem/faraday#lib/faraday/options/env.rb:133
   def []=(key, value); end
 
-  # pkg:gem/faraday#lib/faraday/options/env.rb:118
+  # @return [Object] the request body, or the response body once the
+  #   response has a status
+  #
+  # pkg:gem/faraday#lib/faraday/options/env.rb:172
   def body; end
 
-  # pkg:gem/faraday#lib/faraday/options/env.rb:122
+  # Sets the request body, or the response body once the response has a
+  # status.
+  #
+  # pkg:gem/faraday#lib/faraday/options/env.rb:178
   def body=(value); end
 
-  # pkg:gem/faraday#lib/faraday/options/env.rb:138
+  # Sets the body to the empty string.
+  #
+  # pkg:gem/faraday#lib/faraday/options/env.rb:194
   def clear_body; end
 
-  # pkg:gem/faraday#lib/faraday/options/env.rb:114
+  # @return [Symbol] +:response_body+ if the response has a status,
+  #   +:request_body+ otherwise
+  #
+  # pkg:gem/faraday#lib/faraday/options/env.rb:166
   def current_body; end
 
-  # pkg:gem/faraday#lib/faraday/options/env.rb:184
+  # The values of the keys that are not members, set with {#[]=}.
+  #
+  # @return [Hash]
+  #
+  # pkg:gem/faraday#lib/faraday/options/env.rb:236
   def custom_members; end
 
-  # pkg:gem/faraday#lib/faraday/options/env.rb:190
-  def in_member_set?(key); end
+  # Unsets a member or removes a custom member.
+  #
+  # @param key [Object] a member, +:body+ or a custom member
+  # @return [Object] the value before the deletion
+  #
+  # pkg:gem/faraday#lib/faraday/options/env.rb:146
+  def delete(key); end
 
-  # pkg:gem/faraday#lib/faraday/options/env.rb:154
+  # Reads +key+, then calls +dig+ on the value with the other keys.
+  #
+  # @example
+  #   env.dig(:response_headers, 'Content-Type')
+  #
+  # pkg:gem/faraday#lib/faraday/options/env.rb:159
+  def dig(key, *keys); end
+
+  # @return [String] the set members and the custom members, like the
+  #   legacy Struct
+  #
+  # pkg:gem/faraday#lib/faraday/options/env.rb:265
   def inspect; end
 
-  # pkg:gem/faraday#lib/faraday/options/env.rb:57
+  # Like {#merge}, but changes the receiver. Only the coerced members are
+  # deep-merged, other values are replaced, like the legacy Struct did.
+  #
+  # @param obj [Hash, #to_hash] the values to merge
+  # @return [Env] self
+  #
+  # pkg:gem/faraday#lib/faraday/options/env.rb:256
+  def merge!(obj); end
+
+  # @return [Symbol] HTTP method (+:get+, +:post+)
+  #
+  # pkg:gem/faraday#lib/faraday/options/env.rb:47
   def method; end
 
-  # pkg:gem/faraday#lib/faraday/options/env.rb:57
-  def method=(_); end
+  # @return [Symbol] HTTP method (+:get+, +:post+)
+  #
+  # pkg:gem/faraday#lib/faraday/options/env.rb:47
+  def method=(_arg0); end
 
-  # pkg:gem/faraday#lib/faraday/options/env.rb:133
+  # @return [Boolean] true if there's no body yet, and the method is in the
+  #   set of {MethodsWithBodies}.
+  #
+  # pkg:gem/faraday#lib/faraday/options/env.rb:189
   def needs_body?; end
 
-  # pkg:gem/faraday#lib/faraday/options/env.rb:150
+  # @return [Boolean] true if there is a parallel_manager
+  #
+  # pkg:gem/faraday#lib/faraday/options/env.rb:205
   def parallel?; end
 
-  # pkg:gem/faraday#lib/faraday/options/env.rb:57
+  # @return [Object] set if the connection is in parallel mode
+  #
+  # pkg:gem/faraday#lib/faraday/options/env.rb:66
   def parallel_manager; end
 
-  # pkg:gem/faraday#lib/faraday/options/env.rb:57
-  def parallel_manager=(_); end
+  # @return [Object] set if the connection is in parallel mode
+  #
+  # pkg:gem/faraday#lib/faraday/options/env.rb:66
+  def parallel_manager=(_arg0); end
 
-  # pkg:gem/faraday#lib/faraday/options/env.rb:57
+  # @return [Hash] the request params
+  #
+  # pkg:gem/faraday#lib/faraday/options/env.rb:69
   def params; end
 
-  # pkg:gem/faraday#lib/faraday/options/env.rb:57
-  def params=(_); end
+  # @return [Hash] the request params
+  #
+  # pkg:gem/faraday#lib/faraday/options/env.rb:69
+  def params=(_arg0); end
 
-  # pkg:gem/faraday#lib/faraday/options/env.rb:74
+  # pkg:gem/faraday#lib/faraday/options/env.rb:86
   def params_encoder(*, **, &); end
 
-  # pkg:gem/faraday#lib/faraday/options/env.rb:145
+  # @return [Boolean] true if the status isn't in the set of
+  #   {StatusesWithoutBody}.
+  #
+  # pkg:gem/faraday#lib/faraday/options/env.rb:200
   def parse_body?; end
 
-  # pkg:gem/faraday#lib/faraday/options/env.rb:57
+  # @return [String] the reason phrase of the response status
+  #
+  # pkg:gem/faraday#lib/faraday/options/env.rb:81
   def reason_phrase; end
 
-  # pkg:gem/faraday#lib/faraday/options/env.rb:57
-  def reason_phrase=(_); end
+  # @return [String] the reason phrase of the response status
+  #
+  # pkg:gem/faraday#lib/faraday/options/env.rb:81
+  def reason_phrase=(_arg0); end
 
+  # @return [RequestOptions] options for configuring the request
+  #
   # pkg:gem/faraday#lib/faraday/options/env.rb:57
   def request; end
 
+  # @return [RequestOptions] options for configuring the request
+  #
   # pkg:gem/faraday#lib/faraday/options/env.rb:57
-  def request=(_); end
+  def request=(_arg0); end
 
-  # pkg:gem/faraday#lib/faraday/options/env.rb:57
+  # @return [String, Hash] the request body, which middleware eventually
+  #   converts to a String
+  #
+  # pkg:gem/faraday#lib/faraday/options/env.rb:51
   def request_body; end
 
-  # pkg:gem/faraday#lib/faraday/options/env.rb:57
-  def request_body=(_); end
+  # @return [String, Hash] the request body, which middleware eventually
+  #   converts to a String
+  #
+  # pkg:gem/faraday#lib/faraday/options/env.rb:51
+  def request_body=(_arg0); end
 
-  # pkg:gem/faraday#lib/faraday/options/env.rb:57
+  # @return [Utils::Headers] HTTP headers to be sent to the server
+  #
+  # pkg:gem/faraday#lib/faraday/options/env.rb:60
   def request_headers; end
 
-  # pkg:gem/faraday#lib/faraday/options/env.rb:57
-  def request_headers=(_); end
+  # @return [Utils::Headers] HTTP headers to be sent to the server
+  #
+  # pkg:gem/faraday#lib/faraday/options/env.rb:60
+  def request_headers=(_arg0); end
 
-  # pkg:gem/faraday#lib/faraday/options/env.rb:57
+  # @return [Response] the response, once the adapter has made one
+  #
+  # pkg:gem/faraday#lib/faraday/options/env.rb:72
   def response; end
 
-  # pkg:gem/faraday#lib/faraday/options/env.rb:57
-  def response=(_); end
+  # @return [Response] the response, once the adapter has made one
+  #
+  # pkg:gem/faraday#lib/faraday/options/env.rb:72
+  def response=(_arg0); end
 
-  # pkg:gem/faraday#lib/faraday/options/env.rb:57
+  # @return [Object] the response body
+  #
+  # pkg:gem/faraday#lib/faraday/options/env.rb:84
   def response_body; end
 
-  # pkg:gem/faraday#lib/faraday/options/env.rb:57
-  def response_body=(_); end
+  # @return [Object] the response body
+  #
+  # pkg:gem/faraday#lib/faraday/options/env.rb:84
+  def response_body=(_arg0); end
 
-  # pkg:gem/faraday#lib/faraday/options/env.rb:57
+  # @return [Utils::Headers] HTTP headers from the server
+  #
+  # pkg:gem/faraday#lib/faraday/options/env.rb:75
   def response_headers; end
 
-  # pkg:gem/faraday#lib/faraday/options/env.rb:57
-  def response_headers=(_); end
+  # @return [Utils::Headers] HTTP headers from the server
+  #
+  # pkg:gem/faraday#lib/faraday/options/env.rb:75
+  def response_headers=(_arg0); end
 
-  # pkg:gem/faraday#lib/faraday/options/env.rb:57
+  # @return [SSLOptions] options for configuring SSL requests
+  #
+  # pkg:gem/faraday#lib/faraday/options/env.rb:63
   def ssl; end
 
-  # pkg:gem/faraday#lib/faraday/options/env.rb:57
-  def ssl=(_); end
+  # @return [SSLOptions] options for configuring SSL requests
+  #
+  # pkg:gem/faraday#lib/faraday/options/env.rb:63
+  def ssl=(_arg0); end
 
-  # pkg:gem/faraday#lib/faraday/options/env.rb:57
+  # @return [Integer] HTTP response status code
+  #
+  # pkg:gem/faraday#lib/faraday/options/env.rb:78
   def status; end
 
-  # pkg:gem/faraday#lib/faraday/options/env.rb:57
-  def status=(_); end
+  # @return [Integer] HTTP response status code
+  #
+  # pkg:gem/faraday#lib/faraday/options/env.rb:78
+  def status=(_arg0); end
 
-  # pkg:gem/faraday#lib/faraday/options/env.rb:169
+  # Calls the +on_data+ callback of the request options with each chunk
+  # that the block yields, and once with an empty chunk if there is none.
+  #
+  # @yield [chunk_handler] the block that reads the response
+  # @return [Object] the value of the block
+  #
+  # pkg:gem/faraday#lib/faraday/options/env.rb:219
   def stream_response(&block); end
 
-  # pkg:gem/faraday#lib/faraday/options/env.rb:165
+  # @return [Boolean] true if the request options have an +on_data+ callback
+  #
+  # pkg:gem/faraday#lib/faraday/options/env.rb:210
   def stream_response?; end
 
-  # pkg:gem/faraday#lib/faraday/options/env.rb:127
+  # @return [Boolean] true if status is in the set of {SuccessfulStatuses}.
+  #
+  # pkg:gem/faraday#lib/faraday/options/env.rb:183
   def success?; end
 
-  # pkg:gem/faraday#lib/faraday/options/env.rb:57
+  # Members only, nested options objects stay objects, like the legacy
+  # Struct. Custom members are not included.
+  #
+  # @return [Hash]
+  #
+  # pkg:gem/faraday#lib/faraday/options/env.rb:244
+  def to_hash; end
+
+  # @return [URI] URI instance for the current request
+  #
+  # pkg:gem/faraday#lib/faraday/options/env.rb:54
   def url; end
 
-  # pkg:gem/faraday#lib/faraday/options/env.rb:57
-  def url=(_); end
+  # @return [URI] URI instance for the current request
+  #
+  # pkg:gem/faraday#lib/faraday/options/env.rb:54
+  def url=(_arg0); end
+
+  private
+
+  # Copies the custom members too, see {BaseOptions#deep_dup}.
+  #
+  # pkg:gem/faraday#lib/faraday/options/env.rb:302
+  def deep_copy_members; end
+
+  # Accepts the +body+ key, see {#current_body}. The current body is read
+  # for each key, so a +status+ before +body+ makes it the response body.
+  #
+  # pkg:gem/faraday#lib/faraday/options/env.rb:290
+  def each_option(obj, &block); end
+
+  # Returns the member for +key+, +nil+ for a custom member. The +:body+
+  # key is the current body.
+  #
+  # pkg:gem/faraday#lib/faraday/options/env.rb:280
+  def member_for(key); end
+
+  # Skips +false+ for the coerced members and copies other Hash values, see
+  # the class documentation.
+  #
+  # pkg:gem/faraday#lib/faraday/options/env.rb:309
+  def write(key, value); end
 
   class << self
-    # pkg:gem/faraday#lib/faraday/options/env.rb:57
-    def [](*_arg0); end
+    # Builds the Env of a request. The request options, the request headers
+    # and the SSL options of the connection are used as they are, not copied.
+    #
+    # @param request [Request]
+    # @param url [URI] the full URL of the request
+    # @param connection [Connection]
+    # @return [Env]
+    # @api private
+    #
+    # pkg:gem/faraday#lib/faraday/options/env.rb:112
+    def for_request(request, url, connection); end
 
-    # pkg:gem/faraday#lib/faraday/options/env.rb:80
+    # Builds a new Env from a Hash or from another Env.
+    #
+    # A copy of an Env gets new {RequestOptions}, {SSLOptions}, headers and
+    # Hash values, and the same custom members. Other values, such as the
+    # bodies and the URL, are shared with the original.
+    #
+    # @param value [nil, Hash, Env] the values of the new Env
+    # @return [Env]
+    #
+    # pkg:gem/faraday#lib/faraday/options/env.rb:96
     def from(value); end
-
-    # pkg:gem/faraday#lib/faraday/options/env.rb:57
-    def inspect; end
-
-    # pkg:gem/faraday#lib/faraday/options/env.rb:57
-    def keyword_init?; end
-
-    # pkg:gem/faraday#lib/faraday/options/env.rb:200
-    def member_set; end
-
-    # pkg:gem/faraday#lib/faraday/options/env.rb:57
-    def members; end
-
-    # pkg:gem/faraday#lib/faraday/options/env.rb:57
-    def new(*_arg0); end
   end
 end
 
-# pkg:gem/faraday#lib/faraday/options/env.rb:61
+# pkg:gem/faraday#lib/faraday/options/env.rb:31
+Faraday::Env::COERCIONS = T.let(T.unsafe(nil), Hash)
+
+# The names are public API, so they keep the CamelCase of the legacy Struct.
+#
+# pkg:gem/faraday#lib/faraday/options/env.rb:39
 Faraday::Env::ContentLength = T.let(T.unsafe(nil), String)
 
-# pkg:gem/faraday#lib/faraday/options/env.rb:67
+# pkg:gem/faraday#lib/faraday/options/env.rb:26
+Faraday::Env::MEMBERS = T.let(T.unsafe(nil), Array)
+
+# A Set of HTTP verbs that typically send a body.
+#
+# pkg:gem/faraday#lib/faraday/options/env.rb:44
 Faraday::Env::MethodsWithBodies = T.let(T.unsafe(nil), Set)
 
-# pkg:gem/faraday#lib/faraday/options/env.rb:62
+# pkg:gem/faraday#lib/faraday/options/env.rb:40
 Faraday::Env::StatusesWithoutBody = T.let(T.unsafe(nil), Set)
 
-# pkg:gem/faraday#lib/faraday/options/env.rb:63
+# pkg:gem/faraday#lib/faraday/options/env.rb:41
 Faraday::Env::SuccessfulStatuses = T.let(T.unsafe(nil), Range)
 
 # Faraday error base class.
@@ -1350,27 +1767,26 @@ class Faraday::Error < ::StandardError
 
   private
 
-  # pkg:gem/faraday#lib/faraday/error.rb:135
+  # pkg:gem/faraday#lib/faraday/error.rb:138
   def build_error_message_from_env(env); end
 
-  # pkg:gem/faraday#lib/faraday/error.rb:123
+  # pkg:gem/faraday#lib/faraday/error.rb:126
   def build_error_message_from_hash(hash); end
 
-  # pkg:gem/faraday#lib/faraday/error.rb:140
+  # pkg:gem/faraday#lib/faraday/error.rb:143
   def build_status_error_message(status, method, url); end
 
-  # pkg:gem/faraday#lib/faraday/error.rb:146
+  # pkg:gem/faraday#lib/faraday/error.rb:149
   def fallback_error_message(status); end
 
   # When the RaiseError middleware opted this request out of request data
-  # (`include_request: false`), it marks the Env. Replace env-carrying
-  # responses (the Response object raised by the Json middleware, or an Env
-  # passed directly) with a request-less hash so that errors raised by other
-  # middlewares (e.g. ParsingError) cannot expose request headers and body.
+  # (`include_request: false`), it marks the Env. Build a fresh Response from
+  # response fields alone to preserve APIs such as `on_complete` without
+  # retaining request fields or custom members from the original Env.
   # The body reads the explicit `response_body` member because `Env#body`
   # aliases to the request body while the status is nil.
   #
-  # pkg:gem/faraday#lib/faraday/error.rb:110
+  # pkg:gem/faraday#lib/faraday/error.rb:109
   def omit_request_data(response); end
 end
 
@@ -1425,12 +1841,12 @@ end
 
 # Raised by Faraday::Response::RaiseError in case of a 403 response.
 #
-# pkg:gem/faraday#lib/faraday/error.rb:165
+# pkg:gem/faraday#lib/faraday/error.rb:168
 class Faraday::ForbiddenError < ::Faraday::ClientError; end
 
 # Raised by Faraday::Middleware and subclasses when invalid default_options are used
 #
-# pkg:gem/faraday#lib/faraday/error.rb:227
+# pkg:gem/faraday#lib/faraday/error.rb:230
 class Faraday::InitializationError < ::Faraday::Error; end
 
 # pkg:gem/faraday#lib/faraday/logging/formatter.rb:6
@@ -1633,43 +2049,43 @@ end
 # so you can send objects such as Arrays or Hashes as parameters
 # for your requests.
 #
-# pkg:gem/faraday#lib/faraday/encoders/nested_params_encoder.rb:176
+# pkg:gem/faraday#lib/faraday/encoders/nested_params_encoder.rb:190
 module Faraday::NestedParamsEncoder
   extend ::Faraday::EncodeMethods
   extend ::Faraday::DecodeMethods
 
   class << self
-    # pkg:gem/faraday#lib/faraday/encoders/nested_params_encoder.rb:178
+    # pkg:gem/faraday#lib/faraday/encoders/nested_params_encoder.rb:192
     def array_indices; end
 
-    # pkg:gem/faraday#lib/faraday/encoders/nested_params_encoder.rb:178
+    # pkg:gem/faraday#lib/faraday/encoders/nested_params_encoder.rb:192
     def array_indices=(_arg0); end
 
-    # pkg:gem/faraday#lib/faraday/encoders/nested_params_encoder.rb:182
+    # pkg:gem/faraday#lib/faraday/encoders/nested_params_encoder.rb:196
     def escape(*, **, &); end
 
-    # pkg:gem/faraday#lib/faraday/encoders/nested_params_encoder.rb:178
+    # pkg:gem/faraday#lib/faraday/encoders/nested_params_encoder.rb:192
     def param_depth_limit; end
 
-    # pkg:gem/faraday#lib/faraday/encoders/nested_params_encoder.rb:178
+    # pkg:gem/faraday#lib/faraday/encoders/nested_params_encoder.rb:192
     def param_depth_limit=(_arg0); end
 
-    # pkg:gem/faraday#lib/faraday/encoders/nested_params_encoder.rb:178
+    # pkg:gem/faraday#lib/faraday/encoders/nested_params_encoder.rb:192
     def sort_params; end
 
-    # pkg:gem/faraday#lib/faraday/encoders/nested_params_encoder.rb:178
+    # pkg:gem/faraday#lib/faraday/encoders/nested_params_encoder.rb:192
     def sort_params=(_arg0); end
 
-    # pkg:gem/faraday#lib/faraday/encoders/nested_params_encoder.rb:182
+    # pkg:gem/faraday#lib/faraday/encoders/nested_params_encoder.rb:196
     def unescape(*, **, &); end
   end
 end
 
 # Raised by Faraday::Response::RaiseError in case of a nil status in response.
 #
-# pkg:gem/faraday#lib/faraday/error.rb:207
+# pkg:gem/faraday#lib/faraday/error.rb:210
 class Faraday::NilStatusError < ::Faraday::ServerError
-  # pkg:gem/faraday#lib/faraday/error.rb:208
+  # pkg:gem/faraday#lib/faraday/error.rb:211
   def initialize(exc, response = T.unsafe(nil)); end
 end
 
@@ -1678,228 +2094,285 @@ end
 #
 # pkg:gem/faraday#lib/faraday/options.rb:6
 class Faraday::Options < ::Struct
-  # pkg:gem/faraday#lib/faraday/options.rb:186
+  include ::Faraday::OptionsLike
+
+  # pkg:gem/faraday#lib/faraday/options.rb:196
   def [](key); end
 
   # Public
   #
-  # pkg:gem/faraday#lib/faraday/options.rb:46
+  # pkg:gem/faraday#lib/faraday/options.rb:48
   def clear; end
 
   # Public
   #
-  # pkg:gem/faraday#lib/faraday/options.rb:71
+  # pkg:gem/faraday#lib/faraday/options.rb:73
   def deep_dup; end
 
   # Public
   #
-  # pkg:gem/faraday#lib/faraday/options.rb:39
+  # pkg:gem/faraday#lib/faraday/options.rb:41
   def delete(key); end
 
   # Public
   #
-  # pkg:gem/faraday#lib/faraday/options.rb:13
+  # pkg:gem/faraday#lib/faraday/options.rb:15
   def each; end
 
   # Public
   #
-  # pkg:gem/faraday#lib/faraday/options.rb:106
+  # pkg:gem/faraday#lib/faraday/options.rb:108
   def each_key(&block); end
 
   # Public
   #
-  # pkg:gem/faraday#lib/faraday/options.rb:120
+  # pkg:gem/faraday#lib/faraday/options.rb:122
   def each_value(&block); end
 
   # Public
   #
-  # pkg:gem/faraday#lib/faraday/options.rb:101
+  # pkg:gem/faraday#lib/faraday/options.rb:103
   def empty?; end
 
   # Public
   #
-  # pkg:gem/faraday#lib/faraday/options.rb:76
+  # pkg:gem/faraday#lib/faraday/options.rb:78
   def fetch(key, *args); end
 
-  # pkg:gem/faraday#lib/faraday/options.rb:117
+  # pkg:gem/faraday#lib/faraday/options.rb:119
   def has_key?(key); end
 
-  # pkg:gem/faraday#lib/faraday/options.rb:131
+  # pkg:gem/faraday#lib/faraday/options.rb:133
   def has_value?(value); end
 
   # Internal
   #
-  # pkg:gem/faraday#lib/faraday/options.rb:144
+  # pkg:gem/faraday#lib/faraday/options.rb:146
   def inspect; end
 
   # Public
   #
-  # pkg:gem/faraday#lib/faraday/options.rb:113
+  # pkg:gem/faraday#lib/faraday/options.rb:115
   def key?(key); end
 
   # Public
   #
-  # pkg:gem/faraday#lib/faraday/options.rb:96
+  # pkg:gem/faraday#lib/faraday/options.rb:98
   def keys; end
 
   # Public
   #
-  # pkg:gem/faraday#lib/faraday/options.rb:66
+  # pkg:gem/faraday#lib/faraday/options.rb:68
   def merge(other); end
 
   # Public
   #
-  # pkg:gem/faraday#lib/faraday/options.rb:51
+  # pkg:gem/faraday#lib/faraday/options.rb:53
   def merge!(other); end
 
-  # pkg:gem/faraday#lib/faraday/options.rb:196
+  # pkg:gem/faraday#lib/faraday/options.rb:206
   def symbolized_key_set; end
 
   # Public
   #
-  # pkg:gem/faraday#lib/faraday/options.rb:134
+  # pkg:gem/faraday#lib/faraday/options.rb:136
   def to_hash; end
 
   # Public
   #
-  # pkg:gem/faraday#lib/faraday/options.rb:22
+  # pkg:gem/faraday#lib/faraday/options.rb:24
   def update(obj); end
 
   # Public
   #
-  # pkg:gem/faraday#lib/faraday/options.rb:127
+  # pkg:gem/faraday#lib/faraday/options.rb:129
   def value?(value); end
 
   # Public
   #
-  # pkg:gem/faraday#lib/faraday/options.rb:91
+  # pkg:gem/faraday#lib/faraday/options.rb:93
   def values_at(*keys); end
 
   class << self
     # Internal
     #
-    # pkg:gem/faraday#lib/faraday/options.rb:166
+    # pkg:gem/faraday#lib/faraday/options.rb:168
     def attribute_options; end
 
-    # pkg:gem/faraday#lib/faraday/options.rb:206
+    # pkg:gem/faraday#lib/faraday/options.rb:216
     def fetch_error_class; end
 
     # Public
     #
-    # pkg:gem/faraday#lib/faraday/options.rb:8
+    # pkg:gem/faraday#lib/faraday/options.rb:10
     def from(value); end
 
-    # pkg:gem/faraday#lib/faraday/options.rb:200
+    # pkg:gem/faraday#lib/faraday/options.rb:210
     def inherited(subclass); end
 
-    # pkg:gem/faraday#lib/faraday/options.rb:170
+    # Defines a reader for +key+ that assigns the block value when the member
+    # is not set.
+    #
+    # @deprecated Slated for removal in Faraday 3.0. Faraday's own options
+    #   classes no longer use it: subclass {BaseOptions} and write the reader,
+    #   like {ConnectionOptions#ssl}. There is no runtime warning.
+    # @param key [Symbol, String] the member
+    # @yield the default value, evaluated on the instance
+    #
+    # pkg:gem/faraday#lib/faraday/options.rb:180
     def memoized(key, &block); end
 
-    # pkg:gem/faraday#lib/faraday/options.rb:182
+    # pkg:gem/faraday#lib/faraday/options.rb:192
     def memoized_attributes; end
 
     # Internal
     #
-    # pkg:gem/faraday#lib/faraday/options.rb:156
+    # pkg:gem/faraday#lib/faraday/options.rb:158
     def options(mapping); end
 
     # Internal
     #
-    # pkg:gem/faraday#lib/faraday/options.rb:161
+    # pkg:gem/faraday#lib/faraday/options.rb:163
     def options_for(key); end
   end
 end
 
+# Marker module for Options-like objects.
+#
+# It is included by the legacy {Options} (a Struct) and by {BaseOptions}, so
+# code can treat both uniformly, e.g. {Utils.deep_merge!} and {Utils.deep_dup}
+# recurse into any OptionsLike value. Including classes are expected to
+# respond to +to_hash+ and +deep_dup+.
+#
+# Utils deep merges objects that include this module with +[]+, +[]=+ and +dup+
+# (like {Options}), or that inherit from {BaseOptions}.
+#
+# @see BaseOptions
+# @see Options
+#
+# pkg:gem/faraday#lib/faraday/options_like.rb:16
+module Faraday::OptionsLike; end
+
 # Raised by middlewares that parse the response, like the JSON response middleware.
 #
-# pkg:gem/faraday#lib/faraday/error.rb:223
+# pkg:gem/faraday#lib/faraday/error.rb:226
 class Faraday::ParsingError < ::Faraday::Error; end
 
 # Raised by Faraday::Response::RaiseError in case of a 407 response.
 #
-# pkg:gem/faraday#lib/faraday/error.rb:173
+# pkg:gem/faraday#lib/faraday/error.rb:176
 class Faraday::ProxyAuthError < ::Faraday::ClientError; end
 
-# @!parse
-#   # ProxyOptions contains the configurable properties for the proxy
-#   # configuration used when making an HTTP request.
-#   #
-#   # @!attribute uri
-#   #   @return [URI] the proxy server URI
-#   #
-#   # @!attribute user
-#   #   @return [String] the proxy server username
-#   #
-#   # @!attribute password
-#   #   @return [String] the proxy server password
-#   class ProxyOptions < Options; end
+# ProxyOptions contains the configurable properties for the proxy
+# configuration used when making an HTTP request.
 #
-# pkg:gem/faraday#lib/faraday/options/proxy_options.rb:17
-class Faraday::ProxyOptions < ::Faraday::Options
+# {.from} also accepts a proxy URL (a String, with +http://+ assumed when it
+# has no scheme) or a URI.
+#
+# @example
+#   ProxyOptions.from('http://user:pass@proxy.example.org:8080')
+#   ProxyOptions.new(uri: 'http://proxy.example.org', user: 'user')
+#
+# pkg:gem/faraday#lib/faraday/options/proxy_options.rb:13
+class Faraday::ProxyOptions < ::Faraday::BaseOptions
+  include ::Faraday::StructCompat
   extend ::Forwardable
 
-  # pkg:gem/faraday#lib/faraday/options/proxy_options.rb:20
+  # pkg:gem/faraday#lib/faraday/options/proxy_options.rb:31
   def host(*, **, &); end
 
-  # pkg:gem/faraday#lib/faraday/options/proxy_options.rb:20
+  # pkg:gem/faraday#lib/faraday/options/proxy_options.rb:31
   def host=(*, **, &); end
 
-  # pkg:gem/faraday#lib/faraday/options/proxy_options.rb:17
+  # @!attribute [rw] user
+  #   @return [String, nil] the proxy server username, the unescaped user of
+  #     the {#uri} unless set
+  # @!attribute [rw] password
+  #   @return [String, nil] the proxy server password, the unescaped password
+  #     of the {#uri} unless set
+  #
+  # pkg:gem/faraday#lib/faraday/options/proxy_options.rb:61
   def password; end
 
-  # pkg:gem/faraday#lib/faraday/options/proxy_options.rb:17
-  def password=(_); end
+  # @!attribute [rw] user
+  #   @return [String, nil] the proxy server username, the unescaped user of
+  #     the {#uri} unless set
+  # @!attribute [rw] password
+  #   @return [String, nil] the proxy server password, the unescaped password
+  #     of the {#uri} unless set
+  #
+  # pkg:gem/faraday#lib/faraday/options/proxy_options.rb:29
+  def password=(_arg0); end
 
-  # pkg:gem/faraday#lib/faraday/options/proxy_options.rb:20
+  # pkg:gem/faraday#lib/faraday/options/proxy_options.rb:31
   def path(*, **, &); end
 
-  # pkg:gem/faraday#lib/faraday/options/proxy_options.rb:20
+  # pkg:gem/faraday#lib/faraday/options/proxy_options.rb:31
   def path=(*, **, &); end
 
-  # pkg:gem/faraday#lib/faraday/options/proxy_options.rb:20
+  # pkg:gem/faraday#lib/faraday/options/proxy_options.rb:31
   def port(*, **, &); end
 
-  # pkg:gem/faraday#lib/faraday/options/proxy_options.rb:20
+  # pkg:gem/faraday#lib/faraday/options/proxy_options.rb:31
   def port=(*, **, &); end
 
-  # pkg:gem/faraday#lib/faraday/options/proxy_options.rb:20
+  # pkg:gem/faraday#lib/faraday/options/proxy_options.rb:31
   def scheme(*, **, &); end
 
-  # pkg:gem/faraday#lib/faraday/options/proxy_options.rb:20
+  # pkg:gem/faraday#lib/faraday/options/proxy_options.rb:31
   def scheme=(*, **, &); end
 
-  # pkg:gem/faraday#lib/faraday/options/proxy_options.rb:17
+  # @return [URI] the proxy server URI
+  #
+  # pkg:gem/faraday#lib/faraday/options/proxy_options.rb:21
   def uri; end
 
-  # pkg:gem/faraday#lib/faraday/options/proxy_options.rb:17
-  def uri=(_); end
+  # @return [URI] the proxy server URI
+  #
+  # pkg:gem/faraday#lib/faraday/options/proxy_options.rb:21
+  def uri=(_arg0); end
 
-  # pkg:gem/faraday#lib/faraday/options/proxy_options.rb:17
+  # @!attribute [rw] user
+  #   @return [String, nil] the proxy server username, the unescaped user of
+  #     the {#uri} unless set
+  # @!attribute [rw] password
+  #   @return [String, nil] the proxy server password, the unescaped password
+  #     of the {#uri} unless set
+  #
+  # pkg:gem/faraday#lib/faraday/options/proxy_options.rb:56
   def user; end
 
-  # pkg:gem/faraday#lib/faraday/options/proxy_options.rb:17
-  def user=(_); end
+  # @!attribute [rw] user
+  #   @return [String, nil] the proxy server username, the unescaped user of
+  #     the {#uri} unless set
+  # @!attribute [rw] password
+  #   @return [String, nil] the proxy server password, the unescaped password
+  #     of the {#uri} unless set
+  #
+  # pkg:gem/faraday#lib/faraday/options/proxy_options.rb:29
+  def user=(_arg0); end
+
+  private
+
+  # pkg:gem/faraday#lib/faraday/options/proxy_options.rb:68
+  def unescaped_uri_part(part); end
 
   class << self
-    # pkg:gem/faraday#lib/faraday/options/proxy_options.rb:17
-    def [](*_arg0); end
-
-    # pkg:gem/faraday#lib/faraday/options/proxy_options.rb:23
+    # Create new instance from a URL, URI, hash or existing instance.
+    #
+    # @param value [nil, String, URI, Hash, OptionsLike] the value to convert
+    # @return [ProxyOptions]
+    #
+    # pkg:gem/faraday#lib/faraday/options/proxy_options.rb:39
     def from(value); end
-
-    # pkg:gem/faraday#lib/faraday/options/proxy_options.rb:17
-    def inspect; end
-
-    # pkg:gem/faraday#lib/faraday/options/proxy_options.rb:17
-    def keyword_init?; end
-
-    # pkg:gem/faraday#lib/faraday/options/proxy_options.rb:17
-    def members; end
-
-    # pkg:gem/faraday#lib/faraday/options/proxy_options.rb:17
-    def new(*_arg0); end
   end
 end
+
+# pkg:gem/faraday#lib/faraday/options/proxy_options.rb:18
+Faraday::ProxyOptions::COERCIONS = T.let(T.unsafe(nil), Hash)
+
+# pkg:gem/faraday#lib/faraday/options/proxy_options.rb:17
+Faraday::ProxyOptions::MEMBERS = T.let(T.unsafe(nil), Array)
 
 # A Builder that processes requests into responses by passing through an inner
 # middleware stack (heavily inspired by Rack).
@@ -2014,22 +2487,22 @@ class Faraday::RackBuilder
 
   private
 
-  # pkg:gem/faraday#lib/faraday/rack_builder.rb:241
+  # pkg:gem/faraday#lib/faraday/rack_builder.rb:239
   def assert_index(index); end
 
-  # pkg:gem/faraday#lib/faraday/rack_builder.rb:233
+  # pkg:gem/faraday#lib/faraday/rack_builder.rb:231
   def ensure_adapter!; end
 
   # pkg:gem/faraday#lib/faraday/rack_builder.rb:72
   def initialize_dup(original); end
 
-  # pkg:gem/faraday#lib/faraday/rack_builder.rb:227
+  # pkg:gem/faraday#lib/faraday/rack_builder.rb:225
   def raise_if_adapter(klass); end
 
-  # pkg:gem/faraday#lib/faraday/rack_builder.rb:223
+  # pkg:gem/faraday#lib/faraday/rack_builder.rb:221
   def raise_if_locked; end
 
-  # pkg:gem/faraday#lib/faraday/rack_builder.rb:237
+  # pkg:gem/faraday#lib/faraday/rack_builder.rb:235
   def use_symbol(mod, key, *, **, &); end
 end
 
@@ -2371,145 +2844,150 @@ end
 # pkg:gem/faraday#lib/faraday/request/url_encoded.rb:8
 Faraday::Request::UrlEncoded::CONTENT_TYPE = T.let(T.unsafe(nil), String)
 
-# @!parse
-#   # RequestOptions contains the configurable properties for a Faraday request.
-#   #
-#   # @!attribute params_encoder
-#   #   @return [Object] the params encoder used to serialize the request params
-#   #
-#   # @!attribute proxy
-#   #   @return [ProxyOptions] proxy options for this request
-#   #
-#   # @!attribute bind
-#   #   @return [Hash] the local host and port to bind the connection to
-#   #
-#   # @!attribute timeout
-#   #   @return [Integer] time limit for the entire request (in seconds)
-#   #
-#   # @!attribute open_timeout
-#   #   @return [Integer] time limit for just the connection phase (in seconds)
-#   #
-#   # @!attribute read_timeout
-#   #   @return [Integer] time limit for the first response byte received from
-#   #           the server (in seconds)
-#   #
-#   # @!attribute write_timeout
-#   #   @return [Integer] time limit for the client to send the request to the
-#   #           server (in seconds)
-#   #
-#   # @!attribute boundary
-#   #   @return [String] the boundary used for multipart request bodies
-#   #
-#   # @!attribute oauth
-#   #   @return [Hash] OAuth options used by the OAuth middleware
-#   #
-#   # @!attribute context
-#   #   @return [Hash] free-form storage carried alongside the request
-#   #
-#   # @!attribute on_data
-#   #   @return [Proc] callback invoked with each chunk when streaming the response
-#   class RequestOptions < Options; end
+# RequestOptions contains the configurable properties for a Faraday request.
 #
-# pkg:gem/faraday#lib/faraday/options/request_options.rb:42
-class Faraday::RequestOptions < ::Faraday::Options
-  # pkg:gem/faraday#lib/faraday/options/request_options.rb:46
-  def []=(key, value); end
+# pkg:gem/faraday#lib/faraday/options/request_options.rb:5
+class Faraday::RequestOptions < ::Faraday::BaseOptions
+  include ::Faraday::StructCompat
 
-  # pkg:gem/faraday#lib/faraday/options/request_options.rb:42
+  # @return [Hash] the local host and port to bind the connection to
+  #
+  # pkg:gem/faraday#lib/faraday/options/request_options.rb:25
   def bind; end
 
-  # pkg:gem/faraday#lib/faraday/options/request_options.rb:42
-  def bind=(_); end
+  # @return [Hash] the local host and port to bind the connection to
+  #
+  # pkg:gem/faraday#lib/faraday/options/request_options.rb:25
+  def bind=(_arg0); end
 
+  # @return [String] the boundary used for multipart request bodies
+  #
   # pkg:gem/faraday#lib/faraday/options/request_options.rb:42
   def boundary; end
 
+  # @return [String] the boundary used for multipart request bodies
+  #
   # pkg:gem/faraday#lib/faraday/options/request_options.rb:42
-  def boundary=(_); end
+  def boundary=(_arg0); end
 
-  # pkg:gem/faraday#lib/faraday/options/request_options.rb:42
+  # @return [Hash] free-form storage carried alongside the request
+  #
+  # pkg:gem/faraday#lib/faraday/options/request_options.rb:48
   def context; end
 
-  # pkg:gem/faraday#lib/faraday/options/request_options.rb:42
-  def context=(_); end
+  # @return [Hash] free-form storage carried alongside the request
+  #
+  # pkg:gem/faraday#lib/faraday/options/request_options.rb:48
+  def context=(_arg0); end
 
-  # pkg:gem/faraday#lib/faraday/options/request_options.rb:42
+  # @return [Hash] OAuth options used by the OAuth middleware
+  #
+  # pkg:gem/faraday#lib/faraday/options/request_options.rb:45
   def oauth; end
 
-  # pkg:gem/faraday#lib/faraday/options/request_options.rb:42
-  def oauth=(_); end
+  # @return [Hash] OAuth options used by the OAuth middleware
+  #
+  # pkg:gem/faraday#lib/faraday/options/request_options.rb:45
+  def oauth=(_arg0); end
 
-  # pkg:gem/faraday#lib/faraday/options/request_options.rb:42
+  # @return [Proc] callback invoked with each chunk when streaming the response
+  #
+  # pkg:gem/faraday#lib/faraday/options/request_options.rb:51
   def on_data; end
 
-  # pkg:gem/faraday#lib/faraday/options/request_options.rb:42
-  def on_data=(_); end
+  # @return [Proc] callback invoked with each chunk when streaming the response
+  #
+  # pkg:gem/faraday#lib/faraday/options/request_options.rb:51
+  def on_data=(_arg0); end
 
-  # pkg:gem/faraday#lib/faraday/options/request_options.rb:42
+  # @return [Integer] time limit for just the connection phase (in seconds)
+  #
+  # pkg:gem/faraday#lib/faraday/options/request_options.rb:31
   def open_timeout; end
 
-  # pkg:gem/faraday#lib/faraday/options/request_options.rb:42
-  def open_timeout=(_); end
+  # @return [Integer] time limit for just the connection phase (in seconds)
+  #
+  # pkg:gem/faraday#lib/faraday/options/request_options.rb:31
+  def open_timeout=(_arg0); end
 
-  # pkg:gem/faraday#lib/faraday/options/request_options.rb:42
+  # @return [Object] the params encoder used to serialize the request params
+  #
+  # pkg:gem/faraday#lib/faraday/options/request_options.rb:17
   def params_encoder; end
 
-  # pkg:gem/faraday#lib/faraday/options/request_options.rb:42
-  def params_encoder=(_); end
+  # @return [Object] the params encoder used to serialize the request params
+  #
+  # pkg:gem/faraday#lib/faraday/options/request_options.rb:17
+  def params_encoder=(_arg0); end
 
-  # pkg:gem/faraday#lib/faraday/options/request_options.rb:42
+  # @return [ProxyOptions, nil] proxy options for this request. {.from},
+  #   {#update} and {#merge} coerce the value to {ProxyOptions} (+nil+ if it
+  #   is falsy), the +proxy=+ writer does not.
+  #
+  # pkg:gem/faraday#lib/faraday/options/request_options.rb:22
   def proxy; end
 
-  # pkg:gem/faraday#lib/faraday/options/request_options.rb:42
-  def proxy=(_); end
+  # @return [ProxyOptions, nil] proxy options for this request. {.from},
+  #   {#update} and {#merge} coerce the value to {ProxyOptions} (+nil+ if it
+  #   is falsy), the +proxy=+ writer does not.
+  #
+  # pkg:gem/faraday#lib/faraday/options/request_options.rb:22
+  def proxy=(_arg0); end
 
-  # pkg:gem/faraday#lib/faraday/options/request_options.rb:42
+  # @return [Integer] time limit for the first response byte received from
+  #   the server (in seconds)
+  #
+  # pkg:gem/faraday#lib/faraday/options/request_options.rb:35
   def read_timeout; end
 
-  # pkg:gem/faraday#lib/faraday/options/request_options.rb:42
-  def read_timeout=(_); end
+  # @return [Integer] time limit for the first response byte received from
+  #   the server (in seconds)
+  #
+  # pkg:gem/faraday#lib/faraday/options/request_options.rb:35
+  def read_timeout=(_arg0); end
 
-  # pkg:gem/faraday#lib/faraday/options/request_options.rb:54
+  # pkg:gem/faraday#lib/faraday/options/request_options.rb:53
   def stream_response?; end
 
-  # pkg:gem/faraday#lib/faraday/options/request_options.rb:42
+  # @return [Integer] time limit for the entire request (in seconds)
+  #
+  # pkg:gem/faraday#lib/faraday/options/request_options.rb:28
   def timeout; end
 
-  # pkg:gem/faraday#lib/faraday/options/request_options.rb:42
-  def timeout=(_); end
+  # @return [Integer] time limit for the entire request (in seconds)
+  #
+  # pkg:gem/faraday#lib/faraday/options/request_options.rb:28
+  def timeout=(_arg0); end
 
-  # pkg:gem/faraday#lib/faraday/options/request_options.rb:42
+  # @return [Integer] time limit for the client to send the request to the
+  #   server (in seconds)
+  #
+  # pkg:gem/faraday#lib/faraday/options/request_options.rb:39
   def write_timeout; end
 
-  # pkg:gem/faraday#lib/faraday/options/request_options.rb:42
-  def write_timeout=(_); end
-
-  class << self
-    # pkg:gem/faraday#lib/faraday/options/request_options.rb:42
-    def [](*_arg0); end
-
-    # pkg:gem/faraday#lib/faraday/options/request_options.rb:42
-    def inspect; end
-
-    # pkg:gem/faraday#lib/faraday/options/request_options.rb:42
-    def keyword_init?; end
-
-    # pkg:gem/faraday#lib/faraday/options/request_options.rb:42
-    def members; end
-
-    # pkg:gem/faraday#lib/faraday/options/request_options.rb:42
-    def new(*_arg0); end
-  end
+  # @return [Integer] time limit for the client to send the request to the
+  #   server (in seconds)
+  #
+  # pkg:gem/faraday#lib/faraday/options/request_options.rb:39
+  def write_timeout=(_arg0); end
 end
+
+# A falsy proxy means no proxy, like the legacy +[]=+ did.
+#
+# pkg:gem/faraday#lib/faraday/options/request_options.rb:14
+Faraday::RequestOptions::COERCIONS = T.let(T.unsafe(nil), Hash)
+
+# pkg:gem/faraday#lib/faraday/options/request_options.rb:8
+Faraday::RequestOptions::MEMBERS = T.let(T.unsafe(nil), Array)
 
 # Raised by Faraday::Response::RaiseError in case of a 408 response.
 #
-# pkg:gem/faraday#lib/faraday/error.rb:177
+# pkg:gem/faraday#lib/faraday/error.rb:180
 class Faraday::RequestTimeoutError < ::Faraday::ClientError; end
 
 # Raised by Faraday::Response::RaiseError in case of a 404 response.
 #
-# pkg:gem/faraday#lib/faraday/error.rb:169
+# pkg:gem/faraday#lib/faraday/error.rb:172
 class Faraday::ResourceNotFound < ::Faraday::ClientError; end
 
 # Response represents an HTTP response from making an HTTP request.
@@ -2528,19 +3006,22 @@ class Faraday::Response
   # Expand the env with more properties, without overriding existing ones.
   # Useful for applying request params after restoring a marshalled Response.
   #
-  # pkg:gem/faraday#lib/faraday/response.rb:87
+  # pkg:gem/faraday#lib/faraday/response.rb:92
   def apply_request(request_env); end
 
-  # pkg:gem/faraday#lib/faraday/response.rb:32
+  # Statusless middleware may write response bodies through `Env#body`; keep
+  # that representation working while preferring an explicit response body.
+  #
+  # pkg:gem/faraday#lib/faraday/response.rb:34
   def body; end
 
   # pkg:gem/faraday#lib/faraday/response.rb:16
   def env; end
 
-  # pkg:gem/faraday#lib/faraday/response.rb:53
+  # pkg:gem/faraday#lib/faraday/response.rb:58
   def finish(env); end
 
-  # pkg:gem/faraday#lib/faraday/response.rb:40
+  # pkg:gem/faraday#lib/faraday/response.rb:45
   def finished?; end
 
   # pkg:gem/faraday#lib/faraday/response.rb:26
@@ -2548,13 +3029,13 @@ class Faraday::Response
 
   # because @on_complete_callbacks cannot be marshalled
   #
-  # pkg:gem/faraday#lib/faraday/response.rb:76
+  # pkg:gem/faraday#lib/faraday/response.rb:81
   def marshal_dump; end
 
-  # pkg:gem/faraday#lib/faraday/response.rb:80
+  # pkg:gem/faraday#lib/faraday/response.rb:85
   def marshal_load(env); end
 
-  # pkg:gem/faraday#lib/faraday/response.rb:44
+  # pkg:gem/faraday#lib/faraday/response.rb:49
   def on_complete(&block); end
 
   # pkg:gem/faraday#lib/faraday/response.rb:22
@@ -2563,13 +3044,13 @@ class Faraday::Response
   # pkg:gem/faraday#lib/faraday/response.rb:18
   def status; end
 
-  # pkg:gem/faraday#lib/faraday/response.rb:63
+  # pkg:gem/faraday#lib/faraday/response.rb:68
   def success?; end
 
-  # pkg:gem/faraday#lib/faraday/response.rb:67
+  # pkg:gem/faraday#lib/faraday/response.rb:72
   def to_hash; end
 
-  # pkg:gem/faraday#lib/faraday/response.rb:36
+  # pkg:gem/faraday#lib/faraday/response.rb:41
   def url; end
 end
 
@@ -2591,7 +3072,7 @@ class Faraday::Response::Json < ::Faraday::Middleware
   # pkg:gem/faraday#lib/faraday/response/json.rb:39
   def parse_response?(env); end
 
-  # pkg:gem/faraday#lib/faraday/response/json.rb:57
+  # pkg:gem/faraday#lib/faraday/response/json.rb:62
   def process_parser_options; end
 
   # pkg:gem/faraday#lib/faraday/response/json.rb:24
@@ -2667,218 +3148,293 @@ Faraday::Response::RaiseError::ServerErrorStatuses = T.let(T.unsafe(nil), Range)
 
 # A unified client error for SSL errors.
 #
-# pkg:gem/faraday#lib/faraday/error.rb:219
+# pkg:gem/faraday#lib/faraday/error.rb:222
 class Faraday::SSLError < ::Faraday::Error; end
 
-# @!parse
-#   # SSL-related options.
-#   #
-#   # @!attribute verify
-#   #   @return [Boolean] whether to verify SSL certificates or not
-#   #
-#   # @!attribute verify_hostname
-#   #   @return [Boolean] whether to enable hostname verification on server certificates
-#   #           during the handshake or not (see https://github.com/ruby/openssl/pull/60)
-#   #
-#   # @!attribute hostname
-#   #   @return [String] Server hostname used for SNI (see https://ruby-doc.org/stdlib-2.5.1/libdoc/openssl/rdoc/OpenSSL/SSL/SSLSocket.html#method-i-hostname-3D)
-#   #
-#   # @!attribute ca_file
-#   #   @return [String] CA file
-#   #
-#   # @!attribute ca_path
-#   #   @return [String] CA path
-#   #
-#   # @!attribute verify_mode
-#   #   @return [Integer] Any `OpenSSL::SSL::` constant (see https://ruby-doc.org/stdlib-2.5.1/libdoc/openssl/rdoc/OpenSSL/SSL.html)
-#   #
-#   # @!attribute cert_store
-#   #   @return [OpenSSL::X509::Store] certificate store
-#   #
-#   # @!attribute client_cert
-#   #   @return [String, OpenSSL::X509::Certificate] client certificate
-#   #
-#   # @!attribute client_key
-#   #   @return [String, OpenSSL::PKey::RSA, OpenSSL::PKey::DSA] client key
-#   #
-#   # @!attribute certificate
-#   #   @return [OpenSSL::X509::Certificate] certificate (Excon only)
-#   #
-#   # @!attribute private_key
-#   #   @return [OpenSSL::PKey::RSA, OpenSSL::PKey::DSA] private key (Excon only)
-#   #
-#   # @!attribute verify_depth
-#   #   @return [Integer] maximum depth for the certificate chain verification
-#   #
-#   # @!attribute version
-#   #   @return [String, Symbol] SSL version (see https://ruby-doc.org/stdlib-2.5.1/libdoc/openssl/rdoc/OpenSSL/SSL/SSLContext.html#method-i-ssl_version-3D)
-#   #
-#   # @!attribute min_version
-#   #   @return [String, Symbol] minimum SSL version (see https://ruby-doc.org/stdlib-2.5.1/libdoc/openssl/rdoc/OpenSSL/SSL/SSLContext.html#method-i-min_version-3D)
-#   #
-#   # @!attribute max_version
-#   #   @return [String, Symbol] maximum SSL version (see https://ruby-doc.org/stdlib-2.5.1/libdoc/openssl/rdoc/OpenSSL/SSL/SSLContext.html#method-i-max_version-3D)
-#   #
-#   # @!attribute ciphers
-#   #   @return [String] cipher list in OpenSSL format (see https://ruby-doc.org/stdlib-2.5.1/libdoc/openssl/rdoc/OpenSSL/SSL/SSLContext.html#method-i-ciphers-3D)
-#   class SSLOptions < Options; end
+# SSL-related options.
 #
-# pkg:gem/faraday#lib/faraday/options/ssl_options.rb:56
-class Faraday::SSLOptions < ::Faraday::Options
-  # pkg:gem/faraday#lib/faraday/options/ssl_options.rb:56
+# Besides the accessors, it keeps the Struct-style reads it had when it was an
+# {Options} (+[]+, +fetch+, +key?+), which adapters rely on, e.g.
+# +env[:ssl].fetch(:verify, true)+, see {StructCompat}.
+#
+# pkg:gem/faraday#lib/faraday/options/ssl_options.rb:9
+class Faraday::SSLOptions < ::Faraday::BaseOptions
+  include ::Faraday::StructCompat
+
+  # @return [String] CA file
+  #
+  # pkg:gem/faraday#lib/faraday/options/ssl_options.rb:29
   def ca_file; end
 
-  # pkg:gem/faraday#lib/faraday/options/ssl_options.rb:56
-  def ca_file=(_); end
+  # @return [String] CA file
+  #
+  # pkg:gem/faraday#lib/faraday/options/ssl_options.rb:29
+  def ca_file=(_arg0); end
 
-  # pkg:gem/faraday#lib/faraday/options/ssl_options.rb:56
+  # @return [String] CA path
+  #
+  # pkg:gem/faraday#lib/faraday/options/ssl_options.rb:32
   def ca_path; end
 
-  # pkg:gem/faraday#lib/faraday/options/ssl_options.rb:56
-  def ca_path=(_); end
+  # @return [String] CA path
+  #
+  # pkg:gem/faraday#lib/faraday/options/ssl_options.rb:32
+  def ca_path=(_arg0); end
 
-  # pkg:gem/faraday#lib/faraday/options/ssl_options.rb:56
+  # @return [OpenSSL::X509::Store] certificate store. It is not built lazily,
+  #   adapters create their own default one when it is not set.
+  #
+  # pkg:gem/faraday#lib/faraday/options/ssl_options.rb:39
   def cert_store; end
 
-  # pkg:gem/faraday#lib/faraday/options/ssl_options.rb:56
-  def cert_store=(_); end
+  # @return [OpenSSL::X509::Store] certificate store. It is not built lazily,
+  #   adapters create their own default one when it is not set.
+  #
+  # pkg:gem/faraday#lib/faraday/options/ssl_options.rb:39
+  def cert_store=(_arg0); end
 
-  # pkg:gem/faraday#lib/faraday/options/ssl_options.rb:56
+  # @return [OpenSSL::X509::Certificate] certificate (Excon only)
+  #
+  # pkg:gem/faraday#lib/faraday/options/ssl_options.rb:48
   def certificate; end
 
-  # pkg:gem/faraday#lib/faraday/options/ssl_options.rb:56
-  def certificate=(_); end
+  # @return [OpenSSL::X509::Certificate] certificate (Excon only)
+  #
+  # pkg:gem/faraday#lib/faraday/options/ssl_options.rb:48
+  def certificate=(_arg0); end
 
-  # pkg:gem/faraday#lib/faraday/options/ssl_options.rb:56
+  # @return [String] cipher list in OpenSSL format (see https://ruby-doc.org/stdlib-2.5.1/libdoc/openssl/rdoc/OpenSSL/SSL/SSLContext.html#method-i-ciphers-3D)
+  #
+  # pkg:gem/faraday#lib/faraday/options/ssl_options.rb:66
   def ciphers; end
 
-  # pkg:gem/faraday#lib/faraday/options/ssl_options.rb:56
-  def ciphers=(_); end
+  # @return [String] cipher list in OpenSSL format (see https://ruby-doc.org/stdlib-2.5.1/libdoc/openssl/rdoc/OpenSSL/SSL/SSLContext.html#method-i-ciphers-3D)
+  #
+  # pkg:gem/faraday#lib/faraday/options/ssl_options.rb:66
+  def ciphers=(_arg0); end
 
-  # pkg:gem/faraday#lib/faraday/options/ssl_options.rb:56
+  # @return [String, OpenSSL::X509::Certificate] client certificate
+  #
+  # pkg:gem/faraday#lib/faraday/options/ssl_options.rb:42
   def client_cert; end
 
-  # pkg:gem/faraday#lib/faraday/options/ssl_options.rb:56
-  def client_cert=(_); end
+  # @return [String, OpenSSL::X509::Certificate] client certificate
+  #
+  # pkg:gem/faraday#lib/faraday/options/ssl_options.rb:42
+  def client_cert=(_arg0); end
 
-  # pkg:gem/faraday#lib/faraday/options/ssl_options.rb:56
+  # @return [String, OpenSSL::PKey::RSA, OpenSSL::PKey::DSA] client key
+  #
+  # pkg:gem/faraday#lib/faraday/options/ssl_options.rb:45
   def client_key; end
 
-  # pkg:gem/faraday#lib/faraday/options/ssl_options.rb:56
-  def client_key=(_); end
+  # @return [String, OpenSSL::PKey::RSA, OpenSSL::PKey::DSA] client key
+  #
+  # pkg:gem/faraday#lib/faraday/options/ssl_options.rb:45
+  def client_key=(_arg0); end
 
-  # pkg:gem/faraday#lib/faraday/options/ssl_options.rb:67
+  # @return [Boolean] true if should not verify
+  #
+  # pkg:gem/faraday#lib/faraday/options/ssl_options.rb:74
   def disable?; end
 
-  # pkg:gem/faraday#lib/faraday/options/ssl_options.rb:56
+  # @return [String] Server hostname used for SNI (see https://ruby-doc.org/stdlib-2.5.1/libdoc/openssl/rdoc/OpenSSL/SSL/SSLSocket.html#method-i-hostname-3D)
+  #
+  # pkg:gem/faraday#lib/faraday/options/ssl_options.rb:26
   def hostname; end
 
-  # pkg:gem/faraday#lib/faraday/options/ssl_options.rb:56
-  def hostname=(_); end
+  # @return [String] Server hostname used for SNI (see https://ruby-doc.org/stdlib-2.5.1/libdoc/openssl/rdoc/OpenSSL/SSL/SSLSocket.html#method-i-hostname-3D)
+  #
+  # pkg:gem/faraday#lib/faraday/options/ssl_options.rb:26
+  def hostname=(_arg0); end
 
-  # pkg:gem/faraday#lib/faraday/options/ssl_options.rb:56
+  # @return [String, Symbol] maximum SSL version (see https://ruby-doc.org/stdlib-2.5.1/libdoc/openssl/rdoc/OpenSSL/SSL/SSLContext.html#method-i-max_version-3D)
+  #
+  # pkg:gem/faraday#lib/faraday/options/ssl_options.rb:63
   def max_version; end
 
-  # pkg:gem/faraday#lib/faraday/options/ssl_options.rb:56
-  def max_version=(_); end
+  # @return [String, Symbol] maximum SSL version (see https://ruby-doc.org/stdlib-2.5.1/libdoc/openssl/rdoc/OpenSSL/SSL/SSLContext.html#method-i-max_version-3D)
+  #
+  # pkg:gem/faraday#lib/faraday/options/ssl_options.rb:63
+  def max_version=(_arg0); end
 
-  # pkg:gem/faraday#lib/faraday/options/ssl_options.rb:56
+  # @return [String, Symbol] minimum SSL version (see https://ruby-doc.org/stdlib-2.5.1/libdoc/openssl/rdoc/OpenSSL/SSL/SSLContext.html#method-i-min_version-3D)
+  #
+  # pkg:gem/faraday#lib/faraday/options/ssl_options.rb:60
   def min_version; end
 
-  # pkg:gem/faraday#lib/faraday/options/ssl_options.rb:56
-  def min_version=(_); end
+  # @return [String, Symbol] minimum SSL version (see https://ruby-doc.org/stdlib-2.5.1/libdoc/openssl/rdoc/OpenSSL/SSL/SSLContext.html#method-i-min_version-3D)
+  #
+  # pkg:gem/faraday#lib/faraday/options/ssl_options.rb:60
+  def min_version=(_arg0); end
 
-  # pkg:gem/faraday#lib/faraday/options/ssl_options.rb:56
+  # @return [OpenSSL::PKey::RSA, OpenSSL::PKey::DSA] private key (Excon only)
+  #
+  # pkg:gem/faraday#lib/faraday/options/ssl_options.rb:51
   def private_key; end
 
-  # pkg:gem/faraday#lib/faraday/options/ssl_options.rb:56
-  def private_key=(_); end
+  # @return [OpenSSL::PKey::RSA, OpenSSL::PKey::DSA] private key (Excon only)
+  #
+  # pkg:gem/faraday#lib/faraday/options/ssl_options.rb:51
+  def private_key=(_arg0); end
 
-  # pkg:gem/faraday#lib/faraday/options/ssl_options.rb:56
+  # @return [Boolean] whether to verify SSL certificates or not
+  #
+  # pkg:gem/faraday#lib/faraday/options/ssl_options.rb:19
   def verify; end
 
-  # pkg:gem/faraday#lib/faraday/options/ssl_options.rb:56
-  def verify=(_); end
+  # @return [Boolean] whether to verify SSL certificates or not
+  #
+  # pkg:gem/faraday#lib/faraday/options/ssl_options.rb:19
+  def verify=(_arg0); end
 
-  # pkg:gem/faraday#lib/faraday/options/ssl_options.rb:62
+  # @return [Boolean] true if should verify
+  #
+  # pkg:gem/faraday#lib/faraday/options/ssl_options.rb:69
   def verify?; end
 
-  # pkg:gem/faraday#lib/faraday/options/ssl_options.rb:56
+  # @return [Integer] maximum depth for the certificate chain verification
+  #
+  # pkg:gem/faraday#lib/faraday/options/ssl_options.rb:54
   def verify_depth; end
 
-  # pkg:gem/faraday#lib/faraday/options/ssl_options.rb:56
-  def verify_depth=(_); end
+  # @return [Integer] maximum depth for the certificate chain verification
+  #
+  # pkg:gem/faraday#lib/faraday/options/ssl_options.rb:54
+  def verify_depth=(_arg0); end
 
-  # pkg:gem/faraday#lib/faraday/options/ssl_options.rb:56
+  # @return [Boolean] whether to enable hostname verification on server certificates
+  #   during the handshake or not (see https://github.com/ruby/openssl/pull/60)
+  #
+  # pkg:gem/faraday#lib/faraday/options/ssl_options.rb:23
   def verify_hostname; end
 
-  # pkg:gem/faraday#lib/faraday/options/ssl_options.rb:56
-  def verify_hostname=(_); end
+  # @return [Boolean] whether to enable hostname verification on server certificates
+  #   during the handshake or not (see https://github.com/ruby/openssl/pull/60)
+  #
+  # pkg:gem/faraday#lib/faraday/options/ssl_options.rb:23
+  def verify_hostname=(_arg0); end
 
-  # pkg:gem/faraday#lib/faraday/options/ssl_options.rb:72
+  # @return [Boolean] true if should verify_hostname
+  #
+  # pkg:gem/faraday#lib/faraday/options/ssl_options.rb:79
   def verify_hostname?; end
 
-  # pkg:gem/faraday#lib/faraday/options/ssl_options.rb:56
+  # @return [Integer] Any +OpenSSL::SSL::+ constant (see https://ruby-doc.org/stdlib-2.5.1/libdoc/openssl/rdoc/OpenSSL/SSL.html)
+  #
+  # pkg:gem/faraday#lib/faraday/options/ssl_options.rb:35
   def verify_mode; end
 
-  # pkg:gem/faraday#lib/faraday/options/ssl_options.rb:56
-  def verify_mode=(_); end
+  # @return [Integer] Any +OpenSSL::SSL::+ constant (see https://ruby-doc.org/stdlib-2.5.1/libdoc/openssl/rdoc/OpenSSL/SSL.html)
+  #
+  # pkg:gem/faraday#lib/faraday/options/ssl_options.rb:35
+  def verify_mode=(_arg0); end
 
-  # pkg:gem/faraday#lib/faraday/options/ssl_options.rb:56
+  # @return [String, Symbol] SSL version (see https://ruby-doc.org/stdlib-2.5.1/libdoc/openssl/rdoc/OpenSSL/SSL/SSLContext.html#method-i-ssl_version-3D)
+  #
+  # pkg:gem/faraday#lib/faraday/options/ssl_options.rb:57
   def version; end
 
-  # pkg:gem/faraday#lib/faraday/options/ssl_options.rb:56
-  def version=(_); end
-
-  class << self
-    # pkg:gem/faraday#lib/faraday/options/ssl_options.rb:56
-    def [](*_arg0); end
-
-    # pkg:gem/faraday#lib/faraday/options/ssl_options.rb:56
-    def inspect; end
-
-    # pkg:gem/faraday#lib/faraday/options/ssl_options.rb:56
-    def keyword_init?; end
-
-    # pkg:gem/faraday#lib/faraday/options/ssl_options.rb:56
-    def members; end
-
-    # pkg:gem/faraday#lib/faraday/options/ssl_options.rb:56
-    def new(*_arg0); end
-  end
+  # @return [String, Symbol] SSL version (see https://ruby-doc.org/stdlib-2.5.1/libdoc/openssl/rdoc/OpenSSL/SSL/SSLContext.html#method-i-ssl_version-3D)
+  #
+  # pkg:gem/faraday#lib/faraday/options/ssl_options.rb:57
+  def version=(_arg0); end
 end
+
+# pkg:gem/faraday#lib/faraday/options/ssl_options.rb:12
+Faraday::SSLOptions::MEMBERS = T.let(T.unsafe(nil), Array)
 
 # Faraday server error class. Represents 5xx status responses.
 #
-# pkg:gem/faraday#lib/faraday/error.rb:196
+# pkg:gem/faraday#lib/faraday/error.rb:199
 class Faraday::ServerError < ::Faraday::Error; end
+
+# The part of the Struct-style API of the legacy {Options} that adapters and
+# middleware still use on the {BaseOptions} subclasses converted from it
+# ({ProxyOptions}, {RequestOptions}, {SSLOptions}), e.g.
+# +env[:request][:proxy][:uri]+, +env[:ssl].fetch(:verify, true)+,
+# +ssl.key?(:verify_hostname)+ or +conn.options[:timeout] = 5+.
+#
+# Official adapters support every Faraday 2.x, so it is kept for the whole
+# 2.x series. Reads and writes go through the public accessors of the members.
+#
+# @deprecated Slated for removal in Faraday 3.0, use the accessors of the
+#   options instead. There is no runtime warning yet.
+#
+# It must not be used by new options classes.
+#
+# @api private
+#
+# pkg:gem/faraday#lib/faraday/struct_compat.rb:19
+module Faraday::StructCompat
+  # @param key [Symbol, String] a member
+  # @return [Object] the value of the member
+  # @raise [NameError] if +key+ is not a member
+  #
+  # pkg:gem/faraday#lib/faraday/struct_compat.rb:23
+  def [](key); end
+
+  # Sets a member, like +conn.options[:timeout] = 5+ or
+  # +conn.ssl[:verify] = false+. The value is coerced like {BaseOptions#update}
+  # does (e.g. a +proxy+ Hash or String becomes {ProxyOptions}), but +nil+ is
+  # assigned instead of skipped, like the legacy Struct.
+  #
+  # @param key [Symbol, String] a member
+  # @param value [Object] the new value
+  # @raise [NameError] if +key+ is not a member
+  #
+  # pkg:gem/faraday#lib/faraday/struct_compat.rb:35
+  def []=(key, value); end
+
+  # Returns the value of a member. A member that is not set (+nil+) is set to
+  # the default, or to the block value, and that value is returned.
+  #
+  # @param key [Symbol, String] a member
+  # @param args [Array] the optional default value
+  # @return [Object] the value of the member
+  # @raise [KeyError] if the member is not set and there is no default
+  #
+  # pkg:gem/faraday#lib/faraday/struct_compat.rb:47
+  def fetch(key, *args); end
+
+  # @param key [Symbol] any key, e.g. +ssl.key?(:client_cert_passwd)+
+  # @return [Boolean] true if +key+ is a member and it is set
+  #
+  # pkg:gem/faraday#lib/faraday/struct_compat.rb:63
+  def key?(key); end
+
+  private
+
+  # pkg:gem/faraday#lib/faraday/struct_compat.rb:69
+  def member_for(key); end
+end
 
 # A unified client error for timeouts.
 #
-# pkg:gem/faraday#lib/faraday/error.rb:200
+# pkg:gem/faraday#lib/faraday/error.rb:203
 class Faraday::TimeoutError < ::Faraday::ServerError
-  # pkg:gem/faraday#lib/faraday/error.rb:201
+  # pkg:gem/faraday#lib/faraday/error.rb:204
   def initialize(exc = T.unsafe(nil), response = T.unsafe(nil)); end
 end
 
 # Raised by Faraday::Response::RaiseError in case of a 429 response.
 #
-# pkg:gem/faraday#lib/faraday/error.rb:192
+# pkg:gem/faraday#lib/faraday/error.rb:195
 class Faraday::TooManyRequestsError < ::Faraday::ClientError; end
 
 # Raised by Faraday::Response::RaiseError in case of a 401 response.
 #
-# pkg:gem/faraday#lib/faraday/error.rb:161
+# pkg:gem/faraday#lib/faraday/error.rb:164
 class Faraday::UnauthorizedError < ::Faraday::ClientError; end
 
 # Raised by Faraday::Response::RaiseError in case of a 422 response.
 #
-# pkg:gem/faraday#lib/faraday/error.rb:185
+# pkg:gem/faraday#lib/faraday/error.rb:188
 class Faraday::UnprocessableContentError < ::Faraday::ClientError; end
 
 # Used to provide compatibility with legacy error name.
 #
-# pkg:gem/faraday#lib/faraday/error.rb:189
+# pkg:gem/faraday#lib/faraday/error.rb:192
 Faraday::UnprocessableEntityError = Faraday::UnprocessableContentError
 
 # Utils contains various static helper methods.
@@ -2905,14 +3461,35 @@ module Faraday::Utils
   # pkg:gem/faraday#lib/faraday/utils.rb:12
   def build_query(params); end
 
-  # Recursive hash merge
+  # Deep duplication of values
   #
-  # pkg:gem/faraday#lib/faraday/utils.rb:125
+  # Hashes, Arrays and {OptionsLike} objects are duplicated recursively, any
+  # other object is returned as it is.
+  #
+  # @param value [Object] the value to duplicate
+  # @return [Object] a deep copy of the value
+  #
+  # pkg:gem/faraday#lib/faraday/utils.rb:138
+  def deep_dup(value); end
+
+  # Recursive hash merge, see {deep_merge!}. Does not modify +source+.
+  #
+  # A {BaseOptions} +source+ is deeply duplicated, so the result shares no
+  # nested objects with it. Other sources are duplicated shallowly.
+  #
+  # pkg:gem/faraday#lib/faraday/utils.rb:155
   def deep_merge(source, hash); end
 
   # Recursive hash update
   #
-  # pkg:gem/faraday#lib/faraday/utils.rb:113
+  # Hash and {OptionsLike} values of +target+ are merged with Hash values of
+  # +hash+, anything else is replaced. A {BaseOptions} target merges itself.
+  #
+  # @param target [Hash, Options, BaseOptions] the object to update
+  # @param hash [Hash] the values to merge in
+  # @return [Hash, Options, BaseOptions] +target+
+  #
+  # pkg:gem/faraday#lib/faraday/utils.rb:120
   def deep_merge!(target, hash); end
 
   # pkg:gem/faraday#lib/faraday/utils.rb:63
@@ -2944,7 +3521,7 @@ module Faraday::Utils
   # pkg:gem/faraday#lib/faraday/utils.rb:55
   def parse_query(query); end
 
-  # pkg:gem/faraday#lib/faraday/utils.rb:129
+  # pkg:gem/faraday#lib/faraday/utils.rb:159
   def sort_query_params(query); end
 
   # pkg:gem/faraday#lib/faraday/utils.rb:48
@@ -2969,14 +3546,35 @@ module Faraday::Utils
     # pkg:gem/faraday#lib/faraday/utils.rb:12
     def build_query(params); end
 
-    # Recursive hash merge
+    # Deep duplication of values
     #
-    # pkg:gem/faraday#lib/faraday/utils.rb:125
+    # Hashes, Arrays and {OptionsLike} objects are duplicated recursively, any
+    # other object is returned as it is.
+    #
+    # @param value [Object] the value to duplicate
+    # @return [Object] a deep copy of the value
+    #
+    # pkg:gem/faraday#lib/faraday/utils.rb:138
+    def deep_dup(value); end
+
+    # Recursive hash merge, see {deep_merge!}. Does not modify +source+.
+    #
+    # A {BaseOptions} +source+ is deeply duplicated, so the result shares no
+    # nested objects with it. Other sources are duplicated shallowly.
+    #
+    # pkg:gem/faraday#lib/faraday/utils.rb:155
     def deep_merge(source, hash); end
 
     # Recursive hash update
     #
-    # pkg:gem/faraday#lib/faraday/utils.rb:113
+    # Hash and {OptionsLike} values of +target+ are merged with Hash values of
+    # +hash+, anything else is replaced. A {BaseOptions} target merges itself.
+    #
+    # @param target [Hash, Options, BaseOptions] the object to update
+    # @param hash [Hash] the values to merge in
+    # @return [Hash, Options, BaseOptions] +target+
+    #
+    # pkg:gem/faraday#lib/faraday/utils.rb:120
     def deep_merge!(target, hash); end
 
     # pkg:gem/faraday#lib/faraday/utils.rb:63
@@ -3014,7 +3612,7 @@ module Faraday::Utils
     # pkg:gem/faraday#lib/faraday/utils.rb:55
     def parse_query(query); end
 
-    # pkg:gem/faraday#lib/faraday/utils.rb:129
+    # pkg:gem/faraday#lib/faraday/utils.rb:159
     def sort_query_params(query); end
 
     # pkg:gem/faraday#lib/faraday/utils.rb:48
@@ -3051,96 +3649,122 @@ class Faraday::Utils::Headers < ::Hash
   # pkg:gem/faraday#lib/faraday/utils/headers.rb:55
   def []=(key, val); end
 
-  # pkg:gem/faraday#lib/faraday/utils/headers.rb:80
+  # pkg:gem/faraday#lib/faraday/utils/headers.rb:122
+  def assoc(key); end
+
+  # pkg:gem/faraday#lib/faraday/utils/headers.rb:79
   def clear; end
 
-  # pkg:gem/faraday#lib/faraday/utils/headers.rb:86
+  # pkg:gem/faraday#lib/faraday/utils/headers.rb:85
   def compact!; end
 
-  # pkg:gem/faraday#lib/faraday/utils/headers.rb:71
+  # pkg:gem/faraday#lib/faraday/utils/headers.rb:70
   def delete(key); end
 
   # Without a block these return an enumerator that calls back into the
   # method once iterated, so the index only needs rebuilding in that call.
   #
-  # pkg:gem/faraday#lib/faraday/utils/headers.rb:91
+  # pkg:gem/faraday#lib/faraday/utils/headers.rb:90
   def delete_if; end
 
-  # pkg:gem/faraday#lib/faraday/utils/headers.rb:102
+  # pkg:gem/faraday#lib/faraday/utils/headers.rb:101
   def dig(key, *rest); end
+
+  # Compares header names case-insensitively, as HTTP does, and header
+  # values exactly. Plain Hash keys, including symbols such as
+  # +:content_type+, are normalized the same way as when they are set.
+  #
+  # @param other [Hash] the headers to compare with
+  # @return [Boolean] true if both hold the same header names, ignoring
+  #   case, with equal values
+  #
+  # pkg:gem/faraday#lib/faraday/utils/headers.rb:141
+  def equivalent?(other); end
+
+  # pkg:gem/faraday#lib/faraday/utils/headers.rb:118
+  def except(*keys); end
 
   # pkg:gem/faraday#lib/faraday/utils/headers.rb:65
   def fetch(key, *, **, &); end
 
-  # pkg:gem/faraday#lib/faraday/utils/headers.rb:95
+  # pkg:gem/faraday#lib/faraday/utils/headers.rb:110
+  def fetch_values(*keys, &block); end
+
+  # pkg:gem/faraday#lib/faraday/utils/headers.rb:94
   def filter!; end
 
-  # pkg:gem/faraday#lib/faraday/utils/headers.rb:112
+  # pkg:gem/faraday#lib/faraday/utils/headers.rb:130
   def has_key?(key); end
 
-  # pkg:gem/faraday#lib/faraday/utils/headers.rb:108
+  # pkg:gem/faraday#lib/faraday/utils/headers.rb:126
   def include?(key); end
 
   # pkg:gem/faraday#lib/faraday/utils/headers.rb:26
   def initialize_names; end
 
-  # pkg:gem/faraday#lib/faraday/utils/headers.rb:92
+  # pkg:gem/faraday#lib/faraday/utils/headers.rb:91
   def keep_if; end
 
-  # pkg:gem/faraday#lib/faraday/utils/headers.rb:114
+  # pkg:gem/faraday#lib/faraday/utils/headers.rb:132
   def key?(key); end
 
-  # pkg:gem/faraday#lib/faraday/utils/headers.rb:113
+  # pkg:gem/faraday#lib/faraday/utils/headers.rb:131
   def member?(key); end
 
-  # pkg:gem/faraday#lib/faraday/utils/headers.rb:123
+  # pkg:gem/faraday#lib/faraday/utils/headers.rb:153
   def merge(other); end
 
-  # pkg:gem/faraday#lib/faraday/utils/headers.rb:116
+  # pkg:gem/faraday#lib/faraday/utils/headers.rb:146
   def merge!(other); end
 
-  # pkg:gem/faraday#lib/faraday/utils/headers.rb:139
+  # pkg:gem/faraday#lib/faraday/utils/headers.rb:169
   def parse(header_string); end
 
-  # pkg:gem/faraday#lib/faraday/utils/headers.rb:87
+  # pkg:gem/faraday#lib/faraday/utils/headers.rb:86
   def rehash; end
 
-  # pkg:gem/faraday#lib/faraday/utils/headers.rb:93
+  # pkg:gem/faraday#lib/faraday/utils/headers.rb:92
   def reject!; end
 
-  # pkg:gem/faraday#lib/faraday/utils/headers.rb:128
+  # pkg:gem/faraday#lib/faraday/utils/headers.rb:158
   def replace(other); end
 
-  # pkg:gem/faraday#lib/faraday/utils/headers.rb:94
+  # pkg:gem/faraday#lib/faraday/utils/headers.rb:93
   def select!; end
 
-  # pkg:gem/faraday#lib/faraday/utils/headers.rb:85
+  # pkg:gem/faraday#lib/faraday/utils/headers.rb:84
   def shift; end
+
+  # pkg:gem/faraday#lib/faraday/utils/headers.rb:114
+  def slice(*keys); end
 
   # pkg:gem/faraday#lib/faraday/utils/headers.rb:63
   def store(key, val); end
 
-  # pkg:gem/faraday#lib/faraday/utils/headers.rb:135
+  # pkg:gem/faraday#lib/faraday/utils/headers.rb:165
   def to_hash; end
 
   # A mapping hash is a valid alternative to a block.
   #
-  # pkg:gem/faraday#lib/faraday/utils/headers.rb:98
+  # pkg:gem/faraday#lib/faraday/utils/headers.rb:97
   def transform_keys!(*args, &block); end
 
-  # pkg:gem/faraday#lib/faraday/utils/headers.rb:121
+  # pkg:gem/faraday#lib/faraday/utils/headers.rb:151
   def update(other); end
+
+  # pkg:gem/faraday#lib/faraday/utils/headers.rb:106
+  def values_at(*keys); end
 
   protected
 
-  # pkg:gem/faraday#lib/faraday/utils/headers.rb:157
+  # pkg:gem/faraday#lib/faraday/utils/headers.rb:187
   def names; end
 
   private
 
   # Join multiple values with a comma.
   #
-  # pkg:gem/faraday#lib/faraday/utils/headers.rb:174
+  # pkg:gem/faraday#lib/faraday/utils/headers.rb:211
   def add_parsed(key, value); end
 
   # on dup/clone, we need to duplicate @names hash
@@ -3148,14 +3772,20 @@ class Faraday::Utils::Headers < ::Hash
   # pkg:gem/faraday#lib/faraday/utils/headers.rb:31
   def initialize_copy(other); end
 
-  # pkg:gem/faraday#lib/faraday/utils/headers.rb:169
+  # pkg:gem/faraday#lib/faraday/utils/headers.rb:206
   def rebuild_names; end
 
   # Runs the block, then rebuilds the name index even if the block raised
   # or exited early, as the underlying Hash may already be partially mutated.
   #
-  # pkg:gem/faraday#lib/faraday/utils/headers.rb:163
+  # pkg:gem/faraday#lib/faraday/utils/headers.rb:200
   def rebuilding_names; end
+
+  # Returns the name the header is stored under, ignoring case, or the
+  # normalized key if there is no such header.
+  #
+  # pkg:gem/faraday#lib/faraday/utils/headers.rb:193
+  def stored_key(key); end
 
   class << self
     # pkg:gem/faraday#lib/faraday/utils/headers.rb:14
@@ -3175,49 +3805,79 @@ Faraday::Utils::Headers::KeyMap = T.let(T.unsafe(nil), Hash)
 #
 # pkg:gem/faraday#lib/faraday/utils/params_hash.rb:6
 class Faraday::Utils::ParamsHash < ::Hash
-  # pkg:gem/faraday#lib/faraday/utils/params_hash.rb:7
+  # pkg:gem/faraday#lib/faraday/utils/params_hash.rb:14
   def [](key); end
 
-  # pkg:gem/faraday#lib/faraday/utils/params_hash.rb:11
+  # pkg:gem/faraday#lib/faraday/utils/params_hash.rb:18
   def []=(key, value); end
 
-  # pkg:gem/faraday#lib/faraday/utils/params_hash.rb:15
+  # pkg:gem/faraday#lib/faraday/utils/params_hash.rb:48
   def delete(key); end
 
-  # pkg:gem/faraday#lib/faraday/utils/params_hash.rb:23
-  def has_key?(key); end
-
-  # pkg:gem/faraday#lib/faraday/utils/params_hash.rb:19
-  def include?(key); end
-
-  # pkg:gem/faraday#lib/faraday/utils/params_hash.rb:25
-  def key?(key); end
-
-  # pkg:gem/faraday#lib/faraday/utils/params_hash.rb:24
-  def member?(key); end
-
-  # pkg:gem/faraday#lib/faraday/utils/params_hash.rb:35
-  def merge(params); end
-
-  # pkg:gem/faraday#lib/faraday/utils/params_hash.rb:33
-  def merge!(params); end
+  # pkg:gem/faraday#lib/faraday/utils/params_hash.rb:28
+  def dig(key, *rest); end
 
   # pkg:gem/faraday#lib/faraday/utils/params_hash.rb:44
+  def except(*keys); end
+
+  # pkg:gem/faraday#lib/faraday/utils/params_hash.rb:24
+  def fetch(key, *, **, &); end
+
+  # pkg:gem/faraday#lib/faraday/utils/params_hash.rb:36
+  def fetch_values(*keys, &block); end
+
+  # pkg:gem/faraday#lib/faraday/utils/params_hash.rb:56
+  def has_key?(key); end
+
+  # pkg:gem/faraday#lib/faraday/utils/params_hash.rb:52
+  def include?(key); end
+
+  # pkg:gem/faraday#lib/faraday/utils/params_hash.rb:58
+  def key?(key); end
+
+  # pkg:gem/faraday#lib/faraday/utils/params_hash.rb:57
+  def member?(key); end
+
+  # pkg:gem/faraday#lib/faraday/utils/params_hash.rb:68
+  def merge(params); end
+
+  # pkg:gem/faraday#lib/faraday/utils/params_hash.rb:66
+  def merge!(params); end
+
+  # pkg:gem/faraday#lib/faraday/utils/params_hash.rb:77
   def merge_query(query, encoder = T.unsafe(nil)); end
 
-  # pkg:gem/faraday#lib/faraday/utils/params_hash.rb:39
+  # pkg:gem/faraday#lib/faraday/utils/params_hash.rb:72
   def replace(other); end
 
-  # pkg:gem/faraday#lib/faraday/utils/params_hash.rb:50
+  # pkg:gem/faraday#lib/faraday/utils/params_hash.rb:40
+  def slice(*keys); end
+
+  # pkg:gem/faraday#lib/faraday/utils/params_hash.rb:22
+  def store(key, value); end
+
+  # pkg:gem/faraday#lib/faraday/utils/params_hash.rb:83
   def to_query(encoder = T.unsafe(nil)); end
 
-  # pkg:gem/faraday#lib/faraday/utils/params_hash.rb:27
+  # pkg:gem/faraday#lib/faraday/utils/params_hash.rb:60
   def update(params); end
+
+  # pkg:gem/faraday#lib/faraday/utils/params_hash.rb:32
+  def values_at(*keys); end
 
   private
 
-  # pkg:gem/faraday#lib/faraday/utils/params_hash.rb:56
+  # pkg:gem/faraday#lib/faraday/utils/params_hash.rb:89
   def convert_key(key); end
+
+  class << self
+    # Builds a ParamsHash like Hash.[], converting the keys to strings.
+    #
+    # @return [ParamsHash]
+    #
+    # pkg:gem/faraday#lib/faraday/utils/params_hash.rb:10
+    def [](*args); end
+  end
 end
 
 # pkg:gem/faraday#lib/faraday/version.rb:4

@@ -2170,7 +2170,7 @@ class URI::RFC2396_Parser
   # Returns +uri+ as-is if it is URI, or convert it to URI if it is
   # a String.
   #
-  # pkg:gem/uri#lib/uri/rfc2396_parser.rb:528
+  # pkg:gem/uri#lib/uri/rfc2396_parser.rb:530
   def convert_to_uri(uri); end
 
   # Constructs the default Hash of patterns.
@@ -2180,7 +2180,7 @@ class URI::RFC2396_Parser
 
   # Constructs the default Hash of Regexp's.
   #
-  # pkg:gem/uri#lib/uri/rfc2396_parser.rb:495
+  # pkg:gem/uri#lib/uri/rfc2396_parser.rb:497
   def initialize_regexp(pattern); end
 end
 

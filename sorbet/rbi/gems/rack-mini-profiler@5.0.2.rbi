@@ -1420,13 +1420,13 @@ Rack::MiniProfiler::VERSION = T.let(T.unsafe(nil), String)
 
 # pkg:gem/rack-mini-profiler#lib/mini_profiler/views.rb:4
 module Rack::MiniProfiler::Views
-  # pkg:gem/rack-mini-profiler#lib/mini_profiler/views.rb:106
+  # pkg:gem/rack-mini-profiler#lib/mini_profiler/views.rb:110
   def blank_page_html; end
 
-  # pkg:gem/rack-mini-profiler#lib/mini_profiler/views.rb:115
+  # pkg:gem/rack-mini-profiler#lib/mini_profiler/views.rb:119
   def flamegraph(graph, path, env); end
 
-  # pkg:gem/rack-mini-profiler#lib/mini_profiler/views.rb:25
+  # pkg:gem/rack-mini-profiler#lib/mini_profiler/views.rb:29
   def generate_html(page_struct, env, result_json = T.unsafe(nil)); end
 
   # pkg:gem/rack-mini-profiler#lib/mini_profiler/views.rb:13
@@ -1439,16 +1439,19 @@ module Rack::MiniProfiler::Views
   # * you have disabled auto append behaviour throught :auto_inject => false flag
   # * you do not want script to be automatically appended for the current page. You can also call cancel_auto_inject
   #
-  # pkg:gem/rack-mini-profiler#lib/mini_profiler/views.rb:43
+  # pkg:gem/rack-mini-profiler#lib/mini_profiler/views.rb:47
   def get_profile_script(env, response_headers = T.unsafe(nil)); end
 
-  # pkg:gem/rack-mini-profiler#lib/mini_profiler/views.rb:148
+  # pkg:gem/rack-mini-profiler#lib/mini_profiler/views.rb:152
   def help(client_settings, env); end
 
-  # pkg:gem/rack-mini-profiler#lib/mini_profiler/views.rb:110
+  # pkg:gem/rack-mini-profiler#lib/mini_profiler/views.rb:25
+  def html_safe_json(json); end
+
+  # pkg:gem/rack-mini-profiler#lib/mini_profiler/views.rb:114
   def make_link(postfix, env); end
 
-  # pkg:gem/rack-mini-profiler#lib/mini_profiler/views.rb:198
+  # pkg:gem/rack-mini-profiler#lib/mini_profiler/views.rb:202
   def public_base_path(env); end
 
   # pkg:gem/rack-mini-profiler#lib/mini_profiler/views.rb:5
@@ -1457,14 +1460,14 @@ module Rack::MiniProfiler::Views
   # pkg:gem/rack-mini-profiler#lib/mini_profiler/views.rb:9
   def share_template; end
 
-  # pkg:gem/rack-mini-profiler#lib/mini_profiler/views.rb:193
+  # pkg:gem/rack-mini-profiler#lib/mini_profiler/views.rb:197
   def url_for_snapshot(id, group_name); end
 
-  # pkg:gem/rack-mini-profiler#lib/mini_profiler/views.rb:188
+  # pkg:gem/rack-mini-profiler#lib/mini_profiler/views.rb:192
   def url_for_snapshots_group(group_name); end
 end
 
-# pkg:gem/rack-mini-profiler#lib/mini_profiler/views.rb:96
+# pkg:gem/rack-mini-profiler#lib/mini_profiler/views.rb:100
 Rack::MiniProfiler::Views::BLANK_PAGE = T.let(T.unsafe(nil), String)
 
 # pkg:gem/rack-mini-profiler#lib/mini_profiler_rails/railtie.rb:6

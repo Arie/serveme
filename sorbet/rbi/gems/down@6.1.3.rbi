@@ -377,57 +377,57 @@ class Down::NetHttp < ::Down::Backend
   # Net::HTTP will decode the body, in which case it doesn't reflect the
   # number of bytes read. Decoding conditions mirror Net::HTTPResponse#inflater.
   #
-  # pkg:gem/down#lib/down/net_http.rb:429
+  # pkg:gem/down#lib/down/net_http.rb:430
   def content_length(response); end
 
   # Returns the Cookie request header value from the given headers.
   #
-  # pkg:gem/down#lib/down/net_http.rb:328
+  # pkg:gem/down#lib/down/net_http.rb:329
   def cookie_header(headers); end
 
   # Returns whether the given header name is the Cookie header.
   #
-  # pkg:gem/down#lib/down/net_http.rb:342
+  # pkg:gem/down#lib/down/net_http.rb:343
   def cookie_header?(name); end
 
   # Build a Net::HTTP object for making a request.
   #
-  # pkg:gem/down#lib/down/net_http.rb:369
+  # pkg:gem/down#lib/down/net_http.rb:370
   def create_net_http(uri, proxy: T.unsafe(nil), proxy_http_basic_authentication: T.unsafe(nil), ssl_verify_mode: T.unsafe(nil), ssl_ca_cert: T.unsafe(nil), ssl_min_version: T.unsafe(nil), ssl_max_version: T.unsafe(nil), read_timeout: T.unsafe(nil), open_timeout: T.unsafe(nil), headers: T.unsafe(nil), http_basic_authentication: T.unsafe(nil)); end
 
   # Removes the given header from the headers, matching names the way
   # Net::HTTP does, case-insensitively and regardless of String or Symbol.
   #
-  # pkg:gem/down#lib/down/net_http.rb:349
+  # pkg:gem/down#lib/down/net_http.rb:350
   def delete_header(headers, name); end
 
   # Checks that the url is a valid URI and that its scheme is http or https.
   #
-  # pkg:gem/down#lib/down/net_http.rb:443
+  # pkg:gem/down#lib/down/net_http.rb:444
   def ensure_uri(url, allow_relative: T.unsafe(nil)); end
 
   # Returns the encoding with the given name, if it exists.
   #
-  # pkg:gem/down#lib/down/net_http.rb:511
+  # pkg:gem/down#lib/down/net_http.rb:512
   def find_encoding(name); end
 
   # Adds name/value pairs from the given Set-Cookie header values to the
   # Cookie request header, ignoring any cookie attributes.
   #
-  # pkg:gem/down#lib/down/net_http.rb:298
+  # pkg:gem/down#lib/down/net_http.rb:299
   def forward_cookies(headers, set_cookies); end
 
   # Returns whether the given header key refers to the given header name.
   #
-  # pkg:gem/down#lib/down/net_http.rb:355
+  # pkg:gem/down#lib/down/net_http.rb:356
   def header_name?(key, name); end
 
   # Merge default and ad-hoc options, merging nested headers.
   #
-  # pkg:gem/down#lib/down/net_http.rb:501
+  # pkg:gem/down#lib/down/net_http.rb:502
   def merge_options(options, **new_options); end
 
-  # pkg:gem/down#lib/down/net_http.rb:280
+  # pkg:gem/down#lib/down/net_http.rb:281
   def monotonic_time; end
 
   # Makes a Net::HTTP request and follows redirects. Yields the final
@@ -444,40 +444,40 @@ class Down::NetHttp < ::Down::Backend
 
   # Makes sure that the URL is properly encoded.
   #
-  # pkg:gem/down#lib/down/net_http.rb:459
+  # pkg:gem/down#lib/down/net_http.rb:460
   def normalize_uri(url, uri_normalizer:); end
 
   # Parses the Cookie request header value into a hash.
   #
-  # pkg:gem/down#lib/down/net_http.rb:315
+  # pkg:gem/down#lib/down/net_http.rb:316
   def parse_cookie_header(value); end
 
   # Returns whether the response is a redirect that can be followed. The
   # Location of a 305 response is a proxy to repeat the request through,
   # which clients shouldn't follow for security reasons (RFC 9110).
   #
-  # pkg:gem/down#lib/down/net_http.rb:288
+  # pkg:gem/down#lib/down/net_http.rb:289
   def redirect?(response); end
 
   # Re-raise Net::HTTP exceptions as Down::Error exceptions.
   #
-  # pkg:gem/down#lib/down/net_http.rb:484
+  # pkg:gem/down#lib/down/net_http.rb:485
   def request_error!(exception); end
 
   # Raises non-sucessful response as a Down::ResponseError.
   #
-  # pkg:gem/down#lib/down/net_http.rb:467
+  # pkg:gem/down#lib/down/net_http.rb:468
   def response_error!(response); end
 
   # Returns whether the given URIs have the same scheme, host and port.
   #
-  # pkg:gem/down#lib/down/net_http.rb:361
+  # pkg:gem/down#lib/down/net_http.rb:362
   def same_origin?(uri, other_uri); end
 
   # Sets the Cookie request header value in the given headers, removing it
   # if the value is nil or empty.
   #
-  # pkg:gem/down#lib/down/net_http.rb:335
+  # pkg:gem/down#lib/down/net_http.rb:336
   def set_cookie_header(headers, value); end
 
   # Opens the connection. When private addresses aren't allowed, we connect
@@ -489,12 +489,12 @@ class Down::NetHttp < ::Down::Backend
   # time is divided between addresses that are left, so that one unreachable
   # address doesn't use all of it.
   #
-  # pkg:gem/down#lib/down/net_http.rb:251
+  # pkg:gem/down#lib/down/net_http.rb:252
   def start_connection(http, allow_private:); end
 
   # Yields chunks of the response body to the block.
   #
-  # pkg:gem/down#lib/down/net_http.rb:419
+  # pkg:gem/down#lib/down/net_http.rb:420
   def stream_body(response, &); end
 end
 
@@ -513,65 +513,65 @@ Down::NetHttp::DOWNLOAD_OPTIONS = T.let(T.unsafe(nil), Array)
 
 # Defines some additional attributes for the returned Tempfile.
 #
-# pkg:gem/down#lib/down/net_http.rb:518
+# pkg:gem/down#lib/down/net_http.rb:519
 module Down::NetHttp::DownloadedFile
   # Deprecated, use #url instead.
   #
-  # pkg:gem/down#lib/down/net_http.rb:564
+  # pkg:gem/down#lib/down/net_http.rb:565
   def base_uri; end
 
   # Returns the charset from the Content-Type header, defaulting to UTF-8
   # for text types (RFC 6838, section 4.2.1).
   #
-  # pkg:gem/down#lib/down/net_http.rb:537
+  # pkg:gem/down#lib/down/net_http.rb:538
   def charset; end
 
   # Deprecated, use #headers instead.
   #
-  # pkg:gem/down#lib/down/net_http.rb:586
+  # pkg:gem/down#lib/down/net_http.rb:587
   def content_encoding; end
 
-  # pkg:gem/down#lib/down/net_http.rb:529
+  # pkg:gem/down#lib/down/net_http.rb:530
   def content_type; end
 
-  # pkg:gem/down#lib/down/net_http.rb:520
+  # pkg:gem/down#lib/down/net_http.rb:521
   def headers; end
 
-  # pkg:gem/down#lib/down/net_http.rb:520
+  # pkg:gem/down#lib/down/net_http.rb:521
   def headers=(_arg0); end
 
   # Deprecated, use #headers instead.
   #
-  # pkg:gem/down#lib/down/net_http.rb:578
+  # pkg:gem/down#lib/down/net_http.rb:579
   def last_modified; end
 
   # Deprecated, use #headers instead.
   #
-  # pkg:gem/down#lib/down/net_http.rb:550
+  # pkg:gem/down#lib/down/net_http.rb:551
   def meta; end
 
   # Deprecated, use #headers instead.
   #
-  # pkg:gem/down#lib/down/net_http.rb:557
+  # pkg:gem/down#lib/down/net_http.rb:558
   def metas; end
 
-  # pkg:gem/down#lib/down/net_http.rb:523
+  # pkg:gem/down#lib/down/net_http.rb:524
   def original_filename; end
 
   # Deprecated, #download only returns files for successful responses.
   #
-  # pkg:gem/down#lib/down/net_http.rb:571
+  # pkg:gem/down#lib/down/net_http.rb:572
   def status; end
 
-  # pkg:gem/down#lib/down/net_http.rb:519
+  # pkg:gem/down#lib/down/net_http.rb:520
   def url; end
 
-  # pkg:gem/down#lib/down/net_http.rb:519
+  # pkg:gem/down#lib/down/net_http.rb:520
   def url=(_arg0); end
 
   private
 
-  # pkg:gem/down#lib/down/net_http.rb:594
+  # pkg:gem/down#lib/down/net_http.rb:595
   def deprecation_warning(name, replacement = T.unsafe(nil)); end
 end
 

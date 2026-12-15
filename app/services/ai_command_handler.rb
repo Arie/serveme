@@ -848,7 +848,7 @@ class AiCommandHandler
     config = name && ServerConfig.active.find_by(file: name)
     return if config.nil? || config.id == reservation.server_config_id
 
-    if reservation.update(server_config: config)
+    if reservation.update_attribute(:server_config, config)
       reservation.server.update_configuration(reservation)
     else
       Rails.logger.error("[AI ##{reservation.id}] Could not save config #{name}: #{reservation.errors.full_messages.join(', ')}")

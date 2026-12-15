@@ -849,13 +849,27 @@ RSpec.describe AiCommandHandler do
     it 'makes an exec\'d config the reservation config before the map changes' do
       config = create(:server_config, file: 'etf2l_6v6_koth')
       allow(reservation.server).to receive(:rcon_say)
-      allow(reservation).to receive(:update).with(server_config: config).and_return(true)
+      allow(reservation).to receive(:update_attribute).with(:server_config, config).and_return(true)
       expect(reservation.server).to receive(:update_configuration).with(reservation).ordered
       expect(reservation.server).to receive(:rcon_exec).with("exec etf2l_6v6_koth; changelevel koth_product_final").ordered
 
       handler.send(:process_ai_result,
                    { "command" => "exec etf2l_6v6_koth; changelevel koth_product_final", "response" => "Done.", "success" => true },
                    "koth product")
+    end
+
+    it 'saves the config on a reservation extended past the normal maximum length' do
+      config = create(:server_config, file: 'etf2l_6v6_koth')
+      extended = create(:reservation)
+      extended.update_column(:ends_at, extended.starts_at + 3.hours)
+      allow(extended.server).to receive_messages(rcon_say: nil, rcon_exec: nil, update_configuration: nil)
+
+      described_class.new(extended).send(:process_ai_result,
+                                         { "command" => "exec etf2l_6v6_koth", "response" => "Done.", "success" => true },
+                                         "koth cfg")
+
+      expect(extended.server).to have_received(:update_configuration).with(extended)
+      expect(extended.reload.server_config).to eq(config)
     end
 
     it 'leaves the reservation config alone when the exec\'d config is already in use' do
@@ -873,7 +887,7 @@ RSpec.describe AiCommandHandler do
     it 'still runs the command when the reservation config cannot be saved' do
       create(:server_config, file: 'etf2l_6v6_koth')
       allow(reservation.server).to receive(:rcon_say)
-      allow(reservation).to receive(:update).and_raise(StandardError, "boom")
+      allow(reservation).to receive(:update_attribute).and_raise(StandardError, "boom")
       expect(reservation.server).to receive(:rcon_exec).with("exec etf2l_6v6_koth")
 
       handler.send(:process_ai_result,

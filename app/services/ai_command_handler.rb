@@ -136,7 +136,20 @@ class AiCommandHandler
 
   sig { returns(String) }
   def fetch_server_status
-    reservation.server.rcon_exec("status;mp_tournament_whitelist;sv_gravity;sv_cheats;sv_wallbug;mp_timelimit;mp_winlimit;mp_windifference;tf_weapon_criticals;host_timescale;sv_password;tv_status;sm plugins list;tftrue_whitelist_id;sm_players").to_s.gsub(/(\b[0-9]{1,3}\.){3}[0-9]{1,3}\b/, "0.0.0.0")
+    reservation.server.rcon_exec("status;mp_tournament_whitelist;sv_gravity;sv_cheats;sv_wallbug;mp_timelimit;mp_winlimit;mp_windifference;tf_weapon_criticals;host_timescale;sv_password;tv_status;sm plugins list;tftrue_whitelist_id;sm_players;listid").to_s.gsub(/(\b[0-9]{1,3}\.){3}[0-9]{1,3}\b/, "0.0.0.0")
+  end
+
+  sig { returns(String) }
+  def banned_players
+    ids = server_status.scan(/^\d+ (\[U:1:\d+\]) : /).flatten
+    return "Banned players: none" if ids.empty?
+
+    by_uid = reservation.reservation_players.where.not(steam_uid: nil).to_h { |player| [ player.steam_uid, player.name ] }
+    entries = ids.map do |id|
+      uid = SteamCondenser::Community::SteamId.steam_id_to_community_id(id).to_s
+      "#{id} #{by_uid[uid] || 'unknown name'} (SteamID64 #{uid})"
+    end
+    "Banned players: #{entries.join('; ')}"
   end
 
   sig { returns(T.untyped) }
@@ -211,6 +224,7 @@ class AiCommandHandler
     - EXACT COMMANDS: If the user's message is already a valid cvar/command (e.g. "sv_cheats 1", "mp_winlimit 5"), run that exact command. Never swap it for a different cvar.
     - TYPOS: players type fast. An obvious misspelling of a command, cvar, map or config ("winlimt 5", "changelevle gully", "metallworks") is a request for the real one: correct it, run it and name what you ran. Do not refuse or ask because of spelling. Use find_maps with the word as typed, it tolerates typos.
     - VERBS: kick means sm_kick. ban means sm_ban, never a kick. kill, slay, explode, smite or nuke a player means sm_slay. gag and mute have their own undo commands (see Commands), never answer an "un" request with the command that applies it.
+    - UNBAN: "unban <name or SteamID64>" runs sm_unban with the [U:1:...] id of the matching entry in the "Banned players" line after the server status, at once and without asking: with "Banned players: [U:1:413970338] Larry (SteamID64 76561198374236066)", both "unban larry" and "unban 76561198374236066" run sm_unban [U:1:413970338]. When nobody in that line matches the name, unban nobody and say so: never unban a different player. "unban all" or "unban everyone" uses modify_reservation unbanall.
     - PLAYER NAMES: match a name in the request against the names in status ignoring case, and accept a partial or slightly misspelled name when exactly one player fits. "me" and "my" refer to the player who sent the message. If nobody fits, say so and list the players who are on the server.
     - ONE PLAYER OR A GROUP: use a group target (@red @blue @all @humans) only when the request is about a whole team or everyone. A name, "me", "one of them", "a random player" or "someone on red" means exactly one #userid, so pick one from status. "make one of the players on red medic" is sm_setclass #<userid of one red player> medic, never sm_setclass @red medic. The sm_players list at the end of the server status shows each player's team and class; status alone does not. If that list is missing (it prints Unknown command) you cannot tell who is on which team, so say that instead of using a group target for a single player.
     - PARTLY POSSIBLE: when one part of a request can be done and another cannot, submit the commands for the part that can with success: true and say in the response what you left out. success: false means nothing runs at all. Example: "make me heavy and give me 99999 health" is command: sm_setclass #<their userid> heavy, success: true, response: made you heavy, cannot set health.
@@ -299,6 +313,7 @@ class AiCommandHandler
     - kickid <userid> [msg]
     - sm_kick <target> [msg] (accepts group targets like @humans @red @blue, unlike kickid which takes one userid. Use @humans, not @all, to kick the players: @all includes the SourceTV bot and dropping it ends the demo recording)
     - sm_ban <target> <minutes, 0 = permanent> [reason] (bans and kicks the player)
+    - sm_unban <[U:1:...] id> (unbans one player: find them by name or SteamID64 in the banned players list after the server status and use their [U:1:...] id. A name or a 7656... number does nothing)
     - banid 0 <userid> kick
     - mp_tournament 0/1
     - sm_slap/sm_slay <target>
@@ -497,7 +512,7 @@ class AiCommandHandler
 
     messages << {
       role: "system",
-      content: "Current Server Status (all IP addresses hidden for privacy):\n#{server_status}\nThis reservation's current config: #{reservation&.server_config&.file || 'none'}"
+      content: "Current Server Status (all IP addresses hidden for privacy):\n#{server_status}\nThis reservation's current config: #{reservation&.server_config&.file || 'none'}\n#{banned_players}"
     }
 
     sayer_message = sayer_info_message

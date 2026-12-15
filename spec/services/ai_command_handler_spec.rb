@@ -895,11 +895,20 @@ RSpec.describe AiCommandHandler do
                    "koth cfg")
     end
 
+    it 'lists banned players with their [U:1:] id, name and SteamID64' do
+      banned = create(:reservation)
+      banned.reservation_players.create!(steam_uid: "76561198374236066", name: "meatballfreak")
+      handler = described_class.new(banned)
+      allow(handler).to receive(:server_status).and_return("ID filter list: 2 entries\n1 [U:1:413970338] : permanent\n2 [U:1:12345] : 30.000 min\n")
+
+      expect(handler.send(:banned_players)).to eq("Banned players: [U:1:413970338] meatballfreak (SteamID64 76561198374236066); [U:1:12345] unknown name (SteamID64 76561197960278073)")
+    end
+
     it "tells the model the reservation's current config and to keep its league and format" do
       reservation.server_config = build_stubbed(:server_config, file: 'etf2l_9v9_koth')
       status = handler.send(:build_openai_messages, "vigil").find { |m| m[:content].to_s.start_with?("Current Server Status") }
 
-      expect(status[:content]).to end_with("This reservation's current config: etf2l_9v9_koth")
+      expect(status[:content]).to include("This reservation's current config: etf2l_9v9_koth")
       expect(prompt).to include("keeps the league and format of the reservation's current config")
     end
 

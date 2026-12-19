@@ -25,6 +25,7 @@ describe "serveme-web-egress-filter" do
       "ip6tables -w 5 -A SERVEME-LOGDAEMON-EGRESS -j REJECT --reject-with icmp6-port-unreachable",
       "ip6tables -w 5 -I OUTPUT 1 -m cgroup --path serveme.slice/serveme-logdaemon.slice -j SERVEME-LOGDAEMON-EGRESS",
       "mkdir -p /sys/fs/cgroup/serveme.slice/serveme-stvtf.slice",
+      "iptables -w 5 -A SERVEME-STVTF-EGRESS -d 127.0.0.1/32 -o lo -p tcp -m tcp --dport 4318 -j ACCEPT",
       "iptables -w 5 -A SERVEME-STVTF-EGRESS -o tailscale0 -j REJECT --reject-with icmp-port-unreachable",
       "iptables -w 5 -A SERVEME-STVTF-EGRESS -p udp -m udp --sport 28100:28119 -j ACCEPT",
       "iptables -w 5 -A SERVEME-STVTF-EGRESS -j REJECT --reject-with icmp-port-unreachable",
@@ -45,6 +46,12 @@ describe "serveme-web-egress-filter" do
   it "lets logdaemon answer on loopback only" do
     calls, = HostHelperRunner.run("serveme-web-egress-filter", also_stub: %w[mkdir])
     expect(calls.grep(/SERVEME-LOGDAEMON-EGRESS .*ESTABLISHED/)).to all(include("-o lo -m conntrack"))
+  end
+
+  it "lets the stv.tf relays reach the log collector before loopback is rejected" do
+    calls, = HostHelperRunner.run("serveme-web-egress-filter", also_stub: %w[mkdir])
+    own = calls.grep(/-A SERVEME-STVTF-EGRESS /)
+    expect(own.index { |c| c.include?("--dport 4318 -j ACCEPT") }).to be < own.index { |c| c.include?("-o lo -j REJECT") }
   end
 
   it "leaves a chain alone that already holds its rules" do

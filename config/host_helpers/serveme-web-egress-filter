@@ -69,6 +69,7 @@ fill iptables SERVEME-STVTF-EGRESS \
   "-m conntrack --ctstate RELATED,ESTABLISHED -j ACCEPT" \
   "-d 127.0.0.53/32 -o lo -p udp -m udp --dport 53 -j ACCEPT" \
   "-d 127.0.0.53/32 -o lo -p tcp -m tcp --dport 53 -j ACCEPT" \
+  "-d 127.0.0.1/32 -o lo -p tcp -m tcp --dport 4318 -j ACCEPT" \
   "-d 100.100.100.100/32 -p udp -m udp --dport 53 -j ACCEPT" \
   "-d 100.100.100.100/32 -p tcp -m tcp --dport 53 -j ACCEPT" \
   "-o tailscale0 $reject" \

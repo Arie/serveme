@@ -910,6 +910,36 @@ class AiCommandHandler
     Rails.logger.error("[AI ##{reservation.id}] Could not save config #{name}: #{e.message}")
   end
 
+  # rgl_base.cfg re-enables democheck on every map load
+  sig { params(command: String).void }
+  def persist_democheck_mode(command)
+    mode = democheck_mode_after(command)
+    return if mode == reservation.democheck_mode
+
+    reservation.update_attribute(:democheck_mode, mode)
+    reservation.server.handle_rgl_base_cfg(reservation)
+  rescue StandardError => e
+    Rails.logger.error("[AI ##{reservation.id}] Could not save democheck mode #{mode}: #{e.message}")
+  end
+
+  # sm_democheck_enable/disable only toggle sm_democheck_enabled, warn is separate
+  sig { params(command: String).returns(String) }
+  def democheck_mode_after(command)
+    enabled = !reservation.democheck_disable?
+    warn = reservation.democheck_warn?
+    command.split(/[;\r\n]/).each do |part|
+      case part.strip
+      when /\Asm_democheck_disable\b/i then enabled = false
+      when /\Asm_democheck_enable\b/i then enabled = true
+      when /\Asm_democheck_enabled\s+"?([01])\b/i then enabled = Regexp.last_match(1) == "1"
+      when /\Asm_democheck_warn\s+"?([01])\b/i then warn = Regexp.last_match(1) == "1"
+      end
+    end
+    return "disable" unless enabled
+
+    warn ? "warn" : "kick"
+  end
+
   OTHER_FORMAT_WORDS = %w[hl 9v9 highlander 4s 4v 7s ultiduo ud mm ulti ultitrio].freeze
 
   sig { params(name: String, known: T::Hash[String, String]).returns(T::Array[String]) }
@@ -993,6 +1023,7 @@ class AiCommandHandler
       sleep 1 if Rails.env.production?
       Rails.logger.info("[AI ##{reservation.id}] Executing validated command: #{result['command']}")
       persist_executed_config(result["command"])
+      persist_democheck_mode(result["command"])
       output = reservation&.server&.rcon_exec(result["command"])
       if (failure = command_failure(output))
         Rails.logger.info("[AI ##{reservation.id}] Command declined by the server: #{failure}")

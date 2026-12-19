@@ -1488,4 +1488,38 @@ RSpec.describe AiCommandHandler do
       expect(resolve("Unknown command \"tftrue_whitelist_id\"\n", "mp_tournament_whitelist cfg/rgl_whitelist_6s.txt")).to eq("mp_tournament_whitelist cfg/rgl_whitelist_6s.txt")
     end
   end
+  describe '#persist_democheck_mode' do
+    define_method(:mode_after) do |start, command|
+      reservation.democheck_mode = start
+      handler.send(:democheck_mode_after, command)
+    end
+
+    it 'works out the mode from the current one' do
+      expect(mode_after("kick", "sm_democheck_disable")).to eq("disable")
+      expect(mode_after("disable", "sm_democheck_enable")).to eq("kick")
+      expect(mode_after("warn", "sm_democheck_enable")).to eq("warn")
+      expect(mode_after("warn", "sm_democheck_disable")).to eq("disable")
+      expect(mode_after("kick", "sm_democheck_warn 1")).to eq("warn")
+      expect(mode_after("warn", "sm_democheck_warn 0")).to eq("kick")
+      expect(mode_after("disable", "sm_democheck_warn 1")).to eq("disable")
+      expect(mode_after("kick", "sm_democheck_enabled 0")).to eq("disable")
+      expect(mode_after("disable", "sm_democheck_enable; sm_democheck_warn 1")).to eq("warn")
+      expect(mode_after("kick", "sm_democheck_disable; sm_democheck_enable")).to eq("kick")
+      expect(mode_after("kick", "mp_timelimit 30")).to eq("kick")
+    end
+
+    it 'saves a changed mode and rewrites rgl_base.cfg' do
+      reservation.democheck_mode = "kick"
+      expect(reservation).to receive(:update_attribute).with(:democheck_mode, "disable")
+      expect(reservation.server).to receive(:handle_rgl_base_cfg).with(reservation)
+      handler.send(:persist_democheck_mode, "sm_democheck_disable")
+    end
+
+    it 'leaves an unchanged mode alone' do
+      reservation.democheck_mode = "disable"
+      expect(reservation).not_to receive(:update_attribute)
+      expect(reservation.server).not_to receive(:handle_rgl_base_cfg)
+      handler.send(:persist_democheck_mode, "sm_democheck_disable; mp_timelimit 30")
+    end
+  end
 end

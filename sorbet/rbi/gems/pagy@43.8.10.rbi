@@ -819,7 +819,7 @@ class Pagy::Keyset < ::Pagy
 
   # The prefixed arguments from a cutoff
   #
-  # pkg:gem/pagy#lib/pagy/classes/keyset/keyset.rb:146
+  # pkg:gem/pagy#lib/pagy/classes/keyset/keyset.rb:147
   def arguments_from(cutoff, prefix = T.unsafe(nil)); end
 
   # Decode the page, restarting from the first page if it is missing or malformed
@@ -841,13 +841,13 @@ class Pagy::Keyset < ::Pagy
   #
   #     ("pets"."animal", "pets"."name", "pets"."id") > (:animal, :name, :id)
   #
-  # pkg:gem/pagy#lib/pagy/classes/keyset/keyset.rb:118
+  # pkg:gem/pagy#lib/pagy/classes/keyset/keyset.rb:119
   def compose_predicate(prefix = T.unsafe(nil)); end
 
-  # pkg:gem/pagy#lib/pagy/classes/keyset/keyset.rb:151
+  # pkg:gem/pagy#lib/pagy/classes/keyset/keyset.rb:152
   def extract_cutoff; end
 
-  # pkg:gem/pagy#lib/pagy/classes/keyset/keyset.rb:97
+  # pkg:gem/pagy#lib/pagy/classes/keyset/keyset.rb:98
   def fetch_records; end
 
   # pkg:gem/pagy#lib/pagy/classes/keyset/keyset.rb:89

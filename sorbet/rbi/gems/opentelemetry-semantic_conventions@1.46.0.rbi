@@ -774,7 +774,7 @@ OpenTelemetry::SemConv::HTTP::HTTP_REQUEST_HEADER_LAMBDA = T.let(T.unsafe(nil), 
 # HTTP request method value SHOULD be "known" to the instrumentation.
 # By default, this convention defines "known" methods as the ones listed in [RFC9110](https://www.rfc-editor.org/rfc/rfc9110.html#name-methods),
 # the PATCH method defined in [RFC5789](https://www.rfc-editor.org/rfc/rfc5789.html)
-# and the QUERY method defined in [httpbis-safe-method-w-body](https://datatracker.ietf.org/doc/draft-ietf-httpbis-safe-method-w-body/?include_text=1).
+# and the QUERY method defined in [RFC10008](https://www.rfc-editor.org/rfc/rfc10008.html).
 #
 # If the HTTP request method is not known to instrumentation, it MUST set the `http.request.method` attribute to `_OTHER`.
 #
@@ -914,8 +914,9 @@ module OpenTelemetry::SemConv::Incubating::APP; end
 # Unique identifier for a particular build or compilation of the application.
 #
 # @note Stability Level: development
+# @deprecated Moved to the [OpenTelemetry Client-Side semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-client-side).
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/app/attributes.rb:30
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/app/attributes.rb:31
 OpenTelemetry::SemConv::Incubating::APP::APP_BUILD_ID = T.let(T.unsafe(nil), String)
 
 # A unique identifier representing an instance of an end user facing app crash.
@@ -926,8 +927,9 @@ OpenTelemetry::SemConv::Incubating::APP::APP_BUILD_ID = T.let(T.unsafe(nil), Str
 # data from other sources as well as facilitate deduplication.
 #
 # @note Stability Level: development
+# @deprecated Moved to the [OpenTelemetry Client-Side semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-client-side).
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/app/attributes.rb:40
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/app/attributes.rb:42
 OpenTelemetry::SemConv::Incubating::APP::APP_CRASH_ID = T.let(T.unsafe(nil), String)
 
 # A unique identifier representing the installation of an application on a specific device
@@ -951,8 +953,9 @@ OpenTelemetry::SemConv::Incubating::APP::APP_CRASH_ID = T.let(T.unsafe(nil), Str
 # More information about Android identifier best practices can be found in the [Android user data IDs guide](https://developer.android.com/training/articles/user-data-ids).
 #
 # @note Stability Level: development
+# @deprecated Moved to the [OpenTelemetry Client-Side semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-client-side).
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/app/attributes.rb:63
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/app/attributes.rb:66
 OpenTelemetry::SemConv::Incubating::APP::APP_INSTALLATION_ID = T.let(T.unsafe(nil), String)
 
 # A number of frame renders that experienced jank.
@@ -960,36 +963,41 @@ OpenTelemetry::SemConv::Incubating::APP::APP_INSTALLATION_ID = T.let(T.unsafe(ni
 # Depending on platform limitations, the value provided MAY be approximation.
 #
 # @note Stability Level: development
+# @deprecated Moved to the [OpenTelemetry Client-Side semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-client-side).
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/app/attributes.rb:70
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/app/attributes.rb:74
 OpenTelemetry::SemConv::Incubating::APP::APP_JANK_FRAME_COUNT = T.let(T.unsafe(nil), String)
 
 # The time period, in seconds, for which this jank is being reported.
 #
 # @note Stability Level: development
+# @deprecated Moved to the [OpenTelemetry Client-Side semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-client-side).
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/app/attributes.rb:75
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/app/attributes.rb:80
 OpenTelemetry::SemConv::Incubating::APP::APP_JANK_PERIOD = T.let(T.unsafe(nil), String)
 
 # The minimum rendering threshold for this jank, in seconds.
 #
 # @note Stability Level: development
+# @deprecated Moved to the [OpenTelemetry Client-Side semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-client-side).
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/app/attributes.rb:80
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/app/attributes.rb:86
 OpenTelemetry::SemConv::Incubating::APP::APP_JANK_THRESHOLD = T.let(T.unsafe(nil), String)
 
 # The x (horizontal) coordinate of a screen coordinate, in screen pixels.
 #
 # @note Stability Level: development
+# @deprecated Moved to the [OpenTelemetry Client-Side semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-client-side).
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/app/attributes.rb:85
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/app/attributes.rb:92
 OpenTelemetry::SemConv::Incubating::APP::APP_SCREEN_COORDINATE_X = T.let(T.unsafe(nil), String)
 
 # The y (vertical) component of a screen coordinate, in screen pixels.
 #
 # @note Stability Level: development
+# @deprecated Moved to the [OpenTelemetry Client-Side semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-client-side).
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/app/attributes.rb:90
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/app/attributes.rb:98
 OpenTelemetry::SemConv::Incubating::APP::APP_SCREEN_COORDINATE_Y = T.let(T.unsafe(nil), String)
 
 # An identifier that uniquely differentiates this screen from other screens in the same application.
@@ -997,8 +1005,9 @@ OpenTelemetry::SemConv::Incubating::APP::APP_SCREEN_COORDINATE_Y = T.let(T.unsaf
 # A screen represents only the part of the device display drawn by the app. It typically contains multiple widgets or UI components and is larger in scope than individual widgets. Multiple screens can coexist on the same display simultaneously (e.g., split view on tablets).
 #
 # @note Stability Level: development
+# @deprecated Moved to the [OpenTelemetry Client-Side semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-client-side).
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/app/attributes.rb:97
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/app/attributes.rb:106
 OpenTelemetry::SemConv::Incubating::APP::APP_SCREEN_ID = T.let(T.unsafe(nil), String)
 
 # The name of an application screen.
@@ -1006,8 +1015,9 @@ OpenTelemetry::SemConv::Incubating::APP::APP_SCREEN_ID = T.let(T.unsafe(nil), St
 # A screen represents only the part of the device display drawn by the app. It typically contains multiple widgets or UI components and is larger in scope than individual widgets. Multiple screens can coexist on the same display simultaneously (e.g., split view on tablets).
 #
 # @note Stability Level: development
+# @deprecated Moved to the [OpenTelemetry Client-Side semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-client-side).
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/app/attributes.rb:104
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/app/attributes.rb:114
 OpenTelemetry::SemConv::Incubating::APP::APP_SCREEN_NAME = T.let(T.unsafe(nil), String)
 
 # An identifier that uniquely differentiates this widget from other widgets in the same application.
@@ -1015,8 +1025,9 @@ OpenTelemetry::SemConv::Incubating::APP::APP_SCREEN_NAME = T.let(T.unsafe(nil), 
 # A widget is an application component, typically an on-screen visual GUI element.
 #
 # @note Stability Level: development
+# @deprecated Moved to the [OpenTelemetry Client-Side semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-client-side).
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/app/attributes.rb:111
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/app/attributes.rb:122
 OpenTelemetry::SemConv::Incubating::APP::APP_WIDGET_ID = T.let(T.unsafe(nil), String)
 
 # The name of an application widget.
@@ -1024,8 +1035,9 @@ OpenTelemetry::SemConv::Incubating::APP::APP_WIDGET_ID = T.let(T.unsafe(nil), St
 # A widget is an application component, typically an on-screen visual GUI element.
 #
 # @note Stability Level: development
+# @deprecated Moved to the [OpenTelemetry Client-Side semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-client-side).
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/app/attributes.rb:118
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/app/attributes.rb:130
 OpenTelemetry::SemConv::Incubating::APP::APP_WIDGET_NAME = T.let(T.unsafe(nil), String)
 
 # pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/artifact/attributes.rb:24
@@ -1124,18 +1136,25 @@ OpenTelemetry::SemConv::Incubating::ASPNETCORE::ASPNETCORE_AUTHENTICATION_CHALLE
 # pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/aspnetcore/metrics.rb:46
 OpenTelemetry::SemConv::Incubating::ASPNETCORE::ASPNETCORE_AUTHENTICATION_FORBIDS = T.let(T.unsafe(nil), String)
 
-# The result of the authentication operation.
+# A flag indicating whether the sign in is persistent.
 #
 # @note Stability Level: development
 #
 # pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/aspnetcore/attributes.rb:30
+OpenTelemetry::SemConv::Incubating::ASPNETCORE::ASPNETCORE_AUTHENTICATION_IS_PERSISTENT = T.let(T.unsafe(nil), String)
+
+# The result of the authentication operation.
+#
+# @note Stability Level: development
+#
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/aspnetcore/attributes.rb:35
 OpenTelemetry::SemConv::Incubating::ASPNETCORE::ASPNETCORE_AUTHENTICATION_RESULT = T.let(T.unsafe(nil), String)
 
 # The identifier that names a particular authentication handler.
 #
 # @note Stability Level: development
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/aspnetcore/attributes.rb:35
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/aspnetcore/attributes.rb:40
 OpenTelemetry::SemConv::Incubating::ASPNETCORE::ASPNETCORE_AUTHENTICATION_SCHEME = T.let(T.unsafe(nil), String)
 
 # The total number of times a principal is signed in with a scheme.
@@ -1169,14 +1188,14 @@ OpenTelemetry::SemConv::Incubating::ASPNETCORE::ASPNETCORE_AUTHORIZATION_ATTEMPT
 #
 # @note Stability Level: development
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/aspnetcore/attributes.rb:40
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/aspnetcore/attributes.rb:45
 OpenTelemetry::SemConv::Incubating::ASPNETCORE::ASPNETCORE_AUTHORIZATION_POLICY = T.let(T.unsafe(nil), String)
 
 # The result of calling the authorization service.
 #
 # @note Stability Level: development
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/aspnetcore/attributes.rb:45
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/aspnetcore/attributes.rb:50
 OpenTelemetry::SemConv::Incubating::ASPNETCORE::ASPNETCORE_AUTHORIZATION_RESULT = T.let(T.unsafe(nil), String)
 
 # Number of exceptions caught by exception handling middleware.
@@ -1196,7 +1215,7 @@ OpenTelemetry::SemConv::Incubating::ASPNETCORE::ASPNETCORE_DIAGNOSTICS_EXCEPTION
 #
 # @deprecated Now available in the stable namespace at {OpenTelemetry::SemConv::ASPNETCORE::ASPNETCORE_DIAGNOSTICS_EXCEPTION_RESULT}.
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/aspnetcore/attributes.rb:52
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/aspnetcore/attributes.rb:57
 OpenTelemetry::SemConv::Incubating::ASPNETCORE::ASPNETCORE_DIAGNOSTICS_EXCEPTION_RESULT = T.let(T.unsafe(nil), String)
 
 # Full type name of the [`IExceptionHandler`](https://learn.microsoft.com/dotnet/api/microsoft.aspnetcore.diagnostics.iexceptionhandler) implementation that handled the exception.
@@ -1205,28 +1224,28 @@ OpenTelemetry::SemConv::Incubating::ASPNETCORE::ASPNETCORE_DIAGNOSTICS_EXCEPTION
 #
 # @deprecated Now available in the stable namespace at {OpenTelemetry::SemConv::ASPNETCORE::ASPNETCORE_DIAGNOSTICS_HANDLER_TYPE}.
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/aspnetcore/attributes.rb:59
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/aspnetcore/attributes.rb:64
 OpenTelemetry::SemConv::Incubating::ASPNETCORE::ASPNETCORE_DIAGNOSTICS_HANDLER_TYPE = T.let(T.unsafe(nil), String)
 
 # The error code for a failed identity operation.
 #
 # @note Stability Level: development
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/aspnetcore/attributes.rb:64
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/aspnetcore/attributes.rb:69
 OpenTelemetry::SemConv::Incubating::ASPNETCORE::ASPNETCORE_IDENTITY_ERROR_CODE = T.let(T.unsafe(nil), String)
 
 # The result from checking the password.
 #
 # @note Stability Level: development
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/aspnetcore/attributes.rb:69
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/aspnetcore/attributes.rb:74
 OpenTelemetry::SemConv::Incubating::ASPNETCORE::ASPNETCORE_IDENTITY_PASSWORD_CHECK_RESULT = T.let(T.unsafe(nil), String)
 
 # The result of the identity operation.
 #
 # @note Stability Level: development
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/aspnetcore/attributes.rb:74
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/aspnetcore/attributes.rb:79
 OpenTelemetry::SemConv::Incubating::ASPNETCORE::ASPNETCORE_IDENTITY_RESULT = T.let(T.unsafe(nil), String)
 
 # The duration of authenticate attempts. The authenticate metrics is recorded by sign in methods such as PasswordSignInAsync and TwoFactorSignInAsync.
@@ -1251,7 +1270,7 @@ OpenTelemetry::SemConv::Incubating::ASPNETCORE::ASPNETCORE_IDENTITY_SIGN_IN_CHEC
 #
 # @note Stability Level: development
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/aspnetcore/attributes.rb:79
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/aspnetcore/attributes.rb:84
 OpenTelemetry::SemConv::Incubating::ASPNETCORE::ASPNETCORE_IDENTITY_SIGN_IN_RESULT = T.let(T.unsafe(nil), String)
 
 # The total number of calls to sign in user principals.
@@ -1294,21 +1313,21 @@ OpenTelemetry::SemConv::Incubating::ASPNETCORE::ASPNETCORE_IDENTITY_SIGN_IN_TWO_
 #
 # @note Stability Level: development
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/aspnetcore/attributes.rb:84
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/aspnetcore/attributes.rb:89
 OpenTelemetry::SemConv::Incubating::ASPNETCORE::ASPNETCORE_IDENTITY_SIGN_IN_TYPE = T.let(T.unsafe(nil), String)
 
 # What the token will be used for.
 #
 # @note Stability Level: development
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/aspnetcore/attributes.rb:89
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/aspnetcore/attributes.rb:94
 OpenTelemetry::SemConv::Incubating::ASPNETCORE::ASPNETCORE_IDENTITY_TOKEN_PURPOSE = T.let(T.unsafe(nil), String)
 
 # The result of token verification.
 #
 # @note Stability Level: development
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/aspnetcore/attributes.rb:94
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/aspnetcore/attributes.rb:99
 OpenTelemetry::SemConv::Incubating::ASPNETCORE::ASPNETCORE_IDENTITY_TOKEN_VERIFIED = T.let(T.unsafe(nil), String)
 
 # The number of check password attempts. Only checks whether the password is valid and not whether the user account is in a state that can log in.
@@ -1351,7 +1370,7 @@ OpenTelemetry::SemConv::Incubating::ASPNETCORE::ASPNETCORE_IDENTITY_USER_GENERAT
 #
 # @note Stability Level: development
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/aspnetcore/attributes.rb:104
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/aspnetcore/attributes.rb:109
 OpenTelemetry::SemConv::Incubating::ASPNETCORE::ASPNETCORE_IDENTITY_USER_TYPE = T.let(T.unsafe(nil), String)
 
 # The duration of user update operations.
@@ -1367,7 +1386,7 @@ OpenTelemetry::SemConv::Incubating::ASPNETCORE::ASPNETCORE_IDENTITY_USER_UPDATE_
 #
 # @note Stability Level: development
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/aspnetcore/attributes.rb:99
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/aspnetcore/attributes.rb:104
 OpenTelemetry::SemConv::Incubating::ASPNETCORE::ASPNETCORE_IDENTITY_USER_UPDATE_TYPE = T.let(T.unsafe(nil), String)
 
 # The total number of token verification attempts.
@@ -1401,7 +1420,7 @@ OpenTelemetry::SemConv::Incubating::ASPNETCORE::ASPNETCORE_MEMORY_POOL_EVICTED =
 #
 # @note Stability Level: development
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/aspnetcore/attributes.rb:109
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/aspnetcore/attributes.rb:114
 OpenTelemetry::SemConv::Incubating::ASPNETCORE::ASPNETCORE_MEMORY_POOL_OWNER = T.let(T.unsafe(nil), String)
 
 # Number of bytes currently pooled and available for reuse.
@@ -1439,7 +1458,7 @@ OpenTelemetry::SemConv::Incubating::ASPNETCORE::ASPNETCORE_RATE_LIMITING_ACTIVE_
 #
 # @deprecated Now available in the stable namespace at {OpenTelemetry::SemConv::ASPNETCORE::ASPNETCORE_RATE_LIMITING_POLICY}.
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/aspnetcore/attributes.rb:116
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/aspnetcore/attributes.rb:121
 OpenTelemetry::SemConv::Incubating::ASPNETCORE::ASPNETCORE_RATE_LIMITING_POLICY = T.let(T.unsafe(nil), String)
 
 # Number of requests that are currently queued, waiting to acquire a rate limiting lease.
@@ -1497,7 +1516,7 @@ OpenTelemetry::SemConv::Incubating::ASPNETCORE::ASPNETCORE_RATE_LIMITING_REQUEST
 #
 # @deprecated Now available in the stable namespace at {OpenTelemetry::SemConv::ASPNETCORE::ASPNETCORE_RATE_LIMITING_RESULT}.
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/aspnetcore/attributes.rb:123
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/aspnetcore/attributes.rb:128
 OpenTelemetry::SemConv::Incubating::ASPNETCORE::ASPNETCORE_RATE_LIMITING_RESULT = T.let(T.unsafe(nil), String)
 
 # Flag indicating if request was handled by the application pipeline.
@@ -1506,7 +1525,7 @@ OpenTelemetry::SemConv::Incubating::ASPNETCORE::ASPNETCORE_RATE_LIMITING_RESULT 
 #
 # @deprecated Now available in the stable namespace at {OpenTelemetry::SemConv::ASPNETCORE::ASPNETCORE_REQUEST_IS_UNHANDLED}.
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/aspnetcore/attributes.rb:130
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/aspnetcore/attributes.rb:135
 OpenTelemetry::SemConv::Incubating::ASPNETCORE::ASPNETCORE_REQUEST_IS_UNHANDLED = T.let(T.unsafe(nil), String)
 
 # A value that indicates whether the matched route is a fallback route.
@@ -1515,7 +1534,7 @@ OpenTelemetry::SemConv::Incubating::ASPNETCORE::ASPNETCORE_REQUEST_IS_UNHANDLED 
 #
 # @deprecated Now available in the stable namespace at {OpenTelemetry::SemConv::ASPNETCORE::ASPNETCORE_ROUTING_IS_FALLBACK}.
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/aspnetcore/attributes.rb:137
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/aspnetcore/attributes.rb:142
 OpenTelemetry::SemConv::Incubating::ASPNETCORE::ASPNETCORE_ROUTING_IS_FALLBACK = T.let(T.unsafe(nil), String)
 
 # Number of requests that were attempted to be matched to an endpoint.
@@ -1535,14 +1554,15 @@ OpenTelemetry::SemConv::Incubating::ASPNETCORE::ASPNETCORE_ROUTING_MATCH_ATTEMPT
 #
 # @deprecated Now available in the stable namespace at {OpenTelemetry::SemConv::ASPNETCORE::ASPNETCORE_ROUTING_MATCH_STATUS}.
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/aspnetcore/attributes.rb:144
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/aspnetcore/attributes.rb:149
 OpenTelemetry::SemConv::Incubating::ASPNETCORE::ASPNETCORE_ROUTING_MATCH_STATUS = T.let(T.unsafe(nil), String)
 
-# A flag indicating whether the sign in is persistent.
+# Deprecated, use `aspnetcore.authentication.is_persistent` instead.
 #
 # @note Stability Level: development
+# @deprecated Replaced by `aspnetcore.authentication.is_persistent`.
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/aspnetcore/attributes.rb:149
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/aspnetcore/attributes.rb:155
 OpenTelemetry::SemConv::Incubating::ASPNETCORE::ASPNETCORE_SIGN_IN_IS_PERSISTENT = T.let(T.unsafe(nil), String)
 
 # A value that indicates whether the user is authenticated.
@@ -1551,7 +1571,7 @@ OpenTelemetry::SemConv::Incubating::ASPNETCORE::ASPNETCORE_SIGN_IN_IS_PERSISTENT
 #
 # @deprecated Now available in the stable namespace at {OpenTelemetry::SemConv::ASPNETCORE::ASPNETCORE_USER_IS_AUTHENTICATED}.
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/aspnetcore/attributes.rb:156
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/aspnetcore/attributes.rb:162
 OpenTelemetry::SemConv::Incubating::ASPNETCORE::ASPNETCORE_USER_IS_AUTHENTICATED = T.let(T.unsafe(nil), String)
 
 # pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/aws/attributes.rb:24
@@ -2119,15 +2139,17 @@ module OpenTelemetry::SemConv::Incubating::BROWSER; end
 # This value is intended to be taken from the [UA client hints API](https://wicg.github.io/ua-client-hints/#interface) (`navigator.userAgentData.brands`).
 #
 # @note Stability Level: development
+# @deprecated Moved to the [OpenTelemetry Client-Side semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-client-side).
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/browser/attributes.rb:32
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/browser/attributes.rb:33
 OpenTelemetry::SemConv::Incubating::BROWSER::BROWSER_BRANDS = T.let(T.unsafe(nil), String)
 
 # Absolute URL of the current browser document according to [RFC3986](https://www.rfc-editor.org/rfc/rfc3986).
 #
 # @note Stability Level: development
+# @deprecated Moved to the [OpenTelemetry Client-Side semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-client-side).
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/browser/attributes.rb:37
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/browser/attributes.rb:39
 OpenTelemetry::SemConv::Incubating::BROWSER::BROWSER_DOCUMENT_URL_FULL = T.let(T.unsafe(nil), String)
 
 # Preferred language of the user using the browser
@@ -2135,8 +2157,9 @@ OpenTelemetry::SemConv::Incubating::BROWSER::BROWSER_DOCUMENT_URL_FULL = T.let(T
 # This value is intended to be taken from the Navigator API `navigator.language`.
 #
 # @note Stability Level: development
+# @deprecated Moved to the [OpenTelemetry Client-Side semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-client-side).
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/browser/attributes.rb:44
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/browser/attributes.rb:47
 OpenTelemetry::SemConv::Incubating::BROWSER::BROWSER_LANGUAGE = T.let(T.unsafe(nil), String)
 
 # A boolean that is true if the browser is running on a mobile device
@@ -2144,8 +2167,9 @@ OpenTelemetry::SemConv::Incubating::BROWSER::BROWSER_LANGUAGE = T.let(T.unsafe(n
 # This value is intended to be taken from the [UA client hints API](https://wicg.github.io/ua-client-hints/#interface) (`navigator.userAgentData.mobile`). If unavailable, this attribute SHOULD be left unset.
 #
 # @note Stability Level: development
+# @deprecated Moved to the [OpenTelemetry Client-Side semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-client-side).
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/browser/attributes.rb:51
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/browser/attributes.rb:55
 OpenTelemetry::SemConv::Incubating::BROWSER::BROWSER_MOBILE = T.let(T.unsafe(nil), String)
 
 # The platform on which the browser is running
@@ -2154,50 +2178,57 @@ OpenTelemetry::SemConv::Incubating::BROWSER::BROWSER_MOBILE = T.let(T.unsafe(nil
 # The list of possible values is defined in the [W3C User-Agent Client Hints specification](https://wicg.github.io/ua-client-hints/#sec-ch-ua-platform). Note that some (but not all) of these values can overlap with values in the [`os.type` and `os.name` attributes](./os.md). However, for consistency, the values in the `browser.platform` attribute should capture the exact value that the user agent provides.
 #
 # @note Stability Level: development
+# @deprecated Moved to the [OpenTelemetry Client-Side semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-client-side).
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/browser/attributes.rb:59
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/browser/attributes.rb:64
 OpenTelemetry::SemConv::Incubating::BROWSER::BROWSER_PLATFORM = T.let(T.unsafe(nil), String)
 
 # The delta between the current value and the last-reported value. See [delta](https://github.com/GoogleChrome/web-vitals?tab=readme-ov-file#report-only-the-delta-of-changes).
 #
 # @note Stability Level: development
+# @deprecated Moved to the [OpenTelemetry Client-Side semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-client-side).
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/browser/attributes.rb:64
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/browser/attributes.rb:70
 OpenTelemetry::SemConv::Incubating::BROWSER::BROWSER_WEB_VITAL_DELTA = T.let(T.unsafe(nil), String)
 
 # A unique ID representing this particular metric instance.
 #
 # @note Stability Level: development
+# @deprecated Moved to the [OpenTelemetry Client-Side semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-client-side).
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/browser/attributes.rb:69
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/browser/attributes.rb:76
 OpenTelemetry::SemConv::Incubating::BROWSER::BROWSER_WEB_VITAL_ID = T.let(T.unsafe(nil), String)
 
 # Name of the web vital.
 #
 # @note Stability Level: development
+# @deprecated Moved to the [OpenTelemetry Client-Side semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-client-side).
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/browser/attributes.rb:74
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/browser/attributes.rb:82
 OpenTelemetry::SemConv::Incubating::BROWSER::BROWSER_WEB_VITAL_NAME = T.let(T.unsafe(nil), String)
 
 # The type of navigation, as reported by the [Navigation Timing API](https://developer.mozilla.org/docs/Web/API/PerformanceNavigationTiming/type), with additional values reported by the web-vitals library.
 #
 # @note Stability Level: development
+# @deprecated Moved to the [OpenTelemetry Client-Side semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-client-side).
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/browser/attributes.rb:79
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/browser/attributes.rb:88
 OpenTelemetry::SemConv::Incubating::BROWSER::BROWSER_WEB_VITAL_NAVIGATION_TYPE = T.let(T.unsafe(nil), String)
 
 # The rating of the web vital value against the "good", "needs improvement", and "poor" thresholds defined for the metric.
 #
 # @note Stability Level: development
+# @deprecated Moved to the [OpenTelemetry Client-Side semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-client-side).
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/browser/attributes.rb:84
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/browser/attributes.rb:94
 OpenTelemetry::SemConv::Incubating::BROWSER::BROWSER_WEB_VITAL_RATING = T.let(T.unsafe(nil), String)
 
 # Value of the web vital.
 #
 # @note Stability Level: development
+# @deprecated Moved to the [OpenTelemetry Client-Side semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-client-side).
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/browser/attributes.rb:89
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/browser/attributes.rb:100
 OpenTelemetry::SemConv::Incubating::BROWSER::BROWSER_WEB_VITAL_VALUE = T.let(T.unsafe(nil), String)
 
 # pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/cassandra/attributes.rb:24
@@ -4095,8 +4126,9 @@ module OpenTelemetry::SemConv::Incubating::DEVICE; end
 # > Any instrumentation providing this identifier MUST implement it as an opt-in feature.> See [`app.installation.id`](/docs/registry/attributes/app.md#app-installation-id)>  for a more privacy-preserving alternative.
 #
 # @note Stability Level: development
+# @deprecated Moved to the [OpenTelemetry Client-Side semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-client-side).
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/device/attributes.rb:41
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/device/attributes.rb:42
 OpenTelemetry::SemConv::Incubating::DEVICE::DEVICE_ID = T.let(T.unsafe(nil), String)
 
 # The name of the device manufacturer
@@ -4104,8 +4136,9 @@ OpenTelemetry::SemConv::Incubating::DEVICE::DEVICE_ID = T.let(T.unsafe(nil), Str
 # The Android OS provides this field via [Build](https://developer.android.com/reference/android/os/Build#MANUFACTURER). iOS apps SHOULD hardcode the value `Apple`.
 #
 # @note Stability Level: development
+# @deprecated Moved to the [OpenTelemetry Client-Side semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-client-side).
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/device/attributes.rb:48
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/device/attributes.rb:50
 OpenTelemetry::SemConv::Incubating::DEVICE::DEVICE_MANUFACTURER = T.let(T.unsafe(nil), String)
 
 # The model identifier for the device
@@ -4113,8 +4146,9 @@ OpenTelemetry::SemConv::Incubating::DEVICE::DEVICE_MANUFACTURER = T.let(T.unsafe
 # It's recommended this value represents a machine-readable version of the model identifier rather than the market or consumer-friendly name of the device.
 #
 # @note Stability Level: development
+# @deprecated Moved to the [OpenTelemetry Client-Side semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-client-side).
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/device/attributes.rb:55
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/device/attributes.rb:58
 OpenTelemetry::SemConv::Incubating::DEVICE::DEVICE_MODEL_IDENTIFIER = T.let(T.unsafe(nil), String)
 
 # The marketing name for the device model
@@ -4122,8 +4156,9 @@ OpenTelemetry::SemConv::Incubating::DEVICE::DEVICE_MODEL_IDENTIFIER = T.let(T.un
 # It's recommended this value represents a human-readable version of the device model rather than a machine-readable alternative.
 #
 # @note Stability Level: development
+# @deprecated Moved to the [OpenTelemetry Client-Side semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-client-side).
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/device/attributes.rb:62
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/device/attributes.rb:66
 OpenTelemetry::SemConv::Incubating::DEVICE::DEVICE_MODEL_NAME = T.let(T.unsafe(nil), String)
 
 # pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/disk/attributes.rb:24
@@ -4569,11 +4604,10 @@ OpenTelemetry::SemConv::Incubating::EXCEPTION::EXCEPTION_TYPE = T.let(T.unsafe(n
 # pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/faas/attributes.rb:24
 module OpenTelemetry::SemConv::Incubating::FAAS; end
 
-# A boolean that is true if the serverless function is executed for the first time (aka cold-start).
+# Whether this invocation is the first execution of the function in a fresh/new instance (aka cold start).
+# @deprecated Replaced by `faas.invocation.cold_start`.
 #
-# @note Stability Level: development
-#
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/faas/attributes.rb:30
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/faas/attributes.rb:29
 OpenTelemetry::SemConv::Incubating::FAAS::FAAS_COLDSTART = T.let(T.unsafe(nil), String)
 
 # Number of invocation cold starts.
@@ -4594,35 +4628,35 @@ OpenTelemetry::SemConv::Incubating::FAAS::FAAS_CPU_USAGE = T.let(T.unsafe(nil), 
 #
 # @note Stability Level: development
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/faas/attributes.rb:35
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/faas/attributes.rb:34
 OpenTelemetry::SemConv::Incubating::FAAS::FAAS_CRON = T.let(T.unsafe(nil), String)
 
 # The name of the source on which the triggering operation was performed. For example, in Cloud Storage or S3 corresponds to the bucket name, and in Cosmos DB to the database name.
 #
 # @note Stability Level: development
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/faas/attributes.rb:40
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/faas/attributes.rb:39
 OpenTelemetry::SemConv::Incubating::FAAS::FAAS_DOCUMENT_COLLECTION = T.let(T.unsafe(nil), String)
 
 # The document name/table subjected to the operation. For example, in Cloud Storage or S3 is the name of the file, and in Cosmos DB the table name.
 #
 # @note Stability Level: development
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/faas/attributes.rb:45
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/faas/attributes.rb:44
 OpenTelemetry::SemConv::Incubating::FAAS::FAAS_DOCUMENT_NAME = T.let(T.unsafe(nil), String)
 
 # Describes the type of the operation that was performed on the data.
 #
 # @note Stability Level: development
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/faas/attributes.rb:50
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/faas/attributes.rb:49
 OpenTelemetry::SemConv::Incubating::FAAS::FAAS_DOCUMENT_OPERATION = T.let(T.unsafe(nil), String)
 
 # A string containing the time when the data was accessed in the [ISO 8601](https://www.iso.org/iso-8601-date-and-time-format.html) format expressed in [UTC](https://www.w3.org/TR/NOTE-datetime).
 #
 # @note Stability Level: development
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/faas/attributes.rb:55
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/faas/attributes.rb:54
 OpenTelemetry::SemConv::Incubating::FAAS::FAAS_DOCUMENT_TIME = T.let(T.unsafe(nil), String)
 
 # Number of invocation errors.
@@ -4642,11 +4676,19 @@ OpenTelemetry::SemConv::Incubating::FAAS::FAAS_INIT_DURATION = T.let(T.unsafe(ni
 # The execution environment ID as a string, that will be potentially reused for other invocations to the same function/function version.
 #
 # - **AWS Lambda:** Use the (full) log stream name.
+# @deprecated Replaced by `faas.instance.id`.
+#
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/faas/attributes.rb:60
+OpenTelemetry::SemConv::Incubating::FAAS::FAAS_INSTANCE = T.let(T.unsafe(nil), String)
+
+# The execution environment ID as a string, that will be potentially reused for other invocations to the same function/function version.
+#
+# - **AWS Lambda:** Use the (full) log stream name.
 #
 # @note Stability Level: development
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/faas/attributes.rb:62
-OpenTelemetry::SemConv::Incubating::FAAS::FAAS_INSTANCE = T.let(T.unsafe(nil), String)
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/faas/attributes.rb:67
+OpenTelemetry::SemConv::Incubating::FAAS::FAAS_INSTANCE_ID = T.let(T.unsafe(nil), String)
 
 # Number of successful invocations.
 #
@@ -4655,18 +4697,25 @@ OpenTelemetry::SemConv::Incubating::FAAS::FAAS_INSTANCE = T.let(T.unsafe(nil), S
 # pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/faas/metrics.rb:50
 OpenTelemetry::SemConv::Incubating::FAAS::FAAS_INVOCATIONS = T.let(T.unsafe(nil), String)
 
+# Whether this invocation is the first execution of the function in a fresh/new instance (aka cold start).
+#
+# @note Stability Level: development
+#
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/faas/attributes.rb:72
+OpenTelemetry::SemConv::Incubating::FAAS::FAAS_INVOCATION_COLD_START = T.let(T.unsafe(nil), String)
+
 # The invocation ID of the current function invocation.
 #
 # @note Stability Level: development
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/faas/attributes.rb:67
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/faas/attributes.rb:77
 OpenTelemetry::SemConv::Incubating::FAAS::FAAS_INVOCATION_ID = T.let(T.unsafe(nil), String)
 
 # A string containing the function invocation time in the [ISO 8601](https://www.iso.org/iso-8601-date-and-time-format.html) format expressed in [UTC](https://www.w3.org/TR/NOTE-datetime).
 #
 # @note Stability Level: development
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/faas/attributes.rb:72
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/faas/attributes.rb:82
 OpenTelemetry::SemConv::Incubating::FAAS::FAAS_INVOCATION_START_TIME = T.let(T.unsafe(nil), String)
 
 # The name of the invoked function.
@@ -4675,7 +4724,7 @@ OpenTelemetry::SemConv::Incubating::FAAS::FAAS_INVOCATION_START_TIME = T.let(T.u
 #
 # @note Stability Level: development
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/faas/attributes.rb:79
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/faas/attributes.rb:89
 OpenTelemetry::SemConv::Incubating::FAAS::FAAS_INVOKED_NAME = T.let(T.unsafe(nil), String)
 
 # The cloud provider of the invoked function.
@@ -4684,7 +4733,7 @@ OpenTelemetry::SemConv::Incubating::FAAS::FAAS_INVOKED_NAME = T.let(T.unsafe(nil
 #
 # @note Stability Level: development
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/faas/attributes.rb:86
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/faas/attributes.rb:96
 OpenTelemetry::SemConv::Incubating::FAAS::FAAS_INVOKED_PROVIDER = T.let(T.unsafe(nil), String)
 
 # The cloud region of the invoked function.
@@ -4693,7 +4742,7 @@ OpenTelemetry::SemConv::Incubating::FAAS::FAAS_INVOKED_PROVIDER = T.let(T.unsafe
 #
 # @note Stability Level: development
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/faas/attributes.rb:93
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/faas/attributes.rb:103
 OpenTelemetry::SemConv::Incubating::FAAS::FAAS_INVOKED_REGION = T.let(T.unsafe(nil), String)
 
 # Measures the duration of the function's logic execution.
@@ -4709,7 +4758,7 @@ OpenTelemetry::SemConv::Incubating::FAAS::FAAS_INVOKE_DURATION = T.let(T.unsafe(
 #
 # @note Stability Level: development
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/faas/attributes.rb:100
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/faas/attributes.rb:110
 OpenTelemetry::SemConv::Incubating::FAAS::FAAS_MAX_MEMORY = T.let(T.unsafe(nil), String)
 
 # Distribution of max memory usage per invocation.
@@ -4740,7 +4789,7 @@ OpenTelemetry::SemConv::Incubating::FAAS::FAAS_MEM_USAGE = T.let(T.unsafe(nil), 
 #
 # @note Stability Level: development
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/faas/attributes.rb:122
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/faas/attributes.rb:132
 OpenTelemetry::SemConv::Incubating::FAAS::FAAS_NAME = T.let(T.unsafe(nil), String)
 
 # Distribution of net I/O usage per invocation.
@@ -4753,7 +4802,7 @@ OpenTelemetry::SemConv::Incubating::FAAS::FAAS_NET_IO = T.let(T.unsafe(nil), Str
 # A string containing the function invocation time in the [ISO 8601](https://www.iso.org/iso-8601-date-and-time-format.html) format expressed in [UTC](https://www.w3.org/TR/NOTE-datetime).
 # @deprecated Replaced by `faas.invocation.start_time`.
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/faas/attributes.rb:126
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/faas/attributes.rb:136
 OpenTelemetry::SemConv::Incubating::FAAS::FAAS_TIME = T.let(T.unsafe(nil), String)
 
 # Number of invocation timeouts.
@@ -4767,7 +4816,7 @@ OpenTelemetry::SemConv::Incubating::FAAS::FAAS_TIMEOUTS = T.let(T.unsafe(nil), S
 #
 # @note Stability Level: development
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/faas/attributes.rb:131
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/faas/attributes.rb:141
 OpenTelemetry::SemConv::Incubating::FAAS::FAAS_TRIGGER = T.let(T.unsafe(nil), String)
 
 # The immutable version of the function being executed.
@@ -4784,7 +4833,7 @@ OpenTelemetry::SemConv::Incubating::FAAS::FAAS_TRIGGER = T.let(T.unsafe(nil), St
 #
 # @note Stability Level: development
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/faas/attributes.rb:146
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/faas/attributes.rb:156
 OpenTelemetry::SemConv::Incubating::FAAS::FAAS_VERSION = T.let(T.unsafe(nil), String)
 
 # pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/feature_flag/attributes.rb:24
@@ -5992,39 +6041,51 @@ OpenTelemetry::SemConv::Incubating::GEO::GEO_CONTINENT_CODE = T.let(T.unsafe(nil
 # pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/geo/attributes.rb:35
 OpenTelemetry::SemConv::Incubating::GEO::GEO_COUNTRY_ISO_CODE = T.let(T.unsafe(nil), String)
 
+# The identifier assigned by the [GeoNames](https://www.geonames.org/) database to the geographic feature associated with the location.
+#
+# The value is the integer record identifier from the [GeoNames database](https://download.geonames.org/export/dump/readme.txt).
+# If the identifier is unknown, the attribute SHOULD NOT be set.
+# The identifier describes a geographic feature, such as a city, region, or country,
+# and does not establish the exact physical location of a device or IP address.
+#
+# @note Stability Level: development
+#
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/geo/attributes.rb:45
+OpenTelemetry::SemConv::Incubating::GEO::GEO_GEONAME_ID = T.let(T.unsafe(nil), String)
+
 # Locality name. Represents the name of a city, town, village, or similar populated place.
 #
 # @note Stability Level: development
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/geo/attributes.rb:40
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/geo/attributes.rb:50
 OpenTelemetry::SemConv::Incubating::GEO::GEO_LOCALITY_NAME = T.let(T.unsafe(nil), String)
 
 # Latitude of the geo location in [WGS84](https://wikipedia.org/wiki/World_Geodetic_System#WGS84).
 #
 # @note Stability Level: development
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/geo/attributes.rb:45
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/geo/attributes.rb:55
 OpenTelemetry::SemConv::Incubating::GEO::GEO_LOCATION_LAT = T.let(T.unsafe(nil), String)
 
 # Longitude of the geo location in [WGS84](https://wikipedia.org/wiki/World_Geodetic_System#WGS84).
 #
 # @note Stability Level: development
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/geo/attributes.rb:50
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/geo/attributes.rb:60
 OpenTelemetry::SemConv::Incubating::GEO::GEO_LOCATION_LON = T.let(T.unsafe(nil), String)
 
 # Postal code associated with the location. Values appropriate for this field may also be known as a postcode or ZIP code and will vary widely from country to country.
 #
 # @note Stability Level: development
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/geo/attributes.rb:55
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/geo/attributes.rb:65
 OpenTelemetry::SemConv::Incubating::GEO::GEO_POSTAL_CODE = T.let(T.unsafe(nil), String)
 
 # Region ISO code ([ISO 3166-2](https://wikipedia.org/wiki/ISO_3166-2)).
 #
 # @note Stability Level: development
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/geo/attributes.rb:60
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/geo/attributes.rb:70
 OpenTelemetry::SemConv::Incubating::GEO::GEO_REGION_ISO_CODE = T.let(T.unsafe(nil), String)
 
 # pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/go/attributes.rb:24
@@ -6152,13 +6213,22 @@ OpenTelemetry::SemConv::Incubating::GO::GO_MEMORY_TYPE = T.let(T.unsafe(nil), St
 # pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/go/metrics.rb:95
 OpenTelemetry::SemConv::Incubating::GO::GO_MEMORY_USED = T.let(T.unsafe(nil), String)
 
+# Approximate cumulative time goroutines have spent blocked on a `sync.Mutex`, `sync.RWMutex`, or runtime-internal lock.
+#
+# Computed from `/sync/mutex/wait/total:seconds`. This metric is useful for identifying global changes in lock contention. Collect a mutex or block profile using the `runtime/pprof` package for more detailed contention data.
+#
+# @note Stability Level: development
+#
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/go/metrics.rb:102
+OpenTelemetry::SemConv::Incubating::GO::GO_MUTEX_WAIT_TIME = T.let(T.unsafe(nil), String)
+
 # The number of OS threads that can execute user-level Go code simultaneously.
 #
 # Computed from `/sched/gomaxprocs:threads`.
 #
 # @note Stability Level: development
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/go/metrics.rb:102
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/go/metrics.rb:109
 OpenTelemetry::SemConv::Incubating::GO::GO_PROCESSOR_LIMIT = T.let(T.unsafe(nil), String)
 
 # The time goroutines have spent in the scheduler in a runnable state before actually running.
@@ -6167,7 +6237,7 @@ OpenTelemetry::SemConv::Incubating::GO::GO_PROCESSOR_LIMIT = T.let(T.unsafe(nil)
 #
 # @note Stability Level: development
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/go/metrics.rb:109
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/go/metrics.rb:116
 OpenTelemetry::SemConv::Incubating::GO::GO_SCHEDULE_DURATION = T.let(T.unsafe(nil), String)
 
 # pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/graphql/attributes.rb:24
@@ -6560,7 +6630,7 @@ OpenTelemetry::SemConv::Incubating::HTTP::HTTP_REQUEST_HEADER_LAMBDA = T.let(T.u
 # HTTP request method value SHOULD be "known" to the instrumentation.
 # By default, this convention defines "known" methods as the ones listed in [RFC9110](https://www.rfc-editor.org/rfc/rfc9110.html#name-methods),
 # the PATCH method defined in [RFC5789](https://www.rfc-editor.org/rfc/rfc5789.html)
-# and the QUERY method defined in [httpbis-safe-method-w-body](https://datatracker.ietf.org/doc/draft-ietf-httpbis-safe-method-w-body/?include_text=1).
+# and the QUERY method defined in [RFC10008](https://www.rfc-editor.org/rfc/rfc10008.html).
 #
 # If the HTTP request method is not known to instrumentation, it MUST set the `http.request.method` attribute to `_OTHER`.
 #
@@ -8395,6 +8465,28 @@ OpenTelemetry::SemConv::Incubating::K8S::K8S_DEPLOYMENT_POD_DESIRED = T.let(T.un
 # pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/attributes.rb:260
 OpenTelemetry::SemConv::Incubating::K8S::K8S_DEPLOYMENT_UID = T.let(T.unsafe(nil), String)
 
+# Must be called with a key for the full attribute name. See notes below about the expectations
+# for the state of the key.
+#
+# @example Usage
+#   K8S_HPA_ANNOTATION_LAMBDA.call('some-cool-key') #=> 'k8s.hpa.annotation.some-cool-key'
+#
+# The annotation placed on the HorizontalPodAutoscaler, the `<key>` being the annotation name, the value being the annotation value, even if the value is empty.
+#
+# Examples:
+#
+# - An annotation `kubectl.kubernetes.io/last-applied-configuration` with value `{"apiVersion":"autoscaling/v2","kind":"HorizontalPodAutoscaler"}` SHOULD be recorded as
+#   the `k8s.hpa.annotation.kubectl.kubernetes.io/last-applied-configuration` attribute with the same value.
+# - An annotation `data` with empty string value SHOULD be recorded as
+#   the `k8s.hpa.annotation.data` attribute with value `""`.
+#
+# > [!WARNING]> Annotation values are user-defined and may contain sensitive (PII) data.
+#
+# @note Stability Level: development
+#
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/attributes.rb:280
+OpenTelemetry::SemConv::Incubating::K8S::K8S_HPA_ANNOTATION_LAMBDA = T.let(T.unsafe(nil), Proc)
+
 # Deprecated, use `k8s.hpa.pod.current` instead.
 #
 # This metric aligns with the `currentReplicas` field of the
@@ -8416,6 +8508,28 @@ OpenTelemetry::SemConv::Incubating::K8S::K8S_HPA_CURRENT_PODS = T.let(T.unsafe(n
 #
 # pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/metrics.rb:389
 OpenTelemetry::SemConv::Incubating::K8S::K8S_HPA_DESIRED_PODS = T.let(T.unsafe(nil), String)
+
+# Must be called with a key for the full attribute name. See notes below about the expectations
+# for the state of the key.
+#
+# @example Usage
+#   K8S_HPA_LABEL_LAMBDA.call('some-cool-key') #=> 'k8s.hpa.label.some-cool-key'
+#
+# The label placed on the HorizontalPodAutoscaler, the `<key>` being the label name, the value being the label value, even if the value is empty.
+#
+# Examples:
+#
+# - A label `team` with value `checkout` SHOULD be recorded as
+#   the `k8s.hpa.label.team` attribute with value `"checkout"`.
+# - A label `data` with empty string value SHOULD be recorded as
+#   the `k8s.hpa.label.data` attribute with value `""`.
+#
+# > [!WARNING]> Label values are user-defined and may contain sensitive (PII) data.
+#
+# @note Stability Level: development
+#
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/attributes.rb:300
+OpenTelemetry::SemConv::Incubating::K8S::K8S_HPA_LABEL_LAMBDA = T.let(T.unsafe(nil), Proc)
 
 # Deprecated, use `k8s.hpa.pod.max` instead.
 #
@@ -8470,7 +8584,7 @@ OpenTelemetry::SemConv::Incubating::K8S::K8S_HPA_METRIC_TARGET_CPU_VALUE = T.let
 #
 # @note Stability Level: development
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/attributes.rb:267
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/attributes.rb:307
 OpenTelemetry::SemConv::Incubating::K8S::K8S_HPA_METRIC_TYPE = T.let(T.unsafe(nil), String)
 
 # Deprecated, use `k8s.hpa.pod.min` instead.
@@ -8488,7 +8602,7 @@ OpenTelemetry::SemConv::Incubating::K8S::K8S_HPA_MIN_PODS = T.let(T.unsafe(nil),
 #
 # @note Stability Level: development
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/attributes.rb:272
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/attributes.rb:312
 OpenTelemetry::SemConv::Incubating::K8S::K8S_HPA_NAME = T.let(T.unsafe(nil), String)
 
 # Current number of replica pods managed by this horizontal pod autoscaler, as last seen by the autoscaler.
@@ -8531,14 +8645,38 @@ OpenTelemetry::SemConv::Incubating::K8S::K8S_HPA_POD_MAX = T.let(T.unsafe(nil), 
 # pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/metrics.rb:469
 OpenTelemetry::SemConv::Incubating::K8S::K8S_HPA_POD_MIN = T.let(T.unsafe(nil), String)
 
+# Deprecated, use `k8s.hpa.scale_target_ref.api_version` instead.
+#
+# @note Stability Level: development
+# @deprecated Replaced by `k8s.hpa.scale_target_ref.api_version`.
+#
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/attributes.rb:339
+OpenTelemetry::SemConv::Incubating::K8S::K8S_HPA_SCALETARGETREF_API_VERSION = T.let(T.unsafe(nil), String)
+
+# Deprecated, use `k8s.hpa.scale_target_ref.kind` instead.
+#
+# @note Stability Level: development
+# @deprecated Replaced by `k8s.hpa.scale_target_ref.kind`.
+#
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/attributes.rb:345
+OpenTelemetry::SemConv::Incubating::K8S::K8S_HPA_SCALETARGETREF_KIND = T.let(T.unsafe(nil), String)
+
+# Deprecated, use `k8s.hpa.scale_target_ref.name` instead.
+#
+# @note Stability Level: development
+# @deprecated Replaced by `k8s.hpa.scale_target_ref.name`.
+#
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/attributes.rb:351
+OpenTelemetry::SemConv::Incubating::K8S::K8S_HPA_SCALETARGETREF_NAME = T.let(T.unsafe(nil), String)
+
 # The API version of the target resource to scale for the HorizontalPodAutoscaler.
 #
 # This maps to the `apiVersion` field in the `scaleTargetRef` of the HPA spec.
 #
 # @note Stability Level: development
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/attributes.rb:279
-OpenTelemetry::SemConv::Incubating::K8S::K8S_HPA_SCALETARGETREF_API_VERSION = T.let(T.unsafe(nil), String)
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/attributes.rb:319
+OpenTelemetry::SemConv::Incubating::K8S::K8S_HPA_SCALE_TARGET_REF_API_VERSION = T.let(T.unsafe(nil), String)
 
 # The kind of the target resource to scale for the HorizontalPodAutoscaler.
 #
@@ -8546,8 +8684,8 @@ OpenTelemetry::SemConv::Incubating::K8S::K8S_HPA_SCALETARGETREF_API_VERSION = T.
 #
 # @note Stability Level: development
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/attributes.rb:286
-OpenTelemetry::SemConv::Incubating::K8S::K8S_HPA_SCALETARGETREF_KIND = T.let(T.unsafe(nil), String)
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/attributes.rb:326
+OpenTelemetry::SemConv::Incubating::K8S::K8S_HPA_SCALE_TARGET_REF_KIND = T.let(T.unsafe(nil), String)
 
 # The name of the target resource to scale for the HorizontalPodAutoscaler.
 #
@@ -8555,21 +8693,21 @@ OpenTelemetry::SemConv::Incubating::K8S::K8S_HPA_SCALETARGETREF_KIND = T.let(T.u
 #
 # @note Stability Level: development
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/attributes.rb:293
-OpenTelemetry::SemConv::Incubating::K8S::K8S_HPA_SCALETARGETREF_NAME = T.let(T.unsafe(nil), String)
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/attributes.rb:333
+OpenTelemetry::SemConv::Incubating::K8S::K8S_HPA_SCALE_TARGET_REF_NAME = T.let(T.unsafe(nil), String)
 
 # The UID of the horizontal pod autoscaler.
 #
 # @note Stability Level: development
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/attributes.rb:298
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/attributes.rb:356
 OpenTelemetry::SemConv::Incubating::K8S::K8S_HPA_UID = T.let(T.unsafe(nil), String)
 
 # The size (identifier) of the K8s huge page.
 #
 # @note Stability Level: development
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/attributes.rb:303
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/attributes.rb:361
 OpenTelemetry::SemConv::Incubating::K8S::K8S_HUGEPAGE_SIZE = T.let(T.unsafe(nil), String)
 
 # Deprecated, use `k8s.job.pod.active` instead.
@@ -8602,7 +8740,7 @@ OpenTelemetry::SemConv::Incubating::K8S::K8S_JOB_ACTIVE_PODS = T.let(T.unsafe(ni
 #
 # @deprecated Now available in the stable namespace at {OpenTelemetry::SemConv::K8S::K8S_JOB_ANNOTATION_LAMBDA}.
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/attributes.rb:323
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/attributes.rb:381
 OpenTelemetry::SemConv::Incubating::K8S::K8S_JOB_ANNOTATION_LAMBDA = T.let(T.unsafe(nil), Proc)
 
 # Deprecated, use `k8s.job.pod.desired_successful` instead.
@@ -8646,7 +8784,7 @@ OpenTelemetry::SemConv::Incubating::K8S::K8S_JOB_FAILED_PODS = T.let(T.unsafe(ni
 #
 # @deprecated Now available in the stable namespace at {OpenTelemetry::SemConv::K8S::K8S_JOB_LABEL_LAMBDA}.
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/attributes.rb:343
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/attributes.rb:401
 OpenTelemetry::SemConv::Incubating::K8S::K8S_JOB_LABEL_LAMBDA = T.let(T.unsafe(nil), Proc)
 
 # Deprecated, use `k8s.job.pod.max_parallel` instead.
@@ -8666,7 +8804,7 @@ OpenTelemetry::SemConv::Incubating::K8S::K8S_JOB_MAX_PARALLEL_PODS = T.let(T.uns
 #
 # @deprecated Now available in the stable namespace at {OpenTelemetry::SemConv::K8S::K8S_JOB_NAME}.
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/attributes.rb:350
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/attributes.rb:408
 OpenTelemetry::SemConv::Incubating::K8S::K8S_JOB_NAME = T.let(T.unsafe(nil), String)
 
 # The number of pending and actively running pods for a job.
@@ -8736,7 +8874,7 @@ OpenTelemetry::SemConv::Incubating::K8S::K8S_JOB_SUCCESSFUL_PODS = T.let(T.unsaf
 #
 # @deprecated Now available in the stable namespace at {OpenTelemetry::SemConv::K8S::K8S_JOB_UID}.
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/attributes.rb:357
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/attributes.rb:415
 OpenTelemetry::SemConv::Incubating::K8S::K8S_JOB_UID = T.let(T.unsafe(nil), String)
 
 # Must be called with a key for the full attribute name. See notes below about the expectations
@@ -8758,7 +8896,7 @@ OpenTelemetry::SemConv::Incubating::K8S::K8S_JOB_UID = T.let(T.unsafe(nil), Stri
 #
 # @deprecated Now available in the stable namespace at {OpenTelemetry::SemConv::K8S::K8S_NAMESPACE_ANNOTATION_LAMBDA}.
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/attributes.rb:377
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/attributes.rb:435
 OpenTelemetry::SemConv::Incubating::K8S::K8S_NAMESPACE_ANNOTATION_LAMBDA = T.let(T.unsafe(nil), Proc)
 
 # Must be called with a key for the full attribute name. See notes below about the expectations
@@ -8780,7 +8918,7 @@ OpenTelemetry::SemConv::Incubating::K8S::K8S_NAMESPACE_ANNOTATION_LAMBDA = T.let
 #
 # @deprecated Now available in the stable namespace at {OpenTelemetry::SemConv::K8S::K8S_NAMESPACE_LABEL_LAMBDA}.
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/attributes.rb:397
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/attributes.rb:455
 OpenTelemetry::SemConv::Incubating::K8S::K8S_NAMESPACE_LABEL_LAMBDA = T.let(T.unsafe(nil), Proc)
 
 # The name of the namespace that the pod is running in.
@@ -8789,7 +8927,7 @@ OpenTelemetry::SemConv::Incubating::K8S::K8S_NAMESPACE_LABEL_LAMBDA = T.let(T.un
 #
 # @deprecated Now available in the stable namespace at {OpenTelemetry::SemConv::K8S::K8S_NAMESPACE_NAME}.
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/attributes.rb:404
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/attributes.rb:462
 OpenTelemetry::SemConv::Incubating::K8S::K8S_NAMESPACE_NAME = T.let(T.unsafe(nil), String)
 
 # The phase of the K8s namespace.
@@ -8856,7 +8994,7 @@ OpenTelemetry::SemConv::Incubating::K8S::K8S_NODE_ALLOCATABLE_PODS = T.let(T.uns
 #
 # @deprecated Now available in the stable namespace at {OpenTelemetry::SemConv::K8S::K8S_NODE_ANNOTATION_LAMBDA}.
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/attributes.rb:432
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/attributes.rb:490
 OpenTelemetry::SemConv::Incubating::K8S::K8S_NODE_ANNOTATION_LAMBDA = T.let(T.unsafe(nil), Proc)
 
 # The status of the condition, one of True, False, Unknown.
@@ -8888,7 +9026,7 @@ OpenTelemetry::SemConv::Incubating::K8S::K8S_NODE_CONDITION_STATUS = T.let(T.uns
 #
 # @note Stability Level: development
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/attributes.rb:455
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/attributes.rb:513
 OpenTelemetry::SemConv::Incubating::K8S::K8S_NODE_CONDITION_TYPE = T.let(T.unsafe(nil), String)
 
 # Amount of CPU allocatable on the node.
@@ -9006,7 +9144,7 @@ OpenTelemetry::SemConv::Incubating::K8S::K8S_NODE_FILESYSTEM_USAGE = T.let(T.uns
 #
 # @deprecated Now available in the stable namespace at {OpenTelemetry::SemConv::K8S::K8S_NODE_LABEL_LAMBDA}.
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/attributes.rb:475
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/attributes.rb:533
 OpenTelemetry::SemConv::Incubating::K8S::K8S_NODE_LABEL_LAMBDA = T.let(T.unsafe(nil), Proc)
 
 # Amount of memory allocatable on the node.
@@ -9073,7 +9211,7 @@ OpenTelemetry::SemConv::Incubating::K8S::K8S_NODE_MEMORY_WORKING_SET = T.let(T.u
 #
 # @deprecated Now available in the stable namespace at {OpenTelemetry::SemConv::K8S::K8S_NODE_NAME}.
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/attributes.rb:482
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/attributes.rb:540
 OpenTelemetry::SemConv::Incubating::K8S::K8S_NODE_NAME = T.let(T.unsafe(nil), String)
 
 # Node network errors.
@@ -9172,7 +9310,7 @@ OpenTelemetry::SemConv::Incubating::K8S::K8S_NODE_SYSTEM_CONTAINER_MEMORY_WORKIN
 #
 # @note Stability Level: development
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/attributes.rb:487
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/attributes.rb:545
 OpenTelemetry::SemConv::Incubating::K8S::K8S_NODE_SYSTEM_CONTAINER_NAME = T.let(T.unsafe(nil), String)
 
 # The UID of the Node.
@@ -9181,7 +9319,7 @@ OpenTelemetry::SemConv::Incubating::K8S::K8S_NODE_SYSTEM_CONTAINER_NAME = T.let(
 #
 # @deprecated Now available in the stable namespace at {OpenTelemetry::SemConv::K8S::K8S_NODE_UID}.
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/attributes.rb:494
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/attributes.rb:552
 OpenTelemetry::SemConv::Incubating::K8S::K8S_NODE_UID = T.let(T.unsafe(nil), String)
 
 # The time the Node has been running.
@@ -9211,7 +9349,7 @@ OpenTelemetry::SemConv::Incubating::K8S::K8S_NODE_UPTIME = T.let(T.unsafe(nil), 
 #
 # @note Stability Level: development
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/attributes.rb:574
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/attributes.rb:643
 OpenTelemetry::SemConv::Incubating::K8S::K8S_PERSISTENTVOLUMECLAIM_ANNOTATION_LAMBDA = T.let(T.unsafe(nil), Proc)
 
 # Must be called with a key for the full attribute name. See notes below about the expectations
@@ -9231,14 +9369,14 @@ OpenTelemetry::SemConv::Incubating::K8S::K8S_PERSISTENTVOLUMECLAIM_ANNOTATION_LA
 #
 # @note Stability Level: development
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/attributes.rb:592
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/attributes.rb:661
 OpenTelemetry::SemConv::Incubating::K8S::K8S_PERSISTENTVOLUMECLAIM_LABEL_LAMBDA = T.let(T.unsafe(nil), Proc)
 
 # The name of the PersistentVolumeClaim.
 #
 # @note Stability Level: development
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/attributes.rb:597
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/attributes.rb:666
 OpenTelemetry::SemConv::Incubating::K8S::K8S_PERSISTENTVOLUMECLAIM_NAME = T.let(T.unsafe(nil), String)
 
 # The phase of the PersistentVolumeClaim.
@@ -9282,7 +9420,7 @@ OpenTelemetry::SemConv::Incubating::K8S::K8S_PERSISTENTVOLUMECLAIM_STORAGE_REQUE
 #
 # @note Stability Level: development
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/attributes.rb:610
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/attributes.rb:679
 OpenTelemetry::SemConv::Incubating::K8S::K8S_PERSISTENTVOLUMECLAIM_UID = T.let(T.unsafe(nil), String)
 
 # Must be called with a key for the full attribute name. See notes below about the expectations
@@ -9302,7 +9440,7 @@ OpenTelemetry::SemConv::Incubating::K8S::K8S_PERSISTENTVOLUMECLAIM_UID = T.let(T
 #
 # @note Stability Level: development
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/attributes.rb:512
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/attributes.rb:570
 OpenTelemetry::SemConv::Incubating::K8S::K8S_PERSISTENTVOLUME_ANNOTATION_LAMBDA = T.let(T.unsafe(nil), Proc)
 
 # Must be called with a key for the full attribute name. See notes below about the expectations
@@ -9322,14 +9460,14 @@ OpenTelemetry::SemConv::Incubating::K8S::K8S_PERSISTENTVOLUME_ANNOTATION_LAMBDA 
 #
 # @note Stability Level: development
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/attributes.rb:530
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/attributes.rb:588
 OpenTelemetry::SemConv::Incubating::K8S::K8S_PERSISTENTVOLUME_LABEL_LAMBDA = T.let(T.unsafe(nil), Proc)
 
 # The name of the PersistentVolume.
 #
 # @note Stability Level: development
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/attributes.rb:535
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/attributes.rb:593
 OpenTelemetry::SemConv::Incubating::K8S::K8S_PERSISTENTVOLUME_NAME = T.let(T.unsafe(nil), String)
 
 # The reclaim policy of the PersistentVolume.
@@ -9339,7 +9477,7 @@ OpenTelemetry::SemConv::Incubating::K8S::K8S_PERSISTENTVOLUME_NAME = T.let(T.uns
 #
 # @note Stability Level: development
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/attributes.rb:543
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/attributes.rb:601
 OpenTelemetry::SemConv::Incubating::K8S::K8S_PERSISTENTVOLUME_RECLAIM_POLICY = T.let(T.unsafe(nil), String)
 
 # The phase of the PersistentVolume.
@@ -9368,11 +9506,24 @@ OpenTelemetry::SemConv::Incubating::K8S::K8S_PERSISTENTVOLUME_STATUS_PHASE = T.l
 # pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/metrics.rb:810
 OpenTelemetry::SemConv::Incubating::K8S::K8S_PERSISTENTVOLUME_STORAGE_CAPACITY = T.let(T.unsafe(nil), String)
 
+# The type (volume source) of the PersistentVolume.
+#
+# This attribute aligns with the volume source field set in the
+# [K8s PersistentVolumeSpec](https://kubernetes.io/docs/reference/kubernetes-api/config-and-storage-resources/persistent-volume-v1/#PersistentVolumeSpec).
+#
+# The set of possible values is not limited to those listed here.
+# When another volume source is used, the exact field name as reported by the Kubernetes API SHOULD be used.
+#
+# @note Stability Level: development
+#
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/attributes.rb:620
+OpenTelemetry::SemConv::Incubating::K8S::K8S_PERSISTENTVOLUME_TYPE = T.let(T.unsafe(nil), String)
+
 # The UID of the PersistentVolume.
 #
 # @note Stability Level: development
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/attributes.rb:556
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/attributes.rb:625
 OpenTelemetry::SemConv::Incubating::K8S::K8S_PERSISTENTVOLUME_UID = T.let(T.unsafe(nil), String)
 
 # Must be called with a key for the full attribute name. See notes below about the expectations
@@ -9396,7 +9547,7 @@ OpenTelemetry::SemConv::Incubating::K8S::K8S_PERSISTENTVOLUME_UID = T.let(T.unsa
 #
 # @deprecated Now available in the stable namespace at {OpenTelemetry::SemConv::K8S::K8S_POD_ANNOTATION_LAMBDA}.
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/attributes.rb:632
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/attributes.rb:701
 OpenTelemetry::SemConv::Incubating::K8S::K8S_POD_ANNOTATION_LAMBDA = T.let(T.unsafe(nil), Proc)
 
 # Maximum CPU resource limit currently configured for a running Pod.
@@ -9524,6 +9675,22 @@ OpenTelemetry::SemConv::Incubating::K8S::K8S_POD_FILESYSTEM_AVAILABLE = T.let(T.
 # pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/metrics.rb:940
 OpenTelemetry::SemConv::Incubating::K8S::K8S_POD_FILESYSTEM_CAPACITY = T.let(T.unsafe(nil), String)
 
+# The inodes used by the Pod's ephemeral storage.
+#
+# This metric is derived from the
+# [FsStats.InodesUsed](https://pkg.go.dev/k8s.io/kubelet@v0.34.0/pkg/apis/stats/v1alpha1#FsStats) field
+# of the [PodStats.EphemeralStorage](https://pkg.go.dev/k8s.io/kubelet@v0.34.0/pkg/apis/stats/v1alpha1#PodStats)
+# of the Kubelet's stats API.
+#
+# The total and free inodes of the backing filesystem are not reported per Pod
+# because they are the same as the node's root filesystem; see `k8s.node.filesystem.inode.count`
+# and `k8s.node.filesystem.inode.free`.
+#
+# @note Stability Level: development
+#
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/metrics.rb:954
+OpenTelemetry::SemConv::Incubating::K8S::K8S_POD_FILESYSTEM_INODE_USED = T.let(T.unsafe(nil), String)
+
 # Pod filesystem usage.
 #
 # This metric is derived from the
@@ -9536,7 +9703,7 @@ OpenTelemetry::SemConv::Incubating::K8S::K8S_POD_FILESYSTEM_CAPACITY = T.let(T.u
 #
 # @note Stability Level: release_candidate
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/metrics.rb:953
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/metrics.rb:967
 OpenTelemetry::SemConv::Incubating::K8S::K8S_POD_FILESYSTEM_USAGE = T.let(T.unsafe(nil), String)
 
 # Specifies the hostname of the Pod.
@@ -9552,7 +9719,7 @@ OpenTelemetry::SemConv::Incubating::K8S::K8S_POD_FILESYSTEM_USAGE = T.let(T.unsa
 #
 # @deprecated Now available in the stable namespace at {OpenTelemetry::SemConv::K8S::K8S_POD_HOSTNAME}.
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/attributes.rb:646
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/attributes.rb:715
 OpenTelemetry::SemConv::Incubating::K8S::K8S_POD_HOSTNAME = T.let(T.unsafe(nil), String)
 
 # IP address allocated to the Pod.
@@ -9564,7 +9731,7 @@ OpenTelemetry::SemConv::Incubating::K8S::K8S_POD_HOSTNAME = T.let(T.unsafe(nil),
 #
 # @deprecated Now available in the stable namespace at {OpenTelemetry::SemConv::K8S::K8S_POD_IP}.
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/attributes.rb:656
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/attributes.rb:725
 OpenTelemetry::SemConv::Incubating::K8S::K8S_POD_IP = T.let(T.unsafe(nil), String)
 
 # Must be called with a key for the full attribute name. See notes below about the expectations
@@ -9578,7 +9745,7 @@ OpenTelemetry::SemConv::Incubating::K8S::K8S_POD_IP = T.let(T.unsafe(nil), Strin
 # @note Stability Level: development
 # @deprecated Replaced by `k8s.pod.label`.
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/attributes.rb:690
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/attributes.rb:759
 OpenTelemetry::SemConv::Incubating::K8S::K8S_POD_LABELS_LAMBDA = T.let(T.unsafe(nil), Proc)
 
 # Must be called with a key for the full attribute name. See notes below about the expectations
@@ -9602,7 +9769,7 @@ OpenTelemetry::SemConv::Incubating::K8S::K8S_POD_LABELS_LAMBDA = T.let(T.unsafe(
 #
 # @deprecated Now available in the stable namespace at {OpenTelemetry::SemConv::K8S::K8S_POD_LABEL_LAMBDA}.
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/attributes.rb:678
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/attributes.rb:747
 OpenTelemetry::SemConv::Incubating::K8S::K8S_POD_LABEL_LAMBDA = T.let(T.unsafe(nil), Proc)
 
 # Pod memory available.
@@ -9612,7 +9779,7 @@ OpenTelemetry::SemConv::Incubating::K8S::K8S_POD_LABEL_LAMBDA = T.let(T.unsafe(n
 #
 # @note Stability Level: release_candidate
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/metrics.rb:961
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/metrics.rb:975
 OpenTelemetry::SemConv::Incubating::K8S::K8S_POD_MEMORY_AVAILABLE = T.let(T.unsafe(nil), String)
 
 # Maximum memory resource limit currently configured for a running Pod.
@@ -9625,7 +9792,7 @@ OpenTelemetry::SemConv::Incubating::K8S::K8S_POD_MEMORY_AVAILABLE = T.let(T.unsa
 #
 # @note Stability Level: development
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/metrics.rb:972
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/metrics.rb:986
 OpenTelemetry::SemConv::Incubating::K8S::K8S_POD_MEMORY_LIMIT_CURRENT = T.let(T.unsafe(nil), String)
 
 # Maximum memory resource limit as defined by the Pod spec.
@@ -9641,7 +9808,7 @@ OpenTelemetry::SemConv::Incubating::K8S::K8S_POD_MEMORY_LIMIT_CURRENT = T.let(T.
 #
 # @note Stability Level: development
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/metrics.rb:986
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/metrics.rb:1000
 OpenTelemetry::SemConv::Incubating::K8S::K8S_POD_MEMORY_LIMIT_DESIRED = T.let(T.unsafe(nil), String)
 
 # The ratio of Pod memory working set to its current memory limit.
@@ -9654,7 +9821,7 @@ OpenTelemetry::SemConv::Incubating::K8S::K8S_POD_MEMORY_LIMIT_DESIRED = T.let(T.
 #
 # @note Stability Level: development
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/metrics.rb:997
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/metrics.rb:1011
 OpenTelemetry::SemConv::Incubating::K8S::K8S_POD_MEMORY_LIMIT_UTILIZATION = T.let(T.unsafe(nil), String)
 
 # Deprecated, use `k8s.pod.paging.faults` instead.
@@ -9665,7 +9832,7 @@ OpenTelemetry::SemConv::Incubating::K8S::K8S_POD_MEMORY_LIMIT_UTILIZATION = T.le
 # @note Stability Level: development
 # @deprecated Replaced by `k8s.pod.paging.faults`.
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/metrics.rb:1006
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/metrics.rb:1020
 OpenTelemetry::SemConv::Incubating::K8S::K8S_POD_MEMORY_PAGING_FAULTS = T.let(T.unsafe(nil), String)
 
 # Memory resource request currently configured for a running Pod.
@@ -9678,7 +9845,7 @@ OpenTelemetry::SemConv::Incubating::K8S::K8S_POD_MEMORY_PAGING_FAULTS = T.let(T.
 #
 # @note Stability Level: development
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/metrics.rb:1017
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/metrics.rb:1031
 OpenTelemetry::SemConv::Incubating::K8S::K8S_POD_MEMORY_REQUEST_CURRENT = T.let(T.unsafe(nil), String)
 
 # Memory resource requested as defined by the Pod spec.
@@ -9694,7 +9861,7 @@ OpenTelemetry::SemConv::Incubating::K8S::K8S_POD_MEMORY_REQUEST_CURRENT = T.let(
 #
 # @note Stability Level: development
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/metrics.rb:1031
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/metrics.rb:1045
 OpenTelemetry::SemConv::Incubating::K8S::K8S_POD_MEMORY_REQUEST_DESIRED = T.let(T.unsafe(nil), String)
 
 # The ratio of Pod memory working set to its current memory request.
@@ -9708,7 +9875,7 @@ OpenTelemetry::SemConv::Incubating::K8S::K8S_POD_MEMORY_REQUEST_DESIRED = T.let(
 #
 # @note Stability Level: development
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/metrics.rb:1043
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/metrics.rb:1057
 OpenTelemetry::SemConv::Incubating::K8S::K8S_POD_MEMORY_REQUEST_UTILIZATION = T.let(T.unsafe(nil), String)
 
 # Pod memory RSS.
@@ -9718,7 +9885,7 @@ OpenTelemetry::SemConv::Incubating::K8S::K8S_POD_MEMORY_REQUEST_UTILIZATION = T.
 #
 # @note Stability Level: release_candidate
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/metrics.rb:1051
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/metrics.rb:1065
 OpenTelemetry::SemConv::Incubating::K8S::K8S_POD_MEMORY_RSS = T.let(T.unsafe(nil), String)
 
 # Memory usage of the Pod.
@@ -9728,7 +9895,7 @@ OpenTelemetry::SemConv::Incubating::K8S::K8S_POD_MEMORY_RSS = T.let(T.unsafe(nil
 #
 # @note Stability Level: release_candidate
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/metrics.rb:1059
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/metrics.rb:1073
 OpenTelemetry::SemConv::Incubating::K8S::K8S_POD_MEMORY_USAGE = T.let(T.unsafe(nil), String)
 
 # Pod memory working set.
@@ -9738,7 +9905,7 @@ OpenTelemetry::SemConv::Incubating::K8S::K8S_POD_MEMORY_USAGE = T.let(T.unsafe(n
 #
 # @note Stability Level: release_candidate
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/metrics.rb:1067
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/metrics.rb:1081
 OpenTelemetry::SemConv::Incubating::K8S::K8S_POD_MEMORY_WORKING_SET = T.let(T.unsafe(nil), String)
 
 # The name of the Pod.
@@ -9747,21 +9914,21 @@ OpenTelemetry::SemConv::Incubating::K8S::K8S_POD_MEMORY_WORKING_SET = T.let(T.un
 #
 # @deprecated Now available in the stable namespace at {OpenTelemetry::SemConv::K8S::K8S_POD_NAME}.
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/attributes.rb:697
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/attributes.rb:766
 OpenTelemetry::SemConv::Incubating::K8S::K8S_POD_NAME = T.let(T.unsafe(nil), String)
 
 # Pod network errors.
 #
 # @note Stability Level: release_candidate
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/metrics.rb:1072
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/metrics.rb:1086
 OpenTelemetry::SemConv::Incubating::K8S::K8S_POD_NETWORK_ERRORS = T.let(T.unsafe(nil), String)
 
 # Network bytes for the Pod.
 #
 # @note Stability Level: release_candidate
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/metrics.rb:1077
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/metrics.rb:1091
 OpenTelemetry::SemConv::Incubating::K8S::K8S_POD_NETWORK_IO = T.let(T.unsafe(nil), String)
 
 # Pod memory paging faults.
@@ -9772,7 +9939,7 @@ OpenTelemetry::SemConv::Incubating::K8S::K8S_POD_NETWORK_IO = T.let(T.unsafe(nil
 #
 # @note Stability Level: release_candidate
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/metrics.rb:1086
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/metrics.rb:1100
 OpenTelemetry::SemConv::Incubating::K8S::K8S_POD_PAGING_FAULTS = T.let(T.unsafe(nil), String)
 
 # The start timestamp of the Pod.
@@ -9788,7 +9955,7 @@ OpenTelemetry::SemConv::Incubating::K8S::K8S_POD_PAGING_FAULTS = T.let(T.unsafe(
 #
 # @deprecated Now available in the stable namespace at {OpenTelemetry::SemConv::K8S::K8S_POD_START_TIME}.
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/attributes.rb:711
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/attributes.rb:780
 OpenTelemetry::SemConv::Incubating::K8S::K8S_POD_START_TIME = T.let(T.unsafe(nil), String)
 
 # The phase for the pod. Corresponds to the `phase` field of the: [K8s PodStatus](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.33/#podstatus-v1-core)
@@ -9801,7 +9968,7 @@ OpenTelemetry::SemConv::Incubating::K8S::K8S_POD_START_TIME = T.let(T.unsafe(nil
 #
 # @note Stability Level: development
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/metrics.rb:1094
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/metrics.rb:1108
 OpenTelemetry::SemConv::Incubating::K8S::K8S_POD_STATUS_PHASE = T.let(T.unsafe(nil), String)
 
 # The reason for the pod state. Corresponds to the `reason` field of the: [K8s PodStatus](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.33/#podstatus-v1-core)
@@ -9814,7 +9981,7 @@ OpenTelemetry::SemConv::Incubating::K8S::K8S_POD_STATUS_PHASE = T.let(T.unsafe(n
 #
 # @note Stability Level: development
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/metrics.rb:1102
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/metrics.rb:1116
 OpenTelemetry::SemConv::Incubating::K8S::K8S_POD_STATUS_REASON = T.let(T.unsafe(nil), String)
 
 # The UID of the Pod.
@@ -9823,7 +9990,7 @@ OpenTelemetry::SemConv::Incubating::K8S::K8S_POD_STATUS_REASON = T.let(T.unsafe(
 #
 # @deprecated Now available in the stable namespace at {OpenTelemetry::SemConv::K8S::K8S_POD_UID}.
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/attributes.rb:728
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/attributes.rb:797
 OpenTelemetry::SemConv::Incubating::K8S::K8S_POD_UID = T.let(T.unsafe(nil), String)
 
 # The time the Pod has been running.
@@ -9833,7 +10000,7 @@ OpenTelemetry::SemConv::Incubating::K8S::K8S_POD_UID = T.let(T.unsafe(nil), Stri
 #
 # @note Stability Level: release_candidate
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/metrics.rb:1110
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/metrics.rb:1124
 OpenTelemetry::SemConv::Incubating::K8S::K8S_POD_UPTIME = T.let(T.unsafe(nil), String)
 
 # Pod volume storage space available.
@@ -9845,7 +10012,7 @@ OpenTelemetry::SemConv::Incubating::K8S::K8S_POD_UPTIME = T.let(T.unsafe(nil), S
 #
 # @note Stability Level: development
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/metrics.rb:1120
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/metrics.rb:1134
 OpenTelemetry::SemConv::Incubating::K8S::K8S_POD_VOLUME_AVAILABLE = T.let(T.unsafe(nil), String)
 
 # Pod volume total capacity.
@@ -9857,7 +10024,7 @@ OpenTelemetry::SemConv::Incubating::K8S::K8S_POD_VOLUME_AVAILABLE = T.let(T.unsa
 #
 # @note Stability Level: development
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/metrics.rb:1130
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/metrics.rb:1144
 OpenTelemetry::SemConv::Incubating::K8S::K8S_POD_VOLUME_CAPACITY = T.let(T.unsafe(nil), String)
 
 # The total inodes in the filesystem of the Pod's volume.
@@ -9869,7 +10036,7 @@ OpenTelemetry::SemConv::Incubating::K8S::K8S_POD_VOLUME_CAPACITY = T.let(T.unsaf
 #
 # @note Stability Level: development
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/metrics.rb:1140
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/metrics.rb:1154
 OpenTelemetry::SemConv::Incubating::K8S::K8S_POD_VOLUME_INODE_COUNT = T.let(T.unsafe(nil), String)
 
 # The free inodes in the filesystem of the Pod's volume.
@@ -9881,7 +10048,7 @@ OpenTelemetry::SemConv::Incubating::K8S::K8S_POD_VOLUME_INODE_COUNT = T.let(T.un
 #
 # @note Stability Level: development
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/metrics.rb:1150
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/metrics.rb:1164
 OpenTelemetry::SemConv::Incubating::K8S::K8S_POD_VOLUME_INODE_FREE = T.let(T.unsafe(nil), String)
 
 # The inodes used by the filesystem of the Pod's volume.
@@ -9895,8 +10062,25 @@ OpenTelemetry::SemConv::Incubating::K8S::K8S_POD_VOLUME_INODE_FREE = T.let(T.uns
 #
 # @note Stability Level: development
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/metrics.rb:1162
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/metrics.rb:1176
 OpenTelemetry::SemConv::Incubating::K8S::K8S_POD_VOLUME_INODE_USED = T.let(T.unsafe(nil), String)
+
+# The name of the K8s Pod volume.
+#
+# @note Stability Level: development
+#
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/attributes.rb:802
+OpenTelemetry::SemConv::Incubating::K8S::K8S_POD_VOLUME_NAME = T.let(T.unsafe(nil), String)
+
+# The type of the K8s Pod volume.
+#
+# The volume source declared in the Pod spec, e.g. `persistentVolumeClaim`. The type of the backing
+# PersistentVolume is recorded in `k8s.persistentvolume.type`.
+#
+# @note Stability Level: development
+#
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/attributes.rb:810
+OpenTelemetry::SemConv::Incubating::K8S::K8S_POD_VOLUME_TYPE = T.let(T.unsafe(nil), String)
 
 # Pod volume usage.
 #
@@ -9909,7 +10093,7 @@ OpenTelemetry::SemConv::Incubating::K8S::K8S_POD_VOLUME_INODE_USED = T.let(T.uns
 #
 # @note Stability Level: development
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/metrics.rb:1174
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/metrics.rb:1188
 OpenTelemetry::SemConv::Incubating::K8S::K8S_POD_VOLUME_USAGE = T.let(T.unsafe(nil), String)
 
 # Must be called with a key for the full attribute name. See notes below about the expectations
@@ -9931,7 +10115,7 @@ OpenTelemetry::SemConv::Incubating::K8S::K8S_POD_VOLUME_USAGE = T.let(T.unsafe(n
 #
 # @deprecated Now available in the stable namespace at {OpenTelemetry::SemConv::K8S::K8S_REPLICASET_ANNOTATION_LAMBDA}.
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/attributes.rb:748
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/attributes.rb:830
 OpenTelemetry::SemConv::Incubating::K8S::K8S_REPLICASET_ANNOTATION_LAMBDA = T.let(T.unsafe(nil), Proc)
 
 # Deprecated, use `k8s.replicaset.pod.available` instead.
@@ -9942,7 +10126,7 @@ OpenTelemetry::SemConv::Incubating::K8S::K8S_REPLICASET_ANNOTATION_LAMBDA = T.le
 # @note Stability Level: development
 # @deprecated Replaced by `k8s.replicaset.pod.available`.
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/metrics.rb:1183
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/metrics.rb:1197
 OpenTelemetry::SemConv::Incubating::K8S::K8S_REPLICASET_AVAILABLE_PODS = T.let(T.unsafe(nil), String)
 
 # Deprecated, use `k8s.replicaset.pod.desired` instead.
@@ -9953,7 +10137,7 @@ OpenTelemetry::SemConv::Incubating::K8S::K8S_REPLICASET_AVAILABLE_PODS = T.let(T
 # @note Stability Level: development
 # @deprecated Replaced by `k8s.replicaset.pod.desired`.
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/metrics.rb:1192
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/metrics.rb:1206
 OpenTelemetry::SemConv::Incubating::K8S::K8S_REPLICASET_DESIRED_PODS = T.let(T.unsafe(nil), String)
 
 # Must be called with a key for the full attribute name. See notes below about the expectations
@@ -9975,7 +10159,7 @@ OpenTelemetry::SemConv::Incubating::K8S::K8S_REPLICASET_DESIRED_PODS = T.let(T.u
 #
 # @deprecated Now available in the stable namespace at {OpenTelemetry::SemConv::K8S::K8S_REPLICASET_LABEL_LAMBDA}.
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/attributes.rb:768
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/attributes.rb:850
 OpenTelemetry::SemConv::Incubating::K8S::K8S_REPLICASET_LABEL_LAMBDA = T.let(T.unsafe(nil), Proc)
 
 # The name of the ReplicaSet.
@@ -9984,7 +10168,7 @@ OpenTelemetry::SemConv::Incubating::K8S::K8S_REPLICASET_LABEL_LAMBDA = T.let(T.u
 #
 # @deprecated Now available in the stable namespace at {OpenTelemetry::SemConv::K8S::K8S_REPLICASET_NAME}.
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/attributes.rb:775
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/attributes.rb:857
 OpenTelemetry::SemConv::Incubating::K8S::K8S_REPLICASET_NAME = T.let(T.unsafe(nil), String)
 
 # Total number of available replica pods (ready for at least minReadySeconds) targeted by this replicaset.
@@ -9994,7 +10178,7 @@ OpenTelemetry::SemConv::Incubating::K8S::K8S_REPLICASET_NAME = T.let(T.unsafe(ni
 #
 # @note Stability Level: development
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/metrics.rb:1200
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/metrics.rb:1214
 OpenTelemetry::SemConv::Incubating::K8S::K8S_REPLICASET_POD_AVAILABLE = T.let(T.unsafe(nil), String)
 
 # Number of desired replica pods in this replicaset.
@@ -10004,7 +10188,7 @@ OpenTelemetry::SemConv::Incubating::K8S::K8S_REPLICASET_POD_AVAILABLE = T.let(T.
 #
 # @note Stability Level: development
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/metrics.rb:1208
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/metrics.rb:1222
 OpenTelemetry::SemConv::Incubating::K8S::K8S_REPLICASET_POD_DESIRED = T.let(T.unsafe(nil), String)
 
 # The UID of the ReplicaSet.
@@ -10013,7 +10197,7 @@ OpenTelemetry::SemConv::Incubating::K8S::K8S_REPLICASET_POD_DESIRED = T.let(T.un
 #
 # @deprecated Now available in the stable namespace at {OpenTelemetry::SemConv::K8S::K8S_REPLICASET_UID}.
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/attributes.rb:782
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/attributes.rb:864
 OpenTelemetry::SemConv::Incubating::K8S::K8S_REPLICASET_UID = T.let(T.unsafe(nil), String)
 
 # Deprecated, use `k8s.replicationcontroller.pod.available` instead.
@@ -10021,7 +10205,7 @@ OpenTelemetry::SemConv::Incubating::K8S::K8S_REPLICASET_UID = T.let(T.unsafe(nil
 # @note Stability Level: development
 # @deprecated Replaced by `k8s.replicationcontroller.pod.available`.
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/metrics.rb:1226
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/metrics.rb:1240
 OpenTelemetry::SemConv::Incubating::K8S::K8S_REPLICATIONCONTROLLER_AVAILABLE_PODS = T.let(T.unsafe(nil), String)
 
 # Deprecated, use `k8s.replicationcontroller.pod.desired` instead.
@@ -10029,14 +10213,14 @@ OpenTelemetry::SemConv::Incubating::K8S::K8S_REPLICATIONCONTROLLER_AVAILABLE_POD
 # @note Stability Level: development
 # @deprecated Replaced by `k8s.replicationcontroller.pod.desired`.
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/metrics.rb:1232
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/metrics.rb:1246
 OpenTelemetry::SemConv::Incubating::K8S::K8S_REPLICATIONCONTROLLER_DESIRED_PODS = T.let(T.unsafe(nil), String)
 
 # The name of the replication controller.
 #
 # @note Stability Level: development
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/attributes.rb:787
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/attributes.rb:869
 OpenTelemetry::SemConv::Incubating::K8S::K8S_REPLICATIONCONTROLLER_NAME = T.let(T.unsafe(nil), String)
 
 # Total number of available replica pods (ready for at least minReadySeconds) targeted by this replication controller.
@@ -10046,7 +10230,7 @@ OpenTelemetry::SemConv::Incubating::K8S::K8S_REPLICATIONCONTROLLER_NAME = T.let(
 #
 # @note Stability Level: development
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/metrics.rb:1240
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/metrics.rb:1254
 OpenTelemetry::SemConv::Incubating::K8S::K8S_REPLICATIONCONTROLLER_POD_AVAILABLE = T.let(T.unsafe(nil), String)
 
 # Number of desired replica pods in this replication controller.
@@ -10056,14 +10240,14 @@ OpenTelemetry::SemConv::Incubating::K8S::K8S_REPLICATIONCONTROLLER_POD_AVAILABLE
 #
 # @note Stability Level: development
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/metrics.rb:1248
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/metrics.rb:1262
 OpenTelemetry::SemConv::Incubating::K8S::K8S_REPLICATIONCONTROLLER_POD_DESIRED = T.let(T.unsafe(nil), String)
 
 # The UID of the replication controller.
 #
 # @note Stability Level: development
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/attributes.rb:792
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/attributes.rb:874
 OpenTelemetry::SemConv::Incubating::K8S::K8S_REPLICATIONCONTROLLER_UID = T.let(T.unsafe(nil), String)
 
 # Deprecated, use `k8s.replicationcontroller.pod.available` instead.
@@ -10071,7 +10255,7 @@ OpenTelemetry::SemConv::Incubating::K8S::K8S_REPLICATIONCONTROLLER_UID = T.let(T
 # @note Stability Level: development
 # @deprecated Replaced by `k8s.replicationcontroller.pod.available`.
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/metrics.rb:1214
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/metrics.rb:1228
 OpenTelemetry::SemConv::Incubating::K8S::K8S_REPLICATION_CONTROLLER_AVAILABLE_PODS = T.let(T.unsafe(nil), String)
 
 # Deprecated, use `k8s.replicationcontroller.pod.desired` instead.
@@ -10079,7 +10263,7 @@ OpenTelemetry::SemConv::Incubating::K8S::K8S_REPLICATION_CONTROLLER_AVAILABLE_PO
 # @note Stability Level: development
 # @deprecated Replaced by `k8s.replicationcontroller.pod.desired`.
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/metrics.rb:1220
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/metrics.rb:1234
 OpenTelemetry::SemConv::Incubating::K8S::K8S_REPLICATION_CONTROLLER_DESIRED_PODS = T.let(T.unsafe(nil), String)
 
 # The CPU limits in a specific namespace.
@@ -10090,7 +10274,7 @@ OpenTelemetry::SemConv::Incubating::K8S::K8S_REPLICATION_CONTROLLER_DESIRED_PODS
 #
 # @note Stability Level: development
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/metrics.rb:1257
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/metrics.rb:1271
 OpenTelemetry::SemConv::Incubating::K8S::K8S_RESOURCEQUOTA_CPU_LIMIT_HARD = T.let(T.unsafe(nil), String)
 
 # The CPU limits in a specific namespace.
@@ -10101,7 +10285,7 @@ OpenTelemetry::SemConv::Incubating::K8S::K8S_RESOURCEQUOTA_CPU_LIMIT_HARD = T.le
 #
 # @note Stability Level: development
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/metrics.rb:1266
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/metrics.rb:1280
 OpenTelemetry::SemConv::Incubating::K8S::K8S_RESOURCEQUOTA_CPU_LIMIT_USED = T.let(T.unsafe(nil), String)
 
 # The CPU requests in a specific namespace.
@@ -10112,7 +10296,7 @@ OpenTelemetry::SemConv::Incubating::K8S::K8S_RESOURCEQUOTA_CPU_LIMIT_USED = T.le
 #
 # @note Stability Level: development
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/metrics.rb:1275
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/metrics.rb:1289
 OpenTelemetry::SemConv::Incubating::K8S::K8S_RESOURCEQUOTA_CPU_REQUEST_HARD = T.let(T.unsafe(nil), String)
 
 # The CPU requests in a specific namespace.
@@ -10123,7 +10307,7 @@ OpenTelemetry::SemConv::Incubating::K8S::K8S_RESOURCEQUOTA_CPU_REQUEST_HARD = T.
 #
 # @note Stability Level: development
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/metrics.rb:1284
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/metrics.rb:1298
 OpenTelemetry::SemConv::Incubating::K8S::K8S_RESOURCEQUOTA_CPU_REQUEST_USED = T.let(T.unsafe(nil), String)
 
 # The sum of local ephemeral storage limits in the namespace.
@@ -10134,7 +10318,7 @@ OpenTelemetry::SemConv::Incubating::K8S::K8S_RESOURCEQUOTA_CPU_REQUEST_USED = T.
 #
 # @note Stability Level: development
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/metrics.rb:1293
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/metrics.rb:1307
 OpenTelemetry::SemConv::Incubating::K8S::K8S_RESOURCEQUOTA_EPHEMERAL_STORAGE_LIMIT_HARD = T.let(T.unsafe(nil), String)
 
 # The sum of local ephemeral storage limits in the namespace.
@@ -10145,7 +10329,7 @@ OpenTelemetry::SemConv::Incubating::K8S::K8S_RESOURCEQUOTA_EPHEMERAL_STORAGE_LIM
 #
 # @note Stability Level: development
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/metrics.rb:1302
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/metrics.rb:1316
 OpenTelemetry::SemConv::Incubating::K8S::K8S_RESOURCEQUOTA_EPHEMERAL_STORAGE_LIMIT_USED = T.let(T.unsafe(nil), String)
 
 # The sum of local ephemeral storage requests in the namespace.
@@ -10156,7 +10340,7 @@ OpenTelemetry::SemConv::Incubating::K8S::K8S_RESOURCEQUOTA_EPHEMERAL_STORAGE_LIM
 #
 # @note Stability Level: development
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/metrics.rb:1311
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/metrics.rb:1325
 OpenTelemetry::SemConv::Incubating::K8S::K8S_RESOURCEQUOTA_EPHEMERAL_STORAGE_REQUEST_HARD = T.let(T.unsafe(nil), String)
 
 # The sum of local ephemeral storage requests in the namespace.
@@ -10167,7 +10351,7 @@ OpenTelemetry::SemConv::Incubating::K8S::K8S_RESOURCEQUOTA_EPHEMERAL_STORAGE_REQ
 #
 # @note Stability Level: development
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/metrics.rb:1320
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/metrics.rb:1334
 OpenTelemetry::SemConv::Incubating::K8S::K8S_RESOURCEQUOTA_EPHEMERAL_STORAGE_REQUEST_USED = T.let(T.unsafe(nil), String)
 
 # The huge page requests in a specific namespace.
@@ -10178,7 +10362,7 @@ OpenTelemetry::SemConv::Incubating::K8S::K8S_RESOURCEQUOTA_EPHEMERAL_STORAGE_REQ
 #
 # @note Stability Level: development
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/metrics.rb:1329
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/metrics.rb:1343
 OpenTelemetry::SemConv::Incubating::K8S::K8S_RESOURCEQUOTA_HUGEPAGE_COUNT_REQUEST_HARD = T.let(T.unsafe(nil), String)
 
 # The huge page requests in a specific namespace.
@@ -10189,7 +10373,7 @@ OpenTelemetry::SemConv::Incubating::K8S::K8S_RESOURCEQUOTA_HUGEPAGE_COUNT_REQUES
 #
 # @note Stability Level: development
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/metrics.rb:1338
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/metrics.rb:1352
 OpenTelemetry::SemConv::Incubating::K8S::K8S_RESOURCEQUOTA_HUGEPAGE_COUNT_REQUEST_USED = T.let(T.unsafe(nil), String)
 
 # The memory limits in a specific namespace.
@@ -10200,7 +10384,7 @@ OpenTelemetry::SemConv::Incubating::K8S::K8S_RESOURCEQUOTA_HUGEPAGE_COUNT_REQUES
 #
 # @note Stability Level: development
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/metrics.rb:1347
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/metrics.rb:1361
 OpenTelemetry::SemConv::Incubating::K8S::K8S_RESOURCEQUOTA_MEMORY_LIMIT_HARD = T.let(T.unsafe(nil), String)
 
 # The memory limits in a specific namespace.
@@ -10211,7 +10395,7 @@ OpenTelemetry::SemConv::Incubating::K8S::K8S_RESOURCEQUOTA_MEMORY_LIMIT_HARD = T
 #
 # @note Stability Level: development
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/metrics.rb:1356
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/metrics.rb:1370
 OpenTelemetry::SemConv::Incubating::K8S::K8S_RESOURCEQUOTA_MEMORY_LIMIT_USED = T.let(T.unsafe(nil), String)
 
 # The memory requests in a specific namespace.
@@ -10222,7 +10406,7 @@ OpenTelemetry::SemConv::Incubating::K8S::K8S_RESOURCEQUOTA_MEMORY_LIMIT_USED = T
 #
 # @note Stability Level: development
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/metrics.rb:1365
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/metrics.rb:1379
 OpenTelemetry::SemConv::Incubating::K8S::K8S_RESOURCEQUOTA_MEMORY_REQUEST_HARD = T.let(T.unsafe(nil), String)
 
 # The memory requests in a specific namespace.
@@ -10233,14 +10417,14 @@ OpenTelemetry::SemConv::Incubating::K8S::K8S_RESOURCEQUOTA_MEMORY_REQUEST_HARD =
 #
 # @note Stability Level: development
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/metrics.rb:1374
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/metrics.rb:1388
 OpenTelemetry::SemConv::Incubating::K8S::K8S_RESOURCEQUOTA_MEMORY_REQUEST_USED = T.let(T.unsafe(nil), String)
 
 # The name of the resource quota.
 #
 # @note Stability Level: development
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/attributes.rb:797
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/attributes.rb:879
 OpenTelemetry::SemConv::Incubating::K8S::K8S_RESOURCEQUOTA_NAME = T.let(T.unsafe(nil), String)
 
 # The object count limits in a specific namespace.
@@ -10251,7 +10435,7 @@ OpenTelemetry::SemConv::Incubating::K8S::K8S_RESOURCEQUOTA_NAME = T.let(T.unsafe
 #
 # @note Stability Level: development
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/metrics.rb:1383
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/metrics.rb:1397
 OpenTelemetry::SemConv::Incubating::K8S::K8S_RESOURCEQUOTA_OBJECT_COUNT_HARD = T.let(T.unsafe(nil), String)
 
 # The object count limits in a specific namespace.
@@ -10262,7 +10446,7 @@ OpenTelemetry::SemConv::Incubating::K8S::K8S_RESOURCEQUOTA_OBJECT_COUNT_HARD = T
 #
 # @note Stability Level: development
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/metrics.rb:1392
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/metrics.rb:1406
 OpenTelemetry::SemConv::Incubating::K8S::K8S_RESOURCEQUOTA_OBJECT_COUNT_USED = T.let(T.unsafe(nil), String)
 
 # The total number of PersistentVolumeClaims that can exist in the namespace.
@@ -10276,7 +10460,7 @@ OpenTelemetry::SemConv::Incubating::K8S::K8S_RESOURCEQUOTA_OBJECT_COUNT_USED = T
 #
 # @note Stability Level: development
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/metrics.rb:1404
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/metrics.rb:1418
 OpenTelemetry::SemConv::Incubating::K8S::K8S_RESOURCEQUOTA_PERSISTENTVOLUMECLAIM_COUNT_HARD = T.let(T.unsafe(nil), String)
 
 # The total number of PersistentVolumeClaims that can exist in the namespace.
@@ -10290,7 +10474,7 @@ OpenTelemetry::SemConv::Incubating::K8S::K8S_RESOURCEQUOTA_PERSISTENTVOLUMECLAIM
 #
 # @note Stability Level: development
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/metrics.rb:1416
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/metrics.rb:1430
 OpenTelemetry::SemConv::Incubating::K8S::K8S_RESOURCEQUOTA_PERSISTENTVOLUMECLAIM_COUNT_USED = T.let(T.unsafe(nil), String)
 
 # The name of the K8s resource a resource quota defines.
@@ -10299,7 +10483,7 @@ OpenTelemetry::SemConv::Incubating::K8S::K8S_RESOURCEQUOTA_PERSISTENTVOLUMECLAIM
 #
 # @note Stability Level: development
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/attributes.rb:804
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/attributes.rb:886
 OpenTelemetry::SemConv::Incubating::K8S::K8S_RESOURCEQUOTA_RESOURCE_NAME = T.let(T.unsafe(nil), String)
 
 # The storage requests in a specific namespace.
@@ -10313,7 +10497,7 @@ OpenTelemetry::SemConv::Incubating::K8S::K8S_RESOURCEQUOTA_RESOURCE_NAME = T.let
 #
 # @note Stability Level: development
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/metrics.rb:1428
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/metrics.rb:1442
 OpenTelemetry::SemConv::Incubating::K8S::K8S_RESOURCEQUOTA_STORAGE_REQUEST_HARD = T.let(T.unsafe(nil), String)
 
 # The storage requests in a specific namespace.
@@ -10327,14 +10511,14 @@ OpenTelemetry::SemConv::Incubating::K8S::K8S_RESOURCEQUOTA_STORAGE_REQUEST_HARD 
 #
 # @note Stability Level: development
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/metrics.rb:1440
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/metrics.rb:1454
 OpenTelemetry::SemConv::Incubating::K8S::K8S_RESOURCEQUOTA_STORAGE_REQUEST_USED = T.let(T.unsafe(nil), String)
 
 # The UID of the resource quota.
 #
 # @note Stability Level: development
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/attributes.rb:809
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/attributes.rb:891
 OpenTelemetry::SemConv::Incubating::K8S::K8S_RESOURCEQUOTA_UID = T.let(T.unsafe(nil), String)
 
 # Must be called with a key for the full attribute name. See notes below about the expectations
@@ -10354,7 +10538,7 @@ OpenTelemetry::SemConv::Incubating::K8S::K8S_RESOURCEQUOTA_UID = T.let(T.unsafe(
 #
 # @note Stability Level: development
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/attributes.rb:827
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/attributes.rb:909
 OpenTelemetry::SemConv::Incubating::K8S::K8S_SERVICE_ANNOTATION_LAMBDA = T.let(T.unsafe(nil), Proc)
 
 # The address type of the service endpoint.
@@ -10367,7 +10551,7 @@ OpenTelemetry::SemConv::Incubating::K8S::K8S_SERVICE_ANNOTATION_LAMBDA = T.let(T
 #
 # @note Stability Level: development
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/attributes.rb:838
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/attributes.rb:920
 OpenTelemetry::SemConv::Incubating::K8S::K8S_SERVICE_ENDPOINT_ADDRESS_TYPE = T.let(T.unsafe(nil), String)
 
 # The condition of the service endpoint.
@@ -10378,7 +10562,7 @@ OpenTelemetry::SemConv::Incubating::K8S::K8S_SERVICE_ENDPOINT_ADDRESS_TYPE = T.l
 #
 # @note Stability Level: development
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/attributes.rb:847
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/attributes.rb:929
 OpenTelemetry::SemConv::Incubating::K8S::K8S_SERVICE_ENDPOINT_CONDITION = T.let(T.unsafe(nil), String)
 
 # Number of endpoints for a service by condition and address type.
@@ -10405,7 +10589,7 @@ OpenTelemetry::SemConv::Incubating::K8S::K8S_SERVICE_ENDPOINT_CONDITION = T.let(
 #
 # @note Stability Level: development
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/metrics.rb:1465
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/metrics.rb:1479
 OpenTelemetry::SemConv::Incubating::K8S::K8S_SERVICE_ENDPOINT_COUNT = T.let(T.unsafe(nil), String)
 
 # The zone of the service endpoint.
@@ -10421,7 +10605,7 @@ OpenTelemetry::SemConv::Incubating::K8S::K8S_SERVICE_ENDPOINT_COUNT = T.let(T.un
 #
 # @note Stability Level: development
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/attributes.rb:861
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/attributes.rb:943
 OpenTelemetry::SemConv::Incubating::K8S::K8S_SERVICE_ENDPOINT_ZONE = T.let(T.unsafe(nil), String)
 
 # Must be called with a key for the full attribute name. See notes below about the expectations
@@ -10441,7 +10625,7 @@ OpenTelemetry::SemConv::Incubating::K8S::K8S_SERVICE_ENDPOINT_ZONE = T.let(T.uns
 #
 # @note Stability Level: development
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/attributes.rb:879
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/attributes.rb:961
 OpenTelemetry::SemConv::Incubating::K8S::K8S_SERVICE_LABEL_LAMBDA = T.let(T.unsafe(nil), Proc)
 
 # Number of load balancer ingress points (external IPs/hostnames) assigned to the service.
@@ -10461,14 +10645,14 @@ OpenTelemetry::SemConv::Incubating::K8S::K8S_SERVICE_LABEL_LAMBDA = T.let(T.unsa
 #
 # @note Stability Level: development
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/metrics.rb:1483
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/metrics.rb:1497
 OpenTelemetry::SemConv::Incubating::K8S::K8S_SERVICE_LOAD_BALANCER_INGRESS_COUNT = T.let(T.unsafe(nil), String)
 
 # The name of the Service.
 #
 # @note Stability Level: development
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/attributes.rb:884
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/attributes.rb:966
 OpenTelemetry::SemConv::Incubating::K8S::K8S_SERVICE_NAME = T.let(T.unsafe(nil), String)
 
 # Whether the Service publishes not-ready endpoints.
@@ -10481,7 +10665,7 @@ OpenTelemetry::SemConv::Incubating::K8S::K8S_SERVICE_NAME = T.let(T.unsafe(nil),
 #
 # @note Stability Level: development
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/attributes.rb:895
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/attributes.rb:977
 OpenTelemetry::SemConv::Incubating::K8S::K8S_SERVICE_PUBLISH_NOT_READY_ADDRESSES = T.let(T.unsafe(nil), String)
 
 # Must be called with a key for the full attribute name. See notes below about the expectations
@@ -10503,7 +10687,7 @@ OpenTelemetry::SemConv::Incubating::K8S::K8S_SERVICE_PUBLISH_NOT_READY_ADDRESSES
 #
 # @note Stability Level: development
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/attributes.rb:915
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/attributes.rb:997
 OpenTelemetry::SemConv::Incubating::K8S::K8S_SERVICE_SELECTOR_LAMBDA = T.let(T.unsafe(nil), Proc)
 
 # The traffic distribution policy for the Service.
@@ -10518,7 +10702,7 @@ OpenTelemetry::SemConv::Incubating::K8S::K8S_SERVICE_SELECTOR_LAMBDA = T.let(T.u
 #
 # @note Stability Level: development
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/attributes.rb:928
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/attributes.rb:1010
 OpenTelemetry::SemConv::Incubating::K8S::K8S_SERVICE_TRAFFIC_DISTRIBUTION = T.let(T.unsafe(nil), String)
 
 # The type of the Kubernetes Service.
@@ -10528,14 +10712,14 @@ OpenTelemetry::SemConv::Incubating::K8S::K8S_SERVICE_TRAFFIC_DISTRIBUTION = T.le
 #
 # @note Stability Level: development
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/attributes.rb:936
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/attributes.rb:1018
 OpenTelemetry::SemConv::Incubating::K8S::K8S_SERVICE_TYPE = T.let(T.unsafe(nil), String)
 
 # The UID of the Service.
 #
 # @note Stability Level: development
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/attributes.rb:941
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/attributes.rb:1023
 OpenTelemetry::SemConv::Incubating::K8S::K8S_SERVICE_UID = T.let(T.unsafe(nil), String)
 
 # Must be called with a key for the full attribute name. See notes below about the expectations
@@ -10557,7 +10741,7 @@ OpenTelemetry::SemConv::Incubating::K8S::K8S_SERVICE_UID = T.let(T.unsafe(nil), 
 #
 # @deprecated Now available in the stable namespace at {OpenTelemetry::SemConv::K8S::K8S_STATEFULSET_ANNOTATION_LAMBDA}.
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/attributes.rb:961
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/attributes.rb:1043
 OpenTelemetry::SemConv::Incubating::K8S::K8S_STATEFULSET_ANNOTATION_LAMBDA = T.let(T.unsafe(nil), Proc)
 
 # Deprecated, use `k8s.statefulset.pod.current` instead.
@@ -10568,7 +10752,7 @@ OpenTelemetry::SemConv::Incubating::K8S::K8S_STATEFULSET_ANNOTATION_LAMBDA = T.l
 # @note Stability Level: development
 # @deprecated Replaced by `k8s.statefulset.pod.current`.
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/metrics.rb:1492
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/metrics.rb:1506
 OpenTelemetry::SemConv::Incubating::K8S::K8S_STATEFULSET_CURRENT_PODS = T.let(T.unsafe(nil), String)
 
 # Deprecated, use `k8s.statefulset.pod.desired` instead.
@@ -10579,7 +10763,7 @@ OpenTelemetry::SemConv::Incubating::K8S::K8S_STATEFULSET_CURRENT_PODS = T.let(T.
 # @note Stability Level: development
 # @deprecated Replaced by `k8s.statefulset.pod.desired`.
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/metrics.rb:1501
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/metrics.rb:1515
 OpenTelemetry::SemConv::Incubating::K8S::K8S_STATEFULSET_DESIRED_PODS = T.let(T.unsafe(nil), String)
 
 # Must be called with a key for the full attribute name. See notes below about the expectations
@@ -10601,7 +10785,7 @@ OpenTelemetry::SemConv::Incubating::K8S::K8S_STATEFULSET_DESIRED_PODS = T.let(T.
 #
 # @deprecated Now available in the stable namespace at {OpenTelemetry::SemConv::K8S::K8S_STATEFULSET_LABEL_LAMBDA}.
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/attributes.rb:981
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/attributes.rb:1063
 OpenTelemetry::SemConv::Incubating::K8S::K8S_STATEFULSET_LABEL_LAMBDA = T.let(T.unsafe(nil), Proc)
 
 # The name of the StatefulSet.
@@ -10610,7 +10794,7 @@ OpenTelemetry::SemConv::Incubating::K8S::K8S_STATEFULSET_LABEL_LAMBDA = T.let(T.
 #
 # @deprecated Now available in the stable namespace at {OpenTelemetry::SemConv::K8S::K8S_STATEFULSET_NAME}.
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/attributes.rb:988
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/attributes.rb:1070
 OpenTelemetry::SemConv::Incubating::K8S::K8S_STATEFULSET_NAME = T.let(T.unsafe(nil), String)
 
 # Total number of available replica pods (ready for at least minReadySeconds) targeted by this statefulset.
@@ -10620,7 +10804,7 @@ OpenTelemetry::SemConv::Incubating::K8S::K8S_STATEFULSET_NAME = T.let(T.unsafe(n
 #
 # @note Stability Level: development
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/metrics.rb:1509
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/metrics.rb:1523
 OpenTelemetry::SemConv::Incubating::K8S::K8S_STATEFULSET_POD_AVAILABLE = T.let(T.unsafe(nil), String)
 
 # The number of replica pods created by the statefulset controller from the statefulset version indicated by currentRevision.
@@ -10630,7 +10814,7 @@ OpenTelemetry::SemConv::Incubating::K8S::K8S_STATEFULSET_POD_AVAILABLE = T.let(T
 #
 # @note Stability Level: development
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/metrics.rb:1517
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/metrics.rb:1531
 OpenTelemetry::SemConv::Incubating::K8S::K8S_STATEFULSET_POD_CURRENT = T.let(T.unsafe(nil), String)
 
 # Number of desired replica pods in this statefulset.
@@ -10640,7 +10824,7 @@ OpenTelemetry::SemConv::Incubating::K8S::K8S_STATEFULSET_POD_CURRENT = T.let(T.u
 #
 # @note Stability Level: development
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/metrics.rb:1525
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/metrics.rb:1539
 OpenTelemetry::SemConv::Incubating::K8S::K8S_STATEFULSET_POD_DESIRED = T.let(T.unsafe(nil), String)
 
 # The number of replica pods created for this statefulset with a Ready Condition.
@@ -10650,7 +10834,7 @@ OpenTelemetry::SemConv::Incubating::K8S::K8S_STATEFULSET_POD_DESIRED = T.let(T.u
 #
 # @note Stability Level: development
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/metrics.rb:1533
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/metrics.rb:1547
 OpenTelemetry::SemConv::Incubating::K8S::K8S_STATEFULSET_POD_READY = T.let(T.unsafe(nil), String)
 
 # Number of replica pods created by the statefulset controller from the statefulset version indicated by updateRevision.
@@ -10660,7 +10844,7 @@ OpenTelemetry::SemConv::Incubating::K8S::K8S_STATEFULSET_POD_READY = T.let(T.uns
 #
 # @note Stability Level: development
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/metrics.rb:1541
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/metrics.rb:1555
 OpenTelemetry::SemConv::Incubating::K8S::K8S_STATEFULSET_POD_UPDATED = T.let(T.unsafe(nil), String)
 
 # Deprecated, use `k8s.statefulset.pod.ready` instead.
@@ -10671,7 +10855,7 @@ OpenTelemetry::SemConv::Incubating::K8S::K8S_STATEFULSET_POD_UPDATED = T.let(T.u
 # @note Stability Level: development
 # @deprecated Replaced by `k8s.statefulset.pod.ready`.
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/metrics.rb:1550
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/metrics.rb:1564
 OpenTelemetry::SemConv::Incubating::K8S::K8S_STATEFULSET_READY_PODS = T.let(T.unsafe(nil), String)
 
 # The UID of the StatefulSet.
@@ -10680,7 +10864,7 @@ OpenTelemetry::SemConv::Incubating::K8S::K8S_STATEFULSET_READY_PODS = T.let(T.un
 #
 # @deprecated Now available in the stable namespace at {OpenTelemetry::SemConv::K8S::K8S_STATEFULSET_UID}.
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/attributes.rb:995
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/attributes.rb:1077
 OpenTelemetry::SemConv::Incubating::K8S::K8S_STATEFULSET_UID = T.let(T.unsafe(nil), String)
 
 # Deprecated, use `k8s.statefulset.pod.updated` instead.
@@ -10691,28 +10875,30 @@ OpenTelemetry::SemConv::Incubating::K8S::K8S_STATEFULSET_UID = T.let(T.unsafe(ni
 # @note Stability Level: development
 # @deprecated Replaced by `k8s.statefulset.pod.updated`.
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/metrics.rb:1559
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/metrics.rb:1573
 OpenTelemetry::SemConv::Incubating::K8S::K8S_STATEFULSET_UPDATED_PODS = T.let(T.unsafe(nil), String)
 
 # The name of K8s [StorageClass](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.34/#storageclass-v1-storage-k8s-io) object.
 #
 # @note Stability Level: development
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/attributes.rb:1000
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/attributes.rb:1082
 OpenTelemetry::SemConv::Incubating::K8S::K8S_STORAGECLASS_NAME = T.let(T.unsafe(nil), String)
 
-# The name of the K8s volume.
+# Deprecated, use `k8s.pod.volume.name` instead.
 #
 # @note Stability Level: development
+# @deprecated Replaced by `k8s.pod.volume.name`.
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/attributes.rb:1005
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/attributes.rb:1088
 OpenTelemetry::SemConv::Incubating::K8S::K8S_VOLUME_NAME = T.let(T.unsafe(nil), String)
 
-# The type of the K8s volume.
+# Deprecated, use `k8s.pod.volume.type` instead.
 #
 # @note Stability Level: development
+# @deprecated Replaced by `k8s.pod.volume.type`.
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/attributes.rb:1010
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/k8s/attributes.rb:1094
 OpenTelemetry::SemConv::Incubating::K8S::K8S_VOLUME_TYPE = T.let(T.unsafe(nil), String)
 
 # pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/kafka/attributes.rb:24
@@ -11888,30 +12074,52 @@ OpenTelemetry::SemConv::Incubating::NETWORK::NETWORK_PROTOCOL_NAME = T.let(T.uns
 # pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/network/attributes.rb:220
 OpenTelemetry::SemConv::Incubating::NETWORK::NETWORK_PROTOCOL_VERSION = T.let(T.unsafe(nil), String)
 
-# [OSI transport layer](https://wikipedia.org/wiki/Transport_layer) or [inter-process communication method](https://wikipedia.org/wiki/Inter-process_communication).
+# [OSI transport layer](https://wikipedia.org/wiki/Transport_layer), [IANA protocol number](https://www.iana.org/assignments/protocol-numbers) keyword for IP packets, or [inter-process communication method](https://wikipedia.org/wiki/Inter-process_communication).
 #
 # The value SHOULD be normalized to lowercase.
+#
+# For IP packets, well-known values are IANA protocol-number
+# keywords, lowercased
+# ([Assigned Internet Protocol Numbers](https://www.iana.org/assignments/protocol-numbers))
+# from the IPv4 `Protocol` or IPv6 `Next Header` field. `ipv4` and
+# `ipv6` mean IP-in-IP encapsulation, not `network.type`. `pipe`,
+# `unix`, and `quic` are not IANA protocol numbers.
 #
 # Consider always setting the transport when setting a port number, since
 # a port number is ambiguous without knowing the transport. For example
 # different processes could be listening on TCP port 12345 and UDP port 12345.
 #
+# If the instrumentation unwraps IP-in-IP, GRE, or ESP, it SHOULD set
+# `network.transport` to the inner protocol. Otherwise it MAY emit
+# `ipv4`, `ipv6`, `gre`, or `esp`.
+#
 # @note Stability Level: stable
 #
 # @deprecated Now available in the stable namespace at {OpenTelemetry::SemConv::NETWORK::NETWORK_TRANSPORT}.
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/network/attributes.rb:233
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/network/attributes.rb:244
 OpenTelemetry::SemConv::Incubating::NETWORK::NETWORK_TRANSPORT = T.let(T.unsafe(nil), String)
 
-# [OSI network layer](https://wikipedia.org/wiki/Network_layer) or non-OSI equivalent.
+# [EtherType](https://wikipedia.org/wiki/EtherType) of the observed frame, or [OSI network layer](https://wikipedia.org/wiki/Network_layer) / non-OSI equivalent for non-Ethernet networks.
 #
 # The value SHOULD be normalized to lowercase.
+#
+# Well-known values are IEEE 802 EtherTypes. See
+# [IANA IEEE 802 Numbers](https://www.iana.org/assignments/ieee-802-numbers#ieee-802-numbers-1).
+# An EtherType may name an L2 encapsulation (`vlan`) or an L3 payload
+# (`ipv4`).
+#
+# If the instrumentation unwraps L2 encapsulations (`vlan`, `qinq`,
+# `macsec`, `pbb`), it SHOULD set `network.type` to the inner EtherType.
+# Otherwise it MAY emit the encapsulation type.
+#
+# `ipv4` and `ipv6` here are EtherTypes, not IANA protocol numbers.
 #
 # @note Stability Level: stable
 #
 # @deprecated Now available in the stable namespace at {OpenTelemetry::SemConv::NETWORK::NETWORK_TYPE}.
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/network/attributes.rb:242
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/network/attributes.rb:264
 OpenTelemetry::SemConv::Incubating::NETWORK::NETWORK_TYPE = T.let(T.unsafe(nil), String)
 
 # pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/nfs/attributes.rb:24
@@ -12834,10 +13042,12 @@ OpenTelemetry::SemConv::Incubating::OTEL::OTEL_SDK_LOG_CREATED = T.let(T.unsafe(
 #
 # For successful collections, `error.type` MUST NOT be set. For failed collections, `error.type` SHOULD contain the failure cause.
 # It can happen that metrics collection is successful for some MetricProducers, while others fail. In that case `error.type` SHOULD be set to any of the failure causes.
+# Pull-based metric readers SHOULD record this metric during collection.
+# When a metric reader delegates collection to a wrapped `MetricReader`, implementations SHOULD NOT record this metric twice for the same collection.
 #
 # @note Stability Level: development
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/otel/metrics.rb:128
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/otel/metrics.rb:130
 OpenTelemetry::SemConv::Incubating::OTEL::OTEL_SDK_METRIC_READER_COLLECTION_DURATION = T.let(T.unsafe(nil), String)
 
 # The number of log records for which the processing has finished, either successful or failed.
@@ -12846,6 +13056,8 @@ OpenTelemetry::SemConv::Incubating::OTEL::OTEL_SDK_METRIC_READER_COLLECTION_DURA
 # SDK Batching Log Record Processors MUST use `queue_full` as the value of `error.type` for log records dropped due to a full queue.
 # If a processor reports a log record dropped because it has already been shut down, `error.type` MUST be `already_shutdown`.
 # Whether and when a processor drops such log records is governed by the SDK specification, not by this metric.
+# `queue_full` drops (and `already_shutdown` drops, when reported) MUST be reflected in this metric no later than the next
+# collection after they occur, and MUST NOT depend on the processor's background worker, export, flush, or shutdown.
 # For the SDK Simple and Batching Log Record Processors, a log record MUST be counted as successfully processed at the point the
 # processor invokes the export operation. For batching processors, all log records in the batch passed to the exporter are counted
 # at that point; log records accepted into the processor's queue but not yet passed to the exporter have not been processed.
@@ -12855,16 +13067,16 @@ OpenTelemetry::SemConv::Incubating::OTEL::OTEL_SDK_METRIC_READER_COLLECTION_DURA
 #
 # @note Stability Level: development
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/otel/metrics.rb:144
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/otel/metrics.rb:148
 OpenTelemetry::SemConv::Incubating::OTEL::OTEL_SDK_PROCESSOR_LOG_PROCESSED = T.let(T.unsafe(nil), String)
 
-# The maximum number of log records the queue of a given instance of an SDK Log Record processor can hold.
+# The maximum number of log records the queue of a given instance of an SDK log processor can hold.
 #
-# Only applies to Log Record processors which use a queue, e.g. the SDK Batching Log Record Processor.
+# Only applies to log record processors which use a queue, e.g. the SDK Batching Log Record Processor.
 #
 # @note Stability Level: development
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/otel/metrics.rb:151
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/otel/metrics.rb:155
 OpenTelemetry::SemConv::Incubating::OTEL::OTEL_SDK_PROCESSOR_LOG_QUEUE_CAPACITY = T.let(T.unsafe(nil), String)
 
 # The number of log records in the queue of a given instance of an SDK log processor.
@@ -12873,7 +13085,7 @@ OpenTelemetry::SemConv::Incubating::OTEL::OTEL_SDK_PROCESSOR_LOG_QUEUE_CAPACITY 
 #
 # @note Stability Level: development
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/otel/metrics.rb:158
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/otel/metrics.rb:162
 OpenTelemetry::SemConv::Incubating::OTEL::OTEL_SDK_PROCESSOR_LOG_QUEUE_SIZE = T.let(T.unsafe(nil), String)
 
 # The number of spans for which the processing has finished, either successful or failed.
@@ -12882,6 +13094,10 @@ OpenTelemetry::SemConv::Incubating::OTEL::OTEL_SDK_PROCESSOR_LOG_QUEUE_SIZE = T.
 # SDK Batching Span Processors MUST use `queue_full` as the value of `error.type` for spans dropped due to a full queue.
 # If a processor reports a span dropped because it has already been shut down, `error.type` MUST be `already_shutdown`.
 # Whether and when a processor drops such spans is governed by the SDK specification, not by this metric.
+# `queue_full` drops (and `already_shutdown` drops, when reported) MUST be reflected in this metric no later than the next
+# collection after they occur, and MUST NOT depend on the processor's background worker, export, flush, or shutdown.
+# For the SDK Simple and Batching Span Processors, non-sampled spans (i.e. spans without the `Sampled` flag set,
+# such as `RECORD_ONLY` spans) MUST NOT be counted by this metric, either during normal operation or after shutdown.
 # For the SDK Simple and Batching Span Processors, a span MUST be counted as successfully processed at the point the processor
 # invokes the export operation. For batching processors, all spans in the batch passed to the exporter are counted at that point;
 # spans accepted into the processor's queue but not yet passed to the exporter have not been processed.
@@ -12891,7 +13107,7 @@ OpenTelemetry::SemConv::Incubating::OTEL::OTEL_SDK_PROCESSOR_LOG_QUEUE_SIZE = T.
 #
 # @note Stability Level: development
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/otel/metrics.rb:174
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/otel/metrics.rb:182
 OpenTelemetry::SemConv::Incubating::OTEL::OTEL_SDK_PROCESSOR_SPAN_PROCESSED = T.let(T.unsafe(nil), String)
 
 # Deprecated, use `otel.sdk.processor.span.processed` instead.
@@ -12899,7 +13115,7 @@ OpenTelemetry::SemConv::Incubating::OTEL::OTEL_SDK_PROCESSOR_SPAN_PROCESSED = T.
 # @note Stability Level: development
 # @deprecated Replaced by `otel.sdk.processor.span.processed`.
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/otel/metrics.rb:180
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/otel/metrics.rb:188
 OpenTelemetry::SemConv::Incubating::OTEL::OTEL_SDK_PROCESSOR_SPAN_PROCESSED_COUNT = T.let(T.unsafe(nil), String)
 
 # The maximum number of spans the queue of a given instance of an SDK span processor can hold.
@@ -12908,7 +13124,7 @@ OpenTelemetry::SemConv::Incubating::OTEL::OTEL_SDK_PROCESSOR_SPAN_PROCESSED_COUN
 #
 # @note Stability Level: development
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/otel/metrics.rb:187
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/otel/metrics.rb:195
 OpenTelemetry::SemConv::Incubating::OTEL::OTEL_SDK_PROCESSOR_SPAN_QUEUE_CAPACITY = T.let(T.unsafe(nil), String)
 
 # The number of spans in the queue of a given instance of an SDK span processor.
@@ -12917,7 +13133,7 @@ OpenTelemetry::SemConv::Incubating::OTEL::OTEL_SDK_PROCESSOR_SPAN_QUEUE_CAPACITY
 #
 # @note Stability Level: development
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/otel/metrics.rb:194
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/otel/metrics.rb:202
 OpenTelemetry::SemConv::Incubating::OTEL::OTEL_SDK_PROCESSOR_SPAN_QUEUE_SIZE = T.let(T.unsafe(nil), String)
 
 # Use `otel.sdk.span.started` minus `otel.sdk.span.live` to derive this value.
@@ -12925,7 +13141,7 @@ OpenTelemetry::SemConv::Incubating::OTEL::OTEL_SDK_PROCESSOR_SPAN_QUEUE_SIZE = T
 # @note Stability Level: development
 # @deprecated Obsoleted.
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/otel/metrics.rb:200
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/otel/metrics.rb:208
 OpenTelemetry::SemConv::Incubating::OTEL::OTEL_SDK_SPAN_ENDED = T.let(T.unsafe(nil), String)
 
 # Use `otel.sdk.span.started` minus `otel.sdk.span.live` to derive this value.
@@ -12933,7 +13149,7 @@ OpenTelemetry::SemConv::Incubating::OTEL::OTEL_SDK_SPAN_ENDED = T.let(T.unsafe(n
 # @note Stability Level: development
 # @deprecated Obsoleted.
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/otel/metrics.rb:206
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/otel/metrics.rb:214
 OpenTelemetry::SemConv::Incubating::OTEL::OTEL_SDK_SPAN_ENDED_COUNT = T.let(T.unsafe(nil), String)
 
 # The number of created spans with `recording=true` for which the end operation has not been called yet.
@@ -12942,7 +13158,7 @@ OpenTelemetry::SemConv::Incubating::OTEL::OTEL_SDK_SPAN_ENDED_COUNT = T.let(T.un
 #
 # @note Stability Level: development
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/otel/metrics.rb:213
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/otel/metrics.rb:221
 OpenTelemetry::SemConv::Incubating::OTEL::OTEL_SDK_SPAN_LIVE = T.let(T.unsafe(nil), String)
 
 # Deprecated, use `otel.sdk.span.live` instead.
@@ -12950,7 +13166,7 @@ OpenTelemetry::SemConv::Incubating::OTEL::OTEL_SDK_SPAN_LIVE = T.let(T.unsafe(ni
 # @note Stability Level: development
 # @deprecated Replaced by `otel.sdk.span.live`.
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/otel/metrics.rb:219
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/otel/metrics.rb:227
 OpenTelemetry::SemConv::Incubating::OTEL::OTEL_SDK_SPAN_LIVE_COUNT = T.let(T.unsafe(nil), String)
 
 # The number of created spans.
@@ -12959,7 +13175,7 @@ OpenTelemetry::SemConv::Incubating::OTEL::OTEL_SDK_SPAN_LIVE_COUNT = T.let(T.uns
 #
 # @note Stability Level: development
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/otel/metrics.rb:226
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/otel/metrics.rb:234
 OpenTelemetry::SemConv::Incubating::OTEL::OTEL_SDK_SPAN_STARTED = T.let(T.unsafe(nil), String)
 
 # Determines whether the span has a parent span, and if so, [whether it is a remote parent](https://opentelemetry.io/docs/specs/otel/trace/api/#isremote)
@@ -13547,19 +13763,37 @@ OpenTelemetry::SemConv::Incubating::PROFILE::PROFILE_FRAME_TYPE = T.let(T.unsafe
 # pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/rabbitmq/attributes.rb:24
 module OpenTelemetry::SemConv::Incubating::RABBITMQ; end
 
+# The RabbitMQ cluster name, obtained from the broker metadata exposed through the RabbitMQ client API.
+#
+# RabbitMQ derives the default [cluster name](https://www.rabbitmq.com/docs/configure#cluster-name) from the first node in the cluster.
+#
+# @note Stability Level: development
+#
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/rabbitmq/attributes.rb:32
+OpenTelemetry::SemConv::Incubating::RABBITMQ::RABBITMQ_CLUSTER_NAME = T.let(T.unsafe(nil), String)
+
 # RabbitMQ message routing key.
 #
 # @note Stability Level: development
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/rabbitmq/attributes.rb:30
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/rabbitmq/attributes.rb:37
 OpenTelemetry::SemConv::Incubating::RABBITMQ::RABBITMQ_DESTINATION_ROUTING_KEY = T.let(T.unsafe(nil), String)
 
 # RabbitMQ message delivery tag
 #
 # @note Stability Level: development
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/rabbitmq/attributes.rb:35
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/rabbitmq/attributes.rb:42
 OpenTelemetry::SemConv::Incubating::RABBITMQ::RABBITMQ_MESSAGE_DELIVERY_TAG = T.let(T.unsafe(nil), String)
+
+# The name of the RabbitMQ virtual host that the messaging operation is scoped to.
+#
+# RabbitMQ [virtual hosts](https://www.rabbitmq.com/docs/vhosts) provide logical grouping and separation of resources (exchanges, queues, bindings) within a single broker or cluster.
+#
+# @note Stability Level: development
+#
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/rabbitmq/attributes.rb:49
+OpenTelemetry::SemConv::Incubating::RABBITMQ::RABBITMQ_VHOST_NAME = T.let(T.unsafe(nil), String)
 
 # pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/rocketmq/attributes.rb:24
 module OpenTelemetry::SemConv::Incubating::ROCKETMQ; end
@@ -13606,7 +13840,7 @@ OpenTelemetry::SemConv::Incubating::ROCKETMQ::ROCKETMQ_MESSAGE_KEYS = T.let(T.un
 # pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/rocketmq/attributes.rb:55
 OpenTelemetry::SemConv::Incubating::ROCKETMQ::ROCKETMQ_MESSAGE_TAG = T.let(T.unsafe(nil), String)
 
-# Type of message.
+# The [message type](https://github.com/apache/rocketmq-apis/blob/da7c0b23cc43df7947ba9a308c51dd6e73e057fb/apache/rocketmq/v2/definition.proto#L135-L155) as classified by RocketMQ.
 #
 # @note Stability Level: development
 #
@@ -14268,9 +14502,11 @@ module OpenTelemetry::SemConv::Incubating::SERVICE; end
 #
 # Application developers are encouraged to set `service.criticality` to express the operational importance of their services. Telemetry consumers MAY use this attribute to optimize telemetry collection or improve user experience.
 #
-# @note Stability Level: alpha
+# @note Stability Level: stable
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/service/attributes.rb:32
+# @deprecated Now available in the stable namespace at {OpenTelemetry::SemConv::SERVICE::SERVICE_CRITICALITY}.
+#
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/service/attributes.rb:34
 OpenTelemetry::SemConv::Incubating::SERVICE::SERVICE_CRITICALITY = T.let(T.unsafe(nil), String)
 
 # Identifier of the cost center associated with the service instance.
@@ -14279,7 +14515,7 @@ OpenTelemetry::SemConv::Incubating::SERVICE::SERVICE_CRITICALITY = T.let(T.unsaf
 #
 # @note Stability Level: development
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/service/attributes.rb:39
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/service/attributes.rb:41
 OpenTelemetry::SemConv::Incubating::SERVICE::SERVICE_INSTANCE_COST_CENTER_ID = T.let(T.unsafe(nil), String)
 
 # Name of the cost center associated with the service instance.
@@ -14288,7 +14524,7 @@ OpenTelemetry::SemConv::Incubating::SERVICE::SERVICE_INSTANCE_COST_CENTER_ID = T
 #
 # @note Stability Level: development
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/service/attributes.rb:46
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/service/attributes.rb:48
 OpenTelemetry::SemConv::Incubating::SERVICE::SERVICE_INSTANCE_COST_CENTER_NAME = T.let(T.unsafe(nil), String)
 
 # The string ID of the service instance.
@@ -14324,7 +14560,7 @@ OpenTelemetry::SemConv::Incubating::SERVICE::SERVICE_INSTANCE_COST_CENTER_NAME =
 #
 # @deprecated Now available in the stable namespace at {OpenTelemetry::SemConv::SERVICE::SERVICE_INSTANCE_ID}.
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/service/attributes.rb:80
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/service/attributes.rb:82
 OpenTelemetry::SemConv::Incubating::SERVICE::SERVICE_INSTANCE_ID = T.let(T.unsafe(nil), String)
 
 # Logical name of the service.
@@ -14336,7 +14572,7 @@ OpenTelemetry::SemConv::Incubating::SERVICE::SERVICE_INSTANCE_ID = T.let(T.unsaf
 #
 # @deprecated Now available in the stable namespace at {OpenTelemetry::SemConv::SERVICE::SERVICE_NAME}.
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/service/attributes.rb:90
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/service/attributes.rb:92
 OpenTelemetry::SemConv::Incubating::SERVICE::SERVICE_NAME = T.let(T.unsafe(nil), String)
 
 # A namespace for `service.name`.
@@ -14347,7 +14583,7 @@ OpenTelemetry::SemConv::Incubating::SERVICE::SERVICE_NAME = T.let(T.unsafe(nil),
 #
 # @deprecated Now available in the stable namespace at {OpenTelemetry::SemConv::SERVICE::SERVICE_NAMESPACE}.
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/service/attributes.rb:99
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/service/attributes.rb:101
 OpenTelemetry::SemConv::Incubating::SERVICE::SERVICE_NAMESPACE = T.let(T.unsafe(nil), String)
 
 # Logical name of the service on the other side of the connection. SHOULD be equal to the actual [`service.name`](/docs/resource/README.md#service) resource attribute of the remote service if any.
@@ -14355,7 +14591,7 @@ OpenTelemetry::SemConv::Incubating::SERVICE::SERVICE_NAMESPACE = T.let(T.unsafe(
 # @note Stability Level: development
 # @deprecated Use `server.service.name` on the client side or `client.service.name` on the server side.
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/service/attributes.rb:105
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/service/attributes.rb:107
 OpenTelemetry::SemConv::Incubating::SERVICE::SERVICE_PEER_NAME = T.let(T.unsafe(nil), String)
 
 # Logical namespace of the service on the other side of the connection. SHOULD be equal to the actual [`service.namespace`](/docs/resource/README.md#service) resource attribute of the remote service if any.
@@ -14363,7 +14599,7 @@ OpenTelemetry::SemConv::Incubating::SERVICE::SERVICE_PEER_NAME = T.let(T.unsafe(
 # @note Stability Level: development
 # @deprecated Use `server.service.namespace` on the client side or `client.service.namespace` on the server side.
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/service/attributes.rb:111
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/service/attributes.rb:113
 OpenTelemetry::SemConv::Incubating::SERVICE::SERVICE_PEER_NAMESPACE = T.let(T.unsafe(nil), String)
 
 # The version string of the service component. The format is not defined by these conventions.
@@ -14372,7 +14608,7 @@ OpenTelemetry::SemConv::Incubating::SERVICE::SERVICE_PEER_NAMESPACE = T.let(T.un
 #
 # @deprecated Now available in the stable namespace at {OpenTelemetry::SemConv::SERVICE::SERVICE_VERSION}.
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/service/attributes.rb:118
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/service/attributes.rb:120
 OpenTelemetry::SemConv::Incubating::SERVICE::SERVICE_VERSION = T.let(T.unsafe(nil), String)
 
 # pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/session/attributes.rb:24
@@ -14381,15 +14617,17 @@ module OpenTelemetry::SemConv::Incubating::SESSION; end
 # A unique ID to identify a session.
 #
 # @note Stability Level: development
+# @deprecated Moved to the [OpenTelemetry Client-Side semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-client-side).
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/session/attributes.rb:30
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/session/attributes.rb:31
 OpenTelemetry::SemConv::Incubating::SESSION::SESSION_ID = T.let(T.unsafe(nil), String)
 
 # The previous `session.id` for this user, when known.
 #
 # @note Stability Level: development
+# @deprecated Moved to the [OpenTelemetry Client-Side semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-client-side).
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/session/attributes.rb:35
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/session/attributes.rb:37
 OpenTelemetry::SemConv::Incubating::SESSION::SESSION_PREVIOUS_ID = T.let(T.unsafe(nil), String)
 
 # pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/signalr/attributes.rb:24
@@ -14523,13 +14761,25 @@ module OpenTelemetry::SemConv::Incubating::SYSTEM; end
 # pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/system/metrics.rb:30
 OpenTelemetry::SemConv::Incubating::SYSTEM::SYSTEM_CPU_FREQUENCY = T.let(T.unsafe(nil), String)
 
+# Total time in which at least some runnable tasks were delayed due to a lack of CPU.
+#
+# Read from the `total` field of the `some` line in `/proc/pressure/cpu`, which is reported in microseconds and SHOULD be converted to seconds.
+# See Linux [Pressure Stall Information (PSI)](https://docs.kernel.org/accounting/psi.html) for details.
+#
+# The kernel also reports a `full` line for CPU, but it is undefined at the system level and always zero, so no `full` metric is defined for CPU.
+#
+# @note Stability Level: development
+#
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/system/metrics.rb:40
+OpenTelemetry::SemConv::Incubating::SYSTEM::SYSTEM_CPU_LINUX_PRESSURE_SOME_TIME = T.let(T.unsafe(nil), String)
+
 # Reports the number of logical (virtual) processor cores created by the operating system to manage multitasking.
 #
 # Calculated by multiplying the number of sockets by the number of cores per socket, and then by the number of threads per core
 #
 # @note Stability Level: development
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/system/metrics.rb:37
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/system/metrics.rb:47
 OpenTelemetry::SemConv::Incubating::SYSTEM::SYSTEM_CPU_LOGICAL_COUNT = T.let(T.unsafe(nil), String)
 
 # Deprecated, use `cpu.logical_number` instead.
@@ -14546,7 +14796,7 @@ OpenTelemetry::SemConv::Incubating::SYSTEM::SYSTEM_CPU_LOGICAL_NUMBER = T.let(T.
 #
 # @note Stability Level: development
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/system/metrics.rb:44
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/system/metrics.rb:54
 OpenTelemetry::SemConv::Incubating::SYSTEM::SYSTEM_CPU_PHYSICAL_COUNT = T.let(T.unsafe(nil), String)
 
 # Deprecated, use `cpu.mode` instead.
@@ -14561,14 +14811,14 @@ OpenTelemetry::SemConv::Incubating::SYSTEM::SYSTEM_CPU_STATE = T.let(T.unsafe(ni
 #
 # @note Stability Level: development
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/system/metrics.rb:49
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/system/metrics.rb:59
 OpenTelemetry::SemConv::Incubating::SYSTEM::SYSTEM_CPU_TIME = T.let(T.unsafe(nil), String)
 
 # For each logical CPU, the utilization is calculated as the change in cumulative CPU time (cpu.time) over a measurement interval, divided by the elapsed time.
 #
 # @note Stability Level: development
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/system/metrics.rb:54
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/system/metrics.rb:64
 OpenTelemetry::SemConv::Incubating::SYSTEM::SYSTEM_CPU_UTILIZATION = T.let(T.unsafe(nil), String)
 
 # Deprecated, use `system.device.name` instead.
@@ -14590,7 +14840,7 @@ OpenTelemetry::SemConv::Incubating::SYSTEM::SYSTEM_DEVICE_NAME = T.let(T.unsafe(
 #
 # @note Stability Level: development
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/system/metrics.rb:59
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/system/metrics.rb:69
 OpenTelemetry::SemConv::Incubating::SYSTEM::SYSTEM_DISK_IO = T.let(T.unsafe(nil), String)
 
 # Time disk spent activated.
@@ -14604,28 +14854,28 @@ OpenTelemetry::SemConv::Incubating::SYSTEM::SYSTEM_DISK_IO = T.let(T.unsafe(nil)
 #
 # @note Stability Level: development
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/system/metrics.rb:71
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/system/metrics.rb:81
 OpenTelemetry::SemConv::Incubating::SYSTEM::SYSTEM_DISK_IO_TIME = T.let(T.unsafe(nil), String)
 
 # The total storage capacity of the disk.
 #
 # @note Stability Level: development
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/system/metrics.rb:76
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/system/metrics.rb:86
 OpenTelemetry::SemConv::Incubating::SYSTEM::SYSTEM_DISK_LIMIT = T.let(T.unsafe(nil), String)
 
 # The number of disk reads/writes merged into single physical disk access operations.
 #
 # @note Stability Level: development
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/system/metrics.rb:81
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/system/metrics.rb:91
 OpenTelemetry::SemConv::Incubating::SYSTEM::SYSTEM_DISK_MERGED = T.let(T.unsafe(nil), String)
 
 # Disk operations count.
 #
 # @note Stability Level: development
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/system/metrics.rb:96
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/system/metrics.rb:106
 OpenTelemetry::SemConv::Incubating::SYSTEM::SYSTEM_DISK_OPERATIONS = T.let(T.unsafe(nil), String)
 
 # Sum of the time each operation took to complete.
@@ -14637,21 +14887,21 @@ OpenTelemetry::SemConv::Incubating::SYSTEM::SYSTEM_DISK_OPERATIONS = T.let(T.uns
 #
 # @note Stability Level: development
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/system/metrics.rb:91
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/system/metrics.rb:101
 OpenTelemetry::SemConv::Incubating::SYSTEM::SYSTEM_DISK_OPERATION_TIME = T.let(T.unsafe(nil), String)
 
 # The total storage capacity of the filesystem.
 #
 # @note Stability Level: development
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/system/metrics.rb:101
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/system/metrics.rb:111
 OpenTelemetry::SemConv::Incubating::SYSTEM::SYSTEM_FILESYSTEM_LIMIT = T.let(T.unsafe(nil), String)
 
 # Filesystem lock counts.
 #
 # @note Stability Level: development
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/system/metrics.rb:106
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/system/metrics.rb:116
 OpenTelemetry::SemConv::Incubating::SYSTEM::SYSTEM_FILESYSTEM_LOCK_COUNT = T.let(T.unsafe(nil), String)
 
 # The filesystem mode
@@ -14689,22 +14939,56 @@ OpenTelemetry::SemConv::Incubating::SYSTEM::SYSTEM_FILESYSTEM_TYPE = T.let(T.uns
 #
 # @note Stability Level: development
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/system/metrics.rb:114
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/system/metrics.rb:124
 OpenTelemetry::SemConv::Incubating::SYSTEM::SYSTEM_FILESYSTEM_USAGE = T.let(T.unsafe(nil), String)
 
 # Fraction of filesystem bytes used.
 #
 # @note Stability Level: development
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/system/metrics.rb:119
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/system/metrics.rb:129
 OpenTelemetry::SemConv::Incubating::SYSTEM::SYSTEM_FILESYSTEM_UTILIZATION = T.let(T.unsafe(nil), String)
+
+# Total time in which all non-idle tasks were stalled simultaneously waiting for IO.
+#
+# Read from the `total` field of the `full` line in `/proc/pressure/io`, which is reported in microseconds and SHOULD be converted to seconds.
+# See Linux [Pressure Stall Information (PSI)](https://docs.kernel.org/accounting/psi.html) for details.
+#
+# The `full` time is a subset of the time reported by `system.io.linux.pressure.some_time`.
+#
+# @note Stability Level: development
+#
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/system/metrics.rb:139
+OpenTelemetry::SemConv::Incubating::SYSTEM::SYSTEM_IO_LINUX_PRESSURE_FULL_TIME = T.let(T.unsafe(nil), String)
+
+# Total time in which at least some non-idle tasks were stalled waiting for IO.
+#
+# Read from the `total` field of the `some` line in `/proc/pressure/io`, which is reported in microseconds and SHOULD be converted to seconds.
+# See Linux [Pressure Stall Information (PSI)](https://docs.kernel.org/accounting/psi.html) for details.
+#
+# @note Stability Level: development
+#
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/system/metrics.rb:147
+OpenTelemetry::SemConv::Incubating::SYSTEM::SYSTEM_IO_LINUX_PRESSURE_SOME_TIME = T.let(T.unsafe(nil), String)
+
+# Total time in which all non-idle tasks were stalled due to IRQ or softirq handling.
+#
+# Read from the `total` field of the `full` line in `/proc/pressure/irq`, which is reported in microseconds and SHOULD be converted to seconds.
+# See Linux [Pressure Stall Information (PSI)](https://docs.kernel.org/accounting/psi.html) for details.
+#
+# IRQ pressure only reports a `full` line. `/proc/pressure/irq` is only available on kernels built with `CONFIG_IRQ_TIME_ACCOUNTING` (Linux 6.1 or later).
+#
+# @note Stability Level: development
+#
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/system/metrics.rb:157
+OpenTelemetry::SemConv::Incubating::SYSTEM::SYSTEM_IRQ_LINUX_PRESSURE_FULL_TIME = T.let(T.unsafe(nil), String)
 
 # The number of packets transferred.
 #
 # @note Stability Level: development
 # @deprecated Replaced by `system.memory.linux.available`.
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/system/metrics.rb:125
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/system/metrics.rb:163
 OpenTelemetry::SemConv::Incubating::SYSTEM::SYSTEM_LINUX_MEMORY_AVAILABLE = T.let(T.unsafe(nil), String)
 
 # The number of packets transferred.
@@ -14712,14 +14996,14 @@ OpenTelemetry::SemConv::Incubating::SYSTEM::SYSTEM_LINUX_MEMORY_AVAILABLE = T.le
 # @note Stability Level: development
 # @deprecated Replaced by `system.memory.linux.slab.usage`.
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/system/metrics.rb:131
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/system/metrics.rb:169
 OpenTelemetry::SemConv::Incubating::SYSTEM::SYSTEM_LINUX_MEMORY_SLAB_USAGE = T.let(T.unsafe(nil), String)
 
 # Total virtual memory available in the system.
 #
 # @note Stability Level: development
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/system/metrics.rb:136
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/system/metrics.rb:174
 OpenTelemetry::SemConv::Incubating::SYSTEM::SYSTEM_MEMORY_LIMIT = T.let(T.unsafe(nil), String)
 
 # An estimate of how much memory is available for starting new applications, without causing swapping.
@@ -14727,26 +15011,58 @@ OpenTelemetry::SemConv::Incubating::SYSTEM::SYSTEM_MEMORY_LIMIT = T.let(T.unsafe
 # This is equivalent to the `system.memory.usage` metric with `state=available`.
 # Linux starting from 3.14 exports "available" memory. It takes "free" memory as a baseline, and then factors in kernel-specific values.
 # This is supposed to be more accurate than just "free" memory.
-# For reference, see the calculations [here](https://superuser.com/a/980821).
+# For reference, see the calculations [here](https://superuser.com/a/980821?link-check=no&last-validated=2026-11-04).
 # See also `MemAvailable` in [/proc/meminfo](https://man7.org/linux/man-pages/man5/proc.5.html).
 #
 # @note Stability Level: development
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/system/metrics.rb:147
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/system/metrics.rb:185
 OpenTelemetry::SemConv::Incubating::SYSTEM::SYSTEM_MEMORY_LINUX_AVAILABLE = T.let(T.unsafe(nil), String)
+
+# Memory used by kernel buffers.
+#
+# Equivalent of `buffers` from [`free` command](https://man7.org/linux/man-pages/man1/free.1.html) or
+# `Buffers` from [`/proc/meminfo`](https://man7.org/linux/man-pages/man5/proc.5.html).
+#
+# @note Stability Level: development
+#
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/system/metrics.rb:193
+OpenTelemetry::SemConv::Incubating::SYSTEM::SYSTEM_MEMORY_LINUX_BUFFERS = T.let(T.unsafe(nil), String)
+
+# Memory used by the page cache.
+#
+# Corresponds to `Cached` from [`/proc/meminfo`](https://man7.org/linux/man-pages/man5/proc.5.html).
+# Note that the `cache` column of the [`free` command](https://man7.org/linux/man-pages/man1/free.1.html)
+# also includes reclaimable slab memory (`SReclaimable`), which is reported by `system.memory.linux.slab.usage`.
+#
+# @note Stability Level: development
+#
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/system/metrics.rb:202
+OpenTelemetry::SemConv::Incubating::SYSTEM::SYSTEM_MEMORY_LINUX_CACHED = T.let(T.unsafe(nil), String)
+
+# Physical memory left completely unused by the system, excluding memory used by buffers and the page cache.
+#
+# Equivalent of `free` from [`free` command](https://man7.org/linux/man-pages/man1/free.1.html) or
+# `MemFree` from [`/proc/meminfo`](https://man7.org/linux/man-pages/man5/proc.5.html).
+# This value does not reflect the memory available for starting new applications, see `system.memory.linux.available` instead.
+#
+# @note Stability Level: development
+#
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/system/metrics.rb:211
+OpenTelemetry::SemConv::Incubating::SYSTEM::SYSTEM_MEMORY_LINUX_FREE = T.let(T.unsafe(nil), String)
 
 # Total number of hugepages available.
 #
 # @note Stability Level: development
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/system/metrics.rb:152
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/system/metrics.rb:216
 OpenTelemetry::SemConv::Incubating::SYSTEM::SYSTEM_MEMORY_LINUX_HUGEPAGES_LIMIT = T.let(T.unsafe(nil), String)
 
 # System hugepage size in bytes.
 #
 # @note Stability Level: development
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/system/metrics.rb:157
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/system/metrics.rb:221
 OpenTelemetry::SemConv::Incubating::SYSTEM::SYSTEM_MEMORY_LINUX_HUGEPAGES_PAGE_SIZE = T.let(T.unsafe(nil), String)
 
 # Number of reserved hugepages.
@@ -14757,7 +15073,7 @@ OpenTelemetry::SemConv::Incubating::SYSTEM::SYSTEM_MEMORY_LINUX_HUGEPAGES_PAGE_S
 #
 # @note Stability Level: development
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/system/metrics.rb:166
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/system/metrics.rb:230
 OpenTelemetry::SemConv::Incubating::SYSTEM::SYSTEM_MEMORY_LINUX_HUGEPAGES_RESERVED = T.let(T.unsafe(nil), String)
 
 # The Linux HugePages memory state
@@ -14775,22 +15091,44 @@ OpenTelemetry::SemConv::Incubating::SYSTEM::SYSTEM_MEMORY_LINUX_HUGEPAGES_STATE 
 #
 # @note Stability Level: development
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/system/metrics.rb:175
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/system/metrics.rb:239
 OpenTelemetry::SemConv::Incubating::SYSTEM::SYSTEM_MEMORY_LINUX_HUGEPAGES_SURPLUS = T.let(T.unsafe(nil), String)
 
 # Number of hugepages in use by state.
 #
 # @note Stability Level: development
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/system/metrics.rb:180
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/system/metrics.rb:244
 OpenTelemetry::SemConv::Incubating::SYSTEM::SYSTEM_MEMORY_LINUX_HUGEPAGES_USAGE = T.let(T.unsafe(nil), String)
 
 # Percentage of hugepages in use by state.
 #
 # @note Stability Level: development
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/system/metrics.rb:185
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/system/metrics.rb:249
 OpenTelemetry::SemConv::Incubating::SYSTEM::SYSTEM_MEMORY_LINUX_HUGEPAGES_UTILIZATION = T.let(T.unsafe(nil), String)
+
+# Total time in which all non-idle tasks were stalled simultaneously due to a lack of memory.
+#
+# Read from the `total` field of the `full` line in `/proc/pressure/memory`, which is reported in microseconds and SHOULD be converted to seconds.
+# See Linux [Pressure Stall Information (PSI)](https://docs.kernel.org/accounting/psi.html) for details.
+#
+# The `full` time is a subset of the time reported by `system.memory.linux.pressure.some_time`.
+#
+# @note Stability Level: development
+#
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/system/metrics.rb:259
+OpenTelemetry::SemConv::Incubating::SYSTEM::SYSTEM_MEMORY_LINUX_PRESSURE_FULL_TIME = T.let(T.unsafe(nil), String)
+
+# Total time in which at least some non-idle tasks were stalled due to a lack of memory.
+#
+# Read from the `total` field of the `some` line in `/proc/pressure/memory`, which is reported in microseconds and SHOULD be converted to seconds.
+# See Linux [Pressure Stall Information (PSI)](https://docs.kernel.org/accounting/psi.html) for details.
+#
+# @note Stability Level: development
+#
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/system/metrics.rb:267
+OpenTelemetry::SemConv::Incubating::SYSTEM::SYSTEM_MEMORY_LINUX_PRESSURE_SOME_TIME = T.let(T.unsafe(nil), String)
 
 # Shared memory used (mostly by tmpfs).
 #
@@ -14799,7 +15137,7 @@ OpenTelemetry::SemConv::Incubating::SYSTEM::SYSTEM_MEMORY_LINUX_HUGEPAGES_UTILIZ
 #
 # @note Stability Level: development
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/system/metrics.rb:193
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/system/metrics.rb:275
 OpenTelemetry::SemConv::Incubating::SYSTEM::SYSTEM_MEMORY_LINUX_SHARED = T.let(T.unsafe(nil), String)
 
 # The Linux Slab memory state
@@ -14817,7 +15155,7 @@ OpenTelemetry::SemConv::Incubating::SYSTEM::SYSTEM_MEMORY_LINUX_SLAB_STATE = T.l
 #
 # @note Stability Level: development
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/system/metrics.rb:202
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/system/metrics.rb:284
 OpenTelemetry::SemConv::Incubating::SYSTEM::SYSTEM_MEMORY_LINUX_SLAB_USAGE = T.let(T.unsafe(nil), String)
 
 # Deprecated, use `system.memory.linux.shared` instead.
@@ -14825,12 +15163,12 @@ OpenTelemetry::SemConv::Incubating::SYSTEM::SYSTEM_MEMORY_LINUX_SLAB_USAGE = T.l
 # @note Stability Level: development
 # @deprecated Replaced by `system.memory.linux.shared`.
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/system/metrics.rb:208
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/system/metrics.rb:290
 OpenTelemetry::SemConv::Incubating::SYSTEM::SYSTEM_MEMORY_SHARED = T.let(T.unsafe(nil), String)
 
 # The memory state
 #
-# @note Stability Level: development
+# @note Stability Level: release_candidate
 #
 # pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/system/attributes.rb:83
 OpenTelemetry::SemConv::Incubating::SYSTEM::SYSTEM_MEMORY_STATE = T.let(T.unsafe(nil), String)
@@ -14841,7 +15179,7 @@ OpenTelemetry::SemConv::Incubating::SYSTEM::SYSTEM_MEMORY_STATE = T.let(T.unsafe
 #
 # @note Stability Level: development
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/system/metrics.rb:215
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/system/metrics.rb:297
 OpenTelemetry::SemConv::Incubating::SYSTEM::SYSTEM_MEMORY_USAGE = T.let(T.unsafe(nil), String)
 
 # Fraction of memory bytes by state.
@@ -14850,7 +15188,7 @@ OpenTelemetry::SemConv::Incubating::SYSTEM::SYSTEM_MEMORY_USAGE = T.let(T.unsafe
 #
 # @note Stability Level: development
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/system/metrics.rb:222
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/system/metrics.rb:304
 OpenTelemetry::SemConv::Incubating::SYSTEM::SYSTEM_MEMORY_UTILIZATION = T.let(T.unsafe(nil), String)
 
 # Deprecated, use `system.network.connection.count` instead.
@@ -14858,14 +15196,14 @@ OpenTelemetry::SemConv::Incubating::SYSTEM::SYSTEM_MEMORY_UTILIZATION = T.let(T.
 # @note Stability Level: development
 # @deprecated Replaced by `system.network.connection.count`.
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/system/metrics.rb:233
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/system/metrics.rb:315
 OpenTelemetry::SemConv::Incubating::SYSTEM::SYSTEM_NETWORK_CONNECTIONS = T.let(T.unsafe(nil), String)
 
 # The number of connections.
 #
 # @note Stability Level: development
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/system/metrics.rb:227
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/system/metrics.rb:309
 OpenTelemetry::SemConv::Incubating::SYSTEM::SYSTEM_NETWORK_CONNECTION_COUNT = T.let(T.unsafe(nil), String)
 
 # Count of packets that are dropped or discarded even though there was no error.
@@ -14879,7 +15217,7 @@ OpenTelemetry::SemConv::Incubating::SYSTEM::SYSTEM_NETWORK_CONNECTION_COUNT = T.
 # @note Stability Level: development
 # @deprecated Replaced by `system.network.packet.dropped`.
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/system/metrics.rb:245
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/system/metrics.rb:327
 OpenTelemetry::SemConv::Incubating::SYSTEM::SYSTEM_NETWORK_DROPPED = T.let(T.unsafe(nil), String)
 
 # Count of network errors detected.
@@ -14892,14 +15230,14 @@ OpenTelemetry::SemConv::Incubating::SYSTEM::SYSTEM_NETWORK_DROPPED = T.let(T.uns
 #
 # @note Stability Level: development
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/system/metrics.rb:256
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/system/metrics.rb:338
 OpenTelemetry::SemConv::Incubating::SYSTEM::SYSTEM_NETWORK_ERRORS = T.let(T.unsafe(nil), String)
 
 # The number of bytes transmitted and received.
 #
 # @note Stability Level: development
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/system/metrics.rb:261
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/system/metrics.rb:343
 OpenTelemetry::SemConv::Incubating::SYSTEM::SYSTEM_NETWORK_IO = T.let(T.unsafe(nil), String)
 
 # The number of packets transferred.
@@ -14907,14 +15245,14 @@ OpenTelemetry::SemConv::Incubating::SYSTEM::SYSTEM_NETWORK_IO = T.let(T.unsafe(n
 # @note Stability Level: development
 # @deprecated Replaced by `system.network.packet.count`.
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/system/metrics.rb:283
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/system/metrics.rb:365
 OpenTelemetry::SemConv::Incubating::SYSTEM::SYSTEM_NETWORK_PACKETS = T.let(T.unsafe(nil), String)
 
 # The number of packets transferred.
 #
 # @note Stability Level: development
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/system/metrics.rb:266
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/system/metrics.rb:348
 OpenTelemetry::SemConv::Incubating::SYSTEM::SYSTEM_NETWORK_PACKET_COUNT = T.let(T.unsafe(nil), String)
 
 # Count of packets that are dropped or discarded even though there was no error.
@@ -14927,7 +15265,7 @@ OpenTelemetry::SemConv::Incubating::SYSTEM::SYSTEM_NETWORK_PACKET_COUNT = T.let(
 #
 # @note Stability Level: development
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/system/metrics.rb:277
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/system/metrics.rb:359
 OpenTelemetry::SemConv::Incubating::SYSTEM::SYSTEM_NETWORK_PACKET_DROPPED = T.let(T.unsafe(nil), String)
 
 # Deprecated, use `network.connection.state` instead.
@@ -14949,7 +15287,7 @@ OpenTelemetry::SemConv::Incubating::SYSTEM::SYSTEM_PAGING_DIRECTION = T.let(T.un
 #
 # @note Stability Level: development
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/system/metrics.rb:288
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/system/metrics.rb:370
 OpenTelemetry::SemConv::Incubating::SYSTEM::SYSTEM_PAGING_FAULTS = T.let(T.unsafe(nil), String)
 
 # The paging fault type
@@ -14963,7 +15301,7 @@ OpenTelemetry::SemConv::Incubating::SYSTEM::SYSTEM_PAGING_FAULT_TYPE = T.let(T.u
 #
 # @note Stability Level: development
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/system/metrics.rb:293
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/system/metrics.rb:375
 OpenTelemetry::SemConv::Incubating::SYSTEM::SYSTEM_PAGING_OPERATIONS = T.let(T.unsafe(nil), String)
 
 # The memory paging state
@@ -14985,14 +15323,14 @@ OpenTelemetry::SemConv::Incubating::SYSTEM::SYSTEM_PAGING_TYPE = T.let(T.unsafe(
 #
 # @note Stability Level: development
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/system/metrics.rb:298
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/system/metrics.rb:380
 OpenTelemetry::SemConv::Incubating::SYSTEM::SYSTEM_PAGING_USAGE = T.let(T.unsafe(nil), String)
 
 # Swap (UNIX) or pagefile (windows) utilization.
 #
 # @note Stability Level: development
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/system/metrics.rb:303
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/system/metrics.rb:385
 OpenTelemetry::SemConv::Incubating::SYSTEM::SYSTEM_PAGING_UTILIZATION = T.let(T.unsafe(nil), String)
 
 # Deprecated, use `process.state` instead.
@@ -15007,14 +15345,14 @@ OpenTelemetry::SemConv::Incubating::SYSTEM::SYSTEM_PROCESSES_STATUS = T.let(T.un
 #
 # @note Stability Level: development
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/system/metrics.rb:308
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/system/metrics.rb:390
 OpenTelemetry::SemConv::Incubating::SYSTEM::SYSTEM_PROCESS_COUNT = T.let(T.unsafe(nil), String)
 
 # Total number of processes created over uptime of the host.
 #
 # @note Stability Level: development
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/system/metrics.rb:313
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/system/metrics.rb:395
 OpenTelemetry::SemConv::Incubating::SYSTEM::SYSTEM_PROCESS_CREATED = T.let(T.unsafe(nil), String)
 
 # The maximum number of concurrent processes/tasks allowed by the operating system.
@@ -15025,7 +15363,7 @@ OpenTelemetry::SemConv::Incubating::SYSTEM::SYSTEM_PROCESS_CREATED = T.let(T.uns
 #
 # @note Stability Level: development
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/system/metrics.rb:322
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/system/metrics.rb:404
 OpenTelemetry::SemConv::Incubating::SYSTEM::SYSTEM_PROCESS_LIMIT = T.let(T.unsafe(nil), String)
 
 # Deprecated, use `process.state` instead.
@@ -15043,7 +15381,7 @@ OpenTelemetry::SemConv::Incubating::SYSTEM::SYSTEM_PROCESS_STATUS = T.let(T.unsa
 #
 # @note Stability Level: development
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/system/metrics.rb:330
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/system/metrics.rb:412
 OpenTelemetry::SemConv::Incubating::SYSTEM::SYSTEM_UPTIME = T.let(T.unsafe(nil), String)
 
 # pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/incubating/telemetry/attributes.rb:24
@@ -16928,26 +17266,48 @@ OpenTelemetry::SemConv::NETWORK::NETWORK_PROTOCOL_NAME = T.let(T.unsafe(nil), St
 # pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/network/attributes.rb:58
 OpenTelemetry::SemConv::NETWORK::NETWORK_PROTOCOL_VERSION = T.let(T.unsafe(nil), String)
 
-# [OSI transport layer](https://wikipedia.org/wiki/Transport_layer) or [inter-process communication method](https://wikipedia.org/wiki/Inter-process_communication).
+# [OSI transport layer](https://wikipedia.org/wiki/Transport_layer), [IANA protocol number](https://www.iana.org/assignments/protocol-numbers) keyword for IP packets, or [inter-process communication method](https://wikipedia.org/wiki/Inter-process_communication).
 #
 # The value SHOULD be normalized to lowercase.
+#
+# For IP packets, well-known values are IANA protocol-number
+# keywords, lowercased
+# ([Assigned Internet Protocol Numbers](https://www.iana.org/assignments/protocol-numbers))
+# from the IPv4 `Protocol` or IPv6 `Next Header` field. `ipv4` and
+# `ipv6` mean IP-in-IP encapsulation, not `network.type`. `pipe`,
+# `unix`, and `quic` are not IANA protocol numbers.
 #
 # Consider always setting the transport when setting a port number, since
 # a port number is ambiguous without knowing the transport. For example
 # different processes could be listening on TCP port 12345 and UDP port 12345.
 #
+# If the instrumentation unwraps IP-in-IP, GRE, or ESP, it SHOULD set
+# `network.transport` to the inner protocol. Otherwise it MAY emit
+# `ipv4`, `ipv6`, `gre`, or `esp`.
+#
 # @note Stability Level: stable
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/network/attributes.rb:69
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/network/attributes.rb:80
 OpenTelemetry::SemConv::NETWORK::NETWORK_TRANSPORT = T.let(T.unsafe(nil), String)
 
-# [OSI network layer](https://wikipedia.org/wiki/Network_layer) or non-OSI equivalent.
+# [EtherType](https://wikipedia.org/wiki/EtherType) of the observed frame, or [OSI network layer](https://wikipedia.org/wiki/Network_layer) / non-OSI equivalent for non-Ethernet networks.
 #
 # The value SHOULD be normalized to lowercase.
 #
+# Well-known values are IEEE 802 EtherTypes. See
+# [IANA IEEE 802 Numbers](https://www.iana.org/assignments/ieee-802-numbers#ieee-802-numbers-1).
+# An EtherType may name an L2 encapsulation (`vlan`) or an L3 payload
+# (`ipv4`).
+#
+# If the instrumentation unwraps L2 encapsulations (`vlan`, `qinq`,
+# `macsec`, `pbb`), it SHOULD set `network.type` to the inner EtherType.
+# Otherwise it MAY emit the encapsulation type.
+#
+# `ipv4` and `ipv6` here are EtherTypes, not IANA protocol numbers.
+#
 # @note Stability Level: stable
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/network/attributes.rb:76
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/network/attributes.rb:98
 OpenTelemetry::SemConv::NETWORK::NETWORK_TYPE = T.let(T.unsafe(nil), String)
 
 # pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/otel/attributes.rb:23
@@ -17093,6 +17453,15 @@ OpenTelemetry::SemConv::SERVER::SERVER_PORT = T.let(T.unsafe(nil), String)
 # pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/service/attributes.rb:23
 module OpenTelemetry::SemConv::SERVICE; end
 
+# The operational criticality of the service.
+#
+# Application developers are encouraged to set `service.criticality` to express the operational importance of their services. Telemetry consumers MAY use this attribute to optimize telemetry collection or improve user experience.
+#
+# @note Stability Level: stable
+#
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/service/attributes.rb:31
+OpenTelemetry::SemConv::SERVICE::SERVICE_CRITICALITY = T.let(T.unsafe(nil), String)
+
 # The string ID of the service instance.
 #
 # MUST be unique for each instance of the same `service.namespace,service.name` pair (in other words
@@ -17124,7 +17493,7 @@ module OpenTelemetry::SemConv::SERVICE; end
 #
 # @note Stability Level: stable
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/service/attributes.rb:56
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/service/attributes.rb:63
 OpenTelemetry::SemConv::SERVICE::SERVICE_INSTANCE_ID = T.let(T.unsafe(nil), String)
 
 # Logical name of the service.
@@ -17134,7 +17503,7 @@ OpenTelemetry::SemConv::SERVICE::SERVICE_INSTANCE_ID = T.let(T.unsafe(nil), Stri
 #
 # @note Stability Level: stable
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/service/attributes.rb:64
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/service/attributes.rb:71
 OpenTelemetry::SemConv::SERVICE::SERVICE_NAME = T.let(T.unsafe(nil), String)
 
 # A namespace for `service.name`.
@@ -17143,14 +17512,14 @@ OpenTelemetry::SemConv::SERVICE::SERVICE_NAME = T.let(T.unsafe(nil), String)
 #
 # @note Stability Level: stable
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/service/attributes.rb:71
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/service/attributes.rb:78
 OpenTelemetry::SemConv::SERVICE::SERVICE_NAMESPACE = T.let(T.unsafe(nil), String)
 
 # The version string of the service component. The format is not defined by these conventions.
 #
 # @note Stability Level: stable
 #
-# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/service/attributes.rb:76
+# pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/service/attributes.rb:83
 OpenTelemetry::SemConv::SERVICE::SERVICE_VERSION = T.let(T.unsafe(nil), String)
 
 # pkg:gem/opentelemetry-semantic_conventions#lib/opentelemetry/semconv/signalr/attributes.rb:23

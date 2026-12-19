@@ -48,7 +48,7 @@ module OpenTelemetry::Exporter::OTLP::Common
   # @return [Opentelemetry::Proto::Collector::Metrics::V1::ExportMetricsServiceRequest]
   #   returns an EMSR of the provided metrics data
   #
-  # pkg:gem/opentelemetry-exporter-otlp-common#lib/opentelemetry/exporter/otlp/common.rb:99
+  # pkg:gem/opentelemetry-exporter-otlp-common#lib/opentelemetry/exporter/otlp/common.rb:96
   def as_emsr(metrics_data); end
 
   # As encoded elsr (ExportLogsServiceRequest)
@@ -70,7 +70,7 @@ module OpenTelemetry::Exporter::OTLP::Common
   #
   # @return [String] returns an encoded EMSR of the provided metrics data
   #
-  # pkg:gem/opentelemetry-exporter-otlp-common#lib/opentelemetry/exporter/otlp/common.rb:84
+  # pkg:gem/opentelemetry-exporter-otlp-common#lib/opentelemetry/exporter/otlp/common.rb:81
   def as_encoded_emsr(metrics_data); end
 
   # As encoded etsr (ExportTraceServiceRequest)
@@ -81,7 +81,7 @@ module OpenTelemetry::Exporter::OTLP::Common
   #
   # @return [String] returns an encoded ETSR of the provided span data
   #
-  # pkg:gem/opentelemetry-exporter-otlp-common#lib/opentelemetry/exporter/otlp/common.rb:131
+  # pkg:gem/opentelemetry-exporter-otlp-common#lib/opentelemetry/exporter/otlp/common.rb:125
   def as_encoded_etsr(span_data); end
 
   # As etsr (ExportTraceServiceRequest)
@@ -93,33 +93,36 @@ module OpenTelemetry::Exporter::OTLP::Common
   # @return [Opentelemetry::Proto::Collector::Trace::V1::ExportTraceServiceRequest]
   #   returns an ETSR of the provided span data
   #
-  # pkg:gem/opentelemetry-exporter-otlp-common#lib/opentelemetry/exporter/otlp/common.rb:146
+  # pkg:gem/opentelemetry-exporter-otlp-common#lib/opentelemetry/exporter/otlp/common.rb:140
   def as_etsr(span_data); end
 
   private
 
   # Converts an SDK aggregation temporality symbol to its OTLP proto enum value.
   #
-  # pkg:gem/opentelemetry-exporter-otlp-common#lib/opentelemetry/exporter/otlp/common.rb:261
+  # pkg:gem/opentelemetry-exporter-otlp-common#lib/opentelemetry/exporter/otlp/common.rb:252
   def as_otlp_aggregation_temporality(type); end
 
-  # pkg:gem/opentelemetry-exporter-otlp-common#lib/opentelemetry/exporter/otlp/common.rb:456
+  # pkg:gem/opentelemetry-exporter-otlp-common#lib/opentelemetry/exporter/otlp/common.rb:455
   def as_otlp_any_value(value); end
 
   # Converts a single SDK exemplar to its OTLP proto representation.
   #
-  # pkg:gem/opentelemetry-exporter-otlp-common#lib/opentelemetry/exporter/otlp/common.rb:388
+  # pkg:gem/opentelemetry-exporter-otlp-common#lib/opentelemetry/exporter/otlp/common.rb:379
   def as_otlp_exemplar(exemplar); end
 
   # Converts a list of SDK exemplars to their OTLP proto representation.
   #
-  # pkg:gem/opentelemetry-exporter-otlp-common#lib/opentelemetry/exporter/otlp/common.rb:383
+  # pkg:gem/opentelemetry-exporter-otlp-common#lib/opentelemetry/exporter/otlp/common.rb:374
   def as_otlp_exemplars(exemplars); end
 
-  # pkg:gem/opentelemetry-exporter-otlp-common#lib/opentelemetry/exporter/otlp/common.rb:447
+  # pkg:gem/opentelemetry-exporter-otlp-common#lib/opentelemetry/exporter/otlp/common.rb:438
+  def as_otlp_instrumentation_scope(scope); end
+
+  # pkg:gem/opentelemetry-exporter-otlp-common#lib/opentelemetry/exporter/otlp/common.rb:446
   def as_otlp_key_value(key, value); end
 
-  # pkg:gem/opentelemetry-exporter-otlp-common#lib/opentelemetry/exporter/otlp/common.rb:174
+  # pkg:gem/opentelemetry-exporter-otlp-common#lib/opentelemetry/exporter/otlp/common.rb:165
   def as_otlp_log_record(log_record_data); end
 
   # metrics_pb has following type of data: :gauge, :sum, :histogram, :exponential_histogram, :summary
@@ -127,52 +130,52 @@ module OpenTelemetry::Exporter::OTLP::Common
   #
   # metrics [MetricData]
   #
-  # pkg:gem/opentelemetry-exporter-otlp-common#lib/opentelemetry/exporter/otlp/common.rb:194
+  # pkg:gem/opentelemetry-exporter-otlp-common#lib/opentelemetry/exporter/otlp/common.rb:185
   def as_otlp_metrics(metrics); end
 
-  # pkg:gem/opentelemetry-exporter-otlp-common#lib/opentelemetry/exporter/otlp/common.rb:218
+  # pkg:gem/opentelemetry-exporter-otlp-common#lib/opentelemetry/exporter/otlp/common.rb:209
   def as_otlp_span(span_data); end
 
-  # pkg:gem/opentelemetry-exporter-otlp-common#lib/opentelemetry/exporter/otlp/common.rb:436
+  # pkg:gem/opentelemetry-exporter-otlp-common#lib/opentelemetry/exporter/otlp/common.rb:427
   def as_otlp_span_kind(kind); end
 
-  # pkg:gem/opentelemetry-exporter-otlp-common#lib/opentelemetry/exporter/otlp/common.rb:428
+  # pkg:gem/opentelemetry-exporter-otlp-common#lib/opentelemetry/exporter/otlp/common.rb:419
   def as_otlp_status_code(code); end
 
   # Builds span flags based on whether the parent span context is remote.
   # This follows the OTLP specification for span flags.
   #
-  # pkg:gem/opentelemetry-exporter-otlp-common#lib/opentelemetry/exporter/otlp/common.rb:410
+  # pkg:gem/opentelemetry-exporter-otlp-common#lib/opentelemetry/exporter/otlp/common.rb:401
   def build_span_flags(parent_span_is_remote, base_flags); end
 
   # Converts a {HistogramDataPoint} to its OTLP proto representation.
   #
-  # pkg:gem/opentelemetry-exporter-otlp-common#lib/opentelemetry/exporter/otlp/common.rb:310
+  # pkg:gem/opentelemetry-exporter-otlp-common#lib/opentelemetry/exporter/otlp/common.rb:301
   def explicit_histogram_data_point(hdp); end
 
   # Converts an {ExponentialHistogramDataPoint} to its OTLP proto representation.
   #
-  # pkg:gem/opentelemetry-exporter-otlp-common#lib/opentelemetry/exporter/otlp/common.rb:327
+  # pkg:gem/opentelemetry-exporter-otlp-common#lib/opentelemetry/exporter/otlp/common.rb:318
   def exponential_histogram_data_point(ehdp); end
 
   # Builds an OTLP Metric for gauge data points.
   #
-  # pkg:gem/opentelemetry-exporter-otlp-common#lib/opentelemetry/exporter/otlp/common.rb:270
+  # pkg:gem/opentelemetry-exporter-otlp-common#lib/opentelemetry/exporter/otlp/common.rb:261
   def gauge_data_point(metrics); end
 
   # Builds an OTLP Metric for either histogram or exponential histogram data points.
   #
-  # pkg:gem/opentelemetry-exporter-otlp-common#lib/opentelemetry/exporter/otlp/common.rb:279
+  # pkg:gem/opentelemetry-exporter-otlp-common#lib/opentelemetry/exporter/otlp/common.rb:270
   def histogram_data_point(metrics); end
 
   # Converts a {NumberDataPoint} to its OTLP proto representation.
   #
-  # pkg:gem/opentelemetry-exporter-otlp-common#lib/opentelemetry/exporter/otlp/common.rb:364
+  # pkg:gem/opentelemetry-exporter-otlp-common#lib/opentelemetry/exporter/otlp/common.rb:355
   def number_data_point(ndp); end
 
   # Builds an OTLP Metric for sum data points.
   #
-  # pkg:gem/opentelemetry-exporter-otlp-common#lib/opentelemetry/exporter/otlp/common.rb:353
+  # pkg:gem/opentelemetry-exporter-otlp-common#lib/opentelemetry/exporter/otlp/common.rb:344
   def sum_data_point(metrics); end
 end
 

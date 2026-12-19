@@ -46,14 +46,14 @@ module VersionGem::Api
   #
   # @return [Array<[Integer, String, NilClass]>]
   #
-  # pkg:gem/version_gem#lib/version_gem/api.rb:56
+  # pkg:gem/version_gem#lib/version_gem/api.rb:58
   def to_a; end
 
   # The version number as a hash
   #
   # @return [Hash]
   #
-  # pkg:gem/version_gem#lib/version_gem/api.rb:44
+  # pkg:gem/version_gem#lib/version_gem/api.rb:46
   def to_h; end
 
   # The version number as a string
@@ -69,7 +69,7 @@ module VersionGem::Api
   #
   # @return [Array<String>]
   #
-  # pkg:gem/version_gem#lib/version_gem/api.rb:65
+  # pkg:gem/version_gem#lib/version_gem/api.rb:67
   def _to_a; end
 end
 

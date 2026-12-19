@@ -311,7 +311,7 @@ module Hashie::Extensions::StringifyKeys::ClassMethods
   # @param [Hash] hash
   # @return [Hash] a shallow copy with stringified keys
   #
-  # pkg:gem/hashie#lib/hashie/extensions/stringify_keys.rb:113
+  # pkg:gem/hashie#lib/hashie/extensions/stringify_keys.rb:123
   def stringify_keys(hash); end
 
   # Converts all keys in a hash recursively to strings, in place.
@@ -325,10 +325,19 @@ module Hashie::Extensions::StringifyKeys::ClassMethods
   # @param [Hash] hash
   # @return [Hash] the passed hash with stringified keys
   #
-  # pkg:gem/hashie#lib/hashie/extensions/stringify_keys.rb:93
+  # pkg:gem/hashie#lib/hashie/extensions/stringify_keys.rb:103
   def stringify_keys!(hash); end
 
   private
+
+  # Whether the hash already has stringify_keys!, so it needn't be extended.
+  # Checking with respond_to? would make YJIT discard its compiled code
+  # on every call, because the extend that follows defines the method
+  # it just asked about. See https://github.com/hashie/hashie/issues/665
+  # @api private
+  #
+  # pkg:gem/hashie#lib/hashie/extensions/stringify_keys.rb:88
+  def _stringify_keys_defined?(hash); end
 
   # Stringify all keys recursively within nested
   # hashes and arrays.
@@ -371,7 +380,7 @@ class Hashie::Hash < ::Hash
   #   require 'json'
   #   JSON.parse(Hashie::Hash[name: 'Ada'].to_json) # => { 'name' => 'Ada' }
   #
-  # pkg:gem/hashie#lib/hashie/hash.rb:58
+  # pkg:gem/hashie#lib/hashie/hash.rb:59
   def to_json(*args); end
 
   # Convert this hash into a Mash
@@ -384,10 +393,10 @@ class Hashie::Hash < ::Hash
 
   private
 
-  # pkg:gem/hashie#lib/hashie/hash.rb:70
+  # pkg:gem/hashie#lib/hashie/hash.rb:71
   def _flexibly_convert_to_hash(object, options = T.unsafe(nil)); end
 
-  # pkg:gem/hashie#lib/hashie/hash.rb:64
+  # pkg:gem/hashie#lib/hashie/hash.rb:65
   def _maybe_convert_to_hash(object, options); end
 end
 
@@ -466,7 +475,7 @@ class Hashie::Mash < ::Hashie::Hash
   #   mash.users.first.name # => 'Ada'
   #   mash.users.class # => Hashie::Array
   #
-  # pkg:gem/hashie#lib/hashie/mash.rb:138
+  # pkg:gem/hashie#lib/hashie/mash.rb:142
   def initialize(source_hash = T.unsafe(nil), default = T.unsafe(nil), &blk); end
 
   # @example Read symbol and string keys interchangeably
@@ -474,7 +483,7 @@ class Hashie::Mash < ::Hashie::Hash
   #   mash[:name] # => 'Ada'
   #   mash['name'] # => 'Ada'
   #
-  # pkg:gem/hashie#lib/hashie/mash.rb:213
+  # pkg:gem/hashie#lib/hashie/mash.rb:217
   def [](key); end
 
   # @example Convert assigned hashes to nested Mashes
@@ -482,7 +491,7 @@ class Hashie::Mash < ::Hashie::Hash
   #   mash[:user] = { name: 'Ada' }
   #   mash.user.name # => 'Ada'
   #
-  # pkg:gem/hashie#lib/hashie/mash.rb:219
+  # pkg:gem/hashie#lib/hashie/mash.rb:223
   def []=(key, value, convert = T.unsafe(nil)); end
 
   # Assigns a value to a key
@@ -492,7 +501,7 @@ class Hashie::Mash < ::Hashie::Hash
   #   mash.assign_property(:name, 'Ada')
   #   mash.name # => 'Ada'
   #
-  # pkg:gem/hashie#lib/hashie/mash.rb:430
+  # pkg:gem/hashie#lib/hashie/mash.rb:434
   def assign_property(name, value); end
 
   # Returns a new instance of the class it was called on, with nil values
@@ -501,7 +510,7 @@ class Hashie::Mash < ::Hashie::Hash
   # @example Remove nils while preserving false
   #   Hashie::Mash.new(name: nil, active: false).compact.to_hash # => { 'active' => false }
   #
-  # pkg:gem/hashie#lib/hashie/mash.rb:556
+  # pkg:gem/hashie#lib/hashie/mash.rb:566
   def compact; end
 
   # Retrieves an attribute set in the Mash. Will convert a key passed in
@@ -513,7 +522,7 @@ class Hashie::Mash < ::Hashie::Hash
   #   mash.custom_reader(:name) { |value| observed << value } # => 'Ada'
   #   observed # => ['Ada']
   #
-  # pkg:gem/hashie#lib/hashie/mash.rb:188
+  # pkg:gem/hashie#lib/hashie/mash.rb:192
   def custom_reader(key); end
 
   # Sets an attribute in the Mash. Symbol keys will be converted to
@@ -526,7 +535,7 @@ class Hashie::Mash < ::Hashie::Hash
   #   mash.keys # => ['user']
   #   mash.user.name # => 'Ada'
   #
-  # pkg:gem/hashie#lib/hashie/mash.rb:204
+  # pkg:gem/hashie#lib/hashie/mash.rb:208
   def custom_writer(key, value, convert = T.unsafe(nil)); end
 
   # Performs a deep_update on a duplicate of the
@@ -538,7 +547,7 @@ class Hashie::Mash < ::Hashie::Hash
   #   merged.user.to_hash # => { 'name' => 'Ada', 'age' => 36 }
   #   mash.user.key?(:age) # => false
   #
-  # pkg:gem/hashie#lib/hashie/mash.rb:365
+  # pkg:gem/hashie#lib/hashie/mash.rb:369
   def deep_merge(*other_hashes, &blk); end
 
   # @example Recursively merge into the receiver
@@ -546,7 +555,7 @@ class Hashie::Mash < ::Hashie::Hash
   #   mash.deep_merge!(user: { age: 36 })
   #   mash.user.to_hash # => { 'name' => 'Ada', 'age' => 36 }
   #
-  # pkg:gem/hashie#lib/hashie/mash.rb:395
+  # pkg:gem/hashie#lib/hashie/mash.rb:399
   def deep_merge!(*other_hashes, &blk); end
 
   # Recursively merges this mash with the passed
@@ -557,7 +566,7 @@ class Hashie::Mash < ::Hashie::Hash
   #   mash.deep_update(user: { visits: 3 }) { |_key, old, new| old + new }
   #   mash.user.visits # => 5
   #
-  # pkg:gem/hashie#lib/hashie/mash.rb:376
+  # pkg:gem/hashie#lib/hashie/mash.rb:380
   def deep_update(*other_hashes, &blk); end
 
   # @example Delete a string-backed key using a symbol
@@ -565,7 +574,7 @@ class Hashie::Mash < ::Hashie::Hash
   #   mash.delete(:name) # => 'Ada'
   #   mash.empty? # => true
   #
-  # pkg:gem/hashie#lib/hashie/mash.rb:262
+  # pkg:gem/hashie#lib/hashie/mash.rb:266
   def delete(key); end
 
   # @example Traverse nested Mashes with symbol keys
@@ -573,7 +582,7 @@ class Hashie::Mash < ::Hashie::Hash
   #   mash.dig(:user, :name) # => 'Ada'
   #   mash.dig(:missing, :name) # => nil
   #
-  # pkg:gem/hashie#lib/hashie/mash.rb:539
+  # pkg:gem/hashie#lib/hashie/mash.rb:549
   def dig(*keys); end
 
   # Duplicates the current mash as a new mash.
@@ -585,7 +594,7 @@ class Hashie::Mash < ::Hashie::Hash
   #   mash.user.name # => 'Ada'
   #   copy.user.name # => 'Grace'
   #
-  # pkg:gem/hashie#lib/hashie/mash.rb:326
+  # pkg:gem/hashie#lib/hashie/mash.rb:330
   def dup; end
 
   # @example Exclude symbol keys from a copy
@@ -593,7 +602,7 @@ class Hashie::Mash < ::Hashie::Hash
   #   mash.except(:age).to_hash # => { 'name' => 'Ada' }
   #   mash.age # => 36
   #
-  # pkg:gem/hashie#lib/hashie/mash.rb:579
+  # pkg:gem/hashie#lib/hashie/mash.rb:589
   def except(*keys); end
 
   # play nice with ActiveSupport Array#extract_options!
@@ -601,7 +610,7 @@ class Hashie::Mash < ::Hashie::Hash
   # @example Identify a Mash as eligible for options extraction
   #   Hashie::Mash.new(name: 'Ada').extractable_options? # => true
   #
-  # pkg:gem/hashie#lib/hashie/mash.rb:522
+  # pkg:gem/hashie#lib/hashie/mash.rb:532
   def extractable_options?; end
 
   # @example Fetch symbol keys and supply a fallback for missing keys
@@ -609,19 +618,19 @@ class Hashie::Mash < ::Hashie::Hash
   #   mash.fetch(:name) # => 'Ada'
   #   mash.fetch(:missing, 'unknown') # => 'unknown'
   #
-  # pkg:gem/hashie#lib/hashie/mash.rb:254
+  # pkg:gem/hashie#lib/hashie/mash.rb:258
   def fetch(key, *args); end
 
   # @example Test key presence even for a nil value
   #   Hashie::Mash.new(name: nil).has_key?(:name) # => true
   #
-  # pkg:gem/hashie#lib/hashie/mash.rb:347
+  # pkg:gem/hashie#lib/hashie/mash.rb:351
   def has_key?(key); end
 
   # @example Test membership with a symbol key
   #   Hashie::Mash.new(name: 'Ada').include?(:name) # => true
   #
-  # pkg:gem/hashie#lib/hashie/mash.rb:351
+  # pkg:gem/hashie#lib/hashie/mash.rb:355
   def include?(key); end
 
   # This is the bang method reader, it will return a new Mash
@@ -632,7 +641,7 @@ class Hashie::Mash < ::Hashie::Hash
   #   mash.initializing_reader(:user).name = 'Ada'
   #   mash.user.name # => 'Ada'
   #
-  # pkg:gem/hashie#lib/hashie/mash.rb:228
+  # pkg:gem/hashie#lib/hashie/mash.rb:232
   def initializing_reader(key); end
 
   # Returns a new instance of the class it was called on, using its keys as
@@ -644,7 +653,7 @@ class Hashie::Mash < ::Hashie::Hash
   #   inverted.author # => 'name'
   #   inverted.class # => Hashie::Mash
   #
-  # pkg:gem/hashie#lib/hashie/mash.rb:280
+  # pkg:gem/hashie#lib/hashie/mash.rb:284
   def invert; end
 
   # @example Recognize symbol and string versions of a key
@@ -652,13 +661,13 @@ class Hashie::Mash < ::Hashie::Hash
   #   mash.key?(:name) # => true
   #   mash.key?('name') # => true
   #
-  # pkg:gem/hashie#lib/hashie/mash.rb:342
+  # pkg:gem/hashie#lib/hashie/mash.rb:346
   def key?(key); end
 
   # @example Test membership with a string key
   #   Hashie::Mash.new(name: 'Ada').member?('name') # => true
   #
-  # pkg:gem/hashie#lib/hashie/mash.rb:355
+  # pkg:gem/hashie#lib/hashie/mash.rb:359
   def member?(key); end
 
   # Alias these lexically so they get the correctly defined
@@ -668,7 +677,7 @@ class Hashie::Mash < ::Hashie::Hash
   #   mash = Hashie::Mash.new(user: { name: 'Ada' })
   #   mash.merge(user: { age: 36 }).user.to_hash # => { 'name' => 'Ada', 'age' => 36 }
   #
-  # pkg:gem/hashie#lib/hashie/mash.rb:389
+  # pkg:gem/hashie#lib/hashie/mash.rb:393
   def merge(*other_hashes, &blk); end
 
   # @example Merge multiple hashes into the receiver
@@ -676,7 +685,7 @@ class Hashie::Mash < ::Hashie::Hash
   #   mash.merge!({ name: 'Ada' }, { age: 36 })
   #   mash.to_hash # => { 'name' => 'Ada', 'age' => 36 }
   #
-  # pkg:gem/hashie#lib/hashie/mash.rb:408
+  # pkg:gem/hashie#lib/hashie/mash.rb:412
   def merge!(*other_hashes, &blk); end
 
   # @example Use dynamic assignment, queries, and nested initialization
@@ -687,15 +696,17 @@ class Hashie::Mash < ::Hashie::Hash
   #   mash.missing_.empty? # => true
   #   mash.key?(:missing) # => false
   #
-  # pkg:gem/hashie#lib/hashie/mash.rb:500
+  # pkg:gem/hashie#lib/hashie/mash.rb:510
   def method_missing(method_name, *args, &blk); end
 
+  # @deprecated Hashie doesn't call it, and it will be removed in 7.0.0.
+  #   To check for a key, chop the suffix and call {#key?}.
   # @example Recognize suffix methods for existing keys
   #   mash = Hashie::Mash.new(name: 'Ada')
   #   mash.prefix_method?(:name?) # => true
   #   mash.prefix_method?(:missing?) # => false
   #
-  # pkg:gem/hashie#lib/hashie/mash.rb:488
+  # pkg:gem/hashie#lib/hashie/mash.rb:494
   def prefix_method?(method_name); end
 
   # @example Make a shallow copy using the original Hash duplication
@@ -704,7 +715,7 @@ class Hashie::Mash < ::Hashie::Hash
   #   copy.equal?(mash) # => false
   #   copy.user.equal?(mash.user) # => true
   #
-  # pkg:gem/hashie#lib/hashie/mash.rb:311
+  # pkg:gem/hashie#lib/hashie/mash.rb:315
   def regular_dup; end
 
   # @example Check the exact stored key without symbol conversion
@@ -712,7 +723,7 @@ class Hashie::Mash < ::Hashie::Hash
   #   mash.regular_key?('name') # => true
   #   mash.regular_key?(:name) # => false
   #
-  # pkg:gem/hashie#lib/hashie/mash.rb:336
+  # pkg:gem/hashie#lib/hashie/mash.rb:340
   def regular_key?(_arg0); end
 
   # @example Read stored string keys without key conversion
@@ -720,7 +731,7 @@ class Hashie::Mash < ::Hashie::Hash
   #   mash.regular_reader('name') # => 'Ada'
   #   mash.regular_reader(:name) # => nil
   #
-  # pkg:gem/hashie#lib/hashie/mash.rb:171
+  # pkg:gem/hashie#lib/hashie/mash.rb:175
   def regular_reader(_arg0); end
 
   # @example Store a value without recursively converting it
@@ -729,7 +740,7 @@ class Hashie::Mash < ::Hashie::Hash
   #   mash['user'].class # => Hash
   #   mash['user'] # => { name: 'Ada' }
   #
-  # pkg:gem/hashie#lib/hashie/mash.rb:178
+  # pkg:gem/hashie#lib/hashie/mash.rb:182
   def regular_writer(_arg0, _arg1); end
 
   # Returns a new instance of the class it was called on, containing elements
@@ -740,7 +751,7 @@ class Hashie::Mash < ::Hashie::Hash
   #   mash.reject { |key, _value| key == 'age' }.to_hash # => { 'name' => 'Ada' }
   #   mash.age # => 36
   #
-  # pkg:gem/hashie#lib/hashie/mash.rb:291
+  # pkg:gem/hashie#lib/hashie/mash.rb:295
   def reject(&blk); end
 
   # @example Discard omitted attributes and convert replacement keys
@@ -748,7 +759,7 @@ class Hashie::Mash < ::Hashie::Hash
   #   mash.replace(name: 'Grace')
   #   mash.to_hash # => { 'name' => 'Grace' }
   #
-  # pkg:gem/hashie#lib/hashie/mash.rb:462
+  # pkg:gem/hashie#lib/hashie/mash.rb:466
   def replace(other_hash); end
 
   # another ActiveSupport method, see issue #270
@@ -757,7 +768,7 @@ class Hashie::Mash < ::Hashie::Hash
   #   mash = Hashie::Mash.new(name: 'Ada')
   #   mash.reverse_merge(name: 'Grace', active: true).to_hash # => { 'name' => 'Ada', 'active' => true }
   #
-  # pkg:gem/hashie#lib/hashie/mash.rb:531
+  # pkg:gem/hashie#lib/hashie/mash.rb:541
   def reverse_merge(other_hash); end
 
   # Returns a new instance of the class it was called on, containing elements
@@ -768,7 +779,7 @@ class Hashie::Mash < ::Hashie::Hash
   #   selected.name # => 'Ada'
   #   selected.key?(:age) # => false
   #
-  # pkg:gem/hashie#lib/hashie/mash.rb:302
+  # pkg:gem/hashie#lib/hashie/mash.rb:306
   def select(&blk); end
 
   # Performs a shallow_update on a duplicate of the current mash
@@ -778,7 +789,7 @@ class Hashie::Mash < ::Hashie::Hash
   #   mash.shallow_merge(user: { name: 'Grace' }).user.to_hash # => { 'name' => 'Grace' }
   #   mash.user.age # => 36
   #
-  # pkg:gem/hashie#lib/hashie/mash.rb:440
+  # pkg:gem/hashie#lib/hashie/mash.rb:444
   def shallow_merge(other_hash); end
 
   # Merges (non-recursively) the hash from the argument,
@@ -789,13 +800,13 @@ class Hashie::Mash < ::Hashie::Hash
   #   mash.shallow_update(user: { name: 'Grace' })
   #   mash.user.to_hash # => { 'name' => 'Grace' }
   #
-  # pkg:gem/hashie#lib/hashie/mash.rb:451
+  # pkg:gem/hashie#lib/hashie/mash.rb:455
   def shallow_update(other_hash); end
 
   # @example Select keys with either symbol or string names
   #   Hashie::Mash.new(name: 'Ada', age: 36).slice(:name).to_hash # => { 'name' => 'Ada' }
   #
-  # pkg:gem/hashie#lib/hashie/mash.rb:562
+  # pkg:gem/hashie#lib/hashie/mash.rb:572
   def slice(*keys); end
 
   # @example Expose a Mash from an included module
@@ -803,13 +814,13 @@ class Hashie::Mash < ::Hashie::Hash
   #   klass = Class.new { include settings.to_module(:configuration) }
   #   klass.new.configuration.name # => 'Ada'
   #
-  # pkg:gem/hashie#lib/hashie/mash.rb:107
+  # pkg:gem/hashie#lib/hashie/mash.rb:111
   def to_module(mash_method_name = T.unsafe(nil)); end
 
   # @example Inspect the Mash's attributes
   #   Hashie::Mash.new(name: 'Ada').to_s # => '#<Hashie::Mash name="Ada">'
   #
-  # pkg:gem/hashie#lib/hashie/mash.rb:127
+  # pkg:gem/hashie#lib/hashie/mash.rb:131
   def to_s; end
 
   # @example Transform keys into a new Mash
@@ -817,7 +828,7 @@ class Hashie::Mash < ::Hashie::Hash
   #   transformed['NAME'] # => 'Ada'
   #   transformed.class # => Hashie::Mash
   #
-  # pkg:gem/hashie#lib/hashie/mash.rb:571
+  # pkg:gem/hashie#lib/hashie/mash.rb:581
   def transform_keys(&blk); end
 
   # @example Transform values into a new Mash
@@ -825,7 +836,7 @@ class Hashie::Mash < ::Hashie::Hash
   #   transformed.visits # => 6
   #   transformed.class # => Hashie::Mash
   #
-  # pkg:gem/hashie#lib/hashie/mash.rb:547
+  # pkg:gem/hashie#lib/hashie/mash.rb:557
   def transform_values(&blk); end
 
   # This is the under bang method reader, it will return a temporary new Mash
@@ -836,7 +847,7 @@ class Hashie::Mash < ::Hashie::Hash
   #   mash.underbang_reader(:user).empty? # => true
   #   mash.key?(:user) # => false
   #
-  # pkg:gem/hashie#lib/hashie/mash.rb:241
+  # pkg:gem/hashie#lib/hashie/mash.rb:245
   def underbang_reader(key); end
 
   # @example Update the receiver with nested keys
@@ -845,13 +856,13 @@ class Hashie::Mash < ::Hashie::Hash
   #   mash.user.age # => 36
   #   mash.user.name # => 'Ada'
   #
-  # pkg:gem/hashie#lib/hashie/mash.rb:402
+  # pkg:gem/hashie#lib/hashie/mash.rb:406
   def update(*other_hashes, &blk); end
 
   # @example Retrieve multiple keys using either key form
   #   Hashie::Mash.new(name: 'Ada', age: 36).values_at(:name, 'age', :missing) # => ['Ada', 36, nil]
   #
-  # pkg:gem/hashie#lib/hashie/mash.rb:268
+  # pkg:gem/hashie#lib/hashie/mash.rb:272
   def values_at(*keys); end
 
   # @example Generate real methods for existing keys
@@ -860,7 +871,7 @@ class Hashie::Mash < ::Hashie::Hash
   #   mash.name # => 'Ada'
   #   mash.method(:name).owner.instance_methods(false).include?(:name) # => true
   #
-  # pkg:gem/hashie#lib/hashie/mash.rb:121
+  # pkg:gem/hashie#lib/hashie/mash.rb:125
   def with_accessors!; end
 
   protected
@@ -868,27 +879,27 @@ class Hashie::Mash < ::Hashie::Hash
   # Symbol#name returns the symbol's interned frozen string, where
   # Symbol#to_s allocates a new one on every read and write.
   #
-  # pkg:gem/hashie#lib/hashie/mash.rb:604
+  # pkg:gem/hashie#lib/hashie/mash.rb:616
   def convert_key(key); end
 
-  # pkg:gem/hashie#lib/hashie/mash.rb:610
+  # pkg:gem/hashie#lib/hashie/mash.rb:622
   def convert_value(val, duping = T.unsafe(nil)); end
 
   private
 
-  # pkg:gem/hashie#lib/hashie/mash.rb:410
+  # pkg:gem/hashie#lib/hashie/mash.rb:414
   def _deep_update(other_hash, &blk); end
 
-  # pkg:gem/hashie#lib/hashie/mash.rb:630
+  # pkg:gem/hashie#lib/hashie/mash.rb:642
   def _log_built_in_message(method_key); end
 
-  # pkg:gem/hashie#lib/hashie/mash.rb:643
+  # pkg:gem/hashie#lib/hashie/mash.rb:655
   def _log_collision?(method_key); end
 
-  # pkg:gem/hashie#lib/hashie/mash.rb:586
+  # pkg:gem/hashie#lib/hashie/mash.rb:596
   def _method_name_and_suffix(method_name); end
 
-  # pkg:gem/hashie#lib/hashie/mash.rb:595
+  # pkg:gem/hashie#lib/hashie/mash.rb:606
   def _method_suffix(method_name); end
 
   # @example Discover dynamic readers and suffix methods
@@ -897,14 +908,14 @@ class Hashie::Mash < ::Hashie::Hash
   #   mash.respond_to?(:missing) # => false
   #   mash.respond_to?(:missing!) # => true
   #
-  # pkg:gem/hashie#lib/hashie/mash.rb:473
-  def respond_to_missing?(method_name, *args); end
+  # pkg:gem/hashie#lib/hashie/mash.rb:477
+  def respond_to_missing?(method_name, include_private = T.unsafe(nil)); end
 
   class << self
     # @example Construct a Mash with bracket notation
     #   Hashie::Mash[name: 'Ada'].name # => 'Ada'
     #
-    # pkg:gem/hashie#lib/hashie/mash.rb:164
+    # pkg:gem/hashie#lib/hashie/mash.rb:168
     def [](*_arg0); end
 
     # Loads YAML without evaluating ERB. Pass YamlErbParser explicitly to
@@ -925,7 +936,7 @@ class Hashie::Mash < ::Hashie::Hash
     #     file.close!
     #   end
     #
-    # pkg:gem/hashie#lib/hashie/mash.rb:92
+    # pkg:gem/hashie#lib/hashie/mash.rb:96
     def load(path, options = T.unsafe(nil)); end
 
     # Creates a new anonymous subclass with key conflict
@@ -940,7 +951,7 @@ class Hashie::Mash < ::Hashie::Hash
     #   klass.new(zip: '12345')[:zip] # => '12345'
     #   klass.disable_warnings?(:zip) # => true
     #
-    # pkg:gem/hashie#lib/hashie/mash.rb:154
+    # pkg:gem/hashie#lib/hashie/mash.rb:158
     def quiet(*method_keys); end
   end
 end
@@ -950,11 +961,16 @@ Hashie::Mash::ALLOWED_SUFFIXES = T.let(T.unsafe(nil), Array)
 
 # Hash's own readers, since a key like "default" can override them.
 #
-# pkg:gem/hashie#lib/hashie/mash.rb:314
+# pkg:gem/hashie#lib/hashie/mash.rb:318
 Hashie::Mash::HASH_DEFAULT = T.let(T.unsafe(nil), UnboundMethod)
 
-# pkg:gem/hashie#lib/hashie/mash.rb:315
+# pkg:gem/hashie#lib/hashie/mash.rb:319
 Hashie::Mash::HASH_DEFAULT_PROC = T.let(T.unsafe(nil), UnboundMethod)
+
+# A character longer than one byte can end in the byte of `_` without being a suffix.
+#
+# pkg:gem/hashie#lib/hashie/mash.rb:76
+Hashie::Mash::SUFFIXES_BY_BYTE = T.let(T.unsafe(nil), Hash)
 
 # A collection of helper methods that can be used throughout the gem.
 #

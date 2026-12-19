@@ -44,6 +44,17 @@ class OmniAuth::AuthHash < ::OmniAuth::KeyStore
   # pkg:gem/omniauth#lib/omniauth/auth_hash.rb:18
   def valid?; end
 
+  private
+
+  # Hashie hands the writer an AuthHash it has just copied, so its entries
+  # can move into the InfoHash as they are. Copying it again with
+  # InfoHash.new would repeat that work at every nested info key, which
+  # takes quadratic time. Any other hash may belong to the caller, so it
+  # is still copied.
+  #
+  # pkg:gem/omniauth#lib/omniauth/auth_hash.rb:86
+  def to_info_hash(value); end
+
   class << self
     # pkg:gem/omniauth#lib/omniauth/auth_hash.rb:9
     def subkey_class; end

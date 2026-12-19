@@ -25,7 +25,11 @@ module Crass
     #     such as the IE "*" hack will be preserved even though they violate
     #     CSS 3 syntax rules.
     #
-    # pkg:gem/crass#lib/crass.rb:22
+    #   * **:unicode_ranges** - If `true`, `U+` or `u+` followed by a hex digit
+    #     or `?` will be tokenized as a `:unicode_range` token. See
+    #     {Tokenizer#initialize}.
+    #
+    # pkg:gem/crass#lib/crass.rb:26
     def parse(input, options = T.unsafe(nil)); end
 
     # Parses _input_ as a string of CSS properties (such as the contents of an
@@ -33,7 +37,7 @@ module Crass
     #
     # See {Crass.parse} for _options_.
     #
-    # pkg:gem/crass#lib/crass.rb:30
+    # pkg:gem/crass#lib/crass.rb:34
     def parse_properties(input, options = T.unsafe(nil)); end
   end
 end
@@ -49,14 +53,14 @@ class Crass::Parser
   #
   # See {Crass.parse} for _options_.
   #
-  # pkg:gem/crass#lib/crass/parser.rb:140
+  # pkg:gem/crass#lib/crass/parser.rb:670
   def initialize(input, options = T.unsafe(nil)); end
 
   # Consumes an at-rule and returns it.
   #
   # 5.4.2. https://www.w3.org/TR/2013/WD-css-syntax-3-20130919/#consume-at-rule
   #
-  # pkg:gem/crass#lib/crass/parser.rb:153
+  # pkg:gem/crass#lib/crass/parser.rb:683
   def consume_at_rule(input = T.unsafe(nil)); end
 
   # Consumes a component value and returns it, or `nil` if there are no more
@@ -64,14 +68,14 @@ class Crass::Parser
   #
   # 5.4.6. https://www.w3.org/TR/2013/WD-css-syntax-3-20130919/#consume-a-component-value
   #
-  # pkg:gem/crass#lib/crass/parser.rb:200
+  # pkg:gem/crass#lib/crass/parser.rb:730
   def consume_component_value(input = T.unsafe(nil)); end
 
   # Consumes a declaration and returns it, or `nil` on parse error.
   #
   # 5.4.5. https://www.w3.org/TR/2013/WD-css-syntax-3-20130919/#consume-a-declaration
   #
-  # pkg:gem/crass#lib/crass/parser.rb:225
+  # pkg:gem/crass#lib/crass/parser.rb:755
   def consume_declaration(input = T.unsafe(nil)); end
 
   # Consumes a list of declarations and returns them.
@@ -86,14 +90,14 @@ class Crass::Parser
   #
   # 5.4.4. https://www.w3.org/TR/2013/WD-css-syntax-3-20130919/#consume-a-list-of-declarations
   #
-  # pkg:gem/crass#lib/crass/parser.rb:292
+  # pkg:gem/crass#lib/crass/parser.rb:822
   def consume_declarations(input = T.unsafe(nil), options = T.unsafe(nil)); end
 
   # Consumes a function and returns it.
   #
   # 5.4.8. https://www.w3.org/TR/2013/WD-css-syntax-3-20130919/#consume-a-function
   #
-  # pkg:gem/crass#lib/crass/parser.rb:342
+  # pkg:gem/crass#lib/crass/parser.rb:872
   def consume_function(input = T.unsafe(nil)); end
 
   # Consumes a qualified rule and returns it, or `nil` if a parse error
@@ -101,14 +105,14 @@ class Crass::Parser
   #
   # 5.4.3. https://www.w3.org/TR/2013/WD-css-syntax-3-20130919/#consume-a-qualified-rule
   #
-  # pkg:gem/crass#lib/crass/parser.rb:383
+  # pkg:gem/crass#lib/crass/parser.rb:913
   def consume_qualified_rule(input = T.unsafe(nil)); end
 
   # Consumes a list of rules and returns them.
   #
   # 5.4.1. https://www.w3.org/TR/2013/WD-css-syntax-3-20130919/#consume-a-list-of-rules
   #
-  # pkg:gem/crass#lib/crass/parser.rb:424
+  # pkg:gem/crass#lib/crass/parser.rb:954
   def consume_rules(flags = T.unsafe(nil)); end
 
   # Consumes and returns a simple block associated with the current input
@@ -116,12 +120,12 @@ class Crass::Parser
   #
   # 5.4.7. https://www.w3.org/TR/2013/WD-css-syntax-3-20130919/#consume-a-simple-block
   #
-  # pkg:gem/crass#lib/crass/parser.rb:460
+  # pkg:gem/crass#lib/crass/parser.rb:990
   def consume_simple_block(input = T.unsafe(nil)); end
 
   # Creates and returns a new parse node with the given _properties_.
   #
-  # pkg:gem/crass#lib/crass/parser.rb:526
+  # pkg:gem/crass#lib/crass/parser.rb:1056
   def create_node(type, properties = T.unsafe(nil)); end
 
   # Parses the given _input_ tokens into a selector node and returns it.
@@ -129,13 +133,13 @@ class Crass::Parser
   # Doesn't bother splitting the selector list into individual selectors or
   # validating them. Feel free to do that yourself! It'll be fun!
   #
-  # pkg:gem/crass#lib/crass/parser.rb:534
+  # pkg:gem/crass#lib/crass/parser.rb:1064
   def create_selector(input); end
 
   # Creates a `:style_rule` node from the given qualified _rule_, and returns
   # it.
   #
-  # pkg:gem/crass#lib/crass/parser.rb:542
+  # pkg:gem/crass#lib/crass/parser.rb:1072
   def create_style_rule(rule); end
 
   # Discards an over-nested simple block or function without recursing, then
@@ -147,28 +151,28 @@ class Crass::Parser
   # (tracking nested blocks and functions with an explicit stack) so that a
   # deeply nested construct can't exhaust the Ruby stack.
   #
-  # pkg:gem/crass#lib/crass/parser.rb:501
+  # pkg:gem/crass#lib/crass/parser.rb:1031
   def discard_block(input); end
 
   # Parses a single component value and returns it.
   #
   # 5.3.7. https://www.w3.org/TR/2013/WD-css-syntax-3-20130919/#parse-a-component-value
   #
-  # pkg:gem/crass#lib/crass/parser.rb:551
+  # pkg:gem/crass#lib/crass/parser.rb:1081
   def parse_component_value(input = T.unsafe(nil)); end
 
   # Parses a list of component values and returns an array of parsed tokens.
   #
   # 5.3.8. https://www.w3.org/TR/2013/WD-css-syntax-3-20130919/#parse-a-list-of-component-values
   #
-  # pkg:gem/crass#lib/crass/parser.rb:578
+  # pkg:gem/crass#lib/crass/parser.rb:1108
   def parse_component_values(input = T.unsafe(nil)); end
 
   # Parses a single declaration and returns it.
   #
   # 5.3.5. https://www.w3.org/TR/2013/WD-css-syntax-3-20130919/#parse-a-declaration
   #
-  # pkg:gem/crass#lib/crass/parser.rb:592
+  # pkg:gem/crass#lib/crass/parser.rb:1122
   def parse_declaration(input = T.unsafe(nil)); end
 
   # Parses a list of declarations and returns them.
@@ -177,31 +181,31 @@ class Crass::Parser
   #
   # 5.3.6. https://www.w3.org/TR/2013/WD-css-syntax-3-20130919/#parse-a-list-of-declarations
   #
-  # pkg:gem/crass#lib/crass/parser.rb:620
+  # pkg:gem/crass#lib/crass/parser.rb:1150
   def parse_declarations(input = T.unsafe(nil), options = T.unsafe(nil)); end
 
   # Parses a list of declarations and returns an array of `:property` nodes
   # (and any non-declaration nodes that were in the input). This is useful for
   # parsing the contents of an HTML element's `style` attribute.
   #
-  # pkg:gem/crass#lib/crass/parser.rb:628
+  # pkg:gem/crass#lib/crass/parser.rb:1158
   def parse_properties(input = T.unsafe(nil)); end
 
   # Parses a single rule and returns it.
   #
   # 5.3.4. https://www.w3.org/TR/2013/WD-css-syntax-3-20130919/#parse-a-rule
   #
-  # pkg:gem/crass#lib/crass/parser.rb:654
+  # pkg:gem/crass#lib/crass/parser.rb:1184
   def parse_rule(input = T.unsafe(nil)); end
 
   # Returns the unescaped value of a selector name or property declaration.
   #
-  # pkg:gem/crass#lib/crass/parser.rb:683
+  # pkg:gem/crass#lib/crass/parser.rb:1213
   def parse_value(nodes); end
 
   # {TokenScanner} wrapping the tokens generated from this parser's input.
   #
-  # pkg:gem/crass#lib/crass/parser.rb:134
+  # pkg:gem/crass#lib/crass/parser.rb:664
   def tokens; end
 
   class << self
@@ -212,7 +216,7 @@ class Crass::Parser
     #
     # 5.3.6. https://www.w3.org/TR/2013/WD-css-syntax-3-20130919/#parse-a-list-of-declarations
     #
-    # pkg:gem/crass#lib/crass/parser.rb:39
+    # pkg:gem/crass#lib/crass/parser.rb:150
     def parse_properties(input, options = T.unsafe(nil)); end
 
     # Parses CSS rules (such as the content of a `@media` block) and returns a
@@ -223,7 +227,7 @@ class Crass::Parser
     #
     # 5.3.3. https://www.w3.org/TR/2013/WD-css-syntax-3-20130919/#parse-a-list-of-rules
     #
-    # pkg:gem/crass#lib/crass/parser.rb:50
+    # pkg:gem/crass#lib/crass/parser.rb:161
     def parse_rules(input, options = T.unsafe(nil)); end
 
     # Parses a CSS stylesheet and returns a parse tree.
@@ -232,18 +236,111 @@ class Crass::Parser
     #
     # 5.3.2. https://www.w3.org/TR/2013/WD-css-syntax-3-20130919/#parse-a-stylesheet
     #
-    # pkg:gem/crass#lib/crass/parser.rb:68
+    # pkg:gem/crass#lib/crass/parser.rb:179
     def parse_stylesheet(input, options = T.unsafe(nil)); end
 
     # Converts a node or array of nodes into a CSS string based on their
     # original tokenized input.
     #
+    # An `:at_rule` is serialized from its `:name`, `:prelude`, and `:block`, a
+    # `:simple_block` from its `:start`, `:value`, and `:end`, a `:style_rule`
+    # from its selector's `:tokens` and its `:children`, and any other node
+    # from its `:raw` text or, if it has none, its `:tokens` (for example, a
+    # property is serialized from its `:tokens`, not its `:children`). To
+    # remove a node from the CSS string, remove it from the array that's
+    # serialized.
+    #
+    # If two serialized tokens that weren't adjacent in the original input (for
+    # example, because a comment between them was discarded or excluded, or a
+    # node between them was removed) would be tokenized as something else when
+    # adjacent, an empty comment (`/**/`) is inserted between them. Similarly,
+    # a newline is inserted after a bad string or `\` delim if the newline that
+    # originally followed it was removed. This ensures that the CSS string is
+    # tokenized the same way as the serialized tokens. For example,
+    # `u/**/rl(x)` won't be serialized as the URL `url(x)`.
+    #
+    # Whether two tokens were adjacent is determined by their `:pos` and `:raw`
+    # properties, so if you change a token's `:raw` text, also remove its
+    # `:pos`.
+    #
+    # One exception: a `url(` function token is only tokenized as a function
+    # when it's followed by a quoted string, so if that string is removed (as
+    # opposed to the entire function), the function will be serialized as a
+    # URL. Remove the entire function instead.
+    #
     # Options:
     #
-    #   * **:exclude_comments** - When `true`, comments will be excluded.
+    #   * **:exclude_comments** - When `true`, comments will be excluded, except
+    #     for any empty comments inserted to keep tokens separate.
     #
-    # pkg:gem/crass#lib/crass/parser.rb:88
+    # pkg:gem/crass#lib/crass/parser.rb:226
     def stringify(nodes, options = T.unsafe(nil)); end
+
+    private
+
+    # Appends the given ASCII _separator_ to _string_ in _string_'s encoding.
+    #
+    # pkg:gem/crass#lib/crass/parser.rb:242
+    def append_separator(string, separator); end
+
+    # Escapes the given _name_ so that it will be tokenized as a single name
+    # with the same value, and returns it.
+    #
+    # https://drafts.csswg.org/cssom/#serialize-an-identifier
+    #
+    # pkg:gem/crass#lib/crass/parser.rb:274
+    def escape_name(name); end
+
+    # Escapes the code points in the given UTF-8 _name_ as described in
+    # {escape_name} and returns the result.
+    #
+    # pkg:gem/crass#lib/crass/parser.rb:309
+    def escape_name_code_points(name); end
+
+    # Returns `true` if _text_ would be tokenized as part of a Unicode range
+    # that starts in the text at the end of _string_ when Unicode ranges are
+    # allowed, as when browsers parse a `unicode-range` descriptor.
+    #
+    # pkg:gem/crass#lib/crass/parser.rb:334
+    def range_fuses?(string, text); end
+
+    # Returns the String that `string << value` would append to _string_.
+    #
+    # pkg:gem/crass#lib/crass/parser.rb:375
+    def string_for(string, value); end
+
+    # Recursively stringifies _nodes_ into _string_. See {stringify}.
+    #
+    # pkg:gem/crass#lib/crass/parser.rb:386
+    def stringify_nodes(nodes, options, string, state); end
+
+    # Appends the given _raw_ CSS for a single token to _string_, preceded by
+    # an empty comment (or a newline) if it would otherwise fuse with the
+    # previous token appended to _string_. _first_ and _last_ are the token's
+    # kinds (see {token_kinds}), _source_ is the token's original token (with
+    # `:pos` and `:raw` properties), if known, and _text_ is _raw_ as valid
+    # UTF-8, if already known. _state_ tracks the previous token.
+    #
+    # pkg:gem/crass#lib/crass/parser.rb:458
+    def stringify_token(string, state, raw, first, last, source = T.unsafe(nil), text = T.unsafe(nil)); end
+
+    # Returns the kinds (see {FUSING_TOKEN_KINDS}) of the given _token_, whose
+    # raw text is _raw_ (as valid UTF-8), as a two-element array. The first
+    # element is the kind that determines whether the token fuses with a
+    # preceding token, and the second is the kind that determines whether it
+    # fuses with a following token. Either may be `nil` if the token can't fuse
+    # in that direction.
+    #
+    # pkg:gem/crass#lib/crass/parser.rb:600
+    def token_kinds(token, raw); end
+
+    # Returns _string_ as valid UTF-8 so that it can be inspected safely. A
+    # binary string's bytes (or the bytes of a string that can't be converted
+    # to UTF-8) are interpreted as UTF-8, and invalid bytes are replaced with
+    # U+FFFD.
+    #
+    # pkg:gem/crass#lib/crass/parser.rb:634
+    def utf8(string); end
   end
 end
 
@@ -265,6 +362,67 @@ Crass::Parser::BLOCK_END_TOKENS = T.let(T.unsafe(nil), Hash)
 #
 # pkg:gem/crass#lib/crass/parser.rb:29
 Crass::Parser::DEFAULT_MAXIMUM_DEPTH = T.let(T.unsafe(nil), Integer)
+
+# Maps the kind of a token (see {token_kinds}) to the kinds of tokens that
+# would be tokenized differently if they immediately followed it. This is
+# based on the table in the "Serialization" section of the CSS Syntax spec,
+# with additions for tokens that only Crass produces and for `<!--` and
+# `-->`. A token's kind is its type, except that a `:delim` token's kind is
+# its raw text.
+#
+# For example, the ident `u` followed by the function `rl(` would be
+# tokenized as the function `url(`, and the delims `/` and `*` would be
+# tokenized as the start of a comment.
+#
+# https://drafts.csswg.org/css-syntax/#serialization
+#
+# pkg:gem/crass#lib/crass/parser.rb:48
+Crass::Parser::FUSING_TOKEN_KINDS = T.let(T.unsafe(nil), Hash)
+
+# Kinds of tokens (see {FUSING_TOKEN_KINDS}) that would fuse with a
+# preceding ident-like token, such as an ident or a dimension.
+#
+# pkg:gem/crass#lib/crass/parser.rb:33
+Crass::Parser::IDENT_LIKE_FUSING_KINDS = T.let(T.unsafe(nil), Array)
+
+# Kinds (see {token_kinds}) of a token that can't fuse with anything.
+#
+# pkg:gem/crass#lib/crass/parser.rb:96
+Crass::Parser::NO_TOKEN_KINDS = T.let(T.unsafe(nil), Array)
+
+# Matches a code point that may appear in a name without being escaped.
+#
+# https://drafts.csswg.org/css-syntax/#ident-code-point
+#
+# pkg:gem/crass#lib/crass/parser.rb:101
+Crass::Parser::RE_NAME_CODE_POINT = T.let(T.unsafe(nil), Regexp)
+
+# Matches a `u`, possibly escaped. Firefox accepts an escaped `u` at the
+# start of a Unicode range in a `unicode-range` descriptor.
+#
+# pkg:gem/crass#lib/crass/parser.rb:105
+Crass::Parser::RE_U = T.let(T.unsafe(nil), Regexp)
+
+# Matches the end of a string that could be the start of a Unicode range.
+#
+# pkg:gem/crass#lib/crass/parser.rb:108
+Crass::Parser::RE_UNICODE_RANGE_PREFIX = T.let(T.unsafe(nil), Regexp)
+
+# Maps token types to their kinds (see {token_kinds}) when they don't depend
+# on anything other than the type.
+#
+# pkg:gem/crass#lib/crass/parser.rb:112
+Crass::Parser::TOKEN_TYPE_KINDS = T.let(T.unsafe(nil), Hash)
+
+# Matches raw CSS text that ends with an unescaped backslash.
+#
+# pkg:gem/crass#lib/crass/parser.rb:130
+Crass::Parser::TRAILING_BACKSLASH = T.let(T.unsafe(nil), Regexp)
+
+# Matches raw CSS text that ends with a hex escape, like `\72`.
+#
+# pkg:gem/crass#lib/crass/parser.rb:133
+Crass::Parser::TRAILING_HEX_ESCAPE = T.let(T.unsafe(nil), Regexp)
 
 # Similar to a StringScanner, but with extra functionality needed to tokenize
 # CSS while preserving the original text.
@@ -448,28 +606,36 @@ class Crass::Tokenizer
   #     such as the IE "*" hack will be preserved even though they violate
   #     CSS 3 syntax rules.
   #
-  # pkg:gem/crass#lib/crass/tokenizer.rb:62
+  #   * **:unicode_ranges** - If `true`, `U+` or `u+` followed by a hex digit
+  #     or `?` will be tokenized as a `:unicode_range` token. Browsers only do
+  #     this when parsing the value of an `@font-face` rule's `unicode-range`
+  #     descriptor, so only enable this when parsing such a value on its own;
+  #     otherwise Crass will tokenize CSS differently than browsers. When
+  #     this is disabled, `U+` or `u+` is tokenized as an ident followed by
+  #     other tokens.
+  #
+  # pkg:gem/crass#lib/crass/tokenizer.rb:70
   def initialize(input, options = T.unsafe(nil)); end
 
   # Consumes a token and returns the token that was consumed.
   #
   # 4.3.1. https://www.w3.org/TR/2013/WD-css-syntax-3-20130919/#consume-a-token
   #
-  # pkg:gem/crass#lib/crass/tokenizer.rb:70
+  # pkg:gem/crass#lib/crass/tokenizer.rb:78
   def consume; end
 
   # Consumes the remnants of a bad URL and returns the consumed text.
   #
   # 4.3.15. https://www.w3.org/TR/2013/WD-css-syntax-3-20130919/#consume-the-remnants-of-a-bad-url
   #
-  # pkg:gem/crass#lib/crass/tokenizer.rb:276
+  # pkg:gem/crass#lib/crass/tokenizer.rb:284
   def consume_bad_url; end
 
   # Consumes comments and returns them, or `nil` if no comments were consumed.
   #
   # 4.3.2. https://www.w3.org/TR/2013/WD-css-syntax-3-20130919/#consume-comments
   #
-  # pkg:gem/crass#lib/crass/tokenizer.rb:300
+  # pkg:gem/crass#lib/crass/tokenizer.rb:308
   def consume_comments; end
 
   # Consumes an escaped code point and returns its unescaped value.
@@ -480,21 +646,21 @@ class Crass::Tokenizer
   #
   # 4.3.8. https://www.w3.org/TR/2013/WD-css-syntax-3-20130919/#consume-an-escaped-code-point
   #
-  # pkg:gem/crass#lib/crass/tokenizer.rb:325
+  # pkg:gem/crass#lib/crass/tokenizer.rb:333
   def consume_escaped; end
 
   # Consumes an ident-like token and returns it.
   #
   # 4.3.4. https://www.w3.org/TR/2013/WD-css-syntax-3-20130919/#consume-an-ident-like-token
   #
-  # pkg:gem/crass#lib/crass/tokenizer.rb:349
+  # pkg:gem/crass#lib/crass/tokenizer.rb:357
   def consume_ident; end
 
   # Consumes a name and returns it.
   #
   # 4.3.12. https://www.w3.org/TR/2013/WD-css-syntax-3-20130919/#consume-a-name
   #
-  # pkg:gem/crass#lib/crass/tokenizer.rb:374
+  # pkg:gem/crass#lib/crass/tokenizer.rb:382
   def consume_name; end
 
   # Consumes a number and returns a 3-element array containing the number's
@@ -503,14 +669,14 @@ class Crass::Tokenizer
   #
   # 4.3.13. https://www.w3.org/TR/2013/WD-css-syntax-3-20130919/#consume-a-number
   #
-  # pkg:gem/crass#lib/crass/tokenizer.rb:402
+  # pkg:gem/crass#lib/crass/tokenizer.rb:410
   def consume_number; end
 
   # Consumes a numeric token and returns it.
   #
   # 4.3.3. https://www.w3.org/TR/2013/WD-css-syntax-3-20130919/#consume-a-numeric-token
   #
-  # pkg:gem/crass#lib/crass/tokenizer.rb:425
+  # pkg:gem/crass#lib/crass/tokenizer.rb:433
   def consume_numeric; end
 
   # Consumes a string token that ends at the given character, and returns the
@@ -518,15 +684,16 @@ class Crass::Tokenizer
   #
   # 4.3.5. https://www.w3.org/TR/2013/WD-css-syntax-3-20130919/#consume-a-string-token
   #
-  # pkg:gem/crass#lib/crass/tokenizer.rb:464
+  # pkg:gem/crass#lib/crass/tokenizer.rb:472
   def consume_string(ending = T.unsafe(nil)); end
 
   # Consumes a Unicode range token and returns it. Assumes the initial "u+" or
-  # "U+" has already been consumed.
+  # "U+" has already been consumed. This is only used when the
+  # `:unicode_ranges` option is enabled.
   #
-  # 4.3.7. https://www.w3.org/TR/2013/WD-css-syntax-3-20130919/#consume-a-unicode-range-token
+  # 4.3.14. https://drafts.csswg.org/css-syntax/#consume-unicode-range-token
   #
-  # pkg:gem/crass#lib/crass/tokenizer.rb:505
+  # pkg:gem/crass#lib/crass/tokenizer.rb:514
   def consume_unicode_range; end
 
   # Consumes a URL token and returns it. Assumes the original "url(" has
@@ -534,26 +701,26 @@ class Crass::Tokenizer
   #
   # 4.3.6. https://www.w3.org/TR/2013/WD-css-syntax-3-20130919/#consume-a-url-token
   #
-  # pkg:gem/crass#lib/crass/tokenizer.rb:537
+  # pkg:gem/crass#lib/crass/tokenizer.rb:546
   def consume_url; end
 
   # Converts a valid CSS number string into a number and returns the number.
   #
   # 4.3.14. https://www.w3.org/TR/2013/WD-css-syntax-3-20130919/#convert-a-string-to-a-number
   #
-  # pkg:gem/crass#lib/crass/tokenizer.rb:585
+  # pkg:gem/crass#lib/crass/tokenizer.rb:594
   def convert_string_to_number(str); end
 
   # Creates and returns a new token with the given _properties_.
   #
-  # pkg:gem/crass#lib/crass/tokenizer.rb:637
+  # pkg:gem/crass#lib/crass/tokenizer.rb:646
   def create_token(type, properties = T.unsafe(nil)); end
 
   # Preprocesses _input_ to prepare it for the tokenizer.
   #
   # 3.3. https://www.w3.org/TR/2013/WD-css-syntax-3-20130919/#input-preprocessing
   #
-  # pkg:gem/crass#lib/crass/tokenizer.rb:648
+  # pkg:gem/crass#lib/crass/tokenizer.rb:657
   def preprocess(input); end
 
   # Returns `true` if the given three-character _text_ would start an
@@ -562,7 +729,7 @@ class Crass::Tokenizer
   #
   # 4.3.10. https://www.w3.org/TR/2013/WD-css-syntax-3-20130919/#would-start-an-identifier
   #
-  # pkg:gem/crass#lib/crass/tokenizer.rb:663
+  # pkg:gem/crass#lib/crass/tokenizer.rb:672
   def start_identifier?(text = T.unsafe(nil)); end
 
   # Returns `true` if the given three-character _text_ would start a number.
@@ -571,12 +738,12 @@ class Crass::Tokenizer
   #
   # 4.3.11. https://www.w3.org/TR/2013/WD-css-syntax-3-20130919/#starts-with-a-number
   #
-  # pkg:gem/crass#lib/crass/tokenizer.rb:687
+  # pkg:gem/crass#lib/crass/tokenizer.rb:696
   def start_number?(text = T.unsafe(nil)); end
 
   # Tokenizes the input stream and returns an array of tokens.
   #
-  # pkg:gem/crass#lib/crass/tokenizer.rb:706
+  # pkg:gem/crass#lib/crass/tokenizer.rb:715
   def tokenize; end
 
   # Returns `true` if the given two-character _text_ is the beginning of a
@@ -585,7 +752,7 @@ class Crass::Tokenizer
   #
   # 4.3.9. https://www.w3.org/TR/2013/WD-css-syntax-3-20130919/#starts-with-a-valid-escape
   #
-  # pkg:gem/crass#lib/crass/tokenizer.rb:723
+  # pkg:gem/crass#lib/crass/tokenizer.rb:732
   def valid_escape?(text = T.unsafe(nil)); end
 
   class << self

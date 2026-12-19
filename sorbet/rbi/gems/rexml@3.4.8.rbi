@@ -4087,37 +4087,37 @@ end
 #
 # pkg:gem/rexml#lib/rexml/parsers/baseparser.rb:59
 class REXML::Parsers::BaseParser
-  # pkg:gem/rexml#lib/rexml/parsers/baseparser.rb:172
+  # pkg:gem/rexml#lib/rexml/parsers/baseparser.rb:166
   def initialize(source); end
 
-  # pkg:gem/rexml#lib/rexml/parsers/baseparser.rb:183
+  # pkg:gem/rexml#lib/rexml/parsers/baseparser.rb:177
   def add_listener(listener); end
 
   # Returns true if there are no more events
   #
-  # pkg:gem/rexml#lib/rexml/parsers/baseparser.rb:218
+  # pkg:gem/rexml#lib/rexml/parsers/baseparser.rb:212
   def empty?; end
 
-  # pkg:gem/rexml#lib/rexml/parsers/baseparser.rb:545
+  # pkg:gem/rexml#lib/rexml/parsers/baseparser.rb:539
   def entity(reference, entities, expanding: T.unsafe(nil)); end
 
-  # pkg:gem/rexml#lib/rexml/parsers/baseparser.rb:188
+  # pkg:gem/rexml#lib/rexml/parsers/baseparser.rb:182
   def entity_expansion_count; end
 
-  # pkg:gem/rexml#lib/rexml/parsers/baseparser.rb:189
+  # pkg:gem/rexml#lib/rexml/parsers/baseparser.rb:183
   def entity_expansion_limit=(_arg0); end
 
-  # pkg:gem/rexml#lib/rexml/parsers/baseparser.rb:190
+  # pkg:gem/rexml#lib/rexml/parsers/baseparser.rb:184
   def entity_expansion_text_limit=(_arg0); end
 
   # Returns true if there are more events.  Synonymous with !empty?
   #
-  # pkg:gem/rexml#lib/rexml/parsers/baseparser.rb:223
+  # pkg:gem/rexml#lib/rexml/parsers/baseparser.rb:217
   def has_next?; end
 
   # Escapes all possible entities
   #
-  # pkg:gem/rexml#lib/rexml/parsers/baseparser.rb:562
+  # pkg:gem/rexml#lib/rexml/parsers/baseparser.rb:556
   def normalize(input, entities = T.unsafe(nil), entity_filter = T.unsafe(nil)); end
 
   # Peek at the +depth+ event in the stack.  The first element on the stack
@@ -4127,82 +4127,82 @@ class REXML::Parsers::BaseParser
   # event, so you can effectively pre-parse the entire document (pull the
   # entire thing into memory) using this method.
   #
-  # pkg:gem/rexml#lib/rexml/parsers/baseparser.rb:239
+  # pkg:gem/rexml#lib/rexml/parsers/baseparser.rb:233
   def peek(depth = T.unsafe(nil)); end
 
-  # pkg:gem/rexml#lib/rexml/parsers/baseparser.rb:208
+  # pkg:gem/rexml#lib/rexml/parsers/baseparser.rb:202
   def position; end
 
   # Returns the next event.  This is a +PullEvent+ object.
   #
-  # pkg:gem/rexml#lib/rexml/parsers/baseparser.rb:254
+  # pkg:gem/rexml#lib/rexml/parsers/baseparser.rb:248
   def pull; end
 
-  # pkg:gem/rexml#lib/rexml/parsers/baseparser.rb:197
+  # pkg:gem/rexml#lib/rexml/parsers/baseparser.rb:191
   def reset; end
 
-  # pkg:gem/rexml#lib/rexml/parsers/baseparser.rb:187
+  # pkg:gem/rexml#lib/rexml/parsers/baseparser.rb:181
   def source; end
 
-  # pkg:gem/rexml#lib/rexml/parsers/baseparser.rb:192
+  # pkg:gem/rexml#lib/rexml/parsers/baseparser.rb:186
   def stream=(source); end
 
   # Unescapes all possible entities
   #
-  # pkg:gem/rexml#lib/rexml/parsers/baseparser.rb:578
+  # pkg:gem/rexml#lib/rexml/parsers/baseparser.rb:572
   def unnormalize(string, entities = T.unsafe(nil), filter = T.unsafe(nil), expanding: T.unsafe(nil)); end
 
   # Push an event back on the head of the stream.  This method
   # has (theoretically) infinite depth.
   #
-  # pkg:gem/rexml#lib/rexml/parsers/baseparser.rb:229
+  # pkg:gem/rexml#lib/rexml/parsers/baseparser.rb:223
   def unshift(token); end
 
   private
 
-  # pkg:gem/rexml#lib/rexml/parsers/baseparser.rb:627
+  # pkg:gem/rexml#lib/rexml/parsers/baseparser.rb:630
   def add_namespace(prefix, uri); end
 
-  # pkg:gem/rexml#lib/rexml/parsers/baseparser.rb:660
+  # pkg:gem/rexml#lib/rexml/parsers/baseparser.rb:663
   def need_source_encoding_update?(xml_declaration_encoding); end
 
-  # pkg:gem/rexml#lib/rexml/parsers/baseparser.rb:666
+  # pkg:gem/rexml#lib/rexml/parsers/baseparser.rb:669
   def normalize_xml_declaration_encoding(xml_declaration_encoding); end
 
-  # pkg:gem/rexml#lib/rexml/parsers/baseparser.rb:836
+  # pkg:gem/rexml#lib/rexml/parsers/baseparser.rb:839
   def parse_attribute_value_with_equal(name); end
 
-  # pkg:gem/rexml#lib/rexml/parsers/baseparser.rb:855
+  # pkg:gem/rexml#lib/rexml/parsers/baseparser.rb:858
   def parse_attributes(prefixes); end
 
-  # pkg:gem/rexml#lib/rexml/parsers/baseparser.rb:683
+  # pkg:gem/rexml#lib/rexml/parsers/baseparser.rb:686
   def parse_id(base_error_message, accept_public_id:); end
 
-  # pkg:gem/rexml#lib/rexml/parsers/baseparser.rb:670
+  # pkg:gem/rexml#lib/rexml/parsers/baseparser.rb:673
   def parse_name(base_error_message); end
 
-  # pkg:gem/rexml#lib/rexml/parsers/baseparser.rb:642
+  # pkg:gem/rexml#lib/rexml/parsers/baseparser.rb:645
   def pop_namespaces_restore; end
 
-  # pkg:gem/rexml#lib/rexml/parsers/baseparser.rb:722
+  # pkg:gem/rexml#lib/rexml/parsers/baseparser.rb:725
   def process_comment; end
 
-  # pkg:gem/rexml#lib/rexml/parsers/baseparser.rb:734
+  # pkg:gem/rexml#lib/rexml/parsers/baseparser.rb:737
   def process_instruction; end
 
-  # pkg:gem/rexml#lib/rexml/parsers/baseparser.rb:264
+  # pkg:gem/rexml#lib/rexml/parsers/baseparser.rb:258
   def pull_event; end
 
-  # pkg:gem/rexml#lib/rexml/parsers/baseparser.rb:636
+  # pkg:gem/rexml#lib/rexml/parsers/baseparser.rb:639
   def push_namespaces_restore; end
 
-  # pkg:gem/rexml#lib/rexml/parsers/baseparser.rb:653
+  # pkg:gem/rexml#lib/rexml/parsers/baseparser.rb:656
   def record_entity_expansion(delta = T.unsafe(nil)); end
 
-  # pkg:gem/rexml#lib/rexml/parsers/baseparser.rb:822
+  # pkg:gem/rexml#lib/rexml/parsers/baseparser.rb:825
   def scan_quote; end
 
-  # pkg:gem/rexml#lib/rexml/parsers/baseparser.rb:756
+  # pkg:gem/rexml#lib/rexml/parsers/baseparser.rb:759
   def xml_declaration; end
 end
 
@@ -4230,19 +4230,16 @@ REXML::Parsers::BaseParser::Private::CHARACTER_REFERENCES = T.let(T.unsafe(nil),
 # pkg:gem/rexml#lib/rexml/parsers/baseparser.rb:150
 REXML::Parsers::BaseParser::Private::CLOSE_PATTERN = T.let(T.unsafe(nil), Regexp)
 
-# pkg:gem/rexml#lib/rexml/parsers/baseparser.rb:159
-REXML::Parsers::BaseParser::Private::DEFAULT_ENTITIES_PATTERNS = T.let(T.unsafe(nil), Hash)
-
 # pkg:gem/rexml#lib/rexml/parsers/baseparser.rb:156
 REXML::Parsers::BaseParser::Private::ENTITYDECL_PATTERN = T.let(T.unsafe(nil), Regexp)
 
 # pkg:gem/rexml#lib/rexml/parsers/baseparser.rb:151
 REXML::Parsers::BaseParser::Private::EQUAL_PATTERN = T.let(T.unsafe(nil), Regexp)
 
-# pkg:gem/rexml#lib/rexml/parsers/baseparser.rb:166
+# pkg:gem/rexml#lib/rexml/parsers/baseparser.rb:160
 REXML::Parsers::BaseParser::Private::EXTERNAL_ID_PUBLIC_PATTERN = T.let(T.unsafe(nil), Regexp)
 
-# pkg:gem/rexml#lib/rexml/parsers/baseparser.rb:167
+# pkg:gem/rexml#lib/rexml/parsers/baseparser.rb:161
 REXML::Parsers::BaseParser::Private::EXTERNAL_ID_SYSTEM_PATTERN = T.let(T.unsafe(nil), Regexp)
 
 # pkg:gem/rexml#lib/rexml/parsers/baseparser.rb:154
@@ -4257,13 +4254,13 @@ REXML::Parsers::BaseParser::Private::PEDECL_PATTERN = T.let(T.unsafe(nil), Strin
 # pkg:gem/rexml#lib/rexml/parsers/baseparser.rb:148
 REXML::Parsers::BaseParser::Private::PEREFERENCE_PATTERN = T.let(T.unsafe(nil), Regexp)
 
-# pkg:gem/rexml#lib/rexml/parsers/baseparser.rb:168
+# pkg:gem/rexml#lib/rexml/parsers/baseparser.rb:162
 REXML::Parsers::BaseParser::Private::PUBLIC_ID_PATTERN = T.let(T.unsafe(nil), Regexp)
 
 # pkg:gem/rexml#lib/rexml/parsers/baseparser.rb:149
 REXML::Parsers::BaseParser::Private::TAG_PATTERN = T.let(T.unsafe(nil), Regexp)
 
-# pkg:gem/rexml#lib/rexml/parsers/baseparser.rb:165
+# pkg:gem/rexml#lib/rexml/parsers/baseparser.rb:159
 REXML::Parsers::BaseParser::Private::XML_PREFIXED_NAMESPACE = T.let(T.unsafe(nil), String)
 
 # pkg:gem/rexml#lib/rexml/parsers/baseparser.rb:70

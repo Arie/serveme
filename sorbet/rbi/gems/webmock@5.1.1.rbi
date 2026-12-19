@@ -661,18 +661,18 @@ class WebMock::Deprecation
   end
 end
 
-# pkg:gem/webmock#lib/webmock/response.rb:228
+# pkg:gem/webmock#lib/webmock/response.rb:230
 class WebMock::DynamicResponse < ::WebMock::Response
-  # pkg:gem/webmock#lib/webmock/response.rb:231
+  # pkg:gem/webmock#lib/webmock/response.rb:233
   def initialize(responder); end
 
-  # pkg:gem/webmock#lib/webmock/response.rb:235
+  # pkg:gem/webmock#lib/webmock/response.rb:237
   def evaluate(request_signature); end
 
-  # pkg:gem/webmock#lib/webmock/response.rb:229
+  # pkg:gem/webmock#lib/webmock/response.rb:231
   def responder; end
 
-  # pkg:gem/webmock#lib/webmock/response.rb:229
+  # pkg:gem/webmock#lib/webmock/response.rb:231
   def responder=(_arg0); end
 end
 
@@ -1167,26 +1167,35 @@ class WebMock::RequestBodyDiff
 
   private
 
-  # pkg:gem/webmock#lib/webmock/request_body_diff.rb:241
+  # pkg:gem/webmock#lib/webmock/request_body_diff.rb:256
   def actual_body; end
 
   # Hashdiff's array edits use positions in a partially edited array.
   # A single replacement has an unambiguous index. For a sequence of
   # edits, use the two original arrays to decide what to show.
+  # Hashdiff 2 reports a replaced item as one "~" edit. Earlier versions
+  # report a "-" and a "+" at the same index. All versions use "~" for
+  # two blank items compared in place, so those edits are shown as they are.
   #
-  # pkg:gem/webmock#lib/webmock/request_body_diff.rb:99
+  # pkg:gem/webmock#lib/webmock/request_body_diff.rb:102
   def array_changes_for_display(changes, actual, expected); end
 
-  # pkg:gem/webmock#lib/webmock/request_body_diff.rb:118
+  # pkg:gem/webmock#lib/webmock/request_body_diff.rb:133
   def array_replacement_changes(path, actual, expected); end
+
+  # Hashdiff ignores nil, false and empty containers when it measures how
+  # similar two items are, so it pairs any two of them.
+  #
+  # pkg:gem/webmock#lib/webmock/request_body_diff.rb:125
+  def blank_item?(value); end
 
   # pkg:gem/webmock#lib/webmock/request_body_diff.rb:63
   def compare_json(actual, expected, array_path: T.unsafe(nil)); end
 
-  # pkg:gem/webmock#lib/webmock/request_body_diff.rb:139
+  # pkg:gem/webmock#lib/webmock/request_body_diff.rb:154
   def describe_change(operation, path, value, expected = T.unsafe(nil)); end
 
-  # pkg:gem/webmock#lib/webmock/request_body_diff.rb:160
+  # pkg:gem/webmock#lib/webmock/request_body_diff.rb:175
   def display_value(value); end
 
   # pkg:gem/webmock#lib/webmock/request_body_diff.rb:74
@@ -1198,10 +1207,10 @@ class WebMock::RequestBodyDiff
   # Use plain JSON values so a Ruby body pattern cannot run its own to_json.
   # Sorting both sets of keys puts corresponding fields in the same order.
   #
-  # pkg:gem/webmock#lib/webmock/request_body_diff.rb:169
+  # pkg:gem/webmock#lib/webmock/request_body_diff.rb:184
   def json_for_display(value, limit = T.unsafe(nil)); end
 
-  # pkg:gem/webmock#lib/webmock/request_body_diff.rb:183
+  # pkg:gem/webmock#lib/webmock/request_body_diff.rb:198
   def plain_json(value, depth, &count); end
 
   # pkg:gem/webmock#lib/webmock/request_body_diff.rb:40
@@ -1210,10 +1219,10 @@ class WebMock::RequestBodyDiff
   # pkg:gem/webmock#lib/webmock/request_body_diff.rb:40
   def request_stub; end
 
-  # pkg:gem/webmock#lib/webmock/request_body_diff.rb:236
+  # pkg:gem/webmock#lib/webmock/request_body_diff.rb:251
   def request_stub_body; end
 
-  # pkg:gem/webmock#lib/webmock/request_body_diff.rb:207
+  # pkg:gem/webmock#lib/webmock/request_body_diff.rb:222
   def small_json_value?(value); end
 end
 
@@ -1728,7 +1737,7 @@ class WebMock::Response
   def stringify_body!; end
 end
 
-# pkg:gem/webmock#lib/webmock/response.rb:224
+# pkg:gem/webmock#lib/webmock/response.rb:226
 class WebMock::Response::InvalidBody < ::StandardError; end
 
 # pkg:gem/webmock#lib/webmock/response.rb:156

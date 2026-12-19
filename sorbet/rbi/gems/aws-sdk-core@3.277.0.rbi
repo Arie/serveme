@@ -11,17 +11,17 @@ module Aws
     # @return [Hash] Returns a hash of default configuration options shared
     #   by all constructed clients.
     #
-    # pkg:gem/aws-sdk-core#lib/aws-sdk-core.rb:95
+    # pkg:gem/aws-sdk-core#lib/aws-sdk-core.rb:96
     def config; end
 
     # @param [Hash] config
     #
-    # pkg:gem/aws-sdk-core#lib/aws-sdk-core.rb:98
+    # pkg:gem/aws-sdk-core#lib/aws-sdk-core.rb:99
     def config=(config); end
 
     # @api private
     #
-    # pkg:gem/aws-sdk-core#lib/aws-sdk-core.rb:186
+    # pkg:gem/aws-sdk-core#lib/aws-sdk-core.rb:187
     def eager_autoload!(*args); end
 
     # Eager loads SDK constants from gems that have already been required.
@@ -41,7 +41,7 @@ module Aws
     #
     # @return [void]
     #
-    # pkg:gem/aws-sdk-core#lib/aws-sdk-core.rb:172
+    # pkg:gem/aws-sdk-core#lib/aws-sdk-core.rb:173
     def eager_load!; end
 
     # Close any long-lived connections maintained by the SDK's internal
@@ -58,22 +58,22 @@ module Aws
     #
     # @return [nil]
     #
-    # pkg:gem/aws-sdk-core#lib/aws-sdk-core.rb:150
+    # pkg:gem/aws-sdk-core#lib/aws-sdk-core.rb:151
     def empty_connection_pools!; end
 
     # @see (Aws::Partitions.partition)
     #
-    # pkg:gem/aws-sdk-core#lib/aws-sdk-core.rb:107
+    # pkg:gem/aws-sdk-core#lib/aws-sdk-core.rb:108
     def partition(partition_name); end
 
     # @see (Aws::Partitions.partitions)
     #
-    # pkg:gem/aws-sdk-core#lib/aws-sdk-core.rb:112
+    # pkg:gem/aws-sdk-core#lib/aws-sdk-core.rb:113
     def partitions; end
 
     # @api private
     #
-    # pkg:gem/aws-sdk-core#lib/aws-sdk-core.rb:88
+    # pkg:gem/aws-sdk-core#lib/aws-sdk-core.rb:89
     def shared_config; end
 
     # The SDK ships with a ca certificate bundle to use when verifying SSL
@@ -88,7 +88,7 @@ module Aws
     #
     # @return [String] Returns the path to the bundled cert.
     #
-    # pkg:gem/aws-sdk-core#lib/aws-sdk-core.rb:127
+    # pkg:gem/aws-sdk-core#lib/aws-sdk-core.rb:128
     def use_bundled_cert!; end
   end
 end
@@ -231,7 +231,7 @@ end
 # pkg:gem/aws-sdk-core#lib/aws-sdk-core/assume_role_credentials.rb:20
 class Aws::AssumeRoleCredentials
   include ::Aws::CredentialProvider
-  include ::Aws::RefreshingCredentials
+  include ::Aws::ResilientRefreshingCredentials
 
   # @option options [required, String] :role_arn
   # @option options [required, String] :role_session_name
@@ -254,29 +254,40 @@ class Aws::AssumeRoleCredentials
 
   # @return [Hash]
   #
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/assume_role_credentials.rb:61
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/assume_role_credentials.rb:60
   def assume_role_params; end
 
   # @return [STS::Client]
   #
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/assume_role_credentials.rb:58
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/assume_role_credentials.rb:57
   def client; end
 
   private
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/assume_role_credentials.rb:77
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/assume_role_credentials.rb:78
+  def non_recoverable_error?(error); end
+
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/assume_role_credentials.rb:95
   def parse_account_id(resp); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/assume_role_credentials.rb:65
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/assume_role_credentials.rb:83
   def refresh; end
 
   class << self
     # @api private
     #
-    # pkg:gem/aws-sdk-core#lib/aws-sdk-core/assume_role_credentials.rb:85
+    # pkg:gem/aws-sdk-core#lib/aws-sdk-core/assume_role_credentials.rb:103
     def assume_role_options; end
   end
 end
+
+# STS error codes that indicate a misconfiguration (bad policy, denied
+# access, disabled region, etc). Retrying will not resolve them, so they
+# are raised immediately rather than backed off.
+# @api private
+#
+# pkg:gem/aws-sdk-core#lib/aws-sdk-core/assume_role_credentials.rb:66
+Aws::AssumeRoleCredentials::NON_RECOVERABLE_ERROR_CODES = T.let(T.unsafe(nil), Array)
 
 # An auto-refreshing credential provider that assumes a role via
 # {Aws::STS::Client#assume_role_with_web_identity}.
@@ -298,7 +309,7 @@ end
 # pkg:gem/aws-sdk-core#lib/aws-sdk-core/assume_role_web_identity_credentials.rb:24
 class Aws::AssumeRoleWebIdentityCredentials
   include ::Aws::CredentialProvider
-  include ::Aws::RefreshingCredentials
+  include ::Aws::ResilientRefreshingCredentials
 
   # @param [Hash] options
   # @option options [required, String] :role_arn the IAM role
@@ -323,30 +334,63 @@ class Aws::AssumeRoleWebIdentityCredentials
 
   # @return [STS::Client]
   #
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/assume_role_web_identity_credentials.rb:69
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/assume_role_web_identity_credentials.rb:68
   def client; end
 
   private
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/assume_role_web_identity_credentials.rb:95
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/assume_role_web_identity_credentials.rb:145
   def _session_name; end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/assume_role_web_identity_credentials.rb:88
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/assume_role_web_identity_credentials.rb:138
   def _token_from_file(path); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/assume_role_web_identity_credentials.rb:99
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/assume_role_web_identity_credentials.rb:92
+  def non_recoverable_error?(error); end
+
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/assume_role_web_identity_credentials.rb:149
   def parse_account_id(resp); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/assume_role_web_identity_credentials.rb:73
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/assume_role_web_identity_credentials.rb:97
   def refresh; end
+
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/assume_role_web_identity_credentials.rb:130
+  def retryable_provider_error?(error); end
+
+  # Retries the whole process when the token cannot be loaded or STS reports
+  # an expired OIDC token, so the refresh counts as failed, and the refresh
+  # backoff starts, only once these retries are spent.
+  #
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/assume_role_web_identity_credentials.rb:117
+  def with_provider_retries; end
 
   class << self
     # @api private
     #
-    # pkg:gem/aws-sdk-core#lib/aws-sdk-core/assume_role_web_identity_credentials.rb:107
+    # pkg:gem/aws-sdk-core#lib/aws-sdk-core/assume_role_web_identity_credentials.rb:157
     def assume_role_web_identity_options; end
   end
 end
+
+# pkg:gem/aws-sdk-core#lib/aws-sdk-core/assume_role_web_identity_credentials.rb:84
+Aws::AssumeRoleWebIdentityCredentials::MAX_PROVIDER_RETRIES = T.let(T.unsafe(nil), Integer)
+
+# STS error codes that indicate a misconfiguration (bad policy, rejected
+# or invalid token, disabled region, etc). Retrying will not resolve them,
+# so they are raised immediately rather than backed off.
+# @api private
+#
+# pkg:gem/aws-sdk-core#lib/aws-sdk-core/assume_role_web_identity_credentials.rb:74
+Aws::AssumeRoleWebIdentityCredentials::NON_RECOVERABLE_ERROR_CODES = T.let(T.unsafe(nil), Array)
+
+# pkg:gem/aws-sdk-core#lib/aws-sdk-core/assume_role_web_identity_credentials.rb:85
+Aws::AssumeRoleWebIdentityCredentials::PROVIDER_RETRY_BASE_DELAY = T.let(T.unsafe(nil), Float)
+
+# seconds
+# OIDC token expired: both the token load and the STS call are repeated.
+#
+# pkg:gem/aws-sdk-core#lib/aws-sdk-core/assume_role_web_identity_credentials.rb:87
+Aws::AssumeRoleWebIdentityCredentials::PROVIDER_RETRY_ERROR_CODES = T.let(T.unsafe(nil), Array)
 
 # pkg:gem/aws-sdk-core#lib/aws-sdk-core/async_client_stubs.rb:4
 module Aws::AsyncClientStubs
@@ -557,7 +601,7 @@ class Aws::Binary::EventStreamEncoder
   def serializer_class(protocol); end
 end
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-core.rb:81
+# pkg:gem/aws-sdk-core#lib/aws-sdk-core.rb:82
 Aws::CORE_GEM_VERSION = T.let(T.unsafe(nil), String)
 
 # @api private
@@ -1459,7 +1503,7 @@ class Aws::CredentialProviderChain
   # pkg:gem/aws-sdk-core#lib/aws-sdk-core/credential_provider_chain.rb:211
   def assume_role_web_identity_credentials(options); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/credential_provider_chain.rb:244
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/credential_provider_chain.rb:247
   def assume_role_with_profile(options, profile_name); end
 
   # pkg:gem/aws-sdk-core#lib/aws-sdk-core/credential_provider_chain.rb:159
@@ -1510,7 +1554,7 @@ class Aws::CredentialProviderChain
   # pkg:gem/aws-sdk-core#lib/aws-sdk-core/credential_provider_chain.rb:73
   def static_profile_sso_credentials(options); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/credential_provider_chain.rb:255
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/credential_provider_chain.rb:258
   def with_metrics(metrics, &block); end
 end
 
@@ -1933,7 +1977,7 @@ class Aws::EC2Metadata::TokenRetrievalError < ::RuntimeError; end
 # pkg:gem/aws-sdk-core#lib/aws-sdk-core/ecs_credentials.rb:13
 class Aws::ECSCredentials
   include ::Aws::CredentialProvider
-  include ::Aws::RefreshingCredentials
+  include ::Aws::ResilientRefreshingCredentials
 
   # @param [Hash] options
   # @option options [Integer] :retries (5) Number of times to retry
@@ -1962,79 +2006,92 @@ class Aws::ECSCredentials
   #   with an instance of this object when
   #   AWS credentials are required and need to be refreshed.
   #
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/ecs_credentials.rb:77
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/ecs_credentials.rb:81
   def initialize(options = T.unsafe(nil)); end
 
   # @return [Integer] The number of times to retry failed attempts to
   #   fetch credentials from the instance metadata service. Defaults to 0.
   #
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/ecs_credentials.rb:96
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/ecs_credentials.rb:99
   def retries; end
 
   private
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/ecs_credentials.rb:184
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/ecs_credentials.rb:194
   def backoff(backoff); end
 
   # Verify that the IP address is a link-local address from ECS or EKS.
   # ECS container host (IPv4 `169.254.170.2`)
   # EKS container host (IPv4 `169.254.170.23`, IPv6 `fd00:ec2::23`)
   #
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/ecs_credentials.rb:173
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/ecs_credentials.rb:183
   def ecs_or_eks_ip?(ip_address); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/ecs_credentials.rb:226
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/ecs_credentials.rb:236
   def fetch_authorization_token; end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/ecs_credentials.rb:234
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/ecs_credentials.rb:244
   def fetch_authorization_token_file(path); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/ecs_credentials.rb:210
-  def get_credentials; end
-
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/ecs_credentials.rb:260
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/ecs_credentials.rb:270
   def http_get(connection, path); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/ecs_credentials.rb:120
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/ecs_credentials.rb:130
   def initialize_full_uri(endpoint); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/ecs_credentials.rb:113
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/ecs_credentials.rb:123
   def initialize_relative_uri(options, path); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/ecs_credentials.rb:100
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/ecs_credentials.rb:110
   def initialize_uri(options, credential_path, endpoint); end
 
   # loopback? method is available in Ruby 2.5+
   # Replicate the logic here.
   # loopback (IPv4 127.0.0.0/8, IPv6 ::1/128)
   #
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/ecs_credentials.rb:159
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/ecs_credentials.rb:169
   def ip_loopback?(ip_address); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/ecs_credentials.rb:250
+  # On the initial fetch, a token file that can't be read or holds an invalid
+  # token needs the customer to fix the configuration, so it is raised and not
+  # retried.
+  #
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/ecs_credentials.rb:106
+  def non_recoverable_error?(error); end
+
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/ecs_credentials.rb:260
   def open_connection; end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/ecs_credentials.rb:192
+  # A response without an access key ID is a failed refresh, so the cached
+  # credentials are kept rather than replaced with empty ones.
+  #
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/ecs_credentials.rb:218
+  def raise_if_missing_credentials(creds_hash); end
+
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/ecs_credentials.rb:202
   def refresh; end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/ecs_credentials.rb:276
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/ecs_credentials.rb:226
+  def retrieve_credentials; end
+
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/ecs_credentials.rb:286
   def retry_errors(error_classes, options = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/ecs_credentials.rb:269
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/ecs_credentials.rb:279
   def set_authorization_token(request); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/ecs_credentials.rb:152
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/ecs_credentials.rb:162
   def valid_ip_address?(ip_address); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/ecs_credentials.rb:242
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/ecs_credentials.rb:252
   def validate_authorization_token!(token); end
 
   # Validate that the full URI is using a loopback address if scheme is http.
   #
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/ecs_credentials.rb:137
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/ecs_credentials.rb:147
   def validate_full_uri!(full_uri); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/ecs_credentials.rb:130
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/ecs_credentials.rb:140
   def validate_full_uri_scheme!(full_uri); end
 end
 
@@ -2043,13 +2100,19 @@ end
 # pkg:gem/aws-sdk-core#lib/aws-sdk-core/ecs_credentials.rb:34
 class Aws::ECSCredentials::InvalidTokenError < ::RuntimeError; end
 
+# @api private
+# Raised when the container credential service responds without credentials.
+#
+# pkg:gem/aws-sdk-core#lib/aws-sdk-core/ecs_credentials.rb:38
+class Aws::ECSCredentials::MissingCredentialsResponse < ::RuntimeError; end
+
 # These are the errors we trap when attempting to talk to the
 # instance metadata service.  Any of these imply the service
 # is not present, no responding or some other non-recoverable
 # error.
 # @api private
 #
-# pkg:gem/aws-sdk-core#lib/aws-sdk-core/ecs_credentials.rb:41
+# pkg:gem/aws-sdk-core#lib/aws-sdk-core/ecs_credentials.rb:45
 Aws::ECSCredentials::NETWORK_ERRORS = T.let(T.unsafe(nil), Array)
 
 # @api private
@@ -2727,9 +2790,9 @@ class Aws::Errors::CredentialSourceConflictError < ::RuntimeError; end
 #
 # @api private
 #
-# pkg:gem/aws-sdk-core#lib/aws-sdk-core/errors.rb:349
+# pkg:gem/aws-sdk-core#lib/aws-sdk-core/errors.rb:350
 module Aws::Errors::DynamicErrors
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/errors.rb:356
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/errors.rb:357
   def const_missing(constant); end
 
   # Given the name of a service and an error code, this method
@@ -2740,7 +2803,7 @@ module Aws::Errors::DynamicErrors
   #
   # @api private
   #
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/errors.rb:367
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/errors.rb:368
   def error_class(error_code); end
 
   private
@@ -2752,17 +2815,17 @@ module Aws::Errors::DynamicErrors
   # @return [Symbol] Returns a symbolized constant name for the given
   #   `error_code`.
   #
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/errors.rb:388
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/errors.rb:389
   def error_class_constant(error_code); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/errors.rb:410
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/errors.rb:411
   def error_const_set?(constant); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/errors.rb:397
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/errors.rb:398
   def set_error_constant(constant); end
 
   class << self
-    # pkg:gem/aws-sdk-core#lib/aws-sdk-core/errors.rb:351
+    # pkg:gem/aws-sdk-core#lib/aws-sdk-core/errors.rb:352
     def extended(submodule); end
   end
 end
@@ -2853,45 +2916,45 @@ class Aws::Errors::InvalidCredentialSourceError < ::RuntimeError; end
 
 # Raised when Login Token is invalid
 #
-# pkg:gem/aws-sdk-core#lib/aws-sdk-core/errors.rb:217
+# pkg:gem/aws-sdk-core#lib/aws-sdk-core/errors.rb:218
 class Aws::Errors::InvalidLoginToken < ::RuntimeError; end
 
 # Raised when a credentials provider process returns a JSON
 # payload with either invalid version number or malformed contents
 #
-# pkg:gem/aws-sdk-core#lib/aws-sdk-core/errors.rb:208
+# pkg:gem/aws-sdk-core#lib/aws-sdk-core/errors.rb:209
 class Aws::Errors::InvalidProcessCredentialsPayload < ::RuntimeError; end
 
 # Raised when a client is contsructed and the region is not valid.
 #
-# pkg:gem/aws-sdk-core#lib/aws-sdk-core/errors.rb:252
+# pkg:gem/aws-sdk-core#lib/aws-sdk-core/errors.rb:253
 class Aws::Errors::InvalidRegionError < ::ArgumentError
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/errors.rb:253
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/errors.rb:254
   def initialize(*args); end
 
   private
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/errors.rb:270
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/errors.rb:271
   def possible_regions; end
 end
 
 # Raised when a client is constructed and the sigv4a region set is invalid.
 # It is invalid when it is empty and/or contains empty strings.
 #
-# pkg:gem/aws-sdk-core#lib/aws-sdk-core/errors.rb:244
+# pkg:gem/aws-sdk-core#lib/aws-sdk-core/errors.rb:245
 class Aws::Errors::InvalidRegionSetError < ::ArgumentError
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/errors.rb:245
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/errors.rb:246
   def initialize(*args); end
 end
 
 # Raised when SSO Credentials are invalid
 #
-# pkg:gem/aws-sdk-core#lib/aws-sdk-core/errors.rb:211
+# pkg:gem/aws-sdk-core#lib/aws-sdk-core/errors.rb:212
 class Aws::Errors::InvalidSSOCredentials < ::RuntimeError; end
 
 # Raised when SSO Token is invalid
 #
-# pkg:gem/aws-sdk-core#lib/aws-sdk-core/errors.rb:214
+# pkg:gem/aws-sdk-core#lib/aws-sdk-core/errors.rb:215
 class Aws::Errors::InvalidSSOToken < ::RuntimeError; end
 
 # Raised when InstanceProfileCredentialsProvider or
@@ -2906,9 +2969,9 @@ end
 # Raised when a client is unable to sign a request because
 # the bearer token is not configured or available
 #
-# pkg:gem/aws-sdk-core#lib/aws-sdk-core/errors.rb:221
+# pkg:gem/aws-sdk-core#lib/aws-sdk-core/errors.rb:222
 class Aws::Errors::MissingBearerTokenError < ::RuntimeError
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/errors.rb:222
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/errors.rb:223
   def initialize(*args); end
 end
 
@@ -2927,7 +2990,7 @@ end
 # pkg:gem/aws-sdk-core#lib/aws-sdk-core/errors.rb:187
 class Aws::Errors::MissingCredentialsError < ::RuntimeError
   # pkg:gem/aws-sdk-core#lib/aws-sdk-core/errors.rb:188
-  def initialize(*args); end
+  def initialize(detail = T.unsafe(nil), *_args); end
 end
 
 # Raised when hostLabel member is not provided
@@ -2942,9 +3005,9 @@ end
 
 # Raised when a client is constructed and region is not specified.
 #
-# pkg:gem/aws-sdk-core#lib/aws-sdk-core/errors.rb:234
+# pkg:gem/aws-sdk-core#lib/aws-sdk-core/errors.rb:235
 class Aws::Errors::MissingRegionError < ::ArgumentError
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/errors.rb:235
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/errors.rb:236
   def initialize(*args); end
 end
 
@@ -2952,9 +3015,9 @@ end
 # provided or the file doesn't exist when initializing
 # AssumeRoleWebIdentityCredentials credential provider
 #
-# pkg:gem/aws-sdk-core#lib/aws-sdk-core/errors.rb:197
+# pkg:gem/aws-sdk-core#lib/aws-sdk-core/errors.rb:198
 class Aws::Errors::MissingWebIdentityTokenFile < ::RuntimeError
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/errors.rb:198
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/errors.rb:199
   def initialize(*args); end
 end
 
@@ -2974,23 +3037,23 @@ class Aws::Errors::NoSourceProfileError < ::RuntimeError; end
 # is received from the HTTP client. This error is typically the result
 # of configuring an invalid `:region`.
 #
-# pkg:gem/aws-sdk-core#lib/aws-sdk-core/errors.rb:282
+# pkg:gem/aws-sdk-core#lib/aws-sdk-core/errors.rb:283
 class Aws::Errors::NoSuchEndpointError < ::RuntimeError
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/errors.rb:284
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/errors.rb:285
   def initialize(options = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/errors.rb:311
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/errors.rb:312
   def context; end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/errors.rb:313
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/errors.rb:314
   def endpoint; end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/errors.rb:315
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/errors.rb:316
   def original_error; end
 
   private
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/errors.rb:319
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/errors.rb:320
   def possible_regions; end
 end
 
@@ -3006,9 +3069,9 @@ class Aws::Errors::NonSupportedRubyVersionError < ::RuntimeError; end
 # Raised when attempting to retry a request
 # and no capacity is available to retry (See adaptive retry_mode)
 #
-# pkg:gem/aws-sdk-core#lib/aws-sdk-core/errors.rb:330
+# pkg:gem/aws-sdk-core#lib/aws-sdk-core/errors.rb:331
 class Aws::Errors::RetryCapacityNotAvailableError < ::RuntimeError
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/errors.rb:331
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/errors.rb:332
   def initialize(*args); end
 end
 
@@ -3079,7 +3142,7 @@ class Aws::Errors::SignalEventError < ::RuntimeError; end
 # Raised when there is a circular reference in chained
 # source_profiles
 #
-# pkg:gem/aws-sdk-core#lib/aws-sdk-core/errors.rb:231
+# pkg:gem/aws-sdk-core#lib/aws-sdk-core/errors.rb:232
 class Aws::Errors::SourceProfileCircularReferenceError < ::RuntimeError; end
 
 # pkg:gem/aws-sdk-core#lib/aws-sdk-core/event_emitter.rb:4
@@ -3152,7 +3215,7 @@ end
 # pkg:gem/aws-sdk-core#lib/aws-sdk-core/instance_profile_credentials.rb:24
 class Aws::InstanceProfileCredentials
   include ::Aws::CredentialProvider
-  include ::Aws::RefreshingCredentials
+  include ::Aws::ResilientRefreshingCredentials
 
   # @param [Hash] options
   # @option options [Integer] :retries (1) Number of times to retry when retrieving credentials.
@@ -3176,126 +3239,137 @@ class Aws::InstanceProfileCredentials
   # @option options [Proc] :before_refresh A Proc called before credentials are refreshed. `:before_refresh`
   #   is called with an instance of this object when AWS credentials are required and need to be refreshed.
   #
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/instance_profile_credentials.rb:89
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/instance_profile_credentials.rb:94
   def initialize(options = T.unsafe(nil)); end
 
   # @return [Proc]
   #
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/instance_profile_credentials.rb:118
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/instance_profile_credentials.rb:121
   def backoff; end
 
   # @return [Boolean]
   #
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/instance_profile_credentials.rb:109
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/instance_profile_credentials.rb:112
   def disable_imds_v1; end
 
   # @return [String]
   #
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/instance_profile_credentials.rb:121
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/instance_profile_credentials.rb:124
   def endpoint; end
 
   # @return [IO, nil]
   #
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/instance_profile_credentials.rb:133
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/instance_profile_credentials.rb:136
   def http_debug_output; end
 
   # @return [Integer]
   #
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/instance_profile_credentials.rb:127
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/instance_profile_credentials.rb:130
   def http_open_timeout; end
 
   # @return [Integer]
   #
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/instance_profile_credentials.rb:130
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/instance_profile_credentials.rb:133
   def http_read_timeout; end
 
   # @return [Integer]
   #
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/instance_profile_credentials.rb:124
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/instance_profile_credentials.rb:127
   def port; end
 
   # @return [Integer]
   #
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/instance_profile_credentials.rb:115
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/instance_profile_credentials.rb:118
   def retries; end
 
   # @return [Integer]
   #
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/instance_profile_credentials.rb:112
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/instance_profile_credentials.rb:115
   def token_ttl; end
 
   private
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/instance_profile_credentials.rb:334
-  def empty_credentials?(creds_hash); end
-
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/instance_profile_credentials.rb:253
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/instance_profile_credentials.rb:246
   def fetch_credentials(conn); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/instance_profile_credentials.rb:243
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/instance_profile_credentials.rb:236
   def fetch_token(conn); end
+
+  # Credentials without an expiration keep the IMDS behavior from before the
+  # refresh lifecycle: keep the cached credentials and do not ask IMDS again for
+  # 5 to 6 minutes.
+  #
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/instance_profile_credentials.rb:203
+  def handle_failure_without_expiration(error); end
 
   # GET request fetch profile and credentials
   #
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/instance_profile_credentials.rb:280
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/instance_profile_credentials.rb:273
   def http_get(connection, path); end
 
   # PUT request fetch token with ttl
   #
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/instance_profile_credentials.rb:296
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/instance_profile_credentials.rb:289
   def http_put(connection); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/instance_profile_credentials.rb:269
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/instance_profile_credentials.rb:262
   def open_connection; end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/instance_profile_credentials.rb:183
+  # A response without an access key ID is a failed refresh, so the cached
+  # credentials are kept rather than replaced with empty ones.
+  #
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/instance_profile_credentials.rb:211
+  def raise_if_missing_credentials(creds_hash); end
+
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/instance_profile_credentials.rb:186
   def refresh; end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/instance_profile_credentials.rb:175
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/instance_profile_credentials.rb:178
   def resolve_backoff(backoff); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/instance_profile_credentials.rb:166
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/instance_profile_credentials.rb:169
   def resolve_disable_v1(options); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/instance_profile_credentials.rb:144
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/instance_profile_credentials.rb:147
   def resolve_endpoint(options); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/instance_profile_credentials.rb:137
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/instance_profile_credentials.rb:140
   def resolve_endpoint_mode(options); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/instance_profile_credentials.rb:212
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/instance_profile_credentials.rb:219
   def retrieve_credentials; end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/instance_profile_credentials.rb:315
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/instance_profile_credentials.rb:308
   def retry_errors(error_classes, options = T.unsafe(nil), &_block); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/instance_profile_credentials.rb:265
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/instance_profile_credentials.rb:258
   def token_set?; end
-
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/instance_profile_credentials.rb:234
-  def update_credentials(creds); end
-
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/instance_profile_credentials.rb:329
-  def warn_expired_credentials; end
 end
 
 # Path base for GET request for profile and credentials
 # @api private
 #
-# pkg:gem/aws-sdk-core#lib/aws-sdk-core/instance_profile_credentials.rb:62
+# pkg:gem/aws-sdk-core#lib/aws-sdk-core/instance_profile_credentials.rb:67
 Aws::InstanceProfileCredentials::METADATA_PATH_BASE = T.let(T.unsafe(nil), String)
 
 # Path for PUT request for token
 # @api private
 #
-# pkg:gem/aws-sdk-core#lib/aws-sdk-core/instance_profile_credentials.rb:66
+# pkg:gem/aws-sdk-core#lib/aws-sdk-core/instance_profile_credentials.rb:71
 Aws::InstanceProfileCredentials::METADATA_TOKEN_PATH = T.let(T.unsafe(nil), String)
+
+# @api private
+# Raised when the instance metadata service responds without credentials,
+# for example with a non-Success `Code`.
+#
+# pkg:gem/aws-sdk-core#lib/aws-sdk-core/instance_profile_credentials.rb:50
+class Aws::InstanceProfileCredentials::MissingCredentialsResponse < ::RuntimeError; end
 
 # These are the errors we trap when attempting to talk to the instance metadata service.
 # Any of these imply the service is not present, no responding or some other non-recoverable error.
 # @api private
 #
-# pkg:gem/aws-sdk-core#lib/aws-sdk-core/instance_profile_credentials.rb:50
+# pkg:gem/aws-sdk-core#lib/aws-sdk-core/instance_profile_credentials.rb:55
 Aws::InstanceProfileCredentials::NETWORK_ERRORS = T.let(T.unsafe(nil), Array)
 
 # @api private
@@ -3315,17 +3389,17 @@ end
 # @api private
 # Token used to fetch IMDS profile and credentials
 #
-# pkg:gem/aws-sdk-core#lib/aws-sdk-core/instance_profile_credentials.rb:340
+# pkg:gem/aws-sdk-core#lib/aws-sdk-core/instance_profile_credentials.rb:324
 class Aws::InstanceProfileCredentials::Token
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/instance_profile_credentials.rb:341
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/instance_profile_credentials.rb:325
   def initialize(value, ttl, created_time = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/instance_profile_credentials.rb:350
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/instance_profile_credentials.rb:334
   def expired?; end
 
   # [String] token value
   #
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/instance_profile_credentials.rb:348
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/instance_profile_credentials.rb:332
   def value; end
 end
 
@@ -3935,7 +4009,7 @@ Aws::Log::ParamFormatter::MAX_STRING_SIZE = T.let(T.unsafe(nil), Integer)
 # pkg:gem/aws-sdk-core#lib/aws-sdk-core/login_credentials.rb:18
 class Aws::LoginCredentials
   include ::Aws::CredentialProvider
-  include ::Aws::RefreshingCredentials
+  include ::Aws::ResilientRefreshingCredentials
 
   # @option options [required, String] :login_session An opaque string
   #   used to determine the cache file location. This value can be found
@@ -3954,61 +4028,77 @@ class Aws::LoginCredentials
   #   uses a client for another region when the cached token records a different
   #   `signInRegion`.
   #
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/login_credentials.rb:48
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/login_credentials.rb:47
   def client; end
 
   private
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/login_credentials.rb:119
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/login_credentials.rb:133
   def attempt_refresh(token_json); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/login_credentials.rb:180
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/login_credentials.rb:205
   def build_header(x_bytes, y_bytes); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/login_credentials.rb:202
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/login_credentials.rb:227
   def build_message(header, payload); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/login_credentials.rb:193
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/login_credentials.rb:218
   def build_payload(htu); end
 
   # Converts DER-encoded ASN.1 signature to JWS
   #
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/login_credentials.rb:209
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/login_credentials.rb:234
   def der_to_jws(der_signature); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/login_credentials.rb:164
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/login_credentials.rb:189
   def dpop_proof(dpop_key, endpoint); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/login_credentials.rb:85
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/login_credentials.rb:90
   def login_cache_file; end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/login_credentials.rb:139
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/login_credentials.rb:164
   def make_request(token_json); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/login_credentials.rb:220
+  # A missing, unparseable, or malformed login token, or a Sign-In
+  # rejection that requires the user to take action, must be raised
+  # immediately rather than retried.
+  #
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/login_credentials.rb:77
+  def non_recoverable_error?(error); end
+
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/login_credentials.rb:147
+  def non_recoverable_signin_error?(error); end
+
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/login_credentials.rb:245
   def parse_resp(resp, token_json); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/login_credentials.rb:76
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/login_credentials.rb:81
   def read_cached_token; end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/login_credentials.rb:52
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/login_credentials.rb:53
   def refresh; end
 
   # Refresh tokens can only be redeemed in the region they were issued in,
   # which the login tool records in the cached token as `signInRegion`.
   #
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/login_credentials.rb:157
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/login_credentials.rb:182
   def signin_client(signin_region); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/login_credentials.rb:109
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/login_credentials.rb:151
+  def signin_rejection_message(error_code); end
+
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/login_credentials.rb:123
   def update_creds(access_token); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/login_credentials.rb:231
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/login_credentials.rb:256
   def update_token_cache(token_json); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/login_credentials.rb:91
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/login_credentials.rb:96
   def validate_cached_token(cached_token); end
 end
+
+# pkg:gem/aws-sdk-core#lib/aws-sdk-core/login_credentials.rb:51
+Aws::LoginCredentials::NON_RECOVERABLE_SIGNIN_ERRORS = T.let(T.unsafe(nil), Array)
 
 # Decorates a {Seahorse::Client::Response} with paging convenience methods.
 # Some AWS calls provide paged responses to limit the amount of data returned
@@ -5144,29 +5234,29 @@ class Aws::Plugins::RegionalEndpoint < ::Seahorse::Client::Plugin
 
   private
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/regional_endpoint.rb:101
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/regional_endpoint.rb:110
   def initialize_default_endpoint(client); end
 
   # set a default endpoint in config using legacy (endpoints.json) resolver
   #
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/regional_endpoint.rb:114
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/regional_endpoint.rb:123
   def resolve_legacy_endpoint(cfg); end
 
   class << self
     private
 
-    # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/regional_endpoint.rb:211
+    # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/regional_endpoint.rb:220
     def env_global_endpoint(cfg); end
 
-    # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/regional_endpoint.rb:201
+    # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/regional_endpoint.rb:210
     def env_service_endpoint(cfg); end
 
-    # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/regional_endpoint.rb:235
+    # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/regional_endpoint.rb:244
     def handle_legacy_pseudo_regions(cfg); end
 
     # get a custom configured endpoint from ENV or configuration
     #
-    # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/regional_endpoint.rb:194
+    # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/regional_endpoint.rb:203
     def resolve_custom_config_endpoint(cfg); end
 
     # NOTE: with Endpoints 2.0, some of this logic is deprecated
@@ -5177,30 +5267,30 @@ class Aws::Plugins::RegionalEndpoint < ::Seahorse::Client::Plugin
     # When the `regional_endpoint` config is set to true - this indicates to
     # Endpoints2.0 that a custom endpoint has NOT been configured by the user.
     #
-    # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/regional_endpoint.rb:176
+    # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/regional_endpoint.rb:185
     def resolve_endpoint(cfg); end
 
-    # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/regional_endpoint.rb:163
+    # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/regional_endpoint.rb:172
     def resolve_ignore_configured_endpoint_urls(cfg); end
 
-    # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/regional_endpoint.rb:135
+    # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/regional_endpoint.rb:144
     def resolve_region(cfg); end
 
-    # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/regional_endpoint.rb:143
+    # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/regional_endpoint.rb:152
     def resolve_sigv4a_signing_region_set(cfg); end
 
-    # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/regional_endpoint.rb:149
+    # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/regional_endpoint.rb:158
     def resolve_use_dualstack_endpoint(cfg); end
 
-    # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/regional_endpoint.rb:157
+    # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/regional_endpoint.rb:166
     def resolve_use_fips_endpoint(cfg); end
 
-    # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/regional_endpoint.rb:219
+    # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/regional_endpoint.rb:228
     def shared_config_endpoint(cfg); end
 
     # check region is a valid RFC host label
     #
-    # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/regional_endpoint.rb:229
+    # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/regional_endpoint.rb:238
     def validate_region!(region); end
   end
 end
@@ -5472,67 +5562,83 @@ Aws::Plugins::Retries::ClockSkew::MAX_TRUSTED_REQUEST_DURATION = T.let(T.unsafe(
 #
 # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/retries/error_inspector.rb:8
 class Aws::Plugins::Retries::ErrorInspector
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/retries/error_inspector.rb:70
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/retries/error_inspector.rb:71
   def initialize(error, http_status_code); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/retries/error_inspector.rb:87
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/retries/error_inspector.rb:96
   def checksum?; end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/retries/error_inspector.rb:117
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/retries/error_inspector.rb:126
   def clock_skew?(context); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/retries/error_inspector.rb:101
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/retries/error_inspector.rb:110
   def endpoint_discovery?(context); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/retries/error_inspector.rb:76
-  def expired_credentials?; end
+  # credentials are not invalidated/refreshed for these modeled errors
+  #
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/retries/error_inspector.rb:82
+  def modeled_error?(context); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/retries/error_inspector.rb:109
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/retries/error_inspector.rb:118
   def modeled_retryable?; end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/retries/error_inspector.rb:113
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/retries/error_inspector.rb:122
   def modeled_throttling?; end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/retries/error_inspector.rb:91
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/retries/error_inspector.rb:100
   def networking?; end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/retries/error_inspector.rb:125
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/retries/error_inspector.rb:77
+  def refreshing_auth_error?; end
+
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/retries/error_inspector.rb:134
   def retryable?(context); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/retries/error_inspector.rb:97
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/retries/error_inspector.rb:106
   def server?; end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/retries/error_inspector.rb:80
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/retries/error_inspector.rb:89
   def throttling_error?; end
 
   private
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/retries/error_inspector.rb:138
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/retries/error_inspector.rb:147
+  def auth_error_retryable?(context); end
+
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/retries/error_inspector.rb:159
   def clock_skew_correction_disabled?(config); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/retries/error_inspector.rb:147
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/retries/error_inspector.rb:169
+  def error_code(shape); end
+
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/retries/error_inspector.rb:174
   def extract_name(error); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/retries/error_inspector.rb:143
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/retries/error_inspector.rb:155
+  def invalidatable_credentials?(context); end
+
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/retries/error_inspector.rb:164
   def refreshable_credentials?(context); end
 end
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/retries/error_inspector.rb:40
+# pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/retries/error_inspector.rb:41
 Aws::Plugins::Retries::ErrorInspector::CHECKSUM_ERRORS = T.let(T.unsafe(nil), Set)
 
 # Error codes that may indicate clock skew; retryable only when the
 # computed skew exceeds the detection threshold.
 #
-# pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/retries/error_inspector.rb:58
+# pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/retries/error_inspector.rb:59
 Aws::Plugins::Retries::ErrorInspector::CLOCK_SKEW_ERRORS = T.let(T.unsafe(nil), Set)
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/retries/error_inspector.rb:9
-Aws::Plugins::Retries::ErrorInspector::EXPIRED_CREDS = T.let(T.unsafe(nil), Set)
-
-# pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/retries/error_inspector.rb:47
+# pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/retries/error_inspector.rb:48
 Aws::Plugins::Retries::ErrorInspector::NETWORKING_ERRORS = T.let(T.unsafe(nil), Set)
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/retries/error_inspector.rb:21
+# Error codes that indicate cached credentials were rejected or have expired
+#
+# pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/retries/error_inspector.rb:10
+Aws::Plugins::Retries::ErrorInspector::REFRESHING_AUTH_ERRORS = T.let(T.unsafe(nil), Set)
+
+# pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/retries/error_inspector.rb:22
 Aws::Plugins::Retries::ErrorInspector::THROTTLING_ERRORS = T.let(T.unsafe(nil), Set)
 
 # @api private
@@ -5575,7 +5681,7 @@ Aws::Plugins::Retries::RetryQuota::THROTTLING_RETRY_COST = T.let(T.unsafe(nil), 
 #
 # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/retry_errors.rb:12
 class Aws::Plugins::RetryErrors < ::Seahorse::Client::Plugin
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/retry_errors.rb:547
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/retry_errors.rb:579
   def add_handlers(handlers, config); end
 
   class << self
@@ -5626,49 +5732,54 @@ class Aws::Plugins::RetryErrors::Handler < ::Seahorse::Client::Handler
 
   private
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/retry_errors.rb:447
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/retry_errors.rb:463
   def add_retry_headers(context); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/retry_errors.rb:399
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/retry_errors.rb:401
   def backoff(context, error_inspector, service_id); end
 
   # True when clock skew correction is turned off. The fallback
   # correct_clock_skew option is folded in by the option resolver.
   #
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/retry_errors.rb:346
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/retry_errors.rb:348
   def clock_skew_correction_disabled?(config); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/retry_errors.rb:461
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/retry_errors.rb:477
   def compute_request_ttl(context); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/retry_errors.rb:408
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/retry_errors.rb:410
   def exponential_backoff(retries, error_inspector, service_id); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/retry_errors.rb:355
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/retry_errors.rb:357
   def get_send_token(config); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/retry_errors.rb:391
+  # Marks the credentials that signed this request stale, if the provider supports invalidation
+  #
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/retry_errors.rb:445
+  def invalidate_credentials(context, error_inspector); end
+
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/retry_errors.rb:393
   def long_polling_operation?(context); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/retry_errors.rb:419
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/retry_errors.rb:421
   def parse_retry_after(context); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/retry_errors.rb:442
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/retry_errors.rb:456
   def refresh_credentials?(context, error); end
 
   # maxsendrate is updated if on adaptive mode and based on response
   # retry quota is updated if the request is successful (both modes)
   #
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/retry_errors.rb:370
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/retry_errors.rb:372
   def request_bookkeeping(context, response, error_inspector); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/retry_errors.rb:433
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/retry_errors.rb:435
   def retry_request(context, error); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/retry_errors.rb:384
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/retry_errors.rb:386
   def retryable?(context, response, error_inspector); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/retry_errors.rb:351
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/retry_errors.rb:353
   def with_metric(retry_mode, &block); end
 end
 
@@ -5687,35 +5798,40 @@ Aws::Plugins::RetryErrors::Handler::MAX_BACKOFF = T.let(T.unsafe(nil), Integer)
 # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/retry_errors.rb:18
 Aws::Plugins::RetryErrors::JITTERS = T.let(T.unsafe(nil), Hash)
 
-# pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/retry_errors.rb:477
+# pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/retry_errors.rb:493
 class Aws::Plugins::RetryErrors::LegacyHandler < ::Seahorse::Client::Handler
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/retry_errors.rb:479
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/retry_errors.rb:495
   def call(context); end
 
   private
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/retry_errors.rb:523
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/retry_errors.rb:541
   def delay_retry(context); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/retry_errors.rb:533
+  # Marks the credentials that signed this request stale, if the provider supports invalidation
+  #
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/retry_errors.rb:552
+  def invalidate_credentials(context, error_inspector); end
+
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/retry_errors.rb:563
   def refresh_credentials?(context, error); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/retry_errors.rb:542
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/retry_errors.rb:574
   def response_truncatable?(context); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/retry_errors.rb:504
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/retry_errors.rb:522
   def retry_if_possible(response, error_inspector); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/retry_errors.rb:538
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/retry_errors.rb:570
   def retry_limit(context); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/retry_errors.rb:513
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/retry_errors.rb:531
   def retry_request(context, error); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/retry_errors.rb:527
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/retry_errors.rb:545
   def should_retry?(context, error); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/retry_errors.rb:500
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/retry_errors.rb:518
   def with_metric(&block); end
 end
 
@@ -5774,15 +5890,15 @@ end
 
 # @api private
 #
-# pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/sign.rb:220
+# pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/sign.rb:232
 class Aws::Plugins::Sign::NullSigner
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/sign.rb:225
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/sign.rb:237
   def presign_url(*args); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/sign.rb:222
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/sign.rb:234
   def sign(context); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/sign.rb:228
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/sign.rb:240
   def sign_event(*args); end
 end
 
@@ -5793,16 +5909,16 @@ class Aws::Plugins::Sign::SignatureV4
   # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/sign.rb:101
   def initialize(auth_scheme, config, sigv4_overrides = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/sign.rb:163
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/sign.rb:167
   def credentials; end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/sign.rb:155
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/sign.rb:159
   def presign_url(*args); end
 
   # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/sign.rb:128
   def sign(context); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/sign.rb:159
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/sign.rb:163
   def sign_event(*args); end
 
   # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/sign.rb:126
@@ -5810,21 +5926,24 @@ class Aws::Plugins::Sign::SignatureV4
 
   private
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/sign.rb:169
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/sign.rb:181
   def apply_authtype(context, req); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/sign.rb:192
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/sign.rb:204
   def apply_clock_skew(context, req); end
 
   # Clock skew correction is on unless disabled by the option or the correct_clock_skew fallback.
   #
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/sign.rb:209
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/sign.rb:221
   def clock_skew_correction_enabled?(config); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/sign.rb:184
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/sign.rb:196
   def reset_signature(req); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/sign.rb:178
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/sign.rb:173
+  def signing_credentials(signature); end
+
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/sign.rb:190
   def unsigned_payload?(context, req); end
 end
 
@@ -5840,7 +5959,7 @@ class Aws::Plugins::SignatureV4 < ::Seahorse::Client::Plugin
   class << self
     # @api private
     #
-    # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/signature_v4.rb:154
+    # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/signature_v4.rb:166
     def apply_authtype(context); end
 
     # @api private
@@ -5855,8 +5974,11 @@ class Aws::Plugins::SignatureV4 < ::Seahorse::Client::Plugin
 
     # Clock skew correction is on unless disabled by the option or the correct_clock_skew fallback.
     #
-    # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/signature_v4.rb:145
+    # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/signature_v4.rb:157
     def clock_skew_correction_enabled?(config); end
+
+    # pkg:gem/aws-sdk-core#lib/aws-sdk-core/plugins/signature_v4.rb:148
+    def signing_credentials(signature); end
   end
 end
 
@@ -6507,6 +6629,197 @@ module Aws::RefreshingToken
   #
   # pkg:gem/aws-sdk-core#lib/aws-sdk-core/refreshing_token.rb:51
   def refresh_if_near_expiration; end
+end
+
+# Implements the statically stable refresh lifecycle: caching,
+# an advisory and a mandatory refresh window, rate-limited backoff on
+# failure, static stability (continue using cached credentials when a
+# refresh fails), and short-lived caching of non-recoverable errors.
+#
+# Classes mixing in this module must implement `#refresh`, which fetches
+# from the source and assigns `@credentials` and `@expiration` on success,
+# or raises on failure. It must not partially update those on failure.
+#
+# Before calling `super`, classes may set `@static_stability` to false for
+# caching-only behavior. Classes may override `#non_recoverable_error?` to
+# classify provider errors that should be raised immediately rather than
+# retried.
+#
+# pkg:gem/aws-sdk-core#lib/aws-sdk-core/resilient_refreshing_credentials.rb:17
+module Aws::ResilientRefreshingCredentials
+  # @param [Hash] options
+  # @option options [Proc] :before_refresh A Proc called before credentials are refreshed.
+  #   It accepts `self` as the only argument.
+  #
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/resilient_refreshing_credentials.rb:52
+  def initialize(options = T.unsafe(nil)); end
+
+  # @api private
+  #
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/resilient_refreshing_credentials.rb:78
+  def advisory_window; end
+
+  # @return [Credentials]
+  #
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/resilient_refreshing_credentials.rb:81
+  def credentials; end
+
+  # Mark cached credentials for refresh after a target service rejects them.
+  # Never waits for the refresh lock. When a refresh holds it, the rejected
+  # access key id is recorded and checked against that refresh's result.
+  #
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/resilient_refreshing_credentials.rb:101
+  def invalidate(rejected_credentials); end
+
+  # @api private
+  #
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/resilient_refreshing_credentials.rb:123
+  def rate_limited?; end
+
+  # Force a synchronous refresh, raising on failure. Does not apply static
+  # stability or backoff.
+  # @return [void]
+  #
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/resilient_refreshing_credentials.rb:89
+  def refresh!; end
+
+  private
+
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/resilient_refreshing_credentials.rb:173
+  def attempt_advisory_refresh; end
+
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/resilient_refreshing_credentials.rb:185
+  def attempt_mandatory_refresh; end
+
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/resilient_refreshing_credentials.rb:335
+  def cache_non_recoverable_error(error); end
+
+  # Calls the source via #refresh. Returns nil on success, or restores
+  # prior credentials and returns error on failure so a failed or stale
+  # refresh never discards usable cached credentials.
+  #
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/resilient_refreshing_credentials.rb:209
+  def call_source; end
+
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/resilient_refreshing_credentials.rb:242
+  def currently_valid?(prior); end
+
+  # #refresh raised after already assigning a self-consistent,
+  # not-yet-expired @credentials/@expiration pair (see #currently_valid?),
+  # so that pair was left in place instead of being rolled back.
+  #
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/resilient_refreshing_credentials.rb:167
+  def degraded_initial_credentials(error); end
+
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/resilient_refreshing_credentials.rb:141
+  def fetch_initial_credentials; end
+
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/resilient_refreshing_credentials.rb:129
+  def get_credentials; end
+
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/resilient_refreshing_credentials.rb:246
+  def handle_failure(error); end
+
+  # Credentials without an expiration (IMDS, container, SSO and Cognito sources
+  # can return them) cannot follow the refresh lifecycle as refresh windows and
+  # backoff are computed from the expiration. They keep each provider's behavior
+  # from before the lifecycle, which providers override. By default, a failed
+  # refresh keeps the cached credentials and the next call resolves again.
+  #
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/resilient_refreshing_credentials.rb:279
+  def handle_failure_without_expiration(_error); end
+
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/resilient_refreshing_credentials.rb:344
+  def log_refresh_failure(error); end
+
+  # Routes through the provider client's configured logger when there is one.
+  #
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/resilient_refreshing_credentials.rb:355
+  def log_warning(message); end
+
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/resilient_refreshing_credentials.rb:304
+  def mandatory_refresh_needed?; end
+
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/resilient_refreshing_credentials.rb:340
+  def non_recoverable_error?(_error); end
+
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/resilient_refreshing_credentials.rb:325
+  def non_recoverable_error_cached?; end
+
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/resilient_refreshing_credentials.rb:283
+  def on_refresh_success; end
+
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/resilient_refreshing_credentials.rb:191
+  def perform_refresh(mandatory:); end
+
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/resilient_refreshing_credentials.rb:292
+  def record_rejected_access_key_id(access_key_id); end
+
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/resilient_refreshing_credentials.rb:329
+  def refresh_backoff; end
+
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/resilient_refreshing_credentials.rb:300
+  def refresh_needed?; end
+
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/resilient_refreshing_credentials.rb:296
+  def rejected_access_key_id?(access_key_id); end
+
+  # Returns the error for a #refresh response that is not a success, after
+  # restoring the prior credentials, or nil. On an initial fetch (no prior
+  # credentials) every response is cached, even one whose Expiration is
+  # already in the past. On a refresh, a response is a failure when it:
+  # * is already expired,
+  # * has no expiration while the cached credentials were obtained with one,
+  #   which is decided from what the source returned, not from the expiration
+  #   that invalidation sets, or
+  # * has an access key id that a target service rejected.
+  #
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/resilient_refreshing_credentials.rb:228
+  def response_error(prior); end
+
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/resilient_refreshing_credentials.rb:314
+  def select_advisory_window; end
+
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/resilient_refreshing_credentials.rb:308
+  def within?(seconds); end
+end
+
+# 1 minute
+#
+# pkg:gem/aws-sdk-core#lib/aws-sdk-core/resilient_refreshing_credentials.rb:20
+Aws::ResilientRefreshingCredentials::CLIENT_EXCLUDE_OPTIONS = T.let(T.unsafe(nil), Set)
+
+# pkg:gem/aws-sdk-core#lib/aws-sdk-core/resilient_refreshing_credentials.rb:18
+Aws::ResilientRefreshingCredentials::MANDATORY_REFRESH_WINDOW = T.let(T.unsafe(nil), Integer)
+
+# @api private
+# Signals a refresh response without an expiration while the cached
+# credentials have one.
+#
+# pkg:gem/aws-sdk-core#lib/aws-sdk-core/resilient_refreshing_credentials.rb:43
+class Aws::ResilientRefreshingCredentials::MissingExpirationError < ::RuntimeError
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/resilient_refreshing_credentials.rb:44
+  def initialize(*_args); end
+end
+
+# @api private
+# Signals a refresh that returned the access key id a target service
+# rejected, so the refresh made no progress.
+#
+# pkg:gem/aws-sdk-core#lib/aws-sdk-core/resilient_refreshing_credentials.rb:34
+class Aws::ResilientRefreshingCredentials::RejectedCredentialsError < ::RuntimeError
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/resilient_refreshing_credentials.rb:35
+  def initialize(*_args); end
+end
+
+# @api private
+# Signals a credential source response whose Expiration is at or before
+# the current time.
+#
+# pkg:gem/aws-sdk-core#lib/aws-sdk-core/resilient_refreshing_credentials.rb:25
+class Aws::ResilientRefreshingCredentials::StaleCredentialsError < ::RuntimeError
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/resilient_refreshing_credentials.rb:26
+  def initialize(*_args); end
 end
 
 # setup autoloading for Resources module
@@ -8607,7 +8920,7 @@ Aws::SSO::Types::UnauthorizedException::SENSITIVE = T.let(T.unsafe(nil), Array)
 # pkg:gem/aws-sdk-core#lib/aws-sdk-core/sso_credentials.rb:27
 class Aws::SSOCredentials
   include ::Aws::CredentialProvider
-  include ::Aws::RefreshingCredentials
+  include ::Aws::ResilientRefreshingCredentials
 
   # @option options [required, String] :sso_account_id The AWS account ID
   #   that temporary AWS credentials will be resolved for
@@ -8643,25 +8956,47 @@ class Aws::SSOCredentials
 
   # @return [SSO::Client]
   #
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/sso_credentials.rb:123
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/sso_credentials.rb:122
   def client; end
 
   private
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/sso_credentials.rb:127
+  # An expired, missing, or malformed cached SSO token (InvalidSSOCredentials
+  # for legacy profiles, InvalidSSOToken for sso_session profiles) and an
+  # UnauthorizedException from the SSO service all require the customer to
+  # re-run `aws sso login`, so they are raised immediately rather than
+  # retried with backoff. An expired token that could not be refreshed is
+  # the exception: see below.
+  #
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/sso_credentials.rb:140
+  def non_recoverable_error?(error); end
+
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/sso_credentials.rb:150
   def read_cached_token; end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/sso_credentials.rb:142
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/sso_credentials.rb:164
   def refresh; end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/sso_credentials.rb:167
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/sso_credentials.rb:195
   def sso_cache_file; end
 end
+
+# @api private
+# The legacy cached token has expired. See {SSOTokenProvider::ExpiredTokenError}.
+#
+# pkg:gem/aws-sdk-core#lib/aws-sdk-core/sso_credentials.rb:126
+class Aws::SSOCredentials::ExpiredLegacyTokenError < ::Aws::Errors::InvalidSSOCredentials; end
 
 # @api private
 #
 # pkg:gem/aws-sdk-core#lib/aws-sdk-core/sso_credentials.rb:33
 Aws::SSOCredentials::LEGACY_REQUIRED_OPTS = T.let(T.unsafe(nil), Array)
+
+# @api private
+# GetRoleCredentials returned no expiration.
+#
+# pkg:gem/aws-sdk-core#lib/aws-sdk-core/sso_credentials.rb:130
+class Aws::SSOCredentials::MissingExpirationError < ::RuntimeError; end
 
 # @api private
 #
@@ -11235,12 +11570,12 @@ class Aws::SSOTokenProvider
   #   with an instance of this object when
   #   AWS credentials are required and need to be refreshed.
   #
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/sso_token_provider.rb:30
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/sso_token_provider.rb:37
   def initialize(options = T.unsafe(nil)); end
 
   # @return [SSOOIDC::Client]
   #
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/sso_token_provider.rb:49
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/sso_token_provider.rb:56
   def client; end
 
   private
@@ -11248,25 +11583,34 @@ class Aws::SSOTokenProvider
   # return true if all required fields are present
   # return false if registrationExpiresAt exists and is later than now
   #
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/sso_token_provider.rb:124
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/sso_token_provider.rb:131
   def can_refresh_token?(token_json); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/sso_token_provider.rb:95
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/sso_token_provider.rb:102
   def read_cached_token; end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/sso_token_provider.rb:53
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/sso_token_provider.rb:60
   def refresh; end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/sso_token_provider.rb:114
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/sso_token_provider.rb:121
   def sso_cache_file; end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/sso_token_provider.rb:107
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/sso_token_provider.rb:114
   def update_token_cache(token_json); end
 end
 
 # @api private
+# The cached token has expired and could not be refreshed. Unlike a
+# missing or malformed token, role credentials that are still valid
+# keep working, so {SSOCredentials} treats it as recoverable until they
+# expire.
 #
-# pkg:gem/aws-sdk-core#lib/aws-sdk-core/sso_token_provider.rb:13
+# pkg:gem/aws-sdk-core#lib/aws-sdk-core/sso_token_provider.rb:17
+class Aws::SSOTokenProvider::ExpiredTokenError < ::Aws::Errors::InvalidSSOToken; end
+
+# @api private
+#
+# pkg:gem/aws-sdk-core#lib/aws-sdk-core/sso_token_provider.rb:20
 Aws::SSOTokenProvider::SSO_LOGIN_GUIDANCE = T.let(T.unsafe(nil), String)
 
 # @api private

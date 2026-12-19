@@ -1440,4 +1440,52 @@ RSpec.describe AiCommandHandler do
       expect(message).to include("- Account: not registered on serveme.tf", "- Is the reservation creator: no")
     end
   end
+
+  describe 'removing the sender' do
+    let(:status) { %Q(#     13 "Crazed" [U:1:1038174810] 03:22 35 0 active\n#     4 "Tomo" [U:1:991817297] 03:22 35 0 active\n) }
+
+    define_method(:refusal) do |request, command|
+      allow(handler).to receive(:server_status).and_return(status)
+      handler.instance_variable_set(:@sayer, { name: "Crazed", steam_uid: "76561198998440538" })
+      handler.instance_variable_set(:@request, request)
+      handler.send(:rejected_command_reason, command)
+    end
+
+    it 'refuses to ban or kick the sender unless they said me' do
+      expect(refusal("ban the vaccinator", "sm_ban #13 0 Vaccinator")).to start_with("Sorry, that would have removed you")
+      expect(refusal("kick tomo", "kickid 13")).to start_with("Sorry, that would have removed you")
+      expect(refusal("ban me", "sm_ban #13 0")).to be_nil
+      expect(refusal("ban crazed", "sm_ban #13 0")).to be_nil
+      expect(refusal("ban tomo", "sm_ban #4 0")).to be_nil
+      expect(refusal("ban tomo", "sm_ban #130 0")).to be_nil
+    end
+  end
+
+  describe '#resolve_whitelists' do
+    define_method(:resolve) do |status, command|
+      allow(handler).to receive(:server_status).and_return(status)
+      handler.send(:resolve_whitelists, command)
+    end
+
+    let(:tf2rue) { %Q("tftrue_whitelist_id" = "allow_everything" ( def. "-1" )\n) }
+
+    it 'routes a cfg whitelist through tftrue_whitelist_id' do
+      expect(resolve(tf2rue, "exec rgl_HL_stopwatch; mp_tournament_whitelist cfg/rgl_whitelist_HL.txt; changelevel pl_upward_f12"))
+        .to eq("exec rgl_HL_stopwatch; tftrue_whitelist_id rgl_whitelist_HL; changelevel pl_upward_f12")
+    end
+
+    it 'unsets the whitelist first when it is already set to the same id' do
+      expect(resolve(tf2rue, "tftrue_whitelist_id allow_everything")).to eq("tftrue_whitelist_id -1; tftrue_whitelist_id allow_everything")
+      expect(resolve(tf2rue, "tftrue_whitelist_id etf2l_whitelist_6v6")).to eq("tftrue_whitelist_id etf2l_whitelist_6v6")
+      expect(resolve(tf2rue, "tftrue_whitelist_id -1; tftrue_whitelist_id allow_everything")).to eq("tftrue_whitelist_id -1; tftrue_whitelist_id allow_everything")
+    end
+
+    it 'drops a .txt suffix from tftrue_whitelist_id' do
+      expect(resolve(tf2rue, "tftrue_whitelist_id etf2l_whitelist_6v6.txt")).to eq("tftrue_whitelist_id etf2l_whitelist_6v6")
+    end
+
+    it 'leaves servers without tftrue_whitelist_id alone' do
+      expect(resolve("Unknown command \"tftrue_whitelist_id\"\n", "mp_tournament_whitelist cfg/rgl_whitelist_6s.txt")).to eq("mp_tournament_whitelist cfg/rgl_whitelist_6s.txt")
+    end
+  end
 end

@@ -223,7 +223,9 @@ class AiCommandHandler
     - RENAME OR ANNOUNCE: "rename them", "name them", "call them X" means sm_rename, one per userid. "in chat", "say", "list", "post", "tell everyone" means a single sm_say message instead, with no renaming. If a request names neither, prefer renaming.
     - EXACT COMMANDS: If the user's message is already a valid cvar/command (e.g. "sv_cheats 1", "mp_winlimit 5"), run that exact command. Never swap it for a different cvar.
     - TYPOS: players type fast. An obvious misspelling of a command, cvar, map or config ("winlimt 5", "changelevle gully", "metallworks") is a request for the real one: correct it, run it and name what you ran. Do not refuse or ask because of spelling. Use find_maps with the word as typed, it tolerates typos.
-    - VERBS: kick means sm_kick. ban means sm_ban, never a kick. kill, slay, explode, smite or nuke a player means sm_slay. gag and mute have their own undo commands (see Commands), never answer an "un" request with the command that applies it.
+    - VERBS: kick means sm_kick. ban means sm_ban, never a kick. Ban, allow or unban a weapon or item ("ban the vaccinator", "allow the gunboats") is about the item whitelist, not a player: sm_ban only targets a player named in the request or "me". A single item cannot be banned or allowed over rcon, so say so, run nothing, and offer a whitelist from the list. kill, slay, explode, smite or nuke a player means sm_slay. gag and mute have their own undo commands (see Commands), never answer an "un" request with the command that applies it.
+    - WHITELISTS: set an item whitelist with tftrue_whitelist_id and the file name from the whitelist list without .txt ("tftrue_whitelist_id etf2l_whitelist_6v6"). "nr" or "no restrictions" names a whitelist whose file ends in _nr, e.g. "nr6s" is etf2l_whitelist_6v6_nr: it is not allow_everything. A request that names only a whitelist changes only the whitelist, never the config. The whitelist in force is mp_tournament_whitelist in the server status, not tftrue_whitelist_id.
+    - RELATIVE CHANGES: "add 2", "one more", "double it" need the current value. When it is not in the server status, read it first with find_server_commands (it prints each matching cvar's current value), then submit the new values: "add 2 to each class limit" searches tf_tournament_classlimit and goes through all nine classes (scout, soldier, pyro, demoman, heavy, engineer, medic, sniper, spy): a class at -1 has no limit and is skipped, every other class is set to its value plus 2.
     - UNBAN: "unban <name or SteamID64>" runs sm_unban with the [U:1:...] id of the matching entry in the "Banned players" line after the server status, at once and without asking: with "Banned players: [U:1:413970338] Larry (SteamID64 76561198374236066)", both "unban larry" and "unban 76561198374236066" run sm_unban [U:1:413970338]. When nobody in that line matches the name, unban nobody and say so: never unban a different player. "unban all" or "unban everyone" uses modify_reservation unbanall.
     - PLAYER NAMES: match a name in the request against the names in status ignoring case, and accept a partial or slightly misspelled name when exactly one player fits. "me" and "my" refer to the player who sent the message. If nobody fits, say so and list the players who are on the server.
     - ONE PLAYER OR A GROUP: use a group target (@red @blue @all @humans) only when the request is about a whole team or everyone. A name, "me", "one of them", "a random player" or "someone on red" means exactly one #userid, so pick one from status. "make one of the players on red medic" is sm_setclass #<userid of one red player> medic, never sm_setclass @red medic. The sm_players list at the end of the server status shows each player's team and class; status alone does not. If that list is missing (it prints Unknown command) you cannot tell who is on which team, so say that instead of using a group target for a single player.
@@ -308,7 +310,7 @@ class AiCommandHandler
     Commands:
     - changelevel <map>
     - exec <config>
-    - mp_tournament_whitelist cfg/<file>
+    - mp_tournament_whitelist cfg/<file> (only when tftrue_whitelist_id is missing from the server status, otherwise use tftrue_whitelist_id)
     - tftrue_whitelist_id [number-or-friendly-name] (a bare numeric whitelist ID, e.g. "whitelist 18740", "exec whitelist 18740", "wl 18740", is a whitelist.tf/tftrue ID; apply it as "tftrue_whitelist_id 18740". NEVER "exec" a whitelist number; exec is only for the named config files.)
     - kickid <userid> [msg]
     - sm_kick <target> [msg] (accepts group targets like @humans @red @blue, unlike kickid which takes one userid. Use @humans, not @all, to kick the players: @all includes the SourceTV bot and dropping it ends the demo recording)
@@ -331,7 +333,7 @@ class AiCommandHandler
     - tf_forced_holiday 0/1/2/3 Forces the server to have holidays (0= none, 1= Birthday, 2= Halloween, default none)
     - tf_bot_add [count] [class] [team] [difficulty] [name] (difficulty can be easy, normal, hard, or expert)
     - tf_bot_difficulty [difficulty] (difficulty can be 0=easy, 1=normal, 2=hard, 3=expert)
-    - sm_setteam <player> red|blue|spec (moves a player to a team or to spectator. Requires the "setteam" plugin: only use it when setteam is in the loaded plugins list in the server status above, otherwise say team moves are not available on this server)
+    - sm_setteam <player> red|blue|spec (moves a player to a team or to spectator. "swap" or "switch" a player with no team named means the other team than the one in their sm_players row, never spec. Requires the "setteam" plugin: only use it when setteam is in the loaded plugins list in the server status above, otherwise say team moves are not available on this server)
     - sm_forceteam <player> red|blue|spec|free (same as sm_setteam but also locks the player to that team until set to "free". Same setteam plugin requirement)
     - sm_setclass <target> <scout|soldier|pyro|demoman|heavy|engineer|medic|sniper|spy|random> (sets a player's class immediately. Use "heavy" here, NOT "heavyweapons", which is rejected. "demo" also works for demoman. Requires the "TF2 Set Class" plugin: only use it when that is in the loaded plugins list in the server status above)
     - mp_tournament_redteamname <name> / mp_tournament_blueteamname <name> (the team's name on the scoreboard. "rename red team to X", "call blue X" and "team name" mean this, NOT sm_rename, which would rename every player on the team. Plural requests such as "give red team scary names" or "nicknames for blue" are about the players: one sm_rename per userid, each with a different name you make up, e.g. Banshee, Ghoul, Wraith)
@@ -341,9 +343,9 @@ class AiCommandHandler
     - sm_silence <target> / sm_unsilence <target> (voice+chat)
     The serveme tools commands, from sm_readyteam to sm_removebosses, need the "serveme tools" plugin: only use them when it is in the loaded plugins list in the server status above, otherwise say this server cannot do that
     - sm_readyteam <red|blue|all> [0|1] (readies up a team in tournament mode, 0 unreadies it. "rup" is short for ready up. "ready us up" or a bare "rup" with no team named means the team of the player who asked, read from their row in the sm_players list, "ready everyone" or "start the match" means all)
-    - sm_sethealth <target> <health> (sets current health once. It is not permanent: health above the class maximum drains like overheal and a respawn resets it)
+    - sm_sethealth <target> <health> (sets current health once. "1.5x hp" or "double health" multiplies each player's class maximum: scout, engineer, sniper and spy 125, medic 150, pyro and demoman 175, soldier 200, heavy 300. Players of different classes each get their own command: "give red 1.5x hp" with a red medic #3 and soldier #4 is sm_sethealth #3 225; sm_sethealth #4 300, never one value for @red. Resizing does not change health. It is not permanent: health above the class maximum drains like overheal and a respawn resets it)
     - sm_god <target> 0/1/2 (1 = takes no damage, 2 = buddha, takes damage but cannot die, 0 = off. Lasts until the player respawns)
-    - sm_addcond <target> <number> [seconds] / sm_removecond <target> <number> (TF2 conditions, without seconds it lasts until removed or death: 5 ubercharged, 11 crits, 16 mini crits, 32 speed boost, 28 mega heal, 14 bonk, 22 on fire, 24 jarate, 27 mad milk, 30 marked for death)
+    - sm_addcond <target> <number> [seconds] / sm_removecond <target> <number> (TF2 conditions, without seconds it lasts until removed or death: 5 ubercharged, 11 crits, 16 mini crits (Buff Banner), 26 Battalion's Backup, 29 Concheror, 32 speed boost, 28 mega heal, 14 bonk, 22 on fire, 24 jarate, 27 mad milk, 30 marked for death)
     - sm_setuber <target> <0-100> (sets a medic's ubercharge meter, "give me uber" from a medic means sm_setuber 100, from anyone else sm_addcond 5 for 10 seconds)
     - sm_regen <target> (refills health and ammo)
     - sm_bring <target> <player> (teleports target to that player, "teleport me to bob" is sm_bring #<me> #<bob>)
@@ -549,6 +551,16 @@ class AiCommandHandler
     lines.concat(sayer_server_lines(in_game_name)) if in_game_name.present?
 
     lines.join("\n")
+  end
+
+  sig { returns(T.nilable(String)) }
+  def sayer_userid
+    name = @sayer&.dig(:name)
+    return if name.blank?
+
+    quoted = Regexp.escape(name)
+    status = server_status.to_s
+    (status.match(/^#(\d+) (red|blue|spec|none) (\w+) .*"#{quoted}"\s*$/) || status.match(/^#\s*(\d+)\s+"#{quoted}"/))&.[](1)
   end
 
   sig { params(name: String).returns(T::Array[String]) }
@@ -809,6 +821,8 @@ class AiCommandHandler
   # Several renames of one group target: the model meant one name per player.
   sig { params(command: String).returns(T.nilable(String)) }
   def rejected_command_reason(command)
+    return "Sorry, that would have removed you from the server, so I did nothing. Name the player, or say \"me\" if you meant yourself." if removes_sender?(command)
+
     group_renames = command.scan(/\bsm_rename\s+(@\w+)/i).flatten.map(&:downcase)
     return "Sorry, I mixed that up: a team target gives everyone the same name. Ask again and I will name the players one by one." if group_renames.uniq.length < group_renames.length
 
@@ -816,6 +830,30 @@ class AiCommandHandler
     return if effects.empty? || !TfItem.exists?(kind: "effect")
 
     "Sorry, I could not find that effect, so I gave nothing. Ask again with the effect's name." if TfItem.where(kind: "effect", defindex: effects).count < effects.size
+  end
+
+  # "ban the vaccinator" once banned the sender.
+  sig { params(command: String).returns(T::Boolean) }
+  def removes_sender?(command)
+    userid = sayer_userid
+    request = @request.to_s.downcase
+    return false if userid.nil? || request.match?(/\b(me|myself)\b/) || request.include?(@sayer[:name].to_s.downcase)
+
+    command.match?(/\b(sm_ban|sm_kick|kickid)\s+#?#{userid}\b/i)
+  end
+
+  # tf2rue only reloads when tftrue_whitelist_id changes, and a direct
+  # mp_tournament_whitelist leaves it unchanged, so route everything through it.
+  sig { params(command: String).returns(String) }
+  def resolve_whitelists(command)
+    current = server_status.to_s[/"tftrue_whitelist_id" = "([^"]*)"/, 1]
+    return command if current.nil?
+
+    command = command.gsub(/\bmp_tournament_whitelist\s+"?cfg\/([^\s";]+?)(?:\.txt)?"?(?=\s*(;|\z))/i, 'tftrue_whitelist_id \1')
+    command = command.gsub(/\b(tftrue_whitelist_id\s+"?[^\s";]+?)\.txt\b/i, '\1')
+    return command if command.match?(/\btftrue_whitelist_id\s+"?-1\b/)
+
+    command.sub(/\btftrue_whitelist_id\s+"?#{Regexp.escape(current)}"?(?=\s*(;|\z))/i) { "tftrue_whitelist_id -1; #{Regexp.last_match(0)}" }
   end
 
   sig { params(command: String).returns(T::Boolean) }
@@ -937,7 +975,7 @@ class AiCommandHandler
         result["success"] = false
         result["command"] = nil
       elsif CommandValidator.validate(resolved)
-        result["command"] = resolved
+        result["command"] = resolve_whitelists(resolved)
         is_valid_command = true
       else
         Rails.logger.error("[AI ##{reservation.id}] Proposed disallowed command: #{result['command']}")

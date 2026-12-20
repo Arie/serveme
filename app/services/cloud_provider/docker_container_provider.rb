@@ -8,6 +8,8 @@ module CloudProvider
   # existing host (rather than provisioning a fresh VM). Subclasses
   # supply the executor (local exec vs SSH).
   class DockerContainerProvider < Base
+    POOL_CONTAINER_PREFIX = "res-0-cloud-"
+
     sig { override.returns(T::Boolean) }
     def self.vm?
       false
@@ -15,7 +17,7 @@ module CloudProvider
 
     sig { params(cloud_server: CloudServer).returns(String) }
     def container_name(cloud_server)
-      "res-#{cloud_server.cloud_reservation_id}-cloud-#{cloud_server.id}"
+      "res-#{cloud_server.cloud_reservation_id || 0}-cloud-#{cloud_server.id}"
     end
 
     sig { overridable.returns(String) }

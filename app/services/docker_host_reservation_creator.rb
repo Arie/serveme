@@ -20,9 +20,14 @@ class DockerHostReservationCreator
     @reservation_params = reservation_params
   end
 
+  sig { params(docker_host_id: Integer).returns(String) }
+  def self.lock_key(docker_host_id)
+    "cloud-reservation-docker-host-#{docker_host_id}"
+  end
+
   sig { returns(Reservation) }
   def create!
-    $lock.synchronize("cloud-reservation-docker-host-#{docker_host_id}", retries: 5, initial_wait: 0.1, expiry: 30) do
+    $lock.synchronize(self.class.lock_key(docker_host_id), retries: 5, initial_wait: 0.1, expiry: 30) do
       docker_host = DockerHost.active.find(docker_host_id)
       starts_at = reservation_params[:starts_at].present? ? Time.zone.parse(reservation_params[:starts_at].to_s) : Time.current
       ends_at = reservation_params[:ends_at].present? ? Time.zone.parse(reservation_params[:ends_at].to_s) : 2.hours.from_now
@@ -31,13 +36,11 @@ class DockerHostReservationCreator
         raise CapacityError, "This location is at full capacity for the selected time. Please choose another server."
       end
 
-      rcon = reservation_params[:rcon].presence || SecureRandom.hex(8)
-      cloud_server = CloudServer.build_for_location("remote_docker", docker_host_id.to_s, rcon: rcon)
-      cloud_server.save!
-
       reservation = T.cast(user.reservations.build(reservation_params.except(:server_id)), Reservation)
-      reservation.server = cloud_server
       future_start = reservation_params[:starts_at].present? && Time.zone.parse(reservation_params[:starts_at].to_s)&.future?
+      warm_server = WarmPool.claim(docker_host) if !future_start && reservation.plugins_enabled?
+      cloud_server = warm_server || build_cloud_server
+      reservation.server = cloud_server
       reservation.starts_at = future_start ? reservation_params[:starts_at] : Time.current
       reservation.ends_at = ends_at
 
@@ -46,7 +49,7 @@ class DockerHostReservationCreator
         schedule_provisioning(cloud_server, reservation, future_start)
         reservation
       else
-        cloud_server.destroy
+        warm_server ? WarmPool.release(warm_server) : cloud_server.destroy
         raise ValidationError.new("Reservation invalid", reservation)
       end
     end
@@ -71,8 +74,19 @@ class DockerHostReservationCreator
 
   private
 
-  sig { params(cloud_server: CloudServer, _reservation: Reservation, future_start: T.nilable(T::Boolean)).void }
-  def schedule_provisioning(cloud_server, _reservation, future_start)
-    CloudServerProvisionWorker.perform_async(cloud_server.id) unless future_start
+  sig { returns(CloudServer) }
+  def build_cloud_server
+    rcon = reservation_params[:rcon].presence || SecureRandom.hex(8)
+    CloudServer.build_for_location("remote_docker", docker_host_id.to_s, rcon: rcon).tap(&:save!)
+  end
+
+  sig { params(cloud_server: CloudServer, reservation: Reservation, future_start: T.nilable(T::Boolean)).void }
+  def schedule_provisioning(cloud_server, reservation, future_start)
+    if cloud_server.claimed_from_pool?
+      ReservationWorker.perform_async(reservation.id, "start")
+      WarmPoolWorker.perform_async("fill", docker_host_id)
+    elsif !future_start
+      CloudServerProvisionWorker.perform_async(cloud_server.id)
+    end
   end
 end

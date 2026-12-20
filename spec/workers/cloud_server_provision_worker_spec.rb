@@ -145,5 +145,15 @@ describe CloudServerProvisionWorker do
         expect(statuses).not_to include(a_string_matching(/remote_docker|in #{docker_host.id},/))
       end
     end
+
+    it "creates a warm pool container without a reservation and without polling" do
+      cloud_server.update!(cloud_reservation_id: nil, cloud_status: "warming")
+      allow(provider).to receive(:find_or_create_server).and_return("1:res-0-cloud-#{cloud_server.id}")
+      expect(CloudServerPollWorker).not_to receive(:perform_in)
+
+      described_class.new.perform(cloud_server.id)
+
+      expect(cloud_server.reload).to have_attributes(cloud_status: "warming", cloud_provider_id: "1:res-0-cloud-#{cloud_server.id}")
+    end
   end
 end

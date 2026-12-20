@@ -25,6 +25,8 @@ module Api
     private
 
     def handle_ssh_ready(cloud_server)
+      return handle_pool_ssh_ready(cloud_server) if cloud_server.pooled?
+
       reservation = Reservation.find(T.must(cloud_server.cloud_reservation_id))
       return if reservation.ended?
 
@@ -44,7 +46,17 @@ module Api
       ReservationWorker.perform_async(reservation.id, "start")
     end
 
+    def handle_pool_ssh_ready(cloud_server)
+      updates = { cloud_ssh_ready_at: Time.current }
+      host_key = params[:ssh_host_key].to_s
+      updates[:cloud_ssh_host_key] = host_key if host_key.match?(PinnedHostKeyVerifier::RSA_PUBLIC_KEY)
+      updated = CloudServer.where(id: cloud_server.id, cloud_status: "warming", cloud_ssh_ready_at: nil).update_all(updates)
+      WarmPoolWorker.perform_async("prepare", cloud_server.id) if updated > 0
+    end
+
     def handle_tf2_ready(cloud_server)
+      return WarmPoolWorker.perform_in(5.seconds, "check", cloud_server.id) if cloud_server.pooled?
+
       reservation = Reservation.find(T.must(cloud_server.cloud_reservation_id))
       return if reservation.ended?
 

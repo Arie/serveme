@@ -17,12 +17,14 @@ class CloudServerProvisionWorker
       return if cloud_server.cloud_status == "destroyed"
 
       if cloud_server.cloud_provider_id.present?
+        return if cloud_server.pooled?
+
         CloudServerPollWorker.perform_in(5.seconds, cloud_server_id)
         return
       end
 
       reservation = Reservation.find_by(id: cloud_server.cloud_reservation_id)
-      unless reservation
+      unless reservation || cloud_server.pooled?
         cloud_server.mark_destroyed!
         return
       end
@@ -34,17 +36,18 @@ class CloudServerProvisionWorker
 
       provider = cloud_server.provider
 
-      reservation.status_update("Creating server in #{cloud_server.location_label}, this takes #{provider.estimated_provision_time}")
+      reservation&.status_update("Creating server in #{cloud_server.location_label}, this takes #{provider.estimated_provision_time}")
 
       begin
         provider_id = provider.find_or_create_server(cloud_server)
       rescue => e
-        reservation.status_update("Failed to create server: #{e.message}")
+        reservation&.status_update("Failed to create server: #{e.message}")
         raise
       end
 
       # Save provider_id immediately so retries won't create duplicate VMs
       cloud_server.update!(cloud_provider_id: provider_id)
+      return if cloud_server.pooled?
 
       unless provider.pending_command?(provider_id)
         ip = provider.server_ip(provider_id)
@@ -59,7 +62,7 @@ class CloudServerProvisionWorker
 
       cloud_server.reload
       unless cloud_server.cloud_status.in?(%w[ssh_ready ready])
-        reservation.status_update("Creating server")
+        T.must(reservation).status_update("Creating server")
         CloudServerPollWorker.perform_in(5.seconds, cloud_server_id)
       end
     end

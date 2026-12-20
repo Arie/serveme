@@ -50,6 +50,29 @@ describe CronWorker do
     end
   end
 
+  describe '#maintain_warm_pool' do
+    it 'checks every pool server and fills active hosts when the pool is switched on' do
+      docker_host = create(:docker_host)
+      pooled = create(:cloud_server, cloud_status: 'warm')
+      create(:cloud_server, cloud_status: 'ready')
+      allow(WarmPool).to receive(:size).and_return(1)
+
+      expect(WarmPoolWorker).to receive(:perform_async).with('check', pooled.id).once
+      expect(WarmPoolWorker).to receive(:perform_async).with('fill', docker_host.id).once
+
+      described_class.new.maintain_warm_pool
+    end
+
+    it 'does not fill when the pool is switched off' do
+      create(:docker_host)
+      allow(WarmPool).to receive(:size).and_return(0)
+
+      expect(WarmPoolWorker).not_to receive(:perform_async)
+
+      described_class.new.maintain_warm_pool
+    end
+  end
+
   describe '#start_active_reservations' do
     it 'tells unstarted active reservations to start' do
       reservation = create :reservation, starts_at: 1.minute.ago, provisioned: false

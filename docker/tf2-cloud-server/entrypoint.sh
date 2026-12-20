@@ -106,11 +106,18 @@ rcon() {
     timeout "$1" "$HOME/hlserver/rcon" -H 127.0.0.1 -p "$PORT" -P "$RCON_PASSWORD" "$2"
 }
 
+# reservation.cfg replaces a warm pool container's password
+reservation_rcon_password() {
+    sed -n 's/^rcon_password "\(.*\)"$/\1/p' "$HOME/hlserver/tf2/tf/cfg/reservation.cfg" 2>/dev/null | tail -1
+}
+
 # Graceful shutdown: flush logs, stop STV, then exit.
 # The container runtime will clean up child processes after we exit.
 graceful_shutdown() {
     echo "Received shutdown signal, stopping STV recording..."
     if [ -x "$HOME/hlserver/rcon" ]; then
+        RCON_PASSWORD="$(reservation_rcon_password)"
+        RCON_PASSWORD="${RCON_PASSWORD:-changeme}"
         rcon 5 tv_stoprecord 2>/dev/null || true
         rcon 5 "sv_logflush 1" 2>/dev/null || true
         sleep 2

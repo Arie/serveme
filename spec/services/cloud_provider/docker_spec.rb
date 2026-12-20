@@ -16,7 +16,7 @@ RSpec.describe CloudProvider::Docker do
 
     it "returns the container name as provider ID" do
       result = provider.create_server(cloud_server)
-      expect(result).to eq("res-#{cloud_server.cloud_reservation_id}-cloud-#{cloud_server.id}")
+      expect(result).to eq("res-0-cloud-#{cloud_server.id}")
     end
 
     it "calls docker run with host networking and port env vars" do
@@ -26,7 +26,7 @@ RSpec.describe CloudProvider::Docker do
         expect(args).to include("docker", "run", "-d", "--net=host")
         expect(args).to include("--security-opt", "seccomp=/etc/docker/seccomp-tf2.json")
         expect(args).to include("--cap-drop=ALL", "--security-opt", "no-new-privileges", "--cgroup-parent=tf2.slice")
-        expect(args).to include("--name", "res-#{cloud_server.cloud_reservation_id}-cloud-#{cloud_server.id}")
+        expect(args).to include("--name", "res-0-cloud-#{cloud_server.id}")
         expect(args).to include("-e", "CALLBACK_URL=https://localhost/api/cloud_servers/#{cloud_server.id}/ready")
         expect(args).to include("-e", "CALLBACK_TOKEN=test-token")
         expect(args).to include("-e", "SSH_AUTHORIZED_KEYS=ssh-ed25519 AAAA test@cloud")

@@ -159,6 +159,52 @@ RSpec.describe ServerReservationLifecycle do
     end
   end
 
+  describe "#start_reservation from the warm pool" do
+    let(:server) { build_stubbed(:cloud_server, cloud_provider: "remote_docker", cloud_status: "ssh_ready") }
+    let(:user) { build_stubbed(:user) }
+    let(:reservation) do
+      instance_double(Reservation, id: 7, plugins_enabled?: true, demos_tf_enabled?: false, democheck_kick?: true,
+                                   user: user, first_map: "cp_process_f12", rcon: "reservationrcon", status_update: nil)
+    end
+
+    before do
+      allow(server).to receive(:claimed_from_pool?).and_return(true)
+      %i[write_first_map update_configuration enable_plugins add_sourcemod_admin delete_from_server
+         rcon_disconnect update_columns mark_ready!].each { |m| allow(server).to receive(m) }
+      allow(server).to receive(:supports_mitigations?).and_return(false)
+      allow(server).to receive(:execute).and_return("present\n")
+      allow(WarmPool).to receive(:healthy?).and_return(true)
+      allow(CloudServerRconPollWorker).to receive(:perform_async)
+    end
+
+    it "changes the idling server to the first map and takes over the reservation's rcon" do
+      expect(server).to receive(:delete_from_server).with([ "/tmp/addons/sourcemod/plugins/demostf.smx" ])
+      expect(server).to receive(:execute).with(a_string_including("wget -q https://fastdl.serveme.tf/maps/cp_process_f12.bsp")).and_return("present\n")
+      expect(server).to receive(:rcon_exec).with("changelevel cp_process_f12", allow_blocked: true).and_return("").ordered
+      expect(server).to receive(:update_columns).with(rcon: "reservationrcon").ordered
+      expect(server).to receive(:mark_ready!).ordered
+      expect(CloudServerRconPollWorker).to receive(:perform_async).with(7)
+
+      lifecycle.start_reservation(reservation)
+    end
+
+    it "boots a fresh container when the warm one does not answer" do
+      allow(WarmPool).to receive(:healthy?).and_return(false)
+      expect(WarmPool).to receive(:start_cold).with(server, reservation)
+      expect(server).not_to receive(:update_configuration)
+
+      lifecycle.start_reservation(reservation)
+    end
+
+    it "boots a fresh container when the map change cannot be delivered" do
+      allow(server).to receive(:rcon_exec).and_return(nil)
+      expect(WarmPool).to receive(:start_cold).with(server, reservation)
+      expect(server).not_to receive(:mark_ready!)
+
+      lifecycle.start_reservation(reservation)
+    end
+  end
+
   describe "#end_reservation" do
     let(:reservation) { instance_double(Reservation, id: 1, reload: true, ended?: false, status_update: nil) }
 

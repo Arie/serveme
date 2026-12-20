@@ -85,5 +85,40 @@ describe DockerHostReservationCreator do
 
       expect { subject.create! }.to raise_error(DockerHostReservationCreator::CapacityError, "Server is busy, please try again.")
     end
+
+    context "with a warm pool server" do
+      let!(:warm_server) do
+        server = create(:cloud_server, cloud_provider: "remote_docker", cloud_location: docker_host.id.to_s, cloud_status: "warm", active: false, rcon: "poolrcon")
+        server.update_columns(cloud_provider_id: "#{docker_host.id}:res-0-cloud-#{server.id}")
+        server
+      end
+
+      it "claims it and starts the reservation without provisioning" do
+        expect(CloudServerProvisionWorker).not_to receive(:perform_async)
+        expect(ReservationWorker).to receive(:perform_async).with(kind_of(Integer), "start")
+        expect(WarmPoolWorker).to receive(:perform_async).with("fill", docker_host.id)
+
+        reservation = subject.create!
+
+        expect(reservation.server).to eq(warm_server)
+        expect(warm_server.reload).to have_attributes(cloud_status: "ssh_ready", cloud_reservation_id: reservation.id)
+      end
+
+      it "boots a fresh container when plugins are off or the start is in the future" do
+        expect(CloudServerProvisionWorker).to receive(:perform_async).once
+
+        described_class.new(user: user, docker_host_id: docker_host.id, reservation_params: reservation_params.merge(enable_plugins: "0")).create!
+        described_class.new(user: create(:user), docker_host_id: docker_host.id, reservation_params: reservation_params.merge(starts_at: 1.hour.from_now.iso8601, ends_at: 3.hours.from_now.iso8601)).create!
+
+        expect(warm_server.reload.cloud_status).to eq("warm")
+      end
+
+      it "returns it to the pool if the reservation is invalid" do
+        allow_any_instance_of(Reservation).to receive(:save).and_return(false)
+
+        expect { subject.create! }.to raise_error(DockerHostReservationCreator::ValidationError)
+        expect(warm_server.reload).to have_attributes(cloud_status: "warm", cloud_reservation_id: nil)
+      end
+    end
   end
 end

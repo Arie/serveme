@@ -49,7 +49,7 @@ RSpec.describe CloudProvider::RemoteDocker do
 
     it "returns the provider_id with host id and container name" do
       result = provider.create_server(cloud_server)
-      expect(result).to eq("#{docker_host.id}:res-#{cloud_server.cloud_reservation_id}-cloud-#{cloud_server.id}")
+      expect(result).to eq("#{docker_host.id}:res-0-cloud-#{cloud_server.id}")
     end
 
     it "SSHes to the docker host" do
@@ -135,6 +135,16 @@ RSpec.describe CloudProvider::RemoteDocker do
         expect(lines).to include("RCON_PASSWORD=")
         expect([ status, stderr ]).to eq([ 0, "" ])
         expect(calls.size).to eq(1)
+      end
+
+      it "names a warm pool container so the real helper accepts it" do
+        cloud_server.cloud_reservation_id = nil
+        name = provider.container_name(cloud_server)
+
+        _calls, stderr, status = HostHelperRunner.run("serveme-container", "start", name, stdin: received_by_helper.map { |line| "#{line}\n" }.join)
+
+        expect(name).to eq("res-0-cloud-#{cloud_server.id}")
+        expect([ status, stderr ]).to eq([ 0, "" ])
       end
     end
 

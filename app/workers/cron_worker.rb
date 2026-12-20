@@ -9,6 +9,7 @@ class CronWorker
     ActiveLogsecrets.publish
     end_past_reservations
     provision_cloud_servers
+    maintain_warm_pool
     start_active_reservations
     check_active_reservations
     check_inactive_servers
@@ -52,6 +53,13 @@ class CronWorker
                  .joins(:cloud_reservation)
                  .where(cloud_reservation: { starts_at: ..Time.current })
                  .find_each { |cs| CloudServerProvisionWorker.perform_async(cs.id) }
+  end
+
+  def maintain_warm_pool
+    CloudServer.pooled.pluck(:id).each { |id| WarmPoolWorker.perform_async("check", id) }
+    return unless WarmPool.size.positive?
+
+    DockerHost.active.pluck(:id).each { |id| WarmPoolWorker.perform_async("fill", id) }
   end
 
   def start_active_reservations

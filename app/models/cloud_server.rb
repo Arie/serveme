@@ -7,13 +7,32 @@ class CloudServer < RemoteServer
   extend T::Sig
   include SshExecution
 
-  CLOUD_STATUSES = %w[provisioning ssh_ready ready destroyed].freeze
+  CLOUD_STATUSES = %w[provisioning ssh_ready ready warming warm destroyed].freeze
+  POOL_STATUSES = %w[warming warm].freeze
   SSH_KEY_BITS = 4096
   validates :cloud_status, inclusion: { in: CLOUD_STATUSES }, allow_nil: true
 
   belongs_to :cloud_reservation, class_name: "Reservation", optional: true
 
   serialize :cloud_ssh_key, coder: CloudSshKeyCoder
+
+  scope :pooled, -> { where(cloud_status: POOL_STATUSES) }
+
+  sig { returns(T::Boolean) }
+  def pooled?
+    cloud_status.in?(POOL_STATUSES)
+  end
+
+  sig { returns(T::Boolean) }
+  def claimed_from_pool?
+    cloud_status == "ssh_ready" && cloud_provider_id.to_s.end_with?(":#{CloudProvider::DockerContainerProvider::POOL_CONTAINER_PREFIX}#{id}")
+  end
+
+  sig { void }
+  def write_warm_pool_configuration
+    write_configuration(server_config_file("first_map.txt"), WarmPool::IDLE_MAP)
+    write_configuration(server_config_file("reservation.cfg"), %(sv_password "#{SecureRandom.hex(8)}"\n))
+  end
 
   sig { returns(T.nilable(DockerHost)) }
   def docker_host

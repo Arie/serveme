@@ -107,6 +107,30 @@ describe Api::CloudServersController do
       expect(response).to have_http_status(:unauthorized)
     end
 
+    context 'for a warm pool server' do
+      let(:cloud_server) { create(:cloud_server, cloud_status: 'warming', cloud_reservation_id: nil, cloud_callback_token: callback_token) }
+
+      before { request.headers['X-Callback-Token'] = callback_token }
+
+      it 'stores the host key and prepares the idle config on ssh_ready, once' do
+        expect(WarmPoolWorker).to receive(:perform_async).with('prepare', cloud_server.id).once
+        expect(ReservationWorker).not_to receive(:perform_async)
+
+        2.times { post :ready, params: { id: cloud_server.id, status: 'ssh_ready', ssh_host_key: 'ssh-rsa AAAAB3Nza+/x==' } }
+
+        expect(response).to have_http_status(:ok)
+        expect(cloud_server.reload).to have_attributes(cloud_status: 'warming', cloud_ssh_host_key: 'ssh-rsa AAAAB3Nza+/x==')
+      end
+
+      it 'schedules a health check on tf2_ready' do
+        expect(WarmPoolWorker).to receive(:perform_in).with(5.seconds, 'check', cloud_server.id)
+
+        post :ready, params: { id: cloud_server.id, status: 'tf2_ready' }
+
+        expect(cloud_server.reload.cloud_status).to eq('warming')
+      end
+    end
+
     it 'returns not found for non-existent server' do
       request.headers['X-Callback-Token'] = callback_token
       post :ready, params: { id: 999999 }

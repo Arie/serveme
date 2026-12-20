@@ -14,6 +14,9 @@ class ServerReservationLifecycle
 
   sig { params(reservation: Reservation).void }
   def start_reservation(reservation)
+    from_pool = @server.is_a?(CloudServer) && @server.claimed_from_pool?
+    return WarmPool.start_cold(@server, reservation) if from_pool && !WarmPool.healthy?(@server)
+
     reservation.enable_mitigations if @server.supports_mitigations?
 
     @server.write_first_map(reservation)
@@ -27,12 +30,16 @@ class ServerReservationLifecycle
         reservation.status_update("Enabling demos.tf")
         enable_demos_tf
         reservation.status_update("Enabled demos.tf")
+      elsif from_pool
+        disable_demos_tf
       end
       unless reservation.democheck_kick?
         reservation.status_update("Setting RGL democheck mode to #{reservation.democheck_mode}")
         @server.handle_rgl_base_cfg(reservation)
       end
     end
+    return change_pool_server_to_first_map(reservation) if from_pool
+
     if @server.cloud?
       reservation.status_update("Config files sent, waiting for TF2 to boot")
       return
@@ -89,6 +96,28 @@ class ServerReservationLifecycle
     @server.clear_sdr_info!
     @server.restart
     reservation.status_update("Restarted server")
+  end
+
+  # reservation.cfg replaces the pool's rcon password on the map change
+  sig { params(reservation: Reservation).void }
+  def change_pool_server_to_first_map(reservation)
+    server = T.cast(@server, CloudServer)
+    first_map = reservation.first_map.presence || WarmPool::IDLE_MAP
+    ensure_map_on_server(reservation) unless fetch_map_on_server(first_map)
+    reservation.status_update("Config files sent, changing map to #{first_map}")
+    return WarmPool.start_cold(server, reservation) unless server.rcon_exec("changelevel #{first_map}", allow_blocked: true)
+
+    server.rcon_disconnect
+    server.update_columns(rcon: reservation.rcon)
+    server.mark_ready!
+    CloudServerRconPollWorker.perform_async(reservation.id)
+  end
+
+  sig { params(map_name: String).returns(T::Boolean) }
+  def fetch_map_on_server(map_name)
+    file = "#{@server.tf_dir}/maps/#{map_name}.bsp".shellescape
+    url = "https://fastdl.serveme.tf/maps/#{map_name}.bsp".shellescape
+    T.unsafe(@server).execute("[ -f #{file} ] || { wget -q #{url} -O #{file}.tmp && mv #{file}.tmp #{file}; }; [ -f #{file} ] && echo present").to_s.include?("present")
   end
 
   sig { params(reservation: Reservation).void }

@@ -60,6 +60,7 @@ class ServerRconGateway
     Rails.logger.error "Couldn't disconnect RCON of server #{@server.id} - #{@server.name}, exception: #{e}"
   ensure
     @condenser = nil
+    @rcon_auth = nil
   end
 
   sig { params(command: String).returns(T::Boolean) }

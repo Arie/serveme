@@ -124,6 +124,19 @@ RSpec.describe ServerRconGateway do
       gateway.condenser
     end
 
+    it "authenticates again on the next command" do
+      fresh = double("fresh condenser")
+      allow(condenser).to receive_messages(rcon_auth: true, rcon_exec: "ok", disconnect: nil)
+      allow(SteamCondenser::Servers::SourceServer).to receive(:new).and_return(fresh)
+      gateway.exec("status")
+      gateway.disconnect
+
+      expect(fresh).to receive(:rcon_auth).with("rconpass").and_return(true).ordered
+      expect(fresh).to receive(:rcon_exec).with("status").and_return("ok").ordered
+
+      expect(gateway.exec("status")).to eq("ok")
+    end
+
     it "logs and swallows errors from disconnect" do
       allow(condenser).to receive(:disconnect).and_raise(StandardError)
       expect(Rails.logger).to receive(:error)

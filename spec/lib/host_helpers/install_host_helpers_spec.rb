@@ -12,14 +12,18 @@ describe "script/install_host_helpers" do
   iptables_grant = "tf2 ALL=(ALL) NOPASSWD: /usr/sbin/iptables"
 
   define_method(:installer) do |*args, env: {}|
-    Open3.capture3(env, RbConfig.ruby, installer, *args)
+    Open3.capture3({ "RUBYOPT" => nil }.merge(env), RbConfig.ruby, "--disable-gems", installer, *args)
   end
 
-  define_method(:remote_script) do |phase, *users|
-    stdout, stderr, status = installer(phase, "arie@host", *users, "--print")
-    raise stderr unless status.success?
+  remote_scripts = {}
 
-    stdout
+  define_method(:remote_script) do |phase, *users|
+    remote_scripts[[ phase, *users ]] ||= begin
+      stdout, stderr, status = installer(phase, "arie@host", *users, "--print")
+      raise stderr unless status.success?
+
+      stdout
+    end
   end
 
   describe "arguments" do
@@ -182,37 +186,53 @@ describe "script/install_host_helpers" do
       [ status.exitstatus, stdout + stderr ]
     end
 
-    define_method(:write_stub) do |name, body|
-      File.write("#{root}/stubs/#{name}", "#!#{RbConfig.ruby} --disable-gems\nroot = #{root.inspect}\n#{body}")
+    define_method(:write_stub) do |name, body, ruby: false|
+      header = ruby ? "#!#{RbConfig.ruby} --disable-gems\nroot = #{root.inspect}" : "#!/bin/sh\nroot='#{root}'"
+      File.write("#{root}/stubs/#{name}", "#{header}\n#{body}")
       File.chmod(0o755, "#{root}/stubs/#{name}")
     end
 
     define_method(:write_stubs) do
-      write_stub "id", <<~'RUBY'
-        flag, user = ARGV
-        path = "#{root}/users/#{user}"
-        exit 1 unless File.exist?(path)
-        groups = File.read(path).split
-        puts({ "-u" => "1000", "-nG" => groups.join(" "), "-gn" => groups.first }.fetch(flag))
-      RUBY
-      write_stub "gpasswd", <<~'RUBY'
-        flag, user, group = ARGV
-        path = "#{root}/users/#{user}"
-        groups = File.read(path).split
-        flag == "-d" ? groups.delete(group) : groups |= [ group ]
-        File.write(path, groups.join(" "))
-      RUBY
-      write_stub "getent", 'ARGV == %w[group docker] ? puts("docker:x:4242:") : exit(2)'
-      write_stub "visudo", <<~'RUBY'
-        paths = ARGV == [ "-c" ] ? Dir["#{root}/etc/sudoers", "#{root}/etc/sudoers.d/*"] : [ ARGV.last ]
-        exit 1 if paths.any? { |path| File.read(path).include?("BROKEN") }
-      RUBY
-      write_stub "loginctl", <<~'RUBY'
-        user = ARGV[1]
-        abort "Failed to get user: User ID is not logged in or lingering" unless File.exist?("#{root}/logind-#{user}")
-        puts File.read("#{root}/logind-#{user}")
-      RUBY
-      write_stub "sudo", <<~'RUBY'
+      write_stub "id", <<~'SH'
+        [ -f "$root/users/$2" ] || exit 1
+        read -r first rest < "$root/users/$2"
+        case $1 in
+          -u) echo 1000 ;;
+          -nG) echo "$first${rest:+ $rest}" ;;
+          -gn) echo "$first" ;;
+          *) exit 1 ;;
+        esac
+      SH
+      write_stub "gpasswd", <<~'SH'
+        read -r groups < "$root/users/$2"
+        new=
+        for group in $groups; do
+          [ "$1" = -d ] && [ "$group" = "$3" ] && continue
+          new="$new $group"
+        done
+        case " $groups " in *" $3 "*) ;; *) [ "$1" = -d ] || new="$new $3" ;; esac
+        printf '%s' "${new# }" > "$root/users/$2"
+      SH
+      write_stub "getent", '[ "$*" = "group docker" ] || exit 2; echo docker:x:4242:'
+      write_stub "visudo", <<~'SH'
+        if [ "$*" = -c ]; then
+          set -- "$root/etc/sudoers" "$root"/etc/sudoers.d/*
+        else
+          for last; do :; done
+          set -- "$last"
+        fi
+        for path; do
+          [ -e "$path" ] || exit 1
+          grep -q BROKEN "$path" && exit 1
+        done
+        exit 0
+      SH
+      write_stub "loginctl", <<~'SH'
+        [ -f "$root/logind-$2" ] || { echo "Failed to get user: User ID is not logged in or lingering" >&2; exit 1; }
+        cat "$root/logind-$2"
+        echo
+      SH
+      write_stub "sudo", <<~'RUBY', ruby: true
         if ARGV.first == "-u"
           _, user, _, _, command, *rest = ARGV
           files = Dir["#{root}/etc/sudoers.d/*"]

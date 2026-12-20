@@ -11,7 +11,7 @@ describe "script/install_image_builder" do
   repository = File.expand_path("../../..", __dir__)
 
   define_method(:installer) do |*args, env: {}|
-    Open3.capture3(env, RbConfig.ruby, "#{repository}/script/install_image_builder", *args)
+    Open3.capture3({ "RUBYOPT" => nil }.merge(env), RbConfig.ruby, "--disable-gems", "#{repository}/script/install_image_builder", *args)
   end
 
   define_method(:remote_script) do |phase|

@@ -26,7 +26,7 @@ describe CloudServerRconPollWorker do
 
     it "retries when rcon connection is refused" do
       allow_any_instance_of(CloudServer).to receive(:rcon_exec).with("status").and_raise(Errno::ECONNREFUSED)
-      expect(CloudServerRconPollWorker).to receive(:perform_in).with(3.seconds, reservation.id)
+      expect(CloudServerRconPollWorker).to receive(:perform_in).with(1.second, reservation.id)
 
       described_class.new.perform(reservation.id)
 
@@ -35,7 +35,7 @@ describe CloudServerRconPollWorker do
 
     it "retries when rcon returns empty result" do
       allow_any_instance_of(CloudServer).to receive(:rcon_exec).with("status").and_return(nil)
-      expect(CloudServerRconPollWorker).to receive(:perform_in).with(3.seconds, reservation.id)
+      expect(CloudServerRconPollWorker).to receive(:perform_in).with(1.second, reservation.id)
 
       described_class.new.perform(reservation.id)
 
@@ -44,7 +44,7 @@ describe CloudServerRconPollWorker do
 
     it "retries on SteamCondenser errors" do
       allow_any_instance_of(CloudServer).to receive(:rcon_exec).with("status").and_raise(SteamCondenser::Error.new("timeout"))
-      expect(CloudServerRconPollWorker).to receive(:perform_in).with(3.seconds, reservation.id)
+      expect(CloudServerRconPollWorker).to receive(:perform_in).with(1.second, reservation.id)
 
       described_class.new.perform(reservation.id)
     end

@@ -91,7 +91,42 @@ exec ctf_turbine.cfg
 exec reservation.cfg
 SERVERCFG
 
-# 5. Phone home: SSH is ready, serveme can push config files
+# 5. Start TF2 without a map, step 10 loads it once the configs are there
+# Disable set -e: from here on we need signal traps to work reliably
+set +e
+PORT="${PORT:-27015}"
+cd "$HOME/hlserver"
+TV_PORT="${TV_PORT:-$((PORT + 5))}"
+CLIENT_PORT="${CLIENT_PORT:-40001}"
+STEAM_PORT="${STEAM_PORT:-30001}"
+FAKEIP_FLAG="${ENABLE_FAKEIP:+-enablefakeip}"
+RCON_PASSWORD="${RCON_PASSWORD:-changeme}"
+
+rcon() {
+    timeout "$1" "$HOME/hlserver/rcon" -H 127.0.0.1 -p "$PORT" -P "$RCON_PASSWORD" "$2"
+}
+
+# Graceful shutdown: flush logs, stop STV, then exit.
+# The container runtime will clean up child processes after we exit.
+graceful_shutdown() {
+    echo "Received shutdown signal, stopping STV recording..."
+    if [ -x "$HOME/hlserver/rcon" ]; then
+        rcon 5 tv_stoprecord 2>/dev/null || true
+        rcon 5 "sv_logflush 1" 2>/dev/null || true
+        sleep 2
+    fi
+    echo "Shutdown complete, exiting."
+    exit 0
+}
+trap graceful_shutdown TERM INT
+
+tf2/srcds_run -game tf -ip 0.0.0.0 -port "$PORT" $FAKEIP_FLAG \
+    +clientport "$CLIENT_PORT" -steamport "$STEAM_PORT" \
+    +rcon_password "$RCON_PASSWORD" +tv_port "$TV_PORT" +tv_maxclients 32 +tv_enable 1 \
+    "$@" &
+SRCDS_PID=$!
+
+# 6. Phone home: SSH is ready, serveme can push config files
 if [ -n "$CALLBACK_URL" ]; then
     echo "SSH ready, phoning home..."
     for attempt in 1 2 3; do
@@ -108,20 +143,6 @@ if [ -n "$CALLBACK_URL" ]; then
     done
 fi
 
-# 6. Wait for reservation.cfg to be pushed by serveme (max 5 minutes)
-RESERVATION_CFG="$HOME/hlserver/tf2/tf/cfg/reservation.cfg"
-echo "Waiting for reservation.cfg..."
-for i in $(seq 1 300); do
-    if [ -f "$RESERVATION_CFG" ]; then
-        echo "reservation.cfg found, starting TF2 server"
-        break
-    fi
-    sleep 1
-done
-if [ ! -f "$RESERVATION_CFG" ]; then
-    echo "Warning: reservation.cfg not found after 5 minutes, starting anyway"
-fi
-
 # 7. Refresh map list from serveme API (fall back to baked-in list)
 MAPLIST_PATH="$HOME/hlserver/tf2/tf/cfg/maplist_full.txt"
 MAPLIST_URL="${MAPLIST_URL:-https://direct.serveme.tf/api/maps.txt}"
@@ -134,15 +155,27 @@ else
     echo "Could not refresh map list, keeping baked-in version"
 fi
 
-# 8. Read first map from file (written by serveme) or fall back to env/default
+# 8. Wait for reservation.cfg to be pushed by serveme (max 5 minutes)
+RESERVATION_CFG="$HOME/hlserver/tf2/tf/cfg/reservation.cfg"
+echo "Waiting for reservation.cfg..."
+for i in $(seq 1 3000); do
+    if [ -f "$RESERVATION_CFG" ]; then
+        echo "reservation.cfg found"
+        break
+    fi
+    sleep 0.1
+done
+if [ ! -f "$RESERVATION_CFG" ]; then
+    echo "Warning: reservation.cfg not found after 5 minutes, starting anyway"
+fi
+
+# 9. Read the first map and download it if missing
 FIRST_MAP_FILE="$HOME/hlserver/tf2/tf/cfg/first_map.txt"
 if [ -f "$FIRST_MAP_FILE" ]; then
     FIRST_MAP="$(cat "$FIRST_MAP_FILE")"
     echo "Using first map from file: $FIRST_MAP"
 fi
 FIRST_MAP="${FIRST_MAP:-ctf_turbine}"
-
-# 9. Download first map if not already present
 MAP_PATH="$HOME/hlserver/tf2/tf/maps/${FIRST_MAP}.bsp"
 if [ ! -f "$MAP_PATH" ]; then
     echo "Downloading map: $FIRST_MAP"
@@ -151,57 +184,32 @@ if [ ! -f "$MAP_PATH" ]; then
     echo "Warning: Could not download $FIRST_MAP"
 fi
 
-# 10. Start TF2 server in background
-# Disable set -e: from here on we need signal traps to work reliably
-set +e
-PORT="${PORT:-27015}"
-cd "$HOME/hlserver"
-TV_PORT="${TV_PORT:-$((PORT + 5))}"
-CLIENT_PORT="${CLIENT_PORT:-40001}"
-STEAM_PORT="${STEAM_PORT:-30001}"
-FAKEIP_FLAG="${ENABLE_FAKEIP:+-enablefakeip}"
-
-# Graceful shutdown: flush logs, stop STV, then exit.
-# The container runtime will clean up child processes after we exit.
-graceful_shutdown() {
-    echo "Received shutdown signal, stopping STV recording..."
-    if [ -x "$HOME/hlserver/rcon" ]; then
-        timeout 5 "$HOME/hlserver/rcon" -H 127.0.0.1 -p "$PORT" -P "${RCON_PASSWORD:-changeme}" tv_stoprecord 2>/dev/null || true
-        timeout 5 "$HOME/hlserver/rcon" -H 127.0.0.1 -p "$PORT" -P "${RCON_PASSWORD:-changeme}" sv_logflush 1 2>/dev/null || true
-        sleep 2
+# 10. Load the first map as soon as TF2 answers rcon
+echo "Waiting for TF2 to start on port $PORT..."
+MAP_STARTED=""
+for i in $(seq 1 1200); do
+    if ss -tln | grep -q ":${PORT}[[:space:]]" && rcon 20 "map $FIRST_MAP" >/dev/null 2>&1; then
+        echo "TF2 is up, loading $FIRST_MAP"
+        MAP_STARTED=1
+        break
     fi
-    echo "Shutdown complete, exiting."
-    exit 0
-}
-trap graceful_shutdown TERM INT
+    kill -0 "$SRCDS_PID" 2>/dev/null || break
+    sleep 0.1
+done
 
-tf2/srcds_run -game tf -ip 0.0.0.0 -port "$PORT" $FAKEIP_FLAG \
-    +clientport "$CLIENT_PORT" -steamport "$STEAM_PORT" \
-    +map "$FIRST_MAP" +tv_port "$TV_PORT" +tv_maxclients 32 +tv_enable 1 \
-    "$@" &
-SRCDS_PID=$!
-
-# 11. Wait for RCON TCP port to be open, then phone home: TF2 is ready
-if [ -n "$CALLBACK_URL" ]; then
-    echo "Waiting for TF2 to start on port $PORT..."
-    for i in $(seq 1 120); do
-        if ss -tln | grep -q ":${PORT}[[:space:]]"; then
-            echo "TF2 is listening, phoning home..."
-            for attempt in 1 2 3; do
-                if curl -sf --connect-timeout 5 --max-time 10 -X POST "$CALLBACK_URL" \
-                    -H "X-Callback-Token: ${CALLBACK_TOKEN}" \
-                    -H "Content-Type: application/json" \
-                    -d "{\"status\":\"tf2_ready\",\"port\":\"$PORT\"}"; then
-                    echo "TF2 ready callback successful"
-                    break
-                else
-                    echo "TF2 ready callback attempt $attempt failed, retrying in 5s..."
-                    sleep 5
-                fi
-            done
+# 11. Phone home: TF2 is loading the map
+if [ -n "$CALLBACK_URL" ] && [ -n "$MAP_STARTED" ]; then
+    for attempt in 1 2 3; do
+        if curl -sf --connect-timeout 5 --max-time 10 -X POST "$CALLBACK_URL" \
+            -H "X-Callback-Token: ${CALLBACK_TOKEN}" \
+            -H "Content-Type: application/json" \
+            -d "{\"status\":\"tf2_ready\",\"port\":\"$PORT\"}"; then
+            echo "TF2 ready callback successful"
             break
+        else
+            echo "TF2 ready callback attempt $attempt failed, retrying in 5s..."
+            sleep 5
         fi
-        sleep 1
     done
 fi
 

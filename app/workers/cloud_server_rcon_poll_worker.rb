@@ -33,7 +33,7 @@ class CloudServerRconPollWorker
       return
     end
 
-    CloudServerRconPollWorker.perform_in(3.seconds, reservation_id)
+    CloudServerRconPollWorker.perform_in(1.second, reservation_id)
   end
 
   private

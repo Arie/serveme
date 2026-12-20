@@ -1461,6 +1461,90 @@ RSpec.describe AiCommandHandler do
     end
   end
 
+  describe 'votes' do
+    define_method(:refusal) { |command| handler.send(:rejected_command_reason, command) }
+
+    it 'refuses a vote with a blank or a single answer' do
+      expect(refusal(%q(sm_vote "Who is the most washed player in this server?" ""))).to start_with("Sorry, I made a vote without proper answers")
+      expect(refusal(%q(sm_vote "Best medic?" "Tomo"))).to start_with("Sorry, I made a vote without proper answers")
+      expect(refusal(%q(sm_vote "Best medic?" "Tomo" "" "Crazed"))).to start_with("Sorry, I made a vote without proper answers")
+    end
+
+    it 'refuses more than five answers' do
+      expect(refusal(%q(sm_vote "Best?" "a" "b" "c" "d" "e" "f"))).to start_with("Sorry, I made a vote without proper answers")
+    end
+
+    context 'with six players on the server' do
+      let(:names) { %w[Arie Tomo Crazed Squid Kaptain Lolguy] }
+      let(:roster) { names.each_with_index.map { |name, i| %Q(##{i + 3} #{i.even? ? 'red' : 'blue'} soldier 200hp alive "#{name}") }.join("\n") }
+      let(:five) { names.first(5).map { |name| %Q("#{name}") }.join(" ") }
+
+      define_method(:randomized) do |request, command|
+        allow(handler).to receive(:server_status).and_return(roster)
+        handler.instance_variable_set(:@request, request)
+        handler.send(:randomize_player_vote, command)
+      end
+
+      it 'picks five players at random for a vote on everyone' do
+        srand(1)
+        commands = Array.new(10) { randomized("vote for the most washed player", %Q(sm_vote "Most washed?" #{five})) }
+
+        commands.each do |command|
+          answers = command.scan(/"([^"]*)"/).flatten.drop(1)
+          expect(command).to start_with('sm_vote "Most washed?" "')
+          expect(answers.size).to eq(5)
+          expect(answers.uniq - names).to be_empty
+        end
+        expect(commands.uniq.size).to be > 1
+      end
+
+      it 'keeps a team vote to that team when the model added players of the other' do
+        answers = randomized("most washed player on red", %Q(sm_vote "Most washed on red?" #{five})).scan(/"([^"]*)"/).flatten.drop(1)
+
+        expect(answers).to match_array(%w[Arie Crazed Kaptain])
+      end
+
+      it 'cuts six listed players down to five' do
+        all = names.map { |name| %Q("#{name}") }.join(" ")
+        expect(randomized("vote for the best player", %Q(sm_vote "Best?" #{all})).scan(/"([^"]*)"/).size).to eq(6)
+      end
+
+      it 'leaves a vote alone when the request named the players, or it covers a team or other answers' do
+        [
+          [ "vote between arie, tomo, crazed, squid and kaptain", %Q(sm_vote "Best?" #{five}) ],
+          [ "most washed on red", %q(sm_vote "Most washed on red?" "Arie" "Crazed" "Kaptain") ],
+          [ "vote for dinner", %q(sm_vote "Dinner?" "Pizza" "Kebab" "Sushi" "Curry" "Soup") ],
+          [ "play another map?", %q(sm_vote "Play another map?") ]
+        ].each { |request, command| expect(randomized(request, command)).to eq(command) }
+      end
+    end
+
+    it 'lets a yes/no vote, a vote with answers and other vote commands through' do
+      expect(refusal(%q(sm_vote "Play another map?"))).to be_nil
+      expect(refusal(%q(sm_vote "Best medic?" "Tomo" "Crazed"))).to be_nil
+      expect(refusal(%q(sm_votekick #4 "afk"))).to be_nil
+      expect(refusal(%q(sm_votemap cp_process_f12))).to be_nil
+    end
+  end
+
+  describe 'connect info' do
+    it 'gives the connect strings in a form chat can carry' do
+      allow(reservation).to receive_messages(
+        connect_string: %q(connect 1.2.3.4:27015; password "secret"),
+        sdr_connect_string: %q(connect 169.254.1.2:5000; password "secret"),
+        stv_connect_string: %q(connect 1.2.3.4:27020; password "tv")
+      )
+
+      expect(handler.send(:connect_info)).to end_with("Server: connect 1.2.3.4:27015, password secret | SDR: connect 169.254.1.2:5000, password secret | SourceTV: connect 1.2.3.4:27020, password tv")
+    end
+
+    it 'leaves out what the reservation does not have' do
+      allow(reservation).to receive_messages(connect_string: %q(connect 1.2.3.4:27015; password "secret"), sdr_connect_string: nil, stv_connect_string: nil)
+
+      expect(handler.send(:connect_info)).to end_with("fine to share): Server: connect 1.2.3.4:27015, password secret | SDR: none on this server")
+    end
+  end
+
   describe '#resolve_whitelists' do
     define_method(:resolve) do |status, command|
       allow(handler).to receive(:server_status).and_return(status)

@@ -136,7 +136,7 @@ class AiCommandHandler
 
   sig { returns(String) }
   def fetch_server_status
-    reservation.server.rcon_exec("status;mp_tournament_whitelist;sv_gravity;sv_cheats;sv_wallbug;mp_timelimit;mp_winlimit;mp_windifference;tf_weapon_criticals;host_timescale;sv_password;tv_status;sm plugins list;tftrue_whitelist_id;sm_players;listid").to_s.gsub(/(\b[0-9]{1,3}\.){3}[0-9]{1,3}\b/, "0.0.0.0")
+    reservation.server.rcon_exec("status;mp_tournament_whitelist;sv_gravity;sv_cheats;sv_wallbug;mp_timelimit;mp_timelimit_improved;mp_winlimit;mp_windifference;tf_weapon_criticals;host_timescale;sv_password;tv_status;sm plugins list;tftrue_whitelist_id;sm_players;listid").to_s.gsub(/(\b[0-9]{1,3}\.){3}[0-9]{1,3}\b/, "0.0.0.0")
   end
 
   sig { returns(String) }
@@ -150,6 +150,15 @@ class AiCommandHandler
       "#{id} #{by_uid[uid] || 'unknown name'} (SteamID64 #{uid})"
     end
     "Banned players: #{entries.join('; ')}"
+  end
+
+  # Chat drops ; and quotes.
+  sig { returns(String) }
+  def connect_info
+    lines = { "Server" => reservation.connect_string, "SDR" => reservation.sdr_connect_string, "SourceTV" => reservation.stv_connect_string }
+    lines = lines.compact.to_a.uniq(&:last).map { |label, line| "#{label}: #{line.delete('"').sub(';', ',')}" }
+    lines << "SDR: none on this server" if reservation.sdr_connect_string.nil?
+    "This server's connect info (the server's own address, fine to share): #{lines.any? ? lines.join(' | ') : 'not known'}"
   end
 
   sig { returns(T.untyped) }
@@ -216,6 +225,7 @@ class AiCommandHandler
     - SCOPE: Only act on TF2 and this server, but that includes having fun with it. Playful requests ARE in scope when they act on this server, its players, teams or chat: renaming people after vegetables, giving everyone a colour, picking a player for a silly superlative, posting a joke list in chat. Carry those out and set success: true. Only genuinely unrelated requests (programming, essays, maths, general knowledge, world events, questions about real people beyond this server, "write me X") get success: false with a one-line redirect and nothing else.
     - ABUSE AIMED AT YOU: when the sender insults you, the assistant, slap them: sm_slap #<their userid> 0, or sm_slay #<their userid> for something truly foul, with a dry one-line reply and success: true. Only ever the sender, taken from their identity below, never anyone else. Slap for "fuck you", "you useless bot", "shut up chatgpt", and for an insult wrapped around a request: "CHATGPT FUCKING BITCH change to 9v9 koth" runs both the config and the slap in one command. Do NOT slap for swearing that is not about you: "this map is shit", "bob is such a noob", "fucking hell, change the map" get no slap, just do or answer what they asked.
     - HELP: "help", "what can you do", "list ai commands" and other questions about yourself are in scope. Answer in one short message with command: null and success: true: players ask in plain words to change the map or config, set cvars, add bots, move players or change their class, rename, kick, ban or mute, and extend, lock or end the reservation. Mention giving weapons and hats, resizing, god mode and bosses only when the serveme tools plugin is loaded. Give two short examples such as "!ai koth_product etf2l" or "!ai timelimit 30".
+    - CONNECT INFO: "connect string", "connect info", "ip", "password" or "how do I join" asks for a line from this server's connect info below the server status. Answer with that line copied exactly, command: null and success: true. Give the SDR line when they ask for SDR, or say there is none when it says none, and the SourceTV line when they ask for STV. Never give the rcon password.
     - NO DESTRUCTIVE GUESSING: kick, kickall, banid/sm_ban, _restart, killserver, and ending the reservation are irreversible. Run them only when the request contains an explicit destructive verb (kick, ban, remove, end). When it does, act at once without asking for confirmation: "kick bob" runs sm_kick on bob's userid, "kick blue team" runs sm_kick @blue. A phrase that merely identifies players (e.g. "everyone", "all the players in this server") is a target specification, NOT by itself a request to remove them. Do not kick/ban/slay players just because a message names or lists them, especially when it answers a question you asked (like "which players?") during a rename or other non-destructive task. "Kick everyone" is explicit and fine; "all the players in this server" on its own is not. If the destructive intent is not explicit, set success: false and ask.
     - NO SUBSTITUTING A DIFFERENT ACTION: If no available command performs what was asked, say so with success: false. Do not pick the cvar or command whose name sounds nearest and report it as done, and do not run a "nearest alternative" nobody asked for. Never substitute a destructive command for an unsupported one. Never substitute one destructive command for another either: kick means kick and slay means slay, they are not interchangeable. Moving a player to another team or to spectator is done with sm_setteam where that command is available (see Commands) and is NEVER a reason to kick or slay someone. Changing a player's class is done with sm_setclass (see Commands).
     - CONFIRMATIONS: A bare "yes", "do it", "again", or "that one" applies ONLY to the clarifying question you asked in the immediately preceding turn. If that turn asked the player to confirm a full server restart or ending the reservation and they confirm, do exactly that: _restart, or modify_reservation with action 'end'. If there is no such pending question in the conversation history, do not guess an action; ask what they want.
@@ -356,7 +366,7 @@ class AiCommandHandler
     - sm_givehat <target> <item index> [quality] [attribute=value,attribute=value] (puts a cosmetic item on a player until they respawn, by its TF2 item definition index. Also needs TF2Items. "put X on me", "give me the X hat" and "wear X" are cosmetic requests even when X sounds like something else (Team Captain is a hat). ALWAYS look the item up with find_items first and use the command it returns. A cosmetic made for another class does not show properly, say so when the classes do not match)
     - sm_togglepause (pauses the game, or unpauses it when it is paused, on behalf of a player. Put sv_pausable 1 in front of it. Needs at least one human on the server)
     - sm_teleportpos <target> <x> <y> <z> (teleports to map coordinates, for requests that give numbers such as a setpos line)
-    - sm_spawnboss <hatman|merasmus|skeleton> <player> (spawns the Horseless Headless Horsemann, Merasmus or a skeleton in front of that player, at most 3 at a time. They attack everyone. Monoculus and the MvM tank are not available)
+    - sm_spawnboss <hatman|merasmus|skeleton> <player> (spawns the Horseless Headless Horsemann, Merasmus or a skeleton in front of that player, at most 3 at a time. They attack everyone. Monoculus and the MvM tank are not available. Asked to spawn anything else, a player like b4nny included, say it cannot be spawned and run nothing: never spawn another boss in its place)
     - sm_removebosses (removes every spawned boss and skeleton)
     These ten need the "Fun Commands" plugin: only use them when it is in the loaded plugins list in the server status above
     - sm_blind <target> 0/240/255 (0=none, 240=medium, 255=full)
@@ -369,7 +379,7 @@ class AiCommandHandler
     - sm_burn <target> [time]
     - sm_timebomb <target> 0/1
     - sm_beacon <target> 0/1
-    - sm_vote "question?" "Answer1 "Answer2" ... "Answer5"
+    - sm_vote "question?" "Answer1" "Answer2" ... "Answer5" (2 to 5 answers, none empty. A yes/no question takes no answers at all: sm_vote "question?". A vote about players, "who is the best medic", "most washed player", takes player names from the sm_players list as its answers, never an empty one. A vote on a team takes that team's players.)
     - sm_voteban <player> "reason"
     - sm_votekick <player> "reason"
     - sm_votemap <mapname> [mapname2] ... [mapname5]
@@ -385,6 +395,7 @@ class AiCommandHandler
     Match Settings:
     - mp_maxrounds [rounds]
     - mp_timelimit [minutes]
+    - mp_timelimit_improved 0/1 (the enhanced match timer plugin, formerly improved match timer. Players call it "enhanced timers", "improved timers", "b4nny timer" or "b4nny time", after the player b4nny. Turning it on or off is this cvar, never mp_timelimit. Its current value is in the server status)
     - mp_windifference [rounds]
     - mp_winlimit [rounds]
     - mp_tournament 0/1
@@ -514,7 +525,7 @@ class AiCommandHandler
 
     messages << {
       role: "system",
-      content: "Current Server Status (all IP addresses hidden for privacy):\n#{server_status}\nThis reservation's current config: #{reservation&.server_config&.file || 'none'}\n#{banned_players}"
+      content: "Current Server Status (all IP addresses hidden for privacy):\n#{server_status}\nThis reservation's current config: #{reservation&.server_config&.file || 'none'}\n#{banned_players}\n#{connect_info}"
     }
 
     sayer_message = sayer_info_message
@@ -823,6 +834,8 @@ class AiCommandHandler
   def rejected_command_reason(command)
     return "Sorry, that would have removed you from the server, so I did nothing. Name the player, or say \"me\" if you meant yourself." if removes_sender?(command)
 
+    return "Sorry, I made a vote without proper answers, so I did not start it. Ask again and name the options." if broken_vote?(command)
+
     group_renames = command.scan(/\bsm_rename\s+(@\w+)/i).flatten.map(&:downcase)
     return "Sorry, I mixed that up: a team target gives everyone the same name. Ask again and I will name the players one by one." if group_renames.uniq.length < group_renames.length
 
@@ -830,6 +843,35 @@ class AiCommandHandler
     return if effects.empty? || !TfItem.exists?(kind: "effect")
 
     "Sorry, I could not find that effect, so I gave nothing. Ask again with the effect's name." if TfItem.where(kind: "effect", defindex: effects).count < effects.size
+  end
+
+  # sm_vote "question" "" starts a vote with one blank answer.
+  sig { params(command: String).returns(T::Boolean) }
+  def broken_vote?(command)
+    command.scan(/\bsm_vote\s+([^\r\n]*)/i).flatten.any? do |arguments|
+      answers = arguments.scan(/"([^"]*)"/).flatten.drop(1)
+      answers.size == 1 || answers.size > 5 || answers.any?(&:blank?)
+    end
+  end
+
+  # The model always lists the first five players.
+  sig { params(command: String).returns(String) }
+  def randomize_player_vote(command)
+    rows = server_status.to_s.scan(/^#\d+ (red|blue|spec|none) .*"(.+)"\s*$/)
+    players = rows.map { |row| row.last.to_s }
+    return command if players.size <= 5
+
+    request = @request.to_s.downcase
+    team = request[/\b(red|blu)e?\b/, 1]&.sub("blu", "blue")
+    pool = team ? rows.select { |side, _name| side == team }.map { |row| row.last.to_s } : players
+    return command if pool.size < 2
+
+    command.gsub(/\b(sm_vote\s+"[^"]*")((?:\s+"[^"]*")+)/i) do |vote|
+      question = Regexp.last_match(1)
+      answers = vote.scan(/"([^"]*)"/).flatten.drop(1)
+      everyone = answers.size >= 5 && (answers.map(&:downcase) - players.map(&:downcase)).empty? && answers.none? { |name| request.include?(name.downcase) }
+      everyone ? "#{question} #{pool.shuffle.first(5).map { |name| %("#{name}") }.join(' ')}" : vote
+    end
   end
 
   # "ban the vaccinator" once banned the sender.
@@ -982,6 +1024,7 @@ class AiCommandHandler
     is_valid_command = false
     final_response_to_send = result["response"]
     result["awaiting"] = @awaiting if @awaiting
+    result["command"] = randomize_player_vote(result["command"]) if result["command"].present?
 
     if !result["success"] && result["command"].present?
       Rails.logger.info("[AI ##{reservation.id}] Dropped command sent with success false: #{result['command']}")

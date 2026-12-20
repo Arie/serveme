@@ -102,6 +102,10 @@ STEAM_PORT="${STEAM_PORT:-30001}"
 FAKEIP_FLAG="${ENABLE_FAKEIP:+-enablefakeip}"
 RCON_PASSWORD="${RCON_PASSWORD:-changeme}"
 
+# srcds_run splits arguments on spaces and reuses them after a crash
+BOOT_CFG="$HOME/hlserver/tf2/tf/cfg/serveme_boot.cfg"
+printf 'rcon_password "%s"\n' "$RCON_PASSWORD" > "$BOOT_CFG"
+
 rcon() {
     timeout "$1" "$HOME/hlserver/rcon" -H 127.0.0.1 -p "$PORT" -P "$RCON_PASSWORD" "$2"
 }
@@ -116,8 +120,8 @@ reservation_rcon_password() {
 graceful_shutdown() {
     echo "Received shutdown signal, stopping STV recording..."
     if [ -x "$HOME/hlserver/rcon" ]; then
-        RCON_PASSWORD="$(reservation_rcon_password)"
-        RCON_PASSWORD="${RCON_PASSWORD:-changeme}"
+        CFG_PASSWORD="$(reservation_rcon_password)"
+        RCON_PASSWORD="${CFG_PASSWORD:-$RCON_PASSWORD}"
         rcon 5 tv_stoprecord 2>/dev/null || true
         rcon 5 "sv_logflush 1" 2>/dev/null || true
         sleep 2
@@ -129,7 +133,7 @@ trap graceful_shutdown TERM INT
 
 tf2/srcds_run -game tf -ip 0.0.0.0 -port "$PORT" $FAKEIP_FLAG \
     +clientport "$CLIENT_PORT" -steamport "$STEAM_PORT" \
-    +rcon_password "$RCON_PASSWORD" +tv_port "$TV_PORT" +tv_maxclients 32 +tv_enable 1 \
+    +exec serveme_boot.cfg +tv_port "$TV_PORT" +tv_maxclients 32 +tv_enable 1 \
     "$@" &
 SRCDS_PID=$!
 
@@ -194,9 +198,11 @@ fi
 # 10. Load the first map as soon as TF2 answers rcon
 echo "Waiting for TF2 to start on port $PORT..."
 MAP_STARTED=""
-for i in $(seq 1 1200); do
-    if ss -tln | grep -q ":${PORT}[[:space:]]" && rcon 20 "map $FIRST_MAP" >/dev/null 2>&1; then
-        echo "TF2 is up, loading $FIRST_MAP"
+MAP_DEADLINE=$((SECONDS + 300))
+while [ "$SECONDS" -lt "$MAP_DEADLINE" ]; do
+    if ss -tln | grep -q ":${PORT}[[:space:]]" && rcon 120 "map $FIRST_MAP" >/dev/null 2>&1; then
+        echo "TF2 is up, loaded $FIRST_MAP"
+        echo "map $FIRST_MAP" >> "$BOOT_CFG"
         MAP_STARTED=1
         break
     fi
@@ -204,7 +210,7 @@ for i in $(seq 1 1200); do
     sleep 0.1
 done
 
-# 11. Phone home: TF2 is loading the map
+# 11. Phone home: TF2 has loaded the map
 if [ -n "$CALLBACK_URL" ] && [ -n "$MAP_STARTED" ]; then
     for attempt in 1 2 3; do
         if curl -sf --connect-timeout 5 --max-time 10 -X POST "$CALLBACK_URL" \

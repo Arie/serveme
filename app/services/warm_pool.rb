@@ -5,6 +5,7 @@ class WarmPool
   extend T::Sig
 
   IDLE_MAP = "ctf_turbine"
+  DEFAULT_SIZE = 1
   MAX_AGE = 12.hours
   # the container starts without its config after 5 minutes
   MAX_WARMING_TIME = 3.minutes
@@ -14,7 +15,7 @@ class WarmPool
 
   sig { returns(Integer) }
   def self.size
-    SiteSetting.get("warm_pool_size").to_i
+    (SiteSetting.get("warm_pool_size") || DEFAULT_SIZE).to_i
   end
 
   sig { params(docker_host: DockerHost).returns(T.untyped) }

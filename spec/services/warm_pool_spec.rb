@@ -21,6 +21,15 @@ describe WarmPool do
     allow(Server).to receive(:latest_version).and_return(100)
   end
 
+  it "keeps one server per host unless the site setting says otherwise" do
+    SiteSetting.where(key: "warm_pool_size").delete_all
+    Rails.cache.clear
+    expect(described_class.size).to eq(1)
+
+    SiteSetting.set("warm_pool_size", "0")
+    expect(described_class.size).to eq(0)
+  end
+
   describe ".fill" do
     it "starts a warming container when the pool is short" do
       expect(CloudServerProvisionWorker).to receive(:perform_async)

@@ -14,7 +14,6 @@ describe CloudSnapshotVm do
 
   describe ".create" do
     it "boots the VM with a generated host key and the image pull" do
-      stub_const("CloudServer::SSH_KEY_BITS", 1024)
       allow(provider).to receive(:create_snapshot_server).and_return([ "srv-1", "1.2.3.4" ])
 
       vm = described_class.create(provider, "fsn1")

@@ -116,7 +116,6 @@ describe CloudServer do
     let(:pem) { OpenSSL::PKey::RSA.new(1024).to_pem }
 
     it 'generates an RSA key when building for a location' do
-      stub_const('CloudServer::SSH_KEY_BITS', 1024)
       server = described_class.build_for_location('hetzner', CloudProvider::Hetzner.locations.keys.first, rcon: 'secret')
 
       expect(server.cloud_ssh_key).to start_with('-----BEGIN RSA PRIVATE KEY-----')

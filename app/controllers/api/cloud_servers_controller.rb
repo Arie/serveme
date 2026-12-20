@@ -10,6 +10,8 @@ module Api
     # POST /api/cloud_servers/:id/ready
     def ready
       cloud_server = CloudServer.find(params[:id])
+      return head :ok if cloud_server.cloud_status == "destroyed"
+
       status = params[:status]
 
       case status

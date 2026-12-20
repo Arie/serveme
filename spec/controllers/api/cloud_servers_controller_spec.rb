@@ -131,6 +131,16 @@ describe Api::CloudServersController do
       end
     end
 
+    it 'ignores callbacks from a destroyed warm pool server' do
+      cloud_server.update_columns(cloud_status: 'destroyed', cloud_reservation_id: nil)
+      request.headers['X-Callback-Token'] = callback_token
+      expect(WarmPoolWorker).not_to receive(:perform_async)
+
+      post :ready, params: { id: cloud_server.id, status: 'ssh_ready' }
+
+      expect(response).to have_http_status(:ok)
+    end
+
     it 'returns not found for non-existent server' do
       request.headers['X-Callback-Token'] = callback_token
       post :ready, params: { id: 999999 }

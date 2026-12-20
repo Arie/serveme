@@ -98,6 +98,25 @@ describe WarmPool do
       expect([ old, surplus, orphan ].map { |server| server.reload.cloud_status }).to all(eq("destroyed"))
     end
 
+    it "gives up on a server that is still warming after three minutes" do
+      server = pool_server(cloud_status: "warming")
+      server.update_columns(created_at: 4.minutes.ago)
+      allow_any_instance_of(CloudServer).to receive(:rcon_exec).and_return(nil)
+      expect(CloudServerDestroyWorker).to receive(:perform_async).with(server.id)
+
+      described_class.check(server)
+    end
+
+    it "pushes the idle config again when a warming server has not picked it up" do
+      server = pool_server(cloud_status: "warming", cloud_ssh_ready_at: 1.minute.ago)
+      allow_any_instance_of(CloudServer).to receive(:rcon_exec).and_return(nil)
+      expect_any_instance_of(CloudServer).to receive(:write_warm_pool_configuration)
+
+      described_class.check(server)
+
+      expect(server.reload.cloud_status).to eq("warming")
+    end
+
     it "leaves a claimed server alone" do
       server = pool_server(cloud_status: "ready")
       expect_any_instance_of(CloudServer).not_to receive(:rcon_exec)
@@ -127,13 +146,24 @@ describe WarmPool do
       reservation = create(:reservation, server: server, rcon: "reservationrcon")
       provider = instance_double(CloudProvider::RemoteDocker)
       allow(CloudProvider).to receive(:for).with("remote_docker").and_return(provider)
-      expect(provider).to receive(:destroy_server).with("#{docker_host.id}:res-0-cloud-#{server.id}")
+      expect(provider).to receive(:destroy_server).with("#{docker_host.id}:res-0-cloud-#{server.id}").and_return(true)
       expect(CloudServerProvisionWorker).to receive(:perform_async).with(server.id)
 
       described_class.start_cold(server, reservation)
 
       expect(server.reload).to have_attributes(cloud_provider_id: nil, cloud_status: "provisioning", rcon: "reservationrcon")
       expect(server.claimed_from_pool?).to be(false)
+    end
+
+    it "raises when the warm container cannot be removed, leaving the server claimed" do
+      server = pool_server(cloud_status: "ssh_ready")
+      reservation = create(:reservation, server: server)
+      provider = instance_double(CloudProvider::RemoteDocker, destroy_server: false)
+      allow(CloudProvider).to receive(:for).with("remote_docker").and_return(provider)
+      expect(CloudServerProvisionWorker).not_to receive(:perform_async)
+
+      expect { described_class.start_cold(server, reservation) }.to raise_error(/Could not remove/)
+      expect(server.reload.claimed_from_pool?).to be(true)
     end
   end
 end

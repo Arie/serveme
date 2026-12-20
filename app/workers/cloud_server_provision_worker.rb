@@ -47,7 +47,6 @@ class CloudServerProvisionWorker
 
       # Save provider_id immediately so retries won't create duplicate VMs
       cloud_server.update!(cloud_provider_id: provider_id)
-      return if cloud_server.pooled?
 
       unless provider.pending_command?(provider_id)
         ip = provider.server_ip(provider_id)
@@ -59,6 +58,7 @@ class CloudServerProvisionWorker
         provider.destroy_server(provider_id)
         return
       end
+      return if cloud_server.pooled?
 
       cloud_server.reload
       unless cloud_server.cloud_status.in?(%w[ssh_ready ready])

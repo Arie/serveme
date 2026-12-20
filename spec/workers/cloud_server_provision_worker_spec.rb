@@ -155,5 +155,17 @@ describe CloudServerProvisionWorker do
 
       expect(cloud_server.reload).to have_attributes(cloud_status: "warming", cloud_provider_id: "1:res-0-cloud-#{cloud_server.id}")
     end
+
+    it "removes a warm pool container whose row was destroyed while it was being created" do
+      cloud_server.update!(cloud_reservation_id: nil, cloud_status: "warming")
+      allow(provider).to receive(:find_or_create_server) do
+        CloudServer.where(id: cloud_server.id).update_all(cloud_status: "destroyed")
+        "1:res-0-cloud-#{cloud_server.id}"
+      end
+
+      expect(provider).to receive(:destroy_server).with("1:res-0-cloud-#{cloud_server.id}")
+
+      described_class.new.perform(cloud_server.id)
+    end
   end
 end

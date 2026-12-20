@@ -6,7 +6,9 @@ class WarmPool
 
   IDLE_MAP = "ctf_turbine"
   MAX_AGE = 12.hours
-  MAX_WARMING_TIME = 5.minutes
+  # the container starts without its config after 5 minutes
+  MAX_WARMING_TIME = 3.minutes
+  PREPARE_RETRY_AFTER = 30.seconds
   MAX_FAILURES = 2
 
   sig { returns(Integer) }
@@ -54,7 +56,9 @@ class WarmPool
       Rails.cache.delete(failures_key(cloud_server))
       CloudServer.where(id: cloud_server.id, cloud_status: "warming").update_all(cloud_status: "warm")
     elsif cloud_server.cloud_status == "warming"
-      destroy(cloud_server) if T.must(cloud_server.created_at) < MAX_WARMING_TIME.ago
+      return destroy(cloud_server) if T.must(cloud_server.created_at) < MAX_WARMING_TIME.ago
+
+      prepare(cloud_server) if cloud_server.cloud_ssh_ready_at&.<(PREPARE_RETRY_AFTER.ago)
     elsif Rails.cache.increment(failures_key(cloud_server), 1, expires_in: 10.minutes).to_i >= MAX_FAILURES
       destroy(cloud_server)
     end
@@ -89,7 +93,9 @@ class WarmPool
 
   sig { params(cloud_server: CloudServer, reservation: Reservation).void }
   def self.start_cold(cloud_server, reservation)
-    cloud_server.provider.destroy_server(T.must(cloud_server.cloud_provider_id))
+    provider_id = T.must(cloud_server.cloud_provider_id)
+    raise "Could not remove warm container #{provider_id}" unless cloud_server.provider.destroy_server(provider_id)
+
     cloud_server.update!(cloud_provider_id: nil, cloud_status: "provisioning", cloud_ssh_ready_at: nil, cloud_ssh_host_key: nil, rcon: reservation.rcon)
     CloudServerProvisionWorker.perform_async(cloud_server.id)
   end

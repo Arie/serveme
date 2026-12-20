@@ -196,6 +196,39 @@ RSpec.describe ServerReservationLifecycle do
       lifecycle.start_reservation(reservation)
     end
 
+    it "boots a fresh container for a reservation without plugins" do
+      allow(reservation).to receive(:plugins_enabled?).and_return(false)
+      expect(WarmPool).to receive(:start_cold).with(server, reservation)
+      expect(server).not_to receive(:rcon_exec)
+
+      lifecycle.start_reservation(reservation)
+    end
+
+    it "authenticates the map change after the health check closed its connection" do
+      allow(WarmPool).to receive(:healthy?).and_call_original
+      allow(server).to receive(:rcon_disconnect).and_call_original
+      allow(Server).to receive(:latest_version).and_return(nil)
+      allow(server).to receive(:current_rcon).and_return("poolrcon")
+      delivered = []
+      allow(SteamCondenser::Servers::SourceServer).to receive(:new) do
+        authenticated = false
+        condenser = double("condenser", disconnect: nil)
+        allow(condenser).to receive(:rcon_auth) { authenticated = true }
+        allow(condenser).to receive(:rcon_exec) do |command|
+          raise SteamCondenser::Error::RCONNoAuth unless authenticated
+
+          delivered << command
+          command == "status" ? "map     : ctf_turbine at: 0 x, 0 y, 0 z" : ""
+        end
+        condenser
+      end
+      expect(WarmPool).not_to receive(:start_cold)
+
+      lifecycle.start_reservation(reservation)
+
+      expect(delivered).to eq([ "status", "changelevel cp_process_f12" ])
+    end
+
     it "boots a fresh container when the map change cannot be delivered" do
       allow(server).to receive(:rcon_exec).and_return(nil)
       expect(WarmPool).to receive(:start_cold).with(server, reservation)

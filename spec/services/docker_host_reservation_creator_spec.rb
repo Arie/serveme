@@ -93,6 +93,11 @@ describe DockerHostReservationCreator do
         server
       end
 
+      before do
+        SiteSetting.set("warm_pool_size", "1")
+        allow(WarmPoolWorker).to receive(:perform_async)
+      end
+
       it "claims it and starts the reservation without provisioning" do
         expect(CloudServerProvisionWorker).not_to receive(:perform_async)
         expect(ReservationWorker).to receive(:perform_async).with(kind_of(Integer), "start")
@@ -104,13 +109,25 @@ describe DockerHostReservationCreator do
         expect(warm_server.reload).to have_attributes(cloud_status: "ssh_ready", cloud_reservation_id: reservation.id)
       end
 
-      it "boots a fresh container when plugins are off or the start is in the future" do
-        expect(CloudServerProvisionWorker).to receive(:perform_async).once
+      it "boots a fresh container for a future start and leaves the pool alone" do
+        expect(CloudServerProvisionWorker).not_to receive(:perform_async)
+        expect(ReservationWorker).not_to receive(:perform_async)
 
-        described_class.new(user: user, docker_host_id: docker_host.id, reservation_params: reservation_params.merge(enable_plugins: "0")).create!
-        described_class.new(user: create(:user), docker_host_id: docker_host.id, reservation_params: reservation_params.merge(starts_at: 1.hour.from_now.iso8601, ends_at: 3.hours.from_now.iso8601)).create!
+        described_class.new(user: user, docker_host_id: docker_host.id, reservation_params: reservation_params.merge(starts_at: 1.hour.from_now.iso8601, ends_at: 3.hours.from_now.iso8601)).create!
 
         expect(warm_server.reload.cloud_status).to eq("warm")
+      end
+
+      it "gives up the pool's slot when a fresh container fills the host" do
+        docker_host.update!(max_containers: 1)
+        warm_server.update_columns(cloud_status: "warming")
+        allow(CloudServerProvisionWorker).to receive(:perform_async)
+        expect(CloudServerDestroyWorker).to receive(:perform_async).with(warm_server.id)
+
+        reservation = subject.create!
+
+        expect(reservation.server).not_to eq(warm_server)
+        expect(warm_server.reload.cloud_status).to eq("destroyed")
       end
 
       it "returns it to the pool if the reservation is invalid" do

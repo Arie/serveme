@@ -15,7 +15,8 @@ class ServerReservationLifecycle
   sig { params(reservation: Reservation).void }
   def start_reservation(reservation)
     from_pool = @server.is_a?(CloudServer) && @server.claimed_from_pool?
-    return WarmPool.start_cold(@server, reservation) if from_pool && !WarmPool.healthy?(@server)
+    # SourceMod is already loaded on a warm server
+    return WarmPool.start_cold(@server, reservation) if from_pool && !(reservation.plugins_enabled? && WarmPool.healthy?(@server))
 
     reservation.enable_mitigations if @server.supports_mitigations?
 

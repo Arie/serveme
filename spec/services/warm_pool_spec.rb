@@ -54,6 +54,40 @@ describe WarmPool do
     end
   end
 
+  describe ".trim and .drain" do
+    it "trims the pool when reservations starting soon fill the host" do
+      docker_host.update!(max_containers: 1)
+      server = pool_server
+      create(:reservation, server: create(:cloud_server, cloud_provider: "remote_docker", cloud_location: docker_host.id.to_s),
+                           starts_at: 5.minutes.from_now, ends_at: 1.hour.from_now)
+      expect(CloudServerDestroyWorker).to receive(:perform_async).with(server.id)
+
+      described_class.trim(docker_host)
+
+      expect(server.reload.cloud_status).to eq("destroyed")
+    end
+
+    it "keeps the pool when the host has room" do
+      server = pool_server
+      expect(CloudServerDestroyWorker).not_to receive(:perform_async)
+
+      described_class.trim(docker_host)
+
+      expect(server.reload.cloud_status).to eq("warm")
+    end
+
+    it "drains warm and warming servers of one host" do
+      servers = [ pool_server, pool_server(cloud_status: "warming") ]
+      elsewhere = create(:cloud_server, cloud_provider: "remote_docker", cloud_location: create(:docker_host).id.to_s, cloud_status: "warm")
+      allow(CloudServerDestroyWorker).to receive(:perform_async)
+
+      described_class.drain(docker_host)
+
+      expect(servers.map { |server| server.reload.cloud_status }).to all(eq("destroyed"))
+      expect(elsewhere.reload.cloud_status).to eq("warm")
+    end
+  end
+
   describe ".check" do
     it "marks a warming server warm once it idles on the idle map" do
       server = pool_server(cloud_status: "warming")

@@ -40,6 +40,16 @@ describe DockerHostImagePullWorker do
         expect(Net::SSH).to have_received(:start).with(host.hostname, "tf2", hash_including(timeout: 5))
       end
 
+      it "drains the host's warm pool so it refills from the new image" do
+        host = create(:docker_host)
+        allow(host).to receive(:with_ssh)
+        allow(DockerHost).to receive(:find).with(host.id).and_return(host)
+
+        expect(WarmPool).to receive(:drain).with(host)
+
+        worker.perform(host.id)
+      end
+
       it "raises on SSH failure so Sidekiq retries" do
         host = create(:docker_host)
 

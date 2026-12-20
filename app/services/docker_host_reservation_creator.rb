@@ -38,7 +38,7 @@ class DockerHostReservationCreator
 
       reservation = T.cast(user.reservations.build(reservation_params.except(:server_id)), Reservation)
       future_start = reservation_params[:starts_at].present? && Time.zone.parse(reservation_params[:starts_at].to_s)&.future?
-      warm_server = WarmPool.claim(docker_host) if !future_start && reservation.plugins_enabled?
+      warm_server = WarmPool.claim(docker_host) unless future_start
       cloud_server = warm_server || build_cloud_server
       reservation.server = cloud_server
       reservation.starts_at = future_start ? reservation_params[:starts_at] : Time.current
@@ -47,6 +47,7 @@ class DockerHostReservationCreator
       if reservation.save
         cloud_server.update!(cloud_reservation_id: reservation.id)
         schedule_provisioning(cloud_server, reservation, future_start)
+        WarmPool.trim(docker_host) unless warm_server
         reservation
       else
         warm_server ? WarmPool.release(warm_server) : cloud_server.destroy

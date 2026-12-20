@@ -9,6 +9,7 @@ class WarmPool
   # the container starts without its config after 5 minutes
   MAX_WARMING_TIME = 3.minutes
   PREPARE_RETRY_AFTER = 30.seconds
+  CAPACITY_HORIZON = 10.minutes
   MAX_FAILURES = 2
 
   sig { returns(Integer) }
@@ -27,7 +28,7 @@ class WarmPool
 
     $lock.synchronize(DockerHostReservationCreator.lock_key(docker_host.id), retries: 5, initial_wait: 0.1, expiry: 30) do
       pooled = rows(docker_host).count
-      next if pooled >= size || docker_host.current_container_count + pooled >= (docker_host.max_containers || 4)
+      next if pooled >= size || reserved(docker_host) + pooled >= (docker_host.max_containers || 4)
 
       cloud_server = CloudServer.build_for_location("remote_docker", docker_host.id.to_s, rcon: SecureRandom.hex(8))
       cloud_server.cloud_status = "warming"
@@ -100,12 +101,32 @@ class WarmPool
     CloudServerProvisionWorker.perform_async(cloud_server.id)
   end
 
+  sig { params(docker_host: DockerHost).void }
+  def self.trim(docker_host)
+    rows(docker_host).order(id: :desc).each do |cloud_server|
+      break unless surplus?(docker_host)
+
+      destroy(cloud_server)
+    end
+  end
+
+  sig { params(docker_host: DockerHost).void }
+  def self.drain(docker_host)
+    rows(docker_host).each { |cloud_server| destroy(cloud_server) }
+  end
+
   sig { params(docker_host: DockerHost).returns(T::Boolean) }
   def self.surplus?(docker_host)
     pooled = rows(docker_host).count
-    pooled > size || docker_host.current_container_count + pooled > (docker_host.max_containers || 4)
+    pooled > size || reserved(docker_host) + pooled > (docker_host.max_containers || 4)
   end
   private_class_method :surplus?
+
+  sig { params(docker_host: DockerHost).returns(Integer) }
+  def self.reserved(docker_host)
+    docker_host.container_count_during(Time.current, CAPACITY_HORIZON.from_now)
+  end
+  private_class_method :reserved
 
   sig { params(cloud_server: CloudServer).void }
   def self.destroy(cloud_server)

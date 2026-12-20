@@ -33,6 +33,7 @@ class DockerHostImagePullWorker
       Rails.logger.info "DockerHostImagePullWorker: Pulled on #{host.hostname}: #{output&.lines&.last&.strip}"
       cleanup_images(ssh, host)
     end
+    WarmPool.drain(host)
   end
 
   def cleanup_images(ssh, host)

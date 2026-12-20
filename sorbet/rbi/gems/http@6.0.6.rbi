@@ -653,6 +653,16 @@ class HTTP::Client
   # pkg:gem/http#lib/http/client.rb:161
   def build_wrapped_response(req, options); end
 
+  # Close the connection if its TLS or proxy settings don't fit the request
+  #
+  # The pending response is flushed first, so that its body stays readable.
+  #
+  # @return [void]
+  # @api private
+  #
+  # pkg:gem/http#lib/http/client.rb:246
+  def close_incompatible_connection(req, options); end
+
   # Notify features of an upcoming request attempt
   # @return [void]
   # @api private
@@ -694,13 +704,21 @@ class HTTP::Client
   # pkg:gem/http#lib/http/client.rb:144
   def send_request(req, options); end
 
-  # Verify our request isn't going to be made against another URI
+  # Verify the origin, and drop a connection the request can't use
   #
   # @return [void]
   # @api private
   #
   # pkg:gem/http#lib/http/client.rb:216
-  def verify_connection!(uri); end
+  def verify_connection!(req, options); end
+
+  # Verify a persistent client isn't used for another origin
+  #
+  # @return [void]
+  # @api private
+  #
+  # pkg:gem/http#lib/http/client.rb:234
+  def verify_origin!(uri); end
 end
 
 # Timeout when first establishing the connection
@@ -740,6 +758,23 @@ class HTTP::Connection
   # pkg:gem/http#lib/http/connection.rb:184
   def close; end
 
+  # Whether the connection was opened with the settings a request asks for
+  #
+  # TLS and proxy settings only take effect while connecting, so a request
+  # that brings different ones needs a new connection. SSL contexts are
+  # compared by identity.
+  #
+  # @example
+  #   connection.compatible_with?(req, options)
+  #
+  # @param [HTTP::Request] req
+  # @param [HTTP::Options] options
+  # @return [Boolean]
+  # @api public
+  #
+  # pkg:gem/http#lib/http/connection.rb:226
+  def compatible_with?(req, options); end
+
   # Whether our connection has expired
   #
   # @example
@@ -748,7 +783,7 @@ class HTTP::Connection
   # @return [Boolean]
   # @api public
   #
-  # pkg:gem/http#lib/http/connection.rb:220
+  # pkg:gem/http#lib/http/connection.rb:250
   def expired?; end
 
   # Whether the proxy CONNECT request failed
@@ -783,6 +818,19 @@ class HTTP::Connection
   #
   # pkg:gem/http#lib/http/connection.rb:198
   def finished_request?; end
+
+  # Read the pending response, if any, into memory
+  #
+  # Closes the connection instead if the body exceeds {MAX_FLUSH_SIZE}.
+  #
+  # @example
+  #   connection.flush
+  #
+  # @return [void]
+  # @api public
+  #
+  # pkg:gem/http#lib/http/connection.rb:239
+  def flush; end
 
   # pkg:gem/http#lib/http/connection.rb:72
   def headers(*, **, &); end
@@ -875,21 +923,14 @@ class HTTP::Connection
   # @return [void]
   # @api private
   #
-  # pkg:gem/http#lib/http/connection.rb:246
+  # pkg:gem/http#lib/http/connection.rb:276
   def check_premature_eof(eof); end
-
-  # Connect socket and set up proxy/TLS
-  # @return [void]
-  # @api private
-  #
-  # pkg:gem/http#lib/http/connection.rb:256
-  def connect_socket(req, options); end
 
   # Initialize connection state
   # @return [void]
   # @api private
   #
-  # pkg:gem/http#lib/http/connection.rb:229
+  # pkg:gem/http#lib/http/connection.rb:259
   def init_state(options); end
 end
 
@@ -927,8 +968,27 @@ module HTTP::Connection::Internals
   # @return [Boolean]
   # @api private
   #
-  # pkg:gem/http#lib/http/connection/internals.rb:117
+  # pkg:gem/http#lib/http/connection/internals.rb:145
   def body_framed?; end
+
+  # Connect socket and set up proxy/TLS
+  # @param (see Connection#initialize)
+  # @return [void]
+  # @api private
+  #
+  # pkg:gem/http#lib/http/connection/internals.rb:41
+  def connect_socket(req, options); end
+
+  # Settings that only take effect while connecting
+  #
+  # Hashes are copied so that later changes to them are noticed.
+  #
+  # @param (see Connection#initialize)
+  # @return [Array]
+  # @api private
+  #
+  # pkg:gem/http#lib/http/connection/internals.rb:58
+  def connection_settings(req, options); end
 
   # Flush the response or close if the body exceeds the size limit
   # @param response [HTTP::Response] the response to flush
@@ -949,7 +1009,7 @@ module HTTP::Connection::Internals
   # @return [void]
   # @api private
   #
-  # pkg:gem/http#lib/http/connection/internals.rb:74
+  # pkg:gem/http#lib/http/connection/internals.rb:102
   def handle_proxy_connect_response; end
 
   # Feeds some more data into parser
@@ -957,28 +1017,28 @@ module HTTP::Connection::Internals
   # @raise [SocketReadError] when unable to read from socket
   # @api private
   #
-  # pkg:gem/http#lib/http/connection/internals.rb:126
+  # pkg:gem/http#lib/http/connection/internals.rb:154
   def read_more(size); end
 
   # Resets expiration of persistent connection
   # @return [void]
   # @api private
   #
-  # pkg:gem/http#lib/http/connection/internals.rb:89
+  # pkg:gem/http#lib/http/connection/internals.rb:117
   def reset_timer; end
 
   # Open tunnel through proxy
   # @return [void]
   # @api private
   #
-  # pkg:gem/http#lib/http/connection/internals.rb:57
+  # pkg:gem/http#lib/http/connection/internals.rb:85
   def send_proxy_connect_request(req); end
 
   # Store keep-alive state from parser
   # @return [void]
   # @api private
   #
-  # pkg:gem/http#lib/http/connection/internals.rb:96
+  # pkg:gem/http#lib/http/connection/internals.rb:124
   def set_keep_alive; end
 
   # Sets up SSL context and starts TLS if needed
@@ -986,7 +1046,7 @@ module HTTP::Connection::Internals
   # @return [void]
   # @api private
   #
-  # pkg:gem/http#lib/http/connection/internals.rb:41
+  # pkg:gem/http#lib/http/connection/internals.rb:69
   def start_tls(req, options); end
 end
 
@@ -3166,11 +3226,11 @@ class HTTP::Headers
 
   private
 
-  # Hash of smart values (see {#[]}), keyed by what the block returns for
-  # each wire name
+  # Hash of smart values, keyed by the block's result for each wire name
   #
-  # Groups the pile by lookup name in one pass, so building the whole Hash
-  # costs O(n) rather than one full scan of the pile per header name.
+  # Values are collapsed as {#[]} describes. Groups the pile by lookup name
+  # in one pass, so building the whole Hash costs O(n) rather than one full
+  # scan of the pile per header name.
   #
   # @yieldparam [String] wire_name
   # @return [Hash]

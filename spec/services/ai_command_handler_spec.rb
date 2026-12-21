@@ -985,6 +985,57 @@ RSpec.describe AiCommandHandler do
       expect(reservation.server).to have_received(:rcon_say).with(/don't have a config called ugc_hl\. Closest: .*ugc_HL_koth/)
     end
 
+    context "with another league's config proposed" do
+      before do
+        %w[etf2l_6v6_5cp etf2l_6v6_5cp_nr etf2l_9v9_koth rgl_6s_5cp_scrim rgl_6s_5cp_gc rgl_HL_koth ugc_4v_koth].each { |file| create(:server_config, file: file) }
+        allow(reservation.server).to receive(:rcon_say)
+        allow(reservation.server).to receive(:rcon_exec)
+      end
+
+      define_method(:propose) do |command, request|
+        handler.send(:process_ai_result, { "command" => command, "response" => "Done.", "success" => true }, request)
+      end
+
+      it "swaps it for the region's config" do
+        propose("exec rgl_6s_5cp_scrim; changelevel cp_sultry_b8a", "change to sultry")
+
+        expect(reservation.server).to have_received(:rcon_exec).with("exec etf2l_6v6_5cp; changelevel cp_sultry_b8a")
+      end
+
+      it 'swaps an invented name too' do
+        propose("exec rgl_6s_5cp; changelevel cp_sultry_b8a", "change to sultry")
+
+        expect(reservation.server).to have_received(:rcon_exec).with("exec etf2l_6v6_5cp; changelevel cp_sultry_b8a")
+      end
+
+      it 'keeps the format' do
+        propose("exec rgl_HL_koth", "exec koth config")
+
+        expect(reservation.server).to have_received(:rcon_exec).with("exec etf2l_9v9_koth")
+      end
+
+      it 'leaves it when the request names that league' do
+        propose("exec rgl_6s_5cp_scrim", "exec rgl 5cp scrim")
+
+        expect(reservation.server).to have_received(:rcon_exec).with("exec rgl_6s_5cp_scrim")
+      end
+
+      it 'leaves it when the reservation runs that league' do
+        allow(reservation).to receive(:server_config).and_return(ServerConfig.find_by(file: 'rgl_6s_5cp_gc'))
+        allow(reservation).to receive(:server_config_id).and_return(ServerConfig.find_by(file: 'rgl_6s_5cp_scrim').id)
+
+        propose("exec rgl_6s_5cp_scrim", "change to sultry")
+
+        expect(reservation.server).to have_received(:rcon_exec).with("exec rgl_6s_5cp_scrim")
+      end
+
+      it 'leaves it when the region has no config of that format' do
+        propose("exec ugc_4v_koth", "4v4 koth")
+
+        expect(reservation.server).to have_received(:rcon_exec).with("exec ugc_4v_koth")
+      end
+    end
+
     it 'documents the rules for the failures seen in production' do
       expect(prompt).to include("TYPOS")
       expect(prompt).to include("PLAYER NAMES")

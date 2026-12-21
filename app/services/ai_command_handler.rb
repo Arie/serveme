@@ -936,6 +936,29 @@ class AiCommandHandler
     [ resolved, nil ]
   end
 
+  LEAGUE_FORMATS = CONFIG_FORMATS.merge("6v6" => /6v6|(\A|_)6(s|v)(_|\z)/i).freeze
+  GAMEMODES = %w[5cp koth stopwatch ctf].freeze
+
+  # A map from another league's pool makes the model pick that league's config.
+  sig { params(command: String, request: String).returns(String) }
+  def keep_region_league(command, request)
+    request = request.downcase
+    current = reservation.server_config&.file.to_s.downcase
+
+    command.gsub(EXEC_CONFIG) do |exec|
+      prefix = "#{Regexp.last_match(1)}#{Regexp.last_match(2)}"
+      name = T.must(Regexp.last_match(3)).delete('"').delete_suffix(".cfg").downcase
+      league = name[/\A[a-z0-9]+/].to_s
+      next exec if league.empty? || region_league[:prefixes].any? { |own| name.start_with?(own) }
+      next exec if request.include?(league) || current.start_with?(league)
+
+      format = LEAGUE_FORMATS.values.find { |pattern| name.match?(pattern) }
+      gamemode = GAMEMODES.find { |mode| name.include?(mode) }
+      own = league_configs.select { |file| format && gamemode && file.match?(format) && file.downcase.include?(gamemode) }.min_by(&:length)
+      own ? "#{prefix}#{own}" : exec
+    end
+  end
+
   # reservation.cfg re-execs the reservation's config on every map load
   sig { params(command: String).void }
   def persist_executed_config(command)
@@ -1040,7 +1063,7 @@ class AiCommandHandler
       result["command"] = nil
       result["awaiting"] = "_restart"
     elsif result["success"] && result["command"].present?
-      resolved, unknown_config = resolve_config_names(result["command"])
+      resolved, unknown_config = resolve_config_names(keep_region_league(result["command"], request))
 
       if unknown_config
         Rails.logger.error("[AI ##{reservation.id}] Proposed unknown config: #{result['command']}")

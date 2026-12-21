@@ -154,11 +154,11 @@ class CarrierWave::DownloadError < ::CarrierWave::UploadError; end
 # pkg:gem/carrierwave#lib/carrierwave/downloader/remote_file.rb:2
 module CarrierWave::Downloader; end
 
-# pkg:gem/carrierwave#lib/carrierwave/downloader/base.rb:8
+# pkg:gem/carrierwave#lib/carrierwave/downloader/base.rb:9
 class CarrierWave::Downloader::Base
   include ::CarrierWave::Utilities::Uri
 
-  # pkg:gem/carrierwave#lib/carrierwave/downloader/base.rb:13
+  # pkg:gem/carrierwave#lib/carrierwave/downloader/base.rb:26
   def initialize(uploader); end
 
   # Downloads a file from given URL and returns a RemoteFile.
@@ -168,7 +168,7 @@ class CarrierWave::Downloader::Base
   # [url (String)] The URL where the remote file is stored
   # [remote_headers (Hash)] Request headers
   #
-  # pkg:gem/carrierwave#lib/carrierwave/downloader/base.rb:25
+  # pkg:gem/carrierwave#lib/carrierwave/downloader/base.rb:38
   def download(url, remote_headers = T.unsafe(nil)); end
 
   # Processes the given URL by parsing it, and escaping if necessary. Public to allow overriding.
@@ -177,7 +177,7 @@ class CarrierWave::Downloader::Base
   #
   # [url (String)] The URL where the remote file is stored
   #
-  # pkg:gem/carrierwave#lib/carrierwave/downloader/base.rb:66
+  # pkg:gem/carrierwave#lib/carrierwave/downloader/base.rb:75
   def process_uri(source); end
 
   # If this returns true, SSRF protection will be bypassed.
@@ -197,12 +197,74 @@ class CarrierWave::Downloader::Base
   #
   #     my_uploader.downloader = CarrierWave::Downloader::CustomDownloader
   #
-  # pkg:gem/carrierwave#lib/carrierwave/downloader/base.rb:96
+  # pkg:gem/carrierwave#lib/carrierwave/downloader/base.rb:105
   def skip_ssrf_protection?(uri); end
 
-  # pkg:gem/carrierwave#lib/carrierwave/downloader/base.rb:11
+  # How many seconds a download may take. You can override this to give more or less time.
+  #
+  # === Parameters
+  #
+  # [max_size (Integer)] The most the download may read, in bytes
+  #
+  # === Examples
+  #
+  #     class CarrierWave::Downloader::CustomDownloader < CarrierWave::Downloader::Base
+  #       def time_limit(max_size)
+  #         300
+  #       end
+  #     end
+  #
+  #     my_uploader.downloader = CarrierWave::Downloader::CustomDownloader
+  #
+  # pkg:gem/carrierwave#lib/carrierwave/downloader/base.rb:126
+  def time_limit(max_size); end
+
+  # pkg:gem/carrierwave#lib/carrierwave/downloader/base.rb:24
   def uploader; end
+
+  private
+
+  # pkg:gem/carrierwave#lib/carrierwave/downloader/base.rb:181
+  def check_download_size!(size, max_size); end
+
+  # pkg:gem/carrierwave#lib/carrierwave/downloader/base.rb:148
+  def fetch(uri, headers, max_size); end
+
+  # A file larger than size_range allows would be refused once cached, so reading
+  # more than that is never needed
+  #
+  # pkg:gem/carrierwave#lib/carrierwave/downloader/base.rb:143
+  def max_download_size; end
+
+  # pkg:gem/carrierwave#lib/carrierwave/downloader/base.rb:170
+  def read_body(response, max_size); end
+
+  # Before 0.10.0, net-http keeps whatever a server sends as headers in memory, which
+  # nothing here can bound
+  #
+  # pkg:gem/carrierwave#lib/carrierwave/downloader/base.rb:134
+  def refuse_unbounded_headers!; end
 end
+
+# The most a download may read when the uploader's size_range sets no maximum
+#
+# pkg:gem/carrierwave#lib/carrierwave/downloader/base.rb:13
+CarrierWave::Downloader::Base::DEFAULT_MAX_SIZE = T.let(T.unsafe(nil), Integer)
+
+# pkg:gem/carrierwave#lib/carrierwave/downloader/base.rb:17
+CarrierWave::Downloader::Base::SLOWEST_RATE = T.let(T.unsafe(nil), Integer)
+
+# By default, a download is given this many seconds, plus as many as it needs to read
+# the most it may read at the slowest rate below
+#
+# pkg:gem/carrierwave#lib/carrierwave/downloader/base.rb:16
+CarrierWave::Downloader::Base::TIME_ALLOWANCE = T.let(T.unsafe(nil), Integer)
+
+# Raised in the thread downloading when its time is up. Not a Timeout::Error, which
+# Net::HTTP takes for a failed attempt and retries
+#
+# pkg:gem/carrierwave#lib/carrierwave/downloader/base.rb:21
+class CarrierWave::Downloader::Base::TimeLimitExceeded < ::StandardError; end
 
 # pkg:gem/carrierwave#lib/carrierwave/downloader/remote_file.rb:3
 class CarrierWave::Downloader::RemoteFile
@@ -244,6 +306,33 @@ class CarrierWave::FormNotMultipart < ::CarrierWave::UploadError
   # pkg:gem/carrierwave#lib/carrierwave/uploader/cache.rb:6
   def message; end
 end
+
+# Adds CarrierWave's ImageMagick security policy to the one ImageMagick has.
+# See "ImageMagick security policy" in the README.
+#
+# pkg:gem/carrierwave#lib/carrierwave/image_magick_policy.rb:6
+module CarrierWave::ImageMagickPolicy
+  class << self
+    # pkg:gem/carrierwave#lib/carrierwave/image_magick_policy.rb:10
+    def apply; end
+
+    # RMagick reads the policy once, as it is loaded
+    #
+    # pkg:gem/carrierwave#lib/carrierwave/image_magick_policy.rb:23
+    def apply_before_loading_rmagick; end
+
+    private
+
+    # pkg:gem/carrierwave#lib/carrierwave/image_magick_policy.rb:38
+    def prepend_to(path); end
+
+    # pkg:gem/carrierwave#lib/carrierwave/image_magick_policy.rb:34
+    def trusted?; end
+  end
+end
+
+# pkg:gem/carrierwave#lib/carrierwave/image_magick_policy.rb:7
+CarrierWave::ImageMagickPolicy::DIRECTORY = T.let(T.unsafe(nil), String)
 
 # pkg:gem/carrierwave#lib/carrierwave/error.rb:3
 class CarrierWave::IntegrityError < ::CarrierWave::UploadError; end
@@ -321,7 +410,7 @@ module CarrierWave::MiniMagick
   #
   #     image.convert(:png)
   #
-  # pkg:gem/carrierwave#lib/carrierwave/processing/mini_magick.rb:105
+  # pkg:gem/carrierwave#lib/carrierwave/processing/mini_magick.rb:106
   def convert(format, page = T.unsafe(nil), &block); end
 
   # Crop the image to the contents of a box positioned at [left] and [top], with the dimensions given
@@ -339,7 +428,7 @@ module CarrierWave::MiniMagick
   #
   # [MiniMagick::Image] additional manipulations to perform
   #
-  # pkg:gem/carrierwave#lib/carrierwave/processing/mini_magick.rb:233
+  # pkg:gem/carrierwave#lib/carrierwave/processing/mini_magick.rb:234
   def crop(left, top, width, height, combine_options: T.unsafe(nil), &block); end
 
   # Returns the height of the image in pixels.
@@ -348,7 +437,7 @@ module CarrierWave::MiniMagick
   #
   # [Integer] the image's height in pixels
   #
-  # pkg:gem/carrierwave#lib/carrierwave/processing/mini_magick.rb:260
+  # pkg:gem/carrierwave#lib/carrierwave/processing/mini_magick.rb:261
   def height; end
 
   # Manipulate the image with MiniMagick. This method will load up an image
@@ -373,7 +462,7 @@ module CarrierWave::MiniMagick
   #
   # [CarrierWave::ProcessingError] if manipulation failed.
   #
-  # pkg:gem/carrierwave#lib/carrierwave/processing/mini_magick.rb:287
+  # pkg:gem/carrierwave#lib/carrierwave/processing/mini_magick.rb:288
   def manipulate!; end
 
   # Process the image with MiniMagick, using the ImageProcessing gem. This
@@ -395,7 +484,7 @@ module CarrierWave::MiniMagick
   #
   # [CarrierWave::ProcessingError] if processing failed.
   #
-  # pkg:gem/carrierwave#lib/carrierwave/processing/mini_magick.rb:321
+  # pkg:gem/carrierwave#lib/carrierwave/processing/mini_magick.rb:322
   def minimagick!(block = T.unsafe(nil)); end
 
   # Resize the image to fit within the specified dimensions while retaining
@@ -418,7 +507,7 @@ module CarrierWave::MiniMagick
   #
   # [MiniMagick::Image] additional manipulations to perform
   #
-  # pkg:gem/carrierwave#lib/carrierwave/processing/mini_magick.rb:208
+  # pkg:gem/carrierwave#lib/carrierwave/processing/mini_magick.rb:209
   def resize_and_pad(width, height, background = T.unsafe(nil), gravity = T.unsafe(nil), combine_options: T.unsafe(nil), &block); end
 
   # Resize the image to fit within the specified dimensions while retaining
@@ -436,7 +525,7 @@ module CarrierWave::MiniMagick
   #
   # [MiniMagick::Image] additional manipulations to perform
   #
-  # pkg:gem/carrierwave#lib/carrierwave/processing/mini_magick.rb:178
+  # pkg:gem/carrierwave#lib/carrierwave/processing/mini_magick.rb:179
   def resize_to_fill(width, height, gravity = T.unsafe(nil), combine_options: T.unsafe(nil), &block); end
 
   # Resize the image to fit within the specified dimensions while retaining
@@ -453,7 +542,7 @@ module CarrierWave::MiniMagick
   #
   # [MiniMagick::Image] additional manipulations to perform
   #
-  # pkg:gem/carrierwave#lib/carrierwave/processing/mini_magick.rb:153
+  # pkg:gem/carrierwave#lib/carrierwave/processing/mini_magick.rb:154
   def resize_to_fit(width, height, combine_options: T.unsafe(nil), &block); end
 
   # Resize the image to fit within the specified dimensions while retaining
@@ -471,7 +560,7 @@ module CarrierWave::MiniMagick
   #
   # [MiniMagick::Image] additional manipulations to perform
   #
-  # pkg:gem/carrierwave#lib/carrierwave/processing/mini_magick.rb:129
+  # pkg:gem/carrierwave#lib/carrierwave/processing/mini_magick.rb:130
   def resize_to_limit(width, height, combine_options: T.unsafe(nil), &block); end
 
   # Returns the width of the image in pixels.
@@ -480,36 +569,36 @@ module CarrierWave::MiniMagick
   #
   # [Integer] the image's width in pixels
   #
-  # pkg:gem/carrierwave#lib/carrierwave/processing/mini_magick.rb:249
+  # pkg:gem/carrierwave#lib/carrierwave/processing/mini_magick.rb:250
   def width; end
 
   private
 
-  # pkg:gem/carrierwave#lib/carrierwave/processing/mini_magick.rb:357
+  # pkg:gem/carrierwave#lib/carrierwave/processing/mini_magick.rb:358
   def mini_magick_image; end
 
-  # pkg:gem/carrierwave#lib/carrierwave/processing/mini_magick.rb:350
+  # pkg:gem/carrierwave#lib/carrierwave/processing/mini_magick.rb:351
   def resolve_dimensions(*dimensions); end
 end
 
-# pkg:gem/carrierwave#lib/carrierwave/processing/mini_magick.rb:62
+# pkg:gem/carrierwave#lib/carrierwave/processing/mini_magick.rb:63
 module CarrierWave::MiniMagick::ClassMethods
-  # pkg:gem/carrierwave#lib/carrierwave/processing/mini_magick.rb:63
+  # pkg:gem/carrierwave#lib/carrierwave/processing/mini_magick.rb:64
   def convert(format); end
 
-  # pkg:gem/carrierwave#lib/carrierwave/processing/mini_magick.rb:83
+  # pkg:gem/carrierwave#lib/carrierwave/processing/mini_magick.rb:84
   def crop(left, top, width, height); end
 
-  # pkg:gem/carrierwave#lib/carrierwave/processing/mini_magick.rb:79
+  # pkg:gem/carrierwave#lib/carrierwave/processing/mini_magick.rb:80
   def resize_and_pad(width, height, background = T.unsafe(nil), gravity = T.unsafe(nil)); end
 
-  # pkg:gem/carrierwave#lib/carrierwave/processing/mini_magick.rb:75
+  # pkg:gem/carrierwave#lib/carrierwave/processing/mini_magick.rb:76
   def resize_to_fill(width, height, gravity = T.unsafe(nil)); end
 
-  # pkg:gem/carrierwave#lib/carrierwave/processing/mini_magick.rb:71
+  # pkg:gem/carrierwave#lib/carrierwave/processing/mini_magick.rb:72
   def resize_to_fit(width, height); end
 
-  # pkg:gem/carrierwave#lib/carrierwave/processing/mini_magick.rb:67
+  # pkg:gem/carrierwave#lib/carrierwave/processing/mini_magick.rb:68
   def resize_to_limit(width, height); end
 end
 
@@ -764,7 +853,7 @@ class CarrierWave::Mounter
   # pkg:gem/carrierwave#lib/carrierwave/mounter.rb:38
   def initialize(record, column); end
 
-  # pkg:gem/carrierwave#lib/carrierwave/mounter.rb:166
+  # pkg:gem/carrierwave#lib/carrierwave/mounter.rb:168
   def blank?; end
 
   # pkg:gem/carrierwave#lib/carrierwave/mounter.rb:54
@@ -779,7 +868,7 @@ class CarrierWave::Mounter
   # pkg:gem/carrierwave#lib/carrierwave/mounter.rb:107
   def cache_names=(cache_names); end
 
-  # pkg:gem/carrierwave#lib/carrierwave/mounter.rb:185
+  # pkg:gem/carrierwave#lib/carrierwave/mounter.rb:187
   def clear!; end
 
   # pkg:gem/carrierwave#lib/carrierwave/mounter.rb:34
@@ -812,34 +901,34 @@ class CarrierWave::Mounter
   # pkg:gem/carrierwave#lib/carrierwave/mounter.rb:34
   def remote_urls; end
 
-  # pkg:gem/carrierwave#lib/carrierwave/mounter.rb:121
+  # pkg:gem/carrierwave#lib/carrierwave/mounter.rb:123
   def remote_urls=(urls); end
 
   # pkg:gem/carrierwave#lib/carrierwave/mounter.rb:34
   def remove; end
 
-  # pkg:gem/carrierwave#lib/carrierwave/mounter.rb:180
+  # pkg:gem/carrierwave#lib/carrierwave/mounter.rb:182
   def remove!; end
 
-  # pkg:gem/carrierwave#lib/carrierwave/mounter.rb:170
+  # pkg:gem/carrierwave#lib/carrierwave/mounter.rb:172
   def remove=(value); end
 
-  # pkg:gem/carrierwave#lib/carrierwave/mounter.rb:176
+  # pkg:gem/carrierwave#lib/carrierwave/mounter.rb:178
   def remove?; end
 
-  # pkg:gem/carrierwave#lib/carrierwave/mounter.rb:208
+  # pkg:gem/carrierwave#lib/carrierwave/mounter.rb:210
   def remove_added; end
 
-  # pkg:gem/carrierwave#lib/carrierwave/mounter.rb:200
+  # pkg:gem/carrierwave#lib/carrierwave/mounter.rb:202
   def remove_previous; end
 
-  # pkg:gem/carrierwave#lib/carrierwave/mounter.rb:191
+  # pkg:gem/carrierwave#lib/carrierwave/mounter.rb:193
   def reset_changes!; end
 
-  # pkg:gem/carrierwave#lib/carrierwave/mounter.rb:196
+  # pkg:gem/carrierwave#lib/carrierwave/mounter.rb:198
   def serialization_column; end
 
-  # pkg:gem/carrierwave#lib/carrierwave/mounter.rb:142
+  # pkg:gem/carrierwave#lib/carrierwave/mounter.rb:144
   def store!; end
 
   # pkg:gem/carrierwave#lib/carrierwave/mounter.rb:50
@@ -854,27 +943,27 @@ class CarrierWave::Mounter
   # pkg:gem/carrierwave#lib/carrierwave/mounter.rb:66
   def uploaders; end
 
-  # pkg:gem/carrierwave#lib/carrierwave/mounter.rb:162
+  # pkg:gem/carrierwave#lib/carrierwave/mounter.rb:164
   def urls(*args); end
 
-  # pkg:gem/carrierwave#lib/carrierwave/mounter.rb:146
+  # pkg:gem/carrierwave#lib/carrierwave/mounter.rb:148
   def write_identifier; end
 
   private
 
-  # pkg:gem/carrierwave#lib/carrierwave/mounter.rb:223
+  # pkg:gem/carrierwave#lib/carrierwave/mounter.rb:225
   def clear_unstaged; end
 
-  # pkg:gem/carrierwave#lib/carrierwave/mounter.rb:230
+  # pkg:gem/carrierwave#lib/carrierwave/mounter.rb:232
   def handle_error; end
 
-  # pkg:gem/carrierwave#lib/carrierwave/mounter.rb:218
+  # pkg:gem/carrierwave#lib/carrierwave/mounter.rb:220
   def option(name); end
 
-  # pkg:gem/carrierwave#lib/carrierwave/mounter.rb:249
+  # pkg:gem/carrierwave#lib/carrierwave/mounter.rb:251
   def temporary_identifiers; end
 
-  # pkg:gem/carrierwave#lib/carrierwave/mounter.rb:243
+  # pkg:gem/carrierwave#lib/carrierwave/mounter.rb:245
   def write_temporary_identifier; end
 
   class << self
@@ -982,7 +1071,7 @@ module CarrierWave::RMagick
   #
   #     image.convert(:png)
   #
-  # pkg:gem/carrierwave#lib/carrierwave/processing/rmagick.rb:128
+  # pkg:gem/carrierwave#lib/carrierwave/processing/rmagick.rb:129
   def convert(format); end
 
   # Crop the image to the contents of a box positioned at [left] and [top], with the dimensions given
@@ -1000,7 +1089,7 @@ module CarrierWave::RMagick
   #
   # [Magick::Image] additional manipulations to perform
   #
-  # pkg:gem/carrierwave#lib/carrierwave/processing/rmagick.rb:283
+  # pkg:gem/carrierwave#lib/carrierwave/processing/rmagick.rb:284
   def crop(left, top, width, height, combine_options: T.unsafe(nil)); end
 
   # Returns the height of the image.
@@ -1009,7 +1098,7 @@ module CarrierWave::RMagick
   #
   # [Integer] the image's height in pixels
   #
-  # pkg:gem/carrierwave#lib/carrierwave/processing/rmagick.rb:312
+  # pkg:gem/carrierwave#lib/carrierwave/processing/rmagick.rb:313
   def height; end
 
   # Manipulate the image with RMagick. This method will load up an image
@@ -1070,7 +1159,7 @@ module CarrierWave::RMagick
   #
   # [CarrierWave::ProcessingError] if manipulation failed.
   #
-  # pkg:gem/carrierwave#lib/carrierwave/processing/rmagick.rb:375
+  # pkg:gem/carrierwave#lib/carrierwave/processing/rmagick.rb:376
   def manipulate!(options = T.unsafe(nil), &block); end
 
   # Resize the image to fit within the specified dimensions while retaining
@@ -1089,7 +1178,7 @@ module CarrierWave::RMagick
   #
   # [Magick::Image] additional manipulations to perform
   #
-  # pkg:gem/carrierwave#lib/carrierwave/processing/rmagick.rb:232
+  # pkg:gem/carrierwave#lib/carrierwave/processing/rmagick.rb:233
   def resize_and_pad(width, height, background = T.unsafe(nil), gravity = T.unsafe(nil)); end
 
   # From the RMagick documentation: "Resize the image to fit within the
@@ -1107,7 +1196,7 @@ module CarrierWave::RMagick
   #
   # [Magick::Image] additional manipulations to perform
   #
-  # pkg:gem/carrierwave#lib/carrierwave/processing/rmagick.rb:205
+  # pkg:gem/carrierwave#lib/carrierwave/processing/rmagick.rb:206
   def resize_to_fill(width, height, gravity = T.unsafe(nil)); end
 
   # From the RMagick documentation: "Resize the image to fit within the
@@ -1126,7 +1215,7 @@ module CarrierWave::RMagick
   #
   # [Magick::Image] additional manipulations to perform
   #
-  # pkg:gem/carrierwave#lib/carrierwave/processing/rmagick.rb:179
+  # pkg:gem/carrierwave#lib/carrierwave/processing/rmagick.rb:180
   def resize_to_fit(width, height); end
 
   # Resize the image per the provided geometry string.
@@ -1139,7 +1228,7 @@ module CarrierWave::RMagick
   #
   # [Magick::Image] additional manipulations to perform
   #
-  # pkg:gem/carrierwave#lib/carrierwave/processing/rmagick.rb:256
+  # pkg:gem/carrierwave#lib/carrierwave/processing/rmagick.rb:257
   def resize_to_geometry_string(geometry_string); end
 
   # Resize the image to fit within the specified dimensions while retaining
@@ -1156,7 +1245,7 @@ module CarrierWave::RMagick
   #
   # [Magick::Image] additional manipulations to perform
   #
-  # pkg:gem/carrierwave#lib/carrierwave/processing/rmagick.rb:148
+  # pkg:gem/carrierwave#lib/carrierwave/processing/rmagick.rb:149
   def resize_to_limit(width, height); end
 
   # Returns the width of the image.
@@ -1165,45 +1254,45 @@ module CarrierWave::RMagick
   #
   # [Integer] the image's width in pixels
   #
-  # pkg:gem/carrierwave#lib/carrierwave/processing/rmagick.rb:301
+  # pkg:gem/carrierwave#lib/carrierwave/processing/rmagick.rb:302
   def width; end
 
   private
 
-  # pkg:gem/carrierwave#lib/carrierwave/processing/rmagick.rb:406
+  # pkg:gem/carrierwave#lib/carrierwave/processing/rmagick.rb:407
   def create_info_block(options); end
 
-  # pkg:gem/carrierwave#lib/carrierwave/processing/rmagick.rb:419
+  # pkg:gem/carrierwave#lib/carrierwave/processing/rmagick.rb:420
   def destroy_image(image); end
 
-  # pkg:gem/carrierwave#lib/carrierwave/processing/rmagick.rb:423
+  # pkg:gem/carrierwave#lib/carrierwave/processing/rmagick.rb:424
   def dimension_from(value); end
 
-  # pkg:gem/carrierwave#lib/carrierwave/processing/rmagick.rb:428
+  # pkg:gem/carrierwave#lib/carrierwave/processing/rmagick.rb:429
   def rmagick_image; end
 end
 
-# pkg:gem/carrierwave#lib/carrierwave/processing/rmagick.rb:81
+# pkg:gem/carrierwave#lib/carrierwave/processing/rmagick.rb:82
 module CarrierWave::RMagick::ClassMethods
-  # pkg:gem/carrierwave#lib/carrierwave/processing/rmagick.rb:82
+  # pkg:gem/carrierwave#lib/carrierwave/processing/rmagick.rb:83
   def convert(format); end
 
-  # pkg:gem/carrierwave#lib/carrierwave/processing/rmagick.rb:106
+  # pkg:gem/carrierwave#lib/carrierwave/processing/rmagick.rb:107
   def crop(left, top, width, height); end
 
-  # pkg:gem/carrierwave#lib/carrierwave/processing/rmagick.rb:98
+  # pkg:gem/carrierwave#lib/carrierwave/processing/rmagick.rb:99
   def resize_and_pad(width, height, background = T.unsafe(nil), gravity = T.unsafe(nil)); end
 
-  # pkg:gem/carrierwave#lib/carrierwave/processing/rmagick.rb:94
+  # pkg:gem/carrierwave#lib/carrierwave/processing/rmagick.rb:95
   def resize_to_fill(width, height, gravity = T.unsafe(nil)); end
 
-  # pkg:gem/carrierwave#lib/carrierwave/processing/rmagick.rb:90
+  # pkg:gem/carrierwave#lib/carrierwave/processing/rmagick.rb:91
   def resize_to_fit(width, height); end
 
-  # pkg:gem/carrierwave#lib/carrierwave/processing/rmagick.rb:102
+  # pkg:gem/carrierwave#lib/carrierwave/processing/rmagick.rb:103
   def resize_to_geometry_string(geometry_string); end
 
-  # pkg:gem/carrierwave#lib/carrierwave/processing/rmagick.rb:86
+  # pkg:gem/carrierwave#lib/carrierwave/processing/rmagick.rb:87
   def resize_to_limit(width, height); end
 end
 
@@ -1383,26 +1472,21 @@ class CarrierWave::SanitizedFile
   # pkg:gem/carrierwave#lib/carrierwave/sanitized_file.rb:302
   def chmod!(path, permissions); end
 
-  # pkg:gem/carrierwave#lib/carrierwave/sanitized_file.rb:317
+  # Clients occasionally declare more than one MIME type ("image/png; text/html",
+  # "image/png, text/html"), which Marcel 2 rejects as a whole, so only the first is read.
+  #
+  # pkg:gem/carrierwave#lib/carrierwave/sanitized_file.rb:319
   def declared_content_type; end
 
   # pkg:gem/carrierwave#lib/carrierwave/sanitized_file.rb:283
   def file=(file); end
 
-  # Clients occasionally send more than one MIME type in a single header
-  # (e.g. "image/png; text/html" or "image/png, text/html"). Marcel 2 validates
-  # the declared type against the RFC grammar and rejects such values, so pick
-  # the first media type ourselves before handing it over.
-  #
-  # pkg:gem/carrierwave#lib/carrierwave/sanitized_file.rb:328
-  def first_declared_content_type(content_type); end
-
   # Guess content type from its file extension. Limit what to be returned to prevent spoofing.
   #
-  # pkg:gem/carrierwave#lib/carrierwave/sanitized_file.rb:333
+  # pkg:gem/carrierwave#lib/carrierwave/sanitized_file.rb:328
   def guessed_safe_content_type; end
 
-  # pkg:gem/carrierwave#lib/carrierwave/sanitized_file.rb:340
+  # pkg:gem/carrierwave#lib/carrierwave/sanitized_file.rb:335
   def identified_content_type; end
 
   # create the directory if it doesn't exist
@@ -1415,7 +1499,7 @@ class CarrierWave::SanitizedFile
   # pkg:gem/carrierwave#lib/carrierwave/sanitized_file.rb:307
   def sanitize(name); end
 
-  # pkg:gem/carrierwave#lib/carrierwave/sanitized_file.rb:357
+  # pkg:gem/carrierwave#lib/carrierwave/sanitized_file.rb:352
   def with_io(&block); end
 
   class << self
@@ -1470,7 +1554,7 @@ end
 # pkg:gem/carrierwave#lib/carrierwave/storage/file.rb:9
 class CarrierWave::Storage::File < ::CarrierWave::Storage::Abstract
   # pkg:gem/carrierwave#lib/carrierwave/storage/file.rb:10
-  def initialize(*_arg0); end
+  def initialize(*); end
 
   # Stores given file to cache directory.
   #
@@ -2213,6 +2297,74 @@ class CarrierWave::UploadError < ::StandardError; end
 # pkg:gem/carrierwave#lib/carrierwave/uploader/configuration.rb:5
 module CarrierWave::Uploader; end
 
+# Checks that the allowlists do not let through, without saying so, a file which a web
+# server may serve as a document running scripts.
+#
+# pkg:gem/carrierwave#lib/carrierwave/uploader/allowlist_safety.rb:7
+module CarrierWave::Uploader::AllowlistSafety
+  extend ::ActiveSupport::Concern
+
+  private
+
+  # The sample names which the lists accept without naming their extension, when the files
+  # are kept where the web server serves them by name: file storage under the public
+  # directory the framework integration sets CarrierWave.root to
+  #
+  # pkg:gem/carrierwave#lib/carrierwave/uploader/allowlist_safety.rb:90
+  def accepted_sample_names_served_as_html(content_types, extensions); end
+
+  # What the allowlists let through without saying so, with where to fix each
+  #
+  # pkg:gem/carrierwave#lib/carrierwave/uploader/allowlist_safety.rb:60
+  def allowlist_hazards; end
+
+  # Where the list is defined, which is where it is to be fixed
+  #
+  # pkg:gem/carrierwave#lib/carrierwave/uploader/allowlist_safety.rb:117
+  def allowlist_owner(*names); end
+
+  # CarrierWave 4.0 refuses to go on instead of warning
+  #
+  # pkg:gem/carrierwave#lib/carrierwave/uploader/allowlist_safety.rb:50
+  def check_allowlist_safety!(_new_file); end
+
+  # The list the first of the methods gives, taking the deprecated names as well
+  #
+  # pkg:gem/carrierwave#lib/carrierwave/uploader/allowlist_safety.rb:108
+  def list_from(*names); end
+
+  # The scriptable types which the list admits through an entry not naming them in full
+  #
+  # pkg:gem/carrierwave#lib/carrierwave/uploader/allowlist_safety.rb:76
+  def loosely_admitted_scriptable_types(content_types); end
+
+  class << self
+    # pkg:gem/carrierwave#lib/carrierwave/uploader/allowlist_safety.rb:40
+    def warned; end
+  end
+end
+
+# Names which a web server serves as text/html while CarrierWave takes them as another
+# type, with the server, one for each type an allowlist commonly lets through. Apache takes
+# the type from the last extension it knows, and these extensions are not in its mime.types,
+# or in Debian's /etc/mime.types which Apache uses there. nginx knows .shtml, which Marcel
+# does not. They only sample what a list lets through: other names may be served as
+# text/html all the same
+#
+# pkg:gem/carrierwave#lib/carrierwave/uploader/allowlist_safety.rb:19
+CarrierWave::Uploader::AllowlistSafety::SAMPLE_NAMES_SERVED_AS_HTML = T.let(T.unsafe(nil), Hash)
+
+# Types which a browser runs scripts in when it opens the file as a document. There are
+# more, such as any ending in +xml, so these only sample what a list lets through
+#
+# pkg:gem/carrierwave#lib/carrierwave/uploader/allowlist_safety.rb:12
+CarrierWave::Uploader::AllowlistSafety::SCRIPTABLE_DOCUMENT_TYPES = T.let(T.unsafe(nil), Array)
+
+# What to read about closing what a list lets through
+#
+# pkg:gem/carrierwave#lib/carrierwave/uploader/allowlist_safety.rb:35
+CarrierWave::Uploader::AllowlistSafety::SECURING_UPLOADS = T.let(T.unsafe(nil), String)
+
 # An uploader is a class that allows you to easily handle the caching and storage of
 # uploaded files. Please refer to the README for configuration options.
 #
@@ -2227,7 +2379,7 @@ module CarrierWave::Uploader; end
 # these are *very* simple (they are only a dozen lines of code), so adding your own should
 # be trivial.
 #
-# pkg:gem/carrierwave#lib/carrierwave/uploader.rb:44
+# pkg:gem/carrierwave#lib/carrierwave/uploader.rb:45
 class CarrierWave::Uploader::Base
   include ::CarrierWave::Uploader::Configuration
   include ::CarrierWave::Uploader::Callbacks
@@ -2239,6 +2391,7 @@ class CarrierWave::Uploader::Base
   include ::CarrierWave::Uploader::Store
   include ::CarrierWave::Uploader::Download
   include ::CarrierWave::Uploader::Remove
+  include ::CarrierWave::Uploader::AllowlistSafety
   include ::CarrierWave::Uploader::ExtensionAllowlist
   include ::CarrierWave::Uploader::ExtensionDenylist
   include ::CarrierWave::Uploader::ContentTypeAllowlist
@@ -2256,628 +2409,652 @@ class CarrierWave::Uploader::Base
   extend ::CarrierWave::Uploader::Processing::ClassMethods
   extend ::CarrierWave::Uploader::Versions::ClassMethods
 
-  # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:48
+  # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:49
   def _after_callbacks; end
 
-  # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:48
+  # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:49
   def _after_callbacks?; end
 
-  # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:48
+  # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:49
   def _before_callbacks; end
 
-  # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:48
+  # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:49
   def _before_callbacks?; end
 
-  # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:47
+  # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:48
   def _cache_storage; end
 
-  # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:47
+  # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:48
   def _cache_storage?; end
 
-  # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:47
+  # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:48
   def _storage; end
 
-  # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:47
+  # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:48
   def _storage?; end
 
-  # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:47
+  # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:48
   def asset_host; end
 
-  # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:47
+  # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:48
   def asset_host=(value); end
 
-  # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:47
+  # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:48
   def base_path; end
 
-  # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:47
+  # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:48
   def base_path=(value); end
 
-  # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:47
+  # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:48
   def cache_dir; end
 
-  # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:47
+  # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:48
   def cache_dir=(value); end
 
-  # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:47
+  # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:48
   def cache_only; end
 
-  # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:47
+  # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:48
   def cache_only=(value); end
 
-  # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:47
+  # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:48
+  def dangerously_accept_names_served_by_another_extension; end
+
+  # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:48
+  def dangerously_accept_names_served_by_another_extension=(value); end
+
+  # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:48
+  def dangerously_trust_image_magick_policy; end
+
+  # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:48
+  def dangerously_trust_image_magick_policy=(value); end
+
+  # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:48
   def delete_tmp_file_after_storage; end
 
-  # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:47
+  # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:48
   def delete_tmp_file_after_storage=(value); end
 
-  # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:47
+  # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:48
   def directory_permissions; end
 
-  # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:47
+  # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:48
   def directory_permissions=(value); end
 
-  # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:47
+  # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:48
   def download_retry_count; end
 
-  # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:47
+  # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:48
   def download_retry_count=(value); end
 
-  # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:47
+  # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:48
   def download_retry_wait_time; end
 
-  # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:47
+  # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:48
   def download_retry_wait_time=(value); end
 
-  # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:47
+  # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:48
   def downloader; end
 
-  # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:47
+  # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:48
   def downloader=(value); end
 
-  # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:47
+  # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:48
   def enable_processing; end
 
-  # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:47
+  # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:48
   def enable_processing=(value); end
 
-  # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:47
+  # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:48
   def ensure_multipart_form; end
 
-  # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:47
+  # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:48
   def ensure_multipart_form=(value); end
 
-  # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:45
+  # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:46
   def file; end
 
-  # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:53
+  # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:54
   def filename_safeguard_checked; end
 
-  # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:53
+  # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:54
   def filename_safeguard_checked=(_arg0); end
 
-  # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:53
+  # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:54
   def filename_safeguard_checked?; end
 
-  # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:47
+  # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:48
   def fog_attributes; end
 
-  # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:47
+  # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:48
   def fog_attributes=(value); end
 
-  # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:47
+  # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:48
   def fog_authenticated_url_expiration; end
 
-  # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:47
+  # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:48
   def fog_authenticated_url_expiration=(value); end
 
-  # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:47
+  # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:48
   def fog_aws_accelerate; end
 
-  # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:47
+  # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:48
   def fog_aws_accelerate=(value); end
 
-  # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:47
+  # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:48
   def fog_aws_fips; end
 
-  # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:47
+  # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:48
   def fog_aws_fips=(value); end
 
-  # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:47
+  # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:48
   def fog_credentials; end
 
-  # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:47
+  # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:48
   def fog_credentials=(value); end
 
-  # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:47
+  # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:48
   def fog_directory; end
 
-  # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:47
+  # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:48
   def fog_directory=(value); end
 
-  # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:47
+  # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:48
   def fog_provider; end
 
-  # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:47
+  # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:48
   def fog_provider=(value); end
 
-  # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:47
+  # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:48
   def fog_public; end
 
-  # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:47
+  # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:48
   def fog_public=(value); end
 
-  # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:47
+  # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:48
   def fog_use_ssl_for_aws; end
 
-  # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:47
+  # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:48
   def fog_use_ssl_for_aws=(value); end
 
-  # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:47
+  # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:48
   def force_extension; end
 
-  # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:47
+  # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:48
   def force_extension=(value); end
 
-  # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:47
+  # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:48
   def ignore_download_errors; end
 
-  # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:47
+  # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:48
   def ignore_download_errors=(value); end
 
-  # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:47
+  # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:48
   def ignore_integrity_errors; end
 
-  # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:47
+  # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:48
   def ignore_integrity_errors=(value); end
 
-  # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:47
+  # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:48
   def ignore_processing_errors; end
 
-  # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:47
+  # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:48
   def ignore_processing_errors=(value); end
 
-  # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:47
+  # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:48
   def mount_on; end
 
-  # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:47
+  # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:48
   def mount_on=(value); end
 
-  # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:47
+  # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:48
   def move_to_cache; end
 
-  # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:47
+  # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:48
   def move_to_cache=(value); end
 
-  # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:47
+  # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:48
   def move_to_store; end
 
-  # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:47
+  # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:48
   def move_to_store=(value); end
 
-  # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:63
+  # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:65
   def parent_version; end
 
-  # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:63
+  # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:65
   def parent_version=(_arg0); end
 
-  # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:47
+  # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:48
   def permissions; end
 
-  # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:47
+  # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:48
   def permissions=(value); end
 
-  # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:62
+  # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:64
   def processors; end
 
-  # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:62
+  # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:64
   def processors?; end
 
-  # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:47
+  # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:48
   def remove_previously_stored_files_after_update; end
 
-  # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:47
+  # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:48
   def remove_previously_stored_files_after_update=(value); end
 
-  # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:47
+  # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:48
   def root; end
 
-  # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:47
+  # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:48
   def root=(value); end
 
-  # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:47
+  # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:48
   def skip_ssrf_protection; end
 
-  # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:47
+  # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:48
   def skip_ssrf_protection=(value); end
 
-  # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:52
+  # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:53
   def staged; end
 
-  # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:52
+  # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:53
   def staged=(_arg0); end
 
-  # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:47
+  # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:48
   def storage_engines; end
 
-  # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:47
+  # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:48
   def storage_engines=(value); end
 
-  # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:47
+  # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:48
   def store_dir; end
 
-  # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:47
+  # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:48
   def store_dir=(value); end
 
-  # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:47
+  # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:48
   def validate_download; end
 
-  # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:47
+  # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:48
   def validate_download=(value); end
 
-  # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:47
+  # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:48
   def validate_integrity; end
 
-  # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:47
+  # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:48
   def validate_integrity=(value); end
 
-  # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:47
+  # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:48
   def validate_processing; end
 
-  # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:47
+  # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:48
   def validate_processing=(value); end
 
   class << self
-    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:48
+    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:49
     def _after_callbacks; end
 
-    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:48
+    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:49
     def _after_callbacks=(value); end
 
-    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:48
+    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:49
     def _after_callbacks?; end
 
-    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:48
+    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:49
     def _before_callbacks; end
 
-    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:48
+    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:49
     def _before_callbacks=(value); end
 
-    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:48
+    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:49
     def _before_callbacks?; end
 
-    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:47
+    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:48
     def _cache_storage; end
 
-    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:47
+    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:48
     def _cache_storage=(value); end
 
-    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:47
+    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:48
     def _cache_storage?; end
 
-    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:47
+    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:48
     def _storage; end
 
-    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:47
+    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:48
     def _storage=(value); end
 
-    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:47
+    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:48
     def _storage?; end
 
-    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:47
+    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:48
     def asset_host(value = T.unsafe(nil)); end
 
-    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:47
+    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:48
     def asset_host=(value); end
 
-    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:47
+    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:48
     def base_path(value = T.unsafe(nil)); end
 
-    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:47
+    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:48
     def base_path=(value); end
 
-    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:47
+    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:48
     def cache_dir(value = T.unsafe(nil)); end
 
-    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:47
+    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:48
     def cache_dir=(value); end
 
-    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:47
+    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:48
     def cache_only(value = T.unsafe(nil)); end
 
-    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:47
+    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:48
     def cache_only=(value); end
 
-    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:47
+    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:48
+    def dangerously_accept_names_served_by_another_extension(value = T.unsafe(nil)); end
+
+    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:48
+    def dangerously_accept_names_served_by_another_extension=(value); end
+
+    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:48
+    def dangerously_trust_image_magick_policy(value = T.unsafe(nil)); end
+
+    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:48
+    def dangerously_trust_image_magick_policy=(value); end
+
+    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:48
     def delete_tmp_file_after_storage(value = T.unsafe(nil)); end
 
-    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:47
+    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:48
     def delete_tmp_file_after_storage=(value); end
 
-    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:47
+    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:48
     def directory_permissions(value = T.unsafe(nil)); end
 
-    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:47
+    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:48
     def directory_permissions=(value); end
 
-    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:47
+    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:48
     def download_retry_count(value = T.unsafe(nil)); end
 
-    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:47
+    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:48
     def download_retry_count=(value); end
 
-    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:47
+    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:48
     def download_retry_wait_time(value = T.unsafe(nil)); end
 
-    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:47
+    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:48
     def download_retry_wait_time=(value); end
 
-    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:47
+    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:48
     def downloader(value = T.unsafe(nil)); end
 
-    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:47
+    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:48
     def downloader=(value); end
 
-    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:47
+    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:48
     def enable_processing(value = T.unsafe(nil)); end
 
-    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:47
+    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:48
     def enable_processing=(value); end
 
-    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:47
+    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:48
     def ensure_multipart_form(value = T.unsafe(nil)); end
 
-    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:47
+    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:48
     def ensure_multipart_form=(value); end
 
-    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:53
+    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:54
     def filename_safeguard_checked; end
 
-    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:53
+    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:54
     def filename_safeguard_checked=(value); end
 
-    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:53
+    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:54
     def filename_safeguard_checked?; end
 
-    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:47
+    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:48
     def fog_attributes(value = T.unsafe(nil)); end
 
-    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:47
+    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:48
     def fog_attributes=(value); end
 
-    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:47
+    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:48
     def fog_authenticated_url_expiration(value = T.unsafe(nil)); end
 
-    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:47
+    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:48
     def fog_authenticated_url_expiration=(value); end
 
-    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:47
+    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:48
     def fog_aws_accelerate(value = T.unsafe(nil)); end
 
-    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:47
+    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:48
     def fog_aws_accelerate=(value); end
 
-    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:47
+    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:48
     def fog_aws_fips(value = T.unsafe(nil)); end
 
-    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:47
+    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:48
     def fog_aws_fips=(value); end
 
-    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:47
+    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:48
     def fog_credentials(value = T.unsafe(nil)); end
 
-    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:47
+    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:48
     def fog_credentials=(value); end
 
-    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:47
+    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:48
     def fog_directory(value = T.unsafe(nil)); end
 
-    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:47
+    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:48
     def fog_directory=(value); end
 
-    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:47
+    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:48
     def fog_provider(value = T.unsafe(nil)); end
 
-    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:47
+    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:48
     def fog_provider=(value); end
 
-    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:47
+    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:48
     def fog_public(value = T.unsafe(nil)); end
 
-    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:47
+    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:48
     def fog_public=(value); end
 
-    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:47
+    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:48
     def fog_use_ssl_for_aws(value = T.unsafe(nil)); end
 
-    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:47
+    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:48
     def fog_use_ssl_for_aws=(value); end
 
-    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:47
+    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:48
     def force_extension(value = T.unsafe(nil)); end
 
-    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:47
+    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:48
     def force_extension=(value); end
 
-    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:47
+    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:48
     def ignore_download_errors(value = T.unsafe(nil)); end
 
-    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:47
+    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:48
     def ignore_download_errors=(value); end
 
-    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:47
+    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:48
     def ignore_integrity_errors(value = T.unsafe(nil)); end
 
-    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:47
+    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:48
     def ignore_integrity_errors=(value); end
 
-    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:47
+    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:48
     def ignore_processing_errors(value = T.unsafe(nil)); end
 
-    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:47
+    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:48
     def ignore_processing_errors=(value); end
 
-    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:47
+    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:48
     def mount_on(value = T.unsafe(nil)); end
 
-    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:47
+    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:48
     def mount_on=(value); end
 
-    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:47
+    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:48
     def move_to_cache(value = T.unsafe(nil)); end
 
-    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:47
+    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:48
     def move_to_cache=(value); end
 
-    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:47
+    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:48
     def move_to_store(value = T.unsafe(nil)); end
 
-    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:47
+    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:48
     def move_to_store=(value); end
 
-    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:47
+    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:48
     def permissions(value = T.unsafe(nil)); end
 
-    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:47
+    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:48
     def permissions=(value); end
 
-    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:62
+    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:64
     def processors; end
 
-    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:62
+    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:64
     def processors=(value); end
 
-    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:62
+    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:64
     def processors?; end
 
-    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:47
+    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:48
     def remove_previously_stored_files_after_update(value = T.unsafe(nil)); end
 
-    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:47
+    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:48
     def remove_previously_stored_files_after_update=(value); end
 
-    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:47
+    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:48
     def root(value = T.unsafe(nil)); end
 
-    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:47
+    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:48
     def root=(value); end
 
-    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:47
+    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:48
     def skip_ssrf_protection(value = T.unsafe(nil)); end
 
-    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:47
+    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:48
     def skip_ssrf_protection=(value); end
 
-    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:47
+    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:48
     def storage_engines(value = T.unsafe(nil)); end
 
-    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:47
+    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:48
     def storage_engines=(value); end
 
-    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:47
+    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:48
     def store_dir(value = T.unsafe(nil)); end
 
-    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:47
+    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:48
     def store_dir=(value); end
 
-    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:47
+    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:48
     def validate_download(value = T.unsafe(nil)); end
 
-    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:47
+    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:48
     def validate_download=(value); end
 
-    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:47
+    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:48
     def validate_integrity(value = T.unsafe(nil)); end
 
-    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:47
+    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:48
     def validate_integrity=(value); end
 
-    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:47
+    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:48
     def validate_processing(value = T.unsafe(nil)); end
 
-    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:47
+    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:48
     def validate_processing=(value); end
 
-    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:63
+    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:65
     def version_names; end
 
-    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:63
+    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:65
     def version_names=(value); end
 
-    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:63
+    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:65
     def version_names?; end
 
-    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:63
+    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:65
     def version_options; end
 
-    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:63
+    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:65
     def version_options=(value); end
 
-    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:63
+    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:65
     def version_options?; end
 
-    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:63
+    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:65
     def versions; end
 
-    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:63
+    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:65
     def versions=(value); end
 
-    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:63
+    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:65
     def versions?; end
 
     private
 
-    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:48
+    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:49
     def __class_attr__after_callbacks; end
 
-    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:48
+    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:49
     def __class_attr__after_callbacks=(new_value); end
 
-    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:48
+    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:49
     def __class_attr__before_callbacks; end
 
-    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:48
+    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:49
     def __class_attr__before_callbacks=(new_value); end
 
-    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:47
+    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:48
     def __class_attr__cache_storage; end
 
-    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:47
+    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:48
     def __class_attr__cache_storage=(new_value); end
 
-    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:47
+    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:48
     def __class_attr__storage; end
 
-    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:47
+    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:48
     def __class_attr__storage=(new_value); end
 
-    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:53
+    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:54
     def __class_attr_filename_safeguard_checked; end
 
-    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:53
+    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:54
     def __class_attr_filename_safeguard_checked=(new_value); end
 
-    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:62
+    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:64
     def __class_attr_processors; end
 
-    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:62
+    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:64
     def __class_attr_processors=(new_value); end
 
-    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:63
+    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:65
     def __class_attr_version_names; end
 
-    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:63
+    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:65
     def __class_attr_version_names=(new_value); end
 
-    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:63
+    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:65
     def __class_attr_version_options; end
 
-    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:63
+    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:65
     def __class_attr_version_options=(new_value); end
 
-    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:63
+    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:65
     def __class_attr_versions; end
 
-    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:63
+    # pkg:gem/carrierwave#lib/carrierwave/uploader.rb:65
     def __class_attr_versions=(new_value); end
   end
 end
@@ -2965,7 +3142,7 @@ module CarrierWave::Uploader::Cache
   def retrieve_from_cache!(cache_name); end
 
   # pkg:gem/carrierwave#lib/carrierwave/uploader/cache.rb:93
-  def sanitized_file(*args, **_arg1, &block); end
+  def sanitized_file(*args, **, &block); end
 
   protected
 
@@ -2977,12 +3154,20 @@ module CarrierWave::Uploader::Cache
   # pkg:gem/carrierwave#lib/carrierwave/uploader/cache.rb:201
   def cache_id=(cache_id); end
 
-  # pkg:gem/carrierwave#lib/carrierwave/uploader/cache.rb:213
+  # pkg:gem/carrierwave#lib/carrierwave/uploader/cache.rb:217
   def cache_storage; end
+
+  # The types the file is served as by its name: that its extension names, and for a
+  # precompressed file, that the name without the compression suffix names. A name without an
+  # extension is taken as application/octet-stream, as one with an extension Marcel does not
+  # know: a web server may send it without a type, leaving the browser to guess from the content
+  #
+  # pkg:gem/carrierwave#lib/carrierwave/uploader/cache.rb:234
+  def content_types_by_extension; end
 
   # We can override the full_original_filename method in other modules
   #
-  # pkg:gem/carrierwave#lib/carrierwave/uploader/cache.rb:218
+  # pkg:gem/carrierwave#lib/carrierwave/uploader/cache.rb:222
   def full_original_filename; end
 
   # pkg:gem/carrierwave#lib/carrierwave/uploader/cache.rb:199
@@ -3020,6 +3205,12 @@ module CarrierWave::Uploader::Cache
     def _storage?; end
   end
 end
+
+# Extensions which name the encoding a web server sends the file with (gzip, br, zstd), not
+# its type: it answers a request for x.html with x.html.gz, served as x.html
+#
+# pkg:gem/carrierwave#lib/carrierwave/uploader/cache.rb:228
+CarrierWave::Uploader::Cache::CONTENT_ENCODING_EXTENSIONS = T.let(T.unsafe(nil), Array)
 
 # pkg:gem/carrierwave#lib/carrierwave/uploader/cache.rb:52
 module CarrierWave::Uploader::Cache::ClassMethods
@@ -3101,12 +3292,12 @@ module CarrierWave::Uploader::Configuration
   end
 end
 
-# pkg:gem/carrierwave#lib/carrierwave/uploader/configuration.rb:57
+# pkg:gem/carrierwave#lib/carrierwave/uploader/configuration.rb:59
 module CarrierWave::Uploader::Configuration::ClassMethods
-  # pkg:gem/carrierwave#lib/carrierwave/uploader/configuration.rb:126
+  # pkg:gem/carrierwave#lib/carrierwave/uploader/configuration.rb:128
   def add_config(name); end
 
-  # pkg:gem/carrierwave#lib/carrierwave/uploader/configuration.rb:158
+  # pkg:gem/carrierwave#lib/carrierwave/uploader/configuration.rb:160
   def add_deprecated_config(name); end
 
   # Sets the cache storage engine to be used when storing cache files with this uploader.
@@ -3127,18 +3318,18 @@ module CarrierWave::Uploader::Configuration::ClassMethods
   #     cache_storage CarrierWave::Storage::File
   #     cache_storage MyCustomStorageEngine
   #
-  # pkg:gem/carrierwave#lib/carrierwave/uploader/configuration.rb:118
+  # pkg:gem/carrierwave#lib/carrierwave/uploader/configuration.rb:120
   def cache_storage(storage = T.unsafe(nil)); end
 
-  # pkg:gem/carrierwave#lib/carrierwave/uploader/configuration.rb:124
+  # pkg:gem/carrierwave#lib/carrierwave/uploader/configuration.rb:126
   def cache_storage=(storage = T.unsafe(nil)); end
 
-  # pkg:gem/carrierwave#lib/carrierwave/uploader/configuration.rb:178
+  # pkg:gem/carrierwave#lib/carrierwave/uploader/configuration.rb:180
   def configure; end
 
   # sets configuration back to default
   #
-  # pkg:gem/carrierwave#lib/carrierwave/uploader/configuration.rb:185
+  # pkg:gem/carrierwave#lib/carrierwave/uploader/configuration.rb:187
   def reset_config; end
 
   # Sets the storage engine to be used when storing files with this uploader.
@@ -3163,10 +3354,10 @@ module CarrierWave::Uploader::Configuration::ClassMethods
   #     storage CarrierWave::Storage::File
   #     storage MyCustomStorageEngine
   #
-  # pkg:gem/carrierwave#lib/carrierwave/uploader/configuration.rb:82
+  # pkg:gem/carrierwave#lib/carrierwave/uploader/configuration.rb:84
   def storage(storage = T.unsafe(nil)); end
 
-  # pkg:gem/carrierwave#lib/carrierwave/uploader/configuration.rb:97
+  # pkg:gem/carrierwave#lib/carrierwave/uploader/configuration.rb:99
   def storage=(storage = T.unsafe(nil)); end
 end
 
@@ -3194,16 +3385,24 @@ module CarrierWave::Uploader::ContentTypeAllowlist
   #       [/(text|application)\/json/]
   #     end
   #
-  # pkg:gem/carrierwave#lib/carrierwave/uploader/content_type_allowlist.rb:31
+  # pkg:gem/carrierwave#lib/carrierwave/uploader/content_type_allowlist.rb:32
   def content_type_allowlist; end
 
   private
 
-  # pkg:gem/carrierwave#lib/carrierwave/uploader/content_type_allowlist.rb:53
+  # pkg:gem/carrierwave#lib/carrierwave/uploader/content_type_allowlist.rb:65
   def allowlisted_content_type?(allowlist, content_type); end
 
-  # pkg:gem/carrierwave#lib/carrierwave/uploader/content_type_allowlist.rb:36
+  # pkg:gem/carrierwave#lib/carrierwave/uploader/content_type_allowlist.rb:46
   def check_content_type_allowlist!(new_file); end
+
+  # Checks a file which arrived in the cache without passing through #cache!, which is
+  # what the mounted #{column}_cache= setter takes. What is checked is the uploader
+  # rather than the bytes in the cache: an uploader which rewrites them as it caches
+  # them, as an encrypting one does, answers for the content it put there.
+  #
+  # pkg:gem/carrierwave#lib/carrierwave/uploader/content_type_allowlist.rb:41
+  def recheck_content_type_allowlist!(*); end
 end
 
 # pkg:gem/carrierwave#lib/carrierwave/uploader/content_type_denylist.rb:3
@@ -3230,16 +3429,24 @@ module CarrierWave::Uploader::ContentTypeDenylist
   #       [/(text|application)\/json/]
   #     end
   #
-  # pkg:gem/carrierwave#lib/carrierwave/uploader/content_type_denylist.rb:31
+  # pkg:gem/carrierwave#lib/carrierwave/uploader/content_type_denylist.rb:32
   def content_type_denylist; end
 
   private
 
-  # pkg:gem/carrierwave#lib/carrierwave/uploader/content_type_denylist.rb:36
+  # pkg:gem/carrierwave#lib/carrierwave/uploader/content_type_denylist.rb:46
   def check_content_type_denylist!(new_file); end
 
-  # pkg:gem/carrierwave#lib/carrierwave/uploader/content_type_denylist.rb:56
+  # pkg:gem/carrierwave#lib/carrierwave/uploader/content_type_denylist.rb:68
   def denylisted_content_type?(denylist, content_type); end
+
+  # Checks a file which arrived in the cache without passing through #cache!, which is
+  # what the mounted #{column}_cache= setter takes. What is checked is the uploader
+  # rather than the bytes in the cache: an uploader which rewrites them as it caches
+  # them, as an encrypting one does, answers for the content it put there.
+  #
+  # pkg:gem/carrierwave#lib/carrierwave/uploader/content_type_denylist.rb:41
+  def recheck_content_type_denylist!(*); end
 end
 
 # pkg:gem/carrierwave#lib/carrierwave/uploader/default_url.rb:3
@@ -3270,7 +3477,7 @@ module CarrierWave::Uploader::Dimension
   #       1000..
   #     end
   #
-  # pkg:gem/carrierwave#lib/carrierwave/uploader/dimension.rb:40
+  # pkg:gem/carrierwave#lib/carrierwave/uploader/dimension.rb:41
   def height_range; end
 
   # Override this method in your uploader to provide a Range of width which
@@ -3285,13 +3492,21 @@ module CarrierWave::Uploader::Dimension
   #       1000..2000
   #     end
   #
-  # pkg:gem/carrierwave#lib/carrierwave/uploader/dimension.rb:25
+  # pkg:gem/carrierwave#lib/carrierwave/uploader/dimension.rb:26
   def width_range; end
 
   private
 
-  # pkg:gem/carrierwave#lib/carrierwave/uploader/dimension.rb:44
+  # pkg:gem/carrierwave#lib/carrierwave/uploader/dimension.rb:54
   def check_dimensions!(new_file); end
+
+  # Checks a file which arrived in the cache without passing through #cache!, which is
+  # what the mounted #{column}_cache= setter takes. What is checked is the uploader
+  # rather than the bytes in the cache: an uploader which rewrites them as it caches
+  # them, as an encrypting one does, answers for the content it put there.
+  #
+  # pkg:gem/carrierwave#lib/carrierwave/uploader/dimension.rb:49
+  def recheck_dimensions!(*); end
 end
 
 # pkg:gem/carrierwave#lib/carrierwave/uploader/download.rb:3
@@ -3371,16 +3586,24 @@ module CarrierWave::Uploader::ExtensionAllowlist
   #       [/jpe?g/, 'gif', 'png']
   #     end
   #
-  # pkg:gem/carrierwave#lib/carrierwave/uploader/extension_allowlist.rb:34
+  # pkg:gem/carrierwave#lib/carrierwave/uploader/extension_allowlist.rb:35
   def extension_allowlist; end
 
   private
 
-  # pkg:gem/carrierwave#lib/carrierwave/uploader/extension_allowlist.rb:57
+  # pkg:gem/carrierwave#lib/carrierwave/uploader/extension_allowlist.rb:67
   def allowlisted_extension?(allowlist, extension); end
 
-  # pkg:gem/carrierwave#lib/carrierwave/uploader/extension_allowlist.rb:39
+  # pkg:gem/carrierwave#lib/carrierwave/uploader/extension_allowlist.rb:49
   def check_extension_allowlist!(new_file); end
+
+  # Checks a file which arrived in the cache without passing through #cache!, which is
+  # what the mounted #{column}_cache= setter takes. What is checked is the file, as a
+  # name is the file's own: an uploader which rewrites the bytes as it caches them, as
+  # an encrypting one does, leaves the name it was given alone.
+  #
+  # pkg:gem/carrierwave#lib/carrierwave/uploader/extension_allowlist.rb:44
+  def recheck_extension_allowlist!(*); end
 end
 
 # pkg:gem/carrierwave#lib/carrierwave/uploader/extension_denylist.rb:3
@@ -3401,16 +3624,24 @@ module CarrierWave::Uploader::ExtensionDenylist
   #       [/swf/, 'tiff']
   #     end
   #
-  # pkg:gem/carrierwave#lib/carrierwave/uploader/extension_denylist.rb:34
+  # pkg:gem/carrierwave#lib/carrierwave/uploader/extension_denylist.rb:35
   def extension_denylist; end
 
   private
 
-  # pkg:gem/carrierwave#lib/carrierwave/uploader/extension_denylist.rb:39
+  # pkg:gem/carrierwave#lib/carrierwave/uploader/extension_denylist.rb:49
   def check_extension_denylist!(new_file); end
 
-  # pkg:gem/carrierwave#lib/carrierwave/uploader/extension_denylist.rb:59
+  # pkg:gem/carrierwave#lib/carrierwave/uploader/extension_denylist.rb:69
   def denylisted_extension?(denylist, extension); end
+
+  # Checks a file which arrived in the cache without passing through #cache!, which is
+  # what the mounted #{column}_cache= setter takes. What is checked is the file, as a
+  # name is the file's own: an uploader which rewrites the bytes as it caches them, as
+  # an encrypting one does, leaves the name it was given alone.
+  #
+  # pkg:gem/carrierwave#lib/carrierwave/uploader/extension_denylist.rb:44
+  def recheck_extension_denylist!(*); end
 end
 
 # pkg:gem/carrierwave#lib/carrierwave/uploader/file_size.rb:5
@@ -3429,13 +3660,21 @@ module CarrierWave::Uploader::FileSize
   #       3256...5748
   #     end
   #
-  # pkg:gem/carrierwave#lib/carrierwave/uploader/file_size.rb:25
+  # pkg:gem/carrierwave#lib/carrierwave/uploader/file_size.rb:26
   def size_range; end
 
   private
 
-  # pkg:gem/carrierwave#lib/carrierwave/uploader/file_size.rb:29
+  # pkg:gem/carrierwave#lib/carrierwave/uploader/file_size.rb:39
   def check_size!(new_file); end
+
+  # Checks a file which arrived in the cache without passing through #cache!, which is
+  # what the mounted #{column}_cache= setter takes. What is checked is the uploader
+  # rather than the bytes in the cache: an uploader which rewrites them as it caches
+  # them, as an encrypting one does, answers for the content it put there.
+  #
+  # pkg:gem/carrierwave#lib/carrierwave/uploader/file_size.rb:34
+  def recheck_size!(*); end
 end
 
 # pkg:gem/carrierwave#lib/carrierwave/uploader/mountable.rb:3
@@ -3934,7 +4173,7 @@ module CarrierWave::Uploader::Versions
   def version_active?(name); end
 
   # pkg:gem/carrierwave#lib/carrierwave/uploader/versions.rb:225
-  def version_exists?(*args, **_arg1, &block); end
+  def version_exists?(*args, **, &block); end
 
   # === Returns
   #
@@ -4035,7 +4274,7 @@ class CarrierWave::Uploader::Versions::Builder
   private
 
   # pkg:gem/carrierwave#lib/carrierwave/uploader/versions.rb:82
-  def respond_to_missing?(*_arg0); end
+  def respond_to_missing?(*); end
 end
 
 # pkg:gem/carrierwave#lib/carrierwave/uploader/versions.rb:113
@@ -4202,7 +4441,7 @@ module CarrierWave::Vips
   #
   #     image.convert(:png)
   #
-  # pkg:gem/carrierwave#lib/carrierwave/processing/vips.rb:104
+  # pkg:gem/carrierwave#lib/carrierwave/processing/vips.rb:121
   def convert(format, page = T.unsafe(nil)); end
 
   # Crop the image to the contents of a box positioned at [left] and [top], with the dimensions given
@@ -4220,7 +4459,7 @@ module CarrierWave::Vips
   #
   # [Vips::Image] additional manipulations to perform
   #
-  # pkg:gem/carrierwave#lib/carrierwave/processing/vips.rb:231
+  # pkg:gem/carrierwave#lib/carrierwave/processing/vips.rb:248
   def crop(left, top, width, height, combine_options: T.unsafe(nil)); end
 
   # Returns the height of the image in pixels.
@@ -4229,7 +4468,7 @@ module CarrierWave::Vips
   #
   # [Integer] the image's height in pixels
   #
-  # pkg:gem/carrierwave#lib/carrierwave/processing/vips.rb:260
+  # pkg:gem/carrierwave#lib/carrierwave/processing/vips.rb:277
   def height; end
 
   # Resize the image to fit within the specified dimensions while retaining
@@ -4253,7 +4492,7 @@ module CarrierWave::Vips
   #
   # [Vips::Image] additional manipulations to perform
   #
-  # pkg:gem/carrierwave#lib/carrierwave/processing/vips.rb:206
+  # pkg:gem/carrierwave#lib/carrierwave/processing/vips.rb:223
   def resize_and_pad(width, height, background = T.unsafe(nil), gravity = T.unsafe(nil), alpha = T.unsafe(nil), combine_options: T.unsafe(nil)); end
 
   # Resize the image to fit within the specified dimensions while retaining
@@ -4270,7 +4509,7 @@ module CarrierWave::Vips
   #
   # [Vips::Image] additional manipulations to perform
   #
-  # pkg:gem/carrierwave#lib/carrierwave/processing/vips.rb:176
+  # pkg:gem/carrierwave#lib/carrierwave/processing/vips.rb:193
   def resize_to_fill(width, height, _gravity = T.unsafe(nil), combine_options: T.unsafe(nil)); end
 
   # Resize the image to fit within the specified dimensions while retaining
@@ -4287,7 +4526,7 @@ module CarrierWave::Vips
   #
   # [Vips::Image] additional manipulations to perform
   #
-  # pkg:gem/carrierwave#lib/carrierwave/processing/vips.rb:152
+  # pkg:gem/carrierwave#lib/carrierwave/processing/vips.rb:169
   def resize_to_fit(width, height, combine_options: T.unsafe(nil)); end
 
   # Resize the image to fit within the specified dimensions while retaining
@@ -4305,7 +4544,7 @@ module CarrierWave::Vips
   #
   # [Vips::Image] additional manipulations to perform
   #
-  # pkg:gem/carrierwave#lib/carrierwave/processing/vips.rb:128
+  # pkg:gem/carrierwave#lib/carrierwave/processing/vips.rb:145
   def resize_to_limit(width, height, combine_options: T.unsafe(nil)); end
 
   # Process the image with vip, using the ImageProcessing gem. This
@@ -4327,7 +4566,7 @@ module CarrierWave::Vips
   #
   # [CarrierWave::ProcessingError] if processing failed.
   #
-  # pkg:gem/carrierwave#lib/carrierwave/processing/vips.rb:282
+  # pkg:gem/carrierwave#lib/carrierwave/processing/vips.rb:299
   def vips!; end
 
   # Returns the width of the image in pixels.
@@ -4336,35 +4575,43 @@ module CarrierWave::Vips
   #
   # [Integer] the image's width in pixels
   #
-  # pkg:gem/carrierwave#lib/carrierwave/processing/vips.rb:249
+  # pkg:gem/carrierwave#lib/carrierwave/processing/vips.rb:266
   def width; end
 
   private
 
-  # pkg:gem/carrierwave#lib/carrierwave/processing/vips.rb:303
+  # pkg:gem/carrierwave#lib/carrierwave/processing/vips.rb:320
   def resolve_dimensions(*dimensions); end
 
-  # pkg:gem/carrierwave#lib/carrierwave/processing/vips.rb:310
+  # pkg:gem/carrierwave#lib/carrierwave/processing/vips.rb:327
   def vips_image; end
+
+  class << self
+    # Loads libvips and has it block its untrusted operations, once.
+    # See "libvips untrusted operations" in the README.
+    #
+    # pkg:gem/carrierwave#lib/carrierwave/processing/vips.rb:63
+    def load_vips; end
+  end
 end
 
-# pkg:gem/carrierwave#lib/carrierwave/processing/vips.rb:61
+# pkg:gem/carrierwave#lib/carrierwave/processing/vips.rb:78
 module CarrierWave::Vips::ClassMethods
-  # pkg:gem/carrierwave#lib/carrierwave/processing/vips.rb:62
+  # pkg:gem/carrierwave#lib/carrierwave/processing/vips.rb:79
   def convert(format); end
 
-  # pkg:gem/carrierwave#lib/carrierwave/processing/vips.rb:82
+  # pkg:gem/carrierwave#lib/carrierwave/processing/vips.rb:99
   def crop(left, top, width, height); end
 
-  # pkg:gem/carrierwave#lib/carrierwave/processing/vips.rb:78
+  # pkg:gem/carrierwave#lib/carrierwave/processing/vips.rb:95
   def resize_and_pad(width, height, background = T.unsafe(nil), gravity = T.unsafe(nil), alpha = T.unsafe(nil)); end
 
-  # pkg:gem/carrierwave#lib/carrierwave/processing/vips.rb:74
+  # pkg:gem/carrierwave#lib/carrierwave/processing/vips.rb:91
   def resize_to_fill(width, height, gravity = T.unsafe(nil)); end
 
-  # pkg:gem/carrierwave#lib/carrierwave/processing/vips.rb:70
+  # pkg:gem/carrierwave#lib/carrierwave/processing/vips.rb:87
   def resize_to_fit(width, height); end
 
-  # pkg:gem/carrierwave#lib/carrierwave/processing/vips.rb:66
+  # pkg:gem/carrierwave#lib/carrierwave/processing/vips.rb:83
   def resize_to_limit(width, height); end
 end

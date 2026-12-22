@@ -692,10 +692,10 @@ class Zip::Entry
   # pkg:gem/rubyzip#lib/zip/entry.rb:76
   def initialize(zipfile = T.unsafe(nil), name = T.unsafe(nil), comment: T.unsafe(nil), size: T.unsafe(nil), compressed_size: T.unsafe(nil), crc: T.unsafe(nil), compression_method: T.unsafe(nil), compression_level: T.unsafe(nil), time: T.unsafe(nil), extra: T.unsafe(nil)); end
 
-  # pkg:gem/rubyzip#lib/zip/entry.rb:672
+  # pkg:gem/rubyzip#lib/zip/entry.rb:677
   def <=>(other); end
 
-  # pkg:gem/rubyzip#lib/zip/entry.rb:663
+  # pkg:gem/rubyzip#lib/zip/entry.rb:668
   def ==(other); end
 
   # Does this entry return time fields with accurate timezone information?
@@ -724,19 +724,19 @@ class Zip::Entry
   # pkg:gem/rubyzip#lib/zip/entry.rb:290
   def cdir_header_size; end
 
-  # pkg:gem/rubyzip#lib/zip/entry.rb:528
+  # pkg:gem/rubyzip#lib/zip/entry.rb:533
   def check_c_dir_entry_comment_size; end
 
-  # pkg:gem/rubyzip#lib/zip/entry.rb:522
+  # pkg:gem/rubyzip#lib/zip/entry.rb:527
   def check_c_dir_entry_signature; end
 
-  # pkg:gem/rubyzip#lib/zip/entry.rb:516
+  # pkg:gem/rubyzip#lib/zip/entry.rb:521
   def check_c_dir_entry_static_header_length(buf); end
 
   # pkg:gem/rubyzip#lib/zip/entry.rb:70
   def check_name(name); end
 
-  # pkg:gem/rubyzip#lib/zip/entry.rb:767
+  # pkg:gem/rubyzip#lib/zip/entry.rb:776
   def clean_up; end
 
   # pkg:gem/rubyzip#lib/zip/entry.rb:27
@@ -826,7 +826,7 @@ class Zip::Entry
   # pkg:gem/rubyzip#lib/zip/entry.rb:236
   def file?; end
 
-  # pkg:gem/rubyzip#lib/zip/entry.rb:564
+  # pkg:gem/rubyzip#lib/zip/entry.rb:569
   def file_stat(path); end
 
   # pkg:gem/rubyzip#lib/zip/entry.rb:226
@@ -850,20 +850,24 @@ class Zip::Entry
   # pkg:gem/rubyzip#lib/zip/entry.rb:230
   def ftype; end
 
-  # pkg:gem/rubyzip#lib/zip/entry.rb:711
+  # pkg:gem/rubyzip#lib/zip/entry.rb:720
   def gather_fileinfo_from_srcpath(src_path); end
 
-  # pkg:gem/rubyzip#lib/zip/entry.rb:572
+  # pkg:gem/rubyzip#lib/zip/entry.rb:577
   def get_extra_attributes_from_path(path); end
 
   # Returns an IO like object for the given ZipEntry.
   # Optional decrypter can be provided for an encrypted entry
+  #
+  # Unless `Zip.validate_entry_sizes` is `false`, reading from the stream
+  # raises EntrySizeError if the entry holds more data than its #size.
+  #
   # Warning: may behave weird with symlinks.
   #
-  # pkg:gem/rubyzip#lib/zip/entry.rb:679
+  # pkg:gem/rubyzip#lib/zip/entry.rb:688
   def get_input_stream(decrypter: T.unsafe(nil), &block); end
 
-  # pkg:gem/rubyzip#lib/zip/entry.rb:759
+  # pkg:gem/rubyzip#lib/zip/entry.rb:768
   def get_raw_input_stream(&block); end
 
   # pkg:gem/rubyzip#lib/zip/entry.rb:31
@@ -948,13 +952,13 @@ class Zip::Entry
   # pkg:gem/rubyzip#lib/zip/entry.rb:38
   def orig_unix_uid=(_arg0); end
 
-  # pkg:gem/rubyzip#lib/zip/entry.rb:609
+  # pkg:gem/rubyzip#lib/zip/entry.rb:614
   def pack_c_dir_entry; end
 
-  # pkg:gem/rubyzip#lib/zip/entry.rb:430
+  # pkg:gem/rubyzip#lib/zip/entry.rb:435
   def pack_local_entry; end
 
-  # pkg:gem/rubyzip#lib/zip/entry.rb:753
+  # pkg:gem/rubyzip#lib/zip/entry.rb:762
   def parent_as_string; end
 
   # Called by `AESEncrypter#prepare_entry` before the local header is first
@@ -964,13 +968,13 @@ class Zip::Entry
   # pkg:gem/rubyzip#lib/zip/entry.rb:214
   def prep_aes_extra(vendor_version, strength); end
 
-  # pkg:gem/rubyzip#lib/zip/entry.rb:542
+  # pkg:gem/rubyzip#lib/zip/entry.rb:547
   def read_c_dir_entry(io); end
 
-  # pkg:gem/rubyzip#lib/zip/entry.rb:534
+  # pkg:gem/rubyzip#lib/zip/entry.rb:539
   def read_extra_field(buf, local: T.unsafe(nil)); end
 
-  # pkg:gem/rubyzip#lib/zip/entry.rb:386
+  # pkg:gem/rubyzip#lib/zip/entry.rb:391
   def read_local_entry(io); end
 
   # pkg:gem/rubyzip#lib/zip/entry.rb:27
@@ -994,19 +998,19 @@ class Zip::Entry
   # Returns the absolute path that `entry_path` would be extracted to within
   # `destination_directory`, or nil if that path would fall outside of it.
   #
-  # pkg:gem/rubyzip#lib/zip/entry.rb:335
+  # pkg:gem/rubyzip#lib/zip/entry.rb:340
   def safe_extract_path(destination_directory = T.unsafe(nil), entry_path = T.unsafe(nil)); end
 
   # pkg:gem/rubyzip#lib/zip/entry.rb:42
   def set_default_vars_values; end
 
-  # pkg:gem/rubyzip#lib/zip/entry.rb:595
+  # pkg:gem/rubyzip#lib/zip/entry.rb:600
   def set_extra_attributes_on_path(dest_path); end
 
-  # pkg:gem/rubyzip#lib/zip/entry.rb:486
+  # pkg:gem/rubyzip#lib/zip/entry.rb:491
   def set_ftype_from_c_dir_entry; end
 
-  # pkg:gem/rubyzip#lib/zip/entry.rb:583
+  # pkg:gem/rubyzip#lib/zip/entry.rb:588
   def set_unix_attributes_on_path(dest_path); end
 
   # The uncompressed size of the entry.
@@ -1036,7 +1040,7 @@ class Zip::Entry
   # pkg:gem/rubyzip#lib/zip/entry.rb:156
   def time=(value, component: T.unsafe(nil)); end
 
-  # pkg:gem/rubyzip#lib/zip/entry.rb:342
+  # pkg:gem/rubyzip#lib/zip/entry.rb:347
   def to_s; end
 
   # pkg:gem/rubyzip#lib/zip/entry.rb:27
@@ -1057,10 +1061,10 @@ class Zip::Entry
   # pkg:gem/rubyzip#lib/zip/entry.rb:27
   def unix_uid=(param); end
 
-  # pkg:gem/rubyzip#lib/zip/entry.rb:465
+  # pkg:gem/rubyzip#lib/zip/entry.rb:470
   def unpack_c_dir_entry(buf); end
 
-  # pkg:gem/rubyzip#lib/zip/entry.rb:371
+  # pkg:gem/rubyzip#lib/zip/entry.rb:376
   def unpack_local_entry(buf); end
 
   # check before rewriting an entry (after file sizes are known)
@@ -1069,13 +1073,13 @@ class Zip::Entry
   # pkg:gem/rubyzip#lib/zip/entry.rb:280
   def verify_local_header_size!; end
 
-  # pkg:gem/rubyzip#lib/zip/entry.rb:633
+  # pkg:gem/rubyzip#lib/zip/entry.rb:638
   def write_c_dir_entry(io, suppress_extra_fields: T.unsafe(nil)); end
 
-  # pkg:gem/rubyzip#lib/zip/entry.rb:445
+  # pkg:gem/rubyzip#lib/zip/entry.rb:450
   def write_local_entry(io, suppress_extra_fields: T.unsafe(nil), rewrite: T.unsafe(nil)); end
 
-  # pkg:gem/rubyzip#lib/zip/entry.rb:740
+  # pkg:gem/rubyzip#lib/zip/entry.rb:749
   def write_to_zip_output_stream(zip_output_stream); end
 
   # Does this entry use the ZIP64 extensions?
@@ -1085,33 +1089,33 @@ class Zip::Entry
 
   private
 
-  # pkg:gem/rubyzip#lib/zip/entry.rb:815
+  # pkg:gem/rubyzip#lib/zip/entry.rb:824
   def create_directory(dest_path); end
 
-  # pkg:gem/rubyzip#lib/zip/entry.rb:789
+  # pkg:gem/rubyzip#lib/zip/entry.rb:798
   def create_file(dest_path, _continue_on_exists_proc = T.unsafe(nil)); end
 
   # BUG: create_symlink() does not use &block
   #
-  # pkg:gem/rubyzip#lib/zip/entry.rb:829
+  # pkg:gem/rubyzip#lib/zip/entry.rb:838
   def create_symlink(dest_path); end
 
-  # pkg:gem/rubyzip#lib/zip/entry.rb:849
+  # pkg:gem/rubyzip#lib/zip/entry.rb:858
   def parse_aes_extra; end
 
   # apply missing data from the zip64 extra information field, if present
   # (required when file sizes exceed 2**32, but can be used for all files)
   #
-  # pkg:gem/rubyzip#lib/zip/entry.rb:837
+  # pkg:gem/rubyzip#lib/zip/entry.rb:846
   def parse_zip64_extra(for_local_header); end
 
-  # pkg:gem/rubyzip#lib/zip/entry.rb:909
+  # pkg:gem/rubyzip#lib/zip/entry.rb:918
   def prep_cdir_zip64_extra; end
 
-  # pkg:gem/rubyzip#lib/zip/entry.rb:892
+  # pkg:gem/rubyzip#lib/zip/entry.rb:901
   def prep_local_zip64_extra; end
 
-  # pkg:gem/rubyzip#lib/zip/entry.rb:773
+  # pkg:gem/rubyzip#lib/zip/entry.rb:782
   def read_local_header_fields(io); end
 
   # For DEFLATED compression *only*: set the general purpose flags 1 and 2 to
@@ -1123,24 +1127,24 @@ class Zip::Entry
   #
   # It's safe to simply OR these flags here as compression_level is read only.
   #
-  # pkg:gem/rubyzip#lib/zip/entry.rb:878
+  # pkg:gem/rubyzip#lib/zip/entry.rb:887
   def set_compression_level_flags; end
 
-  # pkg:gem/rubyzip#lib/zip/entry.rb:783
+  # pkg:gem/rubyzip#lib/zip/entry.rb:792
   def set_time(binary_dos_date, binary_dos_time); end
 
   # AES-encrypted entries always store `COMPRESSION_METHOD_AES` (99) on the
   # wire; the real compression method lives in the AES extra field instead
   # (see `parse_aes_extra`, which reverses this on read).
   #
-  # pkg:gem/rubyzip#lib/zip/entry.rb:866
+  # pkg:gem/rubyzip#lib/zip/entry.rb:875
   def stored_compression_method; end
 
   class << self
-    # pkg:gem/rubyzip#lib/zip/entry.rb:347
+    # pkg:gem/rubyzip#lib/zip/entry.rb:352
     def read_c_dir_entry(io); end
 
-    # pkg:gem/rubyzip#lib/zip/entry.rb:360
+    # pkg:gem/rubyzip#lib/zip/entry.rb:365
     def read_local_entry(io); end
   end
 end
@@ -1868,7 +1872,7 @@ class Zip::File
 
   # Convenience method for adding the contents of a file to the archive
   #
-  # pkg:gem/rubyzip#lib/zip/file.rb:269
+  # pkg:gem/rubyzip#lib/zip/file.rb:275
   def add(entry, src_path, &continue_on_exists_proc); end
 
   # Recursively adds the contents of `src_dir` to the archive, nested
@@ -1880,18 +1884,18 @@ class Zip::File
   # limits how many directory levels below `src_dir` are walked; anything
   # deeper is skipped, also with a warning (default: 16).
   #
-  # pkg:gem/rubyzip#lib/zip/file.rb:301
+  # pkg:gem/rubyzip#lib/zip/file.rb:307
   def add_recursive(src_dir, prefix: T.unsafe(nil), max_depth: T.unsafe(nil), &continue_on_exists_proc); end
 
   # Convenience method for adding the contents of a file to the archive
   # in Stored format (uncompressed)
   #
-  # pkg:gem/rubyzip#lib/zip/file.rb:286
+  # pkg:gem/rubyzip#lib/zip/file.rb:292
   def add_stored(entry, src_path, &continue_on_exists_proc); end
 
   # Closes the zip file committing any changes that has been made.
   #
-  # pkg:gem/rubyzip#lib/zip/file.rb:438
+  # pkg:gem/rubyzip#lib/zip/file.rb:444
   def close; end
 
   # pkg:gem/rubyzip#lib/zip/file.rb:72
@@ -1903,13 +1907,13 @@ class Zip::File
   # Commits changes that has been made since the previous commit to
   # the zip archive.
   #
-  # pkg:gem/rubyzip#lib/zip/file.rb:411
+  # pkg:gem/rubyzip#lib/zip/file.rb:417
   def commit; end
 
   # Returns true if any changes has been made to this archive since
   # the previous commit
   #
-  # pkg:gem/rubyzip#lib/zip/file.rb:444
+  # pkg:gem/rubyzip#lib/zip/file.rb:450
   def commit_required?; end
 
   # pkg:gem/rubyzip#lib/zip/file.rb:72
@@ -1930,7 +1934,7 @@ class Zip::File
   # can't represent more than one entry's content). Pass the specific
   # Zip::Entry to target a particular duplicate.
   #
-  # pkg:gem/rubyzip#lib/zip/file.rb:359
+  # pkg:gem/rubyzip#lib/zip/file.rb:365
   def extract(entry, entry_path = T.unsafe(nil), destination_directory: T.unsafe(nil), &block); end
 
   # Extracts every entry in the archive into `destination_directory`,
@@ -1943,7 +1947,7 @@ class Zip::File
   # NB: The caller is responsible for making sure `destination_directory` is
   # safe, if it is passed.
   #
-  # pkg:gem/rubyzip#lib/zip/file.rb:377
+  # pkg:gem/rubyzip#lib/zip/file.rb:383
   def extract_all(destination_directory = T.unsafe(nil), &block); end
 
   # Searches for entry with the specified name. Returns nil if no entry
@@ -1951,13 +1955,13 @@ class Zip::File
   # it returns an Array of every entry matching that name (empty if there
   # are none). See also get_entry
   #
-  # pkg:gem/rubyzip#lib/zip/file.rb:458
+  # pkg:gem/rubyzip#lib/zip/file.rb:464
   def find_entry(entry_name); end
 
   # Searches for an entry just as find_entry, but throws Errno::ENOENT
   # if no entry is found.
   #
-  # pkg:gem/rubyzip#lib/zip/file.rb:472
+  # pkg:gem/rubyzip#lib/zip/file.rb:478
   def get_entry(entry); end
 
   # Returns an input stream to the specified entry. If a block is passed
@@ -1969,7 +1973,10 @@ class Zip::File
   # that name, the first matching entry is used. Pass the specific
   # Zip::Entry (e.g. from #find_entry) to target a particular duplicate.
   #
-  # pkg:gem/rubyzip#lib/zip/file.rb:214
+  # Unless Zip.validate_entry_sizes is false, reading from the stream raises
+  # EntrySizeError if the entry holds more data than its declared size.
+  #
+  # pkg:gem/rubyzip#lib/zip/file.rb:217
   def get_input_stream(entry, &a_proc); end
 
   # Returns an output stream to the specified entry. If entry is not an instance
@@ -1981,7 +1988,7 @@ class Zip::File
   # If an entry with the same name already exists, it is replaced (as with
   # ::File.open(path, 'w')), regardless of Zip.allow_duplicate_entry_names.
   #
-  # pkg:gem/rubyzip#lib/zip/file.rb:228
+  # pkg:gem/rubyzip#lib/zip/file.rb:231
   def get_output_stream(entry, permissions: T.unsafe(nil), comment: T.unsafe(nil), extra: T.unsafe(nil), compressed_size: T.unsafe(nil), crc: T.unsafe(nil), compression_method: T.unsafe(nil), compression_level: T.unsafe(nil), size: T.unsafe(nil), time: T.unsafe(nil), &a_proc); end
 
   # pkg:gem/rubyzip#lib/zip/file.rb:72
@@ -1989,7 +1996,7 @@ class Zip::File
 
   # Creates a directory
   #
-  # pkg:gem/rubyzip#lib/zip/file.rb:481
+  # pkg:gem/rubyzip#lib/zip/file.rb:487
   def mkdir(entry_name, permission = T.unsafe(nil)); end
 
   # The name of this zip archive.
@@ -1997,9 +2004,12 @@ class Zip::File
   # pkg:gem/rubyzip#lib/zip/file.rb:61
   def name; end
 
-  # Returns a string containing the contents of the specified entry
+  # Returns a string containing the contents of the specified entry.
   #
-  # pkg:gem/rubyzip#lib/zip/file.rb:264
+  # Unless Zip.validate_entry_sizes is false, raises EntrySizeError if the
+  # entry holds more data than its declared size.
+  #
+  # pkg:gem/rubyzip#lib/zip/file.rb:270
   def read(entry); end
 
   # Removes the specified entry. If +entry+ is a name (rather than a
@@ -2007,7 +2017,7 @@ class Zip::File
   # matching that name is removed. Pass the specific Zip::Entry to remove
   # only that one.
   #
-  # pkg:gem/rubyzip#lib/zip/file.rb:316
+  # pkg:gem/rubyzip#lib/zip/file.rb:322
   def remove(entry); end
 
   # Renames the specified entry. If +entry+ is a name (rather than a
@@ -2015,13 +2025,13 @@ class Zip::File
   # matching that name is renamed. Pass the specific Zip::Entry to rename
   # only that one.
   #
-  # pkg:gem/rubyzip#lib/zip/file.rb:330
+  # pkg:gem/rubyzip#lib/zip/file.rb:336
   def rename(entry, new_name, &continue_on_exists_proc); end
 
   # Replaces the specified entry with the contents of src_path (from
   # the file system).
   #
-  # pkg:gem/rubyzip#lib/zip/file.rb:342
+  # pkg:gem/rubyzip#lib/zip/file.rb:348
   def replace(entry, src_path); end
 
   # default -> false.
@@ -2059,26 +2069,26 @@ class Zip::File
 
   # Returns the name of the zip archive
   #
-  # pkg:gem/rubyzip#lib/zip/file.rb:259
+  # pkg:gem/rubyzip#lib/zip/file.rb:262
   def to_s; end
 
   # Write buffer write changes to buffer and return
   #
-  # pkg:gem/rubyzip#lib/zip/file.rb:428
+  # pkg:gem/rubyzip#lib/zip/file.rb:434
   def write_buffer(io = T.unsafe(nil)); end
 
   private
 
-  # pkg:gem/rubyzip#lib/zip/file.rb:523
+  # pkg:gem/rubyzip#lib/zip/file.rb:529
   def add_recursive_dir(entry_prefix, src_dir, depth, max_depth, continue_on_exists_proc); end
 
-  # pkg:gem/rubyzip#lib/zip/file.rb:491
+  # pkg:gem/rubyzip#lib/zip/file.rb:497
   def apply_restore_options(entry); end
 
-  # pkg:gem/rubyzip#lib/zip/file.rb:578
+  # pkg:gem/rubyzip#lib/zip/file.rb:584
   def check_entry_exists(entry_name, continue_on_exists_proc, proc_name); end
 
-  # pkg:gem/rubyzip#lib/zip/file.rb:590
+  # pkg:gem/rubyzip#lib/zip/file.rb:596
   def check_file(path); end
 
   # Extracts a directory entry for `extract_all`. A directory's permissions
@@ -2087,20 +2097,20 @@ class Zip::File
   # inside `destination_directory`, are recorded in `created_dirs` for that;
   # anything that already exists (including symlinks) is left alone.
   #
-  # pkg:gem/rubyzip#lib/zip/file.rb:502
+  # pkg:gem/rubyzip#lib/zip/file.rb:508
   def extract_all_directory(entry, destination_directory, created_dirs, &block); end
 
-  # pkg:gem/rubyzip#lib/zip/file.rb:546
+  # pkg:gem/rubyzip#lib/zip/file.rb:552
   def initialize_cdir(path_or_io, buffer: T.unsafe(nil)); end
 
-  # pkg:gem/rubyzip#lib/zip/file.rb:594
+  # pkg:gem/rubyzip#lib/zip/file.rb:600
   def on_success_replace; end
 
   # Resolves +entry+ to an Array of the Zip::Entry objects it refers to:
   # exactly [entry] if it's already a Zip::Entry, otherwise every entry
   # matching that name (one, unless Zip.allow_duplicate_entry_names is on).
   #
-  # pkg:gem/rubyzip#lib/zip/file.rb:516
+  # pkg:gem/rubyzip#lib/zip/file.rb:522
   def resolve_entries(entry); end
 
   class << self
@@ -2417,10 +2427,10 @@ class Zip::Inflater < ::Zip::Decompressor
 
   # Alias for compatibility. Remove for version 4.
   #
-  # pkg:gem/rubyzip#lib/zip/inflater.rb:29
+  # pkg:gem/rubyzip#lib/zip/inflater.rb:30
   def eof; end
 
-  # pkg:gem/rubyzip#lib/zip/inflater.rb:24
+  # pkg:gem/rubyzip#lib/zip/inflater.rb:25
   def eof?; end
 
   # pkg:gem/rubyzip#lib/zip/inflater.rb:12
@@ -2428,10 +2438,10 @@ class Zip::Inflater < ::Zip::Decompressor
 
   private
 
-  # pkg:gem/rubyzip#lib/zip/inflater.rb:47
+  # pkg:gem/rubyzip#lib/zip/inflater.rb:48
   def input_finished?; end
 
-  # pkg:gem/rubyzip#lib/zip/inflater.rb:33
+  # pkg:gem/rubyzip#lib/zip/inflater.rb:34
   def produce_input; end
 end
 
@@ -2471,10 +2481,14 @@ end
 #     end
 #   end
 #
+# Unless `Zip.validate_entry_sizes` is `false`, reading raises
+# EntrySizeError if an entry holds more data than its declared size. This
+# cannot be checked for entries that do not declare a size.
+#
 # java.util.zip.ZipInputStream is the original inspiration for this
 # class.
 #
-# pkg:gem/rubyzip#lib/zip/input_stream.rb:43
+# pkg:gem/rubyzip#lib/zip/input_stream.rb:47
 class Zip::InputStream
   include ::Enumerable
   include ::Zip::IOExtras::FakeIO
@@ -2488,12 +2502,12 @@ class Zip::InputStream
   # @param offset [Integer] offset in the IO/StringIO
   # This method also accepts the standard IO encoding options:
   #
-  # pkg:gem/rubyzip#lib/zip/input_stream.rb:56
+  # pkg:gem/rubyzip#lib/zip/input_stream.rb:60
   def initialize(context, offset: T.unsafe(nil), decrypter: T.unsafe(nil), **opts); end
 
   # Close this InputStream. All further IO will raise an IOError.
   #
-  # pkg:gem/rubyzip#lib/zip/input_stream.rb:66
+  # pkg:gem/rubyzip#lib/zip/input_stream.rb:70
   def close; end
 
   # Returns an Entry object and positions the stream at the beginning of
@@ -2501,17 +2515,17 @@ class Zip::InputStream
   # InputStream before reading from the first entry in the archive.
   # Returns nil when there are no more entries.
   #
-  # pkg:gem/rubyzip#lib/zip/input_stream.rb:74
+  # pkg:gem/rubyzip#lib/zip/input_stream.rb:78
   def get_next_entry; end
 
   # Rewinds the stream to the beginning of the current entry.
   #
-  # pkg:gem/rubyzip#lib/zip/input_stream.rb:85
+  # pkg:gem/rubyzip#lib/zip/input_stream.rb:92
   def rewind; end
 
   # Returns the size of the current entry, or `nil` if there isn't one.
   #
-  # pkg:gem/rubyzip#lib/zip/input_stream.rb:120
+  # pkg:gem/rubyzip#lib/zip/input_stream.rb:127
   def size; end
 
   # Modelled after IO#sysread.
@@ -2526,33 +2540,33 @@ class Zip::InputStream
   # This method should not be used with buffered input stream-reader methods,
   # such as #read, #readline, #gets.
   #
-  # pkg:gem/rubyzip#lib/zip/input_stream.rb:105
+  # pkg:gem/rubyzip#lib/zip/input_stream.rb:112
   def sysread(maxlen = T.unsafe(nil), out_string = T.unsafe(nil)); end
 
   protected
 
-  # pkg:gem/rubyzip#lib/zip/input_stream.rb:169
+  # pkg:gem/rubyzip#lib/zip/input_stream.rb:177
   def assemble_io; end
 
-  # pkg:gem/rubyzip#lib/zip/input_stream.rb:216
+  # pkg:gem/rubyzip#lib/zip/input_stream.rb:224
   def decompressed_size; end
 
-  # pkg:gem/rubyzip#lib/zip/input_stream.rb:203
+  # pkg:gem/rubyzip#lib/zip/input_stream.rb:211
   def get_decompressor(io); end
 
-  # pkg:gem/rubyzip#lib/zip/input_stream.rb:182
+  # pkg:gem/rubyzip#lib/zip/input_stream.rb:190
   def get_decrypted_io; end
 
-  # pkg:gem/rubyzip#lib/zip/input_stream.rb:144
+  # pkg:gem/rubyzip#lib/zip/input_stream.rb:151
   def get_io(io_or_file, offset = T.unsafe(nil)); end
 
-  # pkg:gem/rubyzip#lib/zip/input_stream.rb:231
+  # pkg:gem/rubyzip#lib/zip/input_stream.rb:240
   def input_finished?; end
 
-  # pkg:gem/rubyzip#lib/zip/input_stream.rb:156
+  # pkg:gem/rubyzip#lib/zip/input_stream.rb:163
   def open_entry; end
 
-  # pkg:gem/rubyzip#lib/zip/input_stream.rb:225
+  # pkg:gem/rubyzip#lib/zip/input_stream.rb:233
   def produce_input(maxlen = T.unsafe(nil)); end
 
   private
@@ -2561,15 +2575,35 @@ class Zip::InputStream
   # authentication code, so make sure that they are consistent with each
   # other before trusting them.
   #
-  # pkg:gem/rubyzip#lib/zip/input_stream.rb:241
+  # pkg:gem/rubyzip#lib/zip/input_stream.rb:285
   def check_aes_sizes(payload_size); end
+
+  # As in `Entry#extract`, make sure that we never return more data than the
+  # entry declares, so that callers can trust `Entry#size`.
+  #
+  # pkg:gem/rubyzip#lib/zip/input_stream.rb:259
+  def check_entry_size(output); end
+
+  # The size the caller can see: the central directory's, if we have it.
+  # Returns `nil` if there is nothing to check against, which includes
+  # streamed entries that do not declare a size in their local header.
+  #
+  # pkg:gem/rubyzip#lib/zip/input_stream.rb:273
+  def entry_size_limit; end
+
+  # Never ask for more than one byte beyond the declared size of the entry.
+  # That is enough to detect an entry that is larger than it claims to be,
+  # without having to hold all of it in memory first.
+  #
+  # pkg:gem/rubyzip#lib/zip/input_stream.rb:250
+  def limit_to_entry_size(maxlen); end
 
   # The decompressor decides when it has reached the end of an entry, based
   # on data that is not covered by any integrity check, so once it has
   # finished, make sure that all of the encrypted data has been consumed
   # and verified.
   #
-  # pkg:gem/rubyzip#lib/zip/input_stream.rb:253
+  # pkg:gem/rubyzip#lib/zip/input_stream.rb:297
   def verify_entry_integrity; end
 
   class << self
@@ -2577,12 +2611,12 @@ class Zip::InputStream
     # stream is passed to the block and closed when the block
     # returns.
     #
-    # pkg:gem/rubyzip#lib/zip/input_stream.rb:130
+    # pkg:gem/rubyzip#lib/zip/input_stream.rb:137
     def open(filename_or_io, offset: T.unsafe(nil), decrypter: T.unsafe(nil), **opts); end
   end
 end
 
-# pkg:gem/rubyzip#lib/zip/input_stream.rb:44
+# pkg:gem/rubyzip#lib/zip/input_stream.rb:48
 Zip::InputStream::CHUNK_SIZE = T.let(T.unsafe(nil), Integer)
 
 # pkg:gem/rubyzip#lib/zip/constants.rb:11

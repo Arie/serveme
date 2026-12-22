@@ -1512,6 +1512,17 @@ RSpec.describe AiCommandHandler do
     end
   end
 
+  describe 'conditions' do
+    define_method(:refusal) { |command| handler.send(:rejected_command_reason, command) }
+
+    it 'refuses condition 88, which crashes the server' do
+      expect(refusal("sm_addcond #4 88")).to start_with("Sorry, that condition crashes the server")
+      expect(refusal("sm_addcond @all 88 10")).to start_with("Sorry, that condition crashes the server")
+      expect(refusal("sm_addcond #4 8")).to be_nil
+      expect(refusal("sm_addcond #88 64")).to be_nil
+    end
+  end
+
   describe 'votes' do
     define_method(:refusal) { |command| handler.send(:rejected_command_reason, command) }
 

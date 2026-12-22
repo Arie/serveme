@@ -355,7 +355,7 @@ class AiCommandHandler
     - sm_readyteam <red|blue|all> [0|1] (readies up a team in tournament mode, 0 unreadies it. "rup" is short for ready up. "ready us up" or a bare "rup" with no team named means the team of the player who asked, read from their row in the sm_players list, "ready everyone" or "start the match" means all)
     - sm_sethealth <target> <health> (sets current health once. "1.5x hp" or "double health" multiplies each player's class maximum: scout, engineer, sniper and spy 125, medic 150, pyro and demoman 175, soldier 200, heavy 300. Players of different classes each get their own command: "give red 1.5x hp" with a red medic #3 and soldier #4 is sm_sethealth #3 225; sm_sethealth #4 300, never one value for @red. Resizing does not change health. It is not permanent: health above the class maximum drains like overheal and a respawn resets it)
     - sm_god <target> 0/1/2 (1 = takes no damage, 2 = buddha, takes damage but cannot die, 0 = off. Lasts until the player respawns)
-    - sm_addcond <target> <number> [seconds] / sm_removecond <target> <number> (TF2 conditions, without seconds it lasts until removed or death: 5 ubercharged, 11 crits, 16 mini crits (Buff Banner), 26 Battalion's Backup, 29 Concheror, 32 speed boost, 28 mega heal, 14 bonk, 22 on fire, 24 jarate, 27 mad milk, 30 marked for death)
+    - sm_addcond <target> <number> [seconds] / sm_removecond <target> <number> (TF2 conditions, without seconds it lasts until removed or death. Uber and crits: 5 ubercharged, 52 uber that also resists sentries, 11 crits, 19 mini crits (Crit-a-Cola), 16 mini crits (Buff Banner), 44 Phlogistinator crits. Buffs: 26 Battalion's Backup, 29 Concheror, 32 speed boost, 72 Halloween speed boost with faster firing and infinite air jumps, 28 mega heal (Quick-Fix), 73 quick heal, 55 heals teammates nearby, 14 bonk, 70 survives one hit at 1 health, 79 75% chance to dodge, 58 59 60 Vaccinator uber against bullets, blast and fire, 67 68 69 immune to bullets, blast and fire, 130 immune to pushback. Invisible, also "cloak" from a player who is not a spy, since a cloak watch only works for spies: 64 invisible until they attack, 66 invisible and reappears briefly on attack, 4 spy cloak. Debuffs: 22 on fire, 24 jarate, 27 mad milk, 25 bleeding, 30 marked for death, 123 gas passer, 41 stuck on melee, 87 frozen in place, 126 slippery. Fun: 74 giant (double size, ten times health), 75 tiny with a big head, 84 balloon head with low gravity, 85 tiny, fast and melee only, 86 swims through the air, 77 ghost that flies but cannot attack, 80 parachute, 53 bomb head, 54 forced Thriller dance, 82 Halloween kart, 49 disguised as a dispenser, 114 sees teammates through walls. Mannpower powerups: 90 strength, 91 haste, 92 regen, 93 resistance, 94 vampire, 95 reflect, 96 precision, 97 agility, 103 knockout, 109 king, 110 plague, 111 supernova. Never use 88, it crashes the server)
     - sm_setuber <target> <0-100> (sets a medic's ubercharge meter, "give me uber" from a medic means sm_setuber 100, from anyone else sm_addcond 5 for 10 seconds)
     - sm_regen <target> (refills health and ammo)
     - sm_bring <target> <player> (teleports target to that player, "teleport me to bob" is sm_bring #<me> #<bob>)
@@ -458,7 +458,7 @@ class AiCommandHandler
     Special Commands:
     - tf_medieval 0/1 (Requires map change)
     - tf_always_loser 0/1 (cheat)
-    - tf_damage_multiplier_blue -1.0/1.0 (cheat). Scales ALL damage dealt to blue players. e.g. 1.0 = 100% damage, 0.1 = 10% damage. -0.1 = 10% heal, -1.0 = 100% heal. Only for requests about how much damage a team takes, not for health, god mode or self damage.
+    - tf_damage_multiplier_blue -1.0/1.0 (cheat). Scales ALL damage dealt to blue players. e.g. 1.0 = 100% damage, 0.1 = 10% damage. -0.1 = 10% heal, -1.0 = 100% heal. Only for requests about how much damage a team takes, not for health, god mode or self damage. Immunity to one kind of damage ("immune to rockets") is sm_addcond 67, 68 or 69, not this.
     - tf_damage_multiplier_red -1.0/1.0 (cheat)
     - sm_democheck_disable
     - sm_democheck_enable
@@ -835,6 +835,9 @@ class AiCommandHandler
     return "Sorry, that would have removed you from the server, so I did nothing. Name the player, or say \"me\" if you meant yourself." if removes_sender?(command)
 
     return "Sorry, I made a vote without proper answers, so I did not start it. Ask again and name the options." if broken_vote?(command)
+
+    # Condition 88 crashes the server outside a Halloween kart
+    return "Sorry, that condition crashes the server, so I did nothing." if command.match?(/\bsm_addcond\s+\S+\s+"?88\b/i)
 
     group_renames = command.scan(/\bsm_rename\s+(@\w+)/i).flatten.map(&:downcase)
     return "Sorry, I mixed that up: a team target gives everyone the same name. Ask again and I will name the players one by one." if group_renames.uniq.length < group_renames.length

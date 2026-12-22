@@ -198,6 +198,11 @@ Action Command_AddCond(int client, int args)
 	int cond = GetCmdArgInt(2);
 	if (!ValidCond(client, cond))
 		return Plugin_Handled;
+	if (view_as<TFCond>(cond) == TFCond_HalloweenKartCage)
+	{
+		ReplyToCommand(client, "Could not: condition %d crashes nearby players' games.", cond);
+		return Plugin_Handled;
+	}
 	float duration = args > 2 ? GetCmdArgFloat(3) : TFCondDuration_Infinite;
 	for (int i = 0; i < count; i++)
 		TF2_AddCondition(targets[i], view_as<TFCond>(cond), duration);

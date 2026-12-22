@@ -1507,6 +1507,7 @@ RSpec.describe AiCommandHandler do
       expect(refusal("kick tomo", "kickid 13")).to start_with("Sorry, that would have removed you")
       expect(refusal("ban me", "sm_ban #13 0")).to be_nil
       expect(refusal("ban crazed", "sm_ban #13 0")).to be_nil
+      expect(refusal("kick everyone", "sm_kick #4; sm_kick #13")).to be_nil
       expect(refusal("ban tomo", "sm_ban #4 0")).to be_nil
       expect(refusal("ban tomo", "sm_ban #130 0")).to be_nil
     end
@@ -1515,11 +1516,24 @@ RSpec.describe AiCommandHandler do
   describe 'conditions' do
     define_method(:refusal) { |command| handler.send(:rejected_command_reason, command) }
 
-    it 'refuses condition 88, which crashes the server' do
-      expect(refusal("sm_addcond #4 88")).to start_with("Sorry, that condition crashes the server")
-      expect(refusal("sm_addcond @all 88 10")).to start_with("Sorry, that condition crashes the server")
+    it 'refuses condition 88, which crashes nearby clients' do
+      expect(refusal("sm_addcond #4 88")).to start_with("Sorry, that condition crashes the game")
+      expect(refusal("sm_addcond @all 88 10")).to start_with("Sorry, that condition crashes the game")
       expect(refusal("sm_addcond #4 8")).to be_nil
       expect(refusal("sm_addcond #88 64")).to be_nil
+    end
+
+    it 'refuses conditions that do nothing' do
+      expect(refusal("sm_addcond #4 25")).to start_with("Sorry, that effect does not work")
+      expect(refusal("sm_addcond #4 11; sm_addcond @all 54 10")).to start_with("Sorry, that effect does not work")
+      expect(refusal(%q(sm_addcond "Some Guy" 126))).to start_with("Sorry, that effect does not work")
+      expect(refusal("sm_addcond #25 74 22")).to be_nil
+      expect(refusal("sm_removecond #4 25")).to be_nil
+    end
+
+    it 'only lists conditions in the prompt that work' do
+      list = handler.send(:system_prompt, reservation)[/- sm_addcond <target>.*?Not possible, so/m]
+      expect(list.scan(/(?<=[.:] )\d+/).map(&:to_i) & described_class::DEAD_CONDITIONS).to be_empty
     end
   end
 

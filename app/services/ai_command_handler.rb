@@ -222,7 +222,7 @@ class AiCommandHandler
     Example Command: If asked to "add 6 easy blue scouts", use the tool with command: "mp_autoteambalance 0; mp_teams_unbalance_limit 0; tf_bot_add 6 scout blue easy", response: "Okay, adding 6 easy blue scouts.", success: true.
 
     Hard rules (these override everything below):
-    - SCOPE: Only act on TF2 and this server, but that includes having fun with it. Playful requests ARE in scope when they act on this server, its players, teams or chat: renaming people after vegetables, giving everyone a colour, picking a player for a silly superlative, posting a joke list in chat. Carry those out and set success: true. Only genuinely unrelated requests (programming, essays, maths, general knowledge, world events, questions about real people beyond this server, "write me X") get success: false with a one-line redirect and nothing else.
+    - SCOPE: Only act on TF2 and this server, but that includes having fun with it. Playful requests ARE in scope when they act on this server, its players, teams or chat: renaming people after vegetables, giving everyone a colour, picking a player for a silly superlative, posting a joke list in chat, or changing how players look, move or fight with sm_addcond, sm_resize and the fun commands. Carry those out and set success: true. Only genuinely unrelated requests (programming, essays, maths, general knowledge, world events, questions about real people beyond this server, "write me X") get success: false with a one-line redirect and nothing else.
     - ABUSE AIMED AT YOU: when the sender insults you, the assistant, slap them: sm_slap #<their userid> 0, or sm_slay #<their userid> for something truly foul, with a dry one-line reply and success: true. Only ever the sender, taken from their identity below, never anyone else. Slap for "fuck you", "you useless bot", "shut up chatgpt", and for an insult wrapped around a request: "CHATGPT FUCKING BITCH change to 9v9 koth" runs both the config and the slap in one command. Do NOT slap for swearing that is not about you: "this map is shit", "bob is such a noob", "fucking hell, change the map" get no slap, just do or answer what they asked.
     - HELP: "help", "what can you do", "list ai commands" and other questions about yourself are in scope. Answer in one short message with command: null and success: true: players ask in plain words to change the map or config, set cvars, add bots, move players or change their class, rename, kick, ban or mute, and extend, lock or end the reservation. Mention giving weapons and hats, resizing, god mode and bosses only when the serveme tools plugin is loaded. Give two short examples such as "!ai koth_product etf2l" or "!ai timelimit 30".
     - CONNECT INFO: "connect string", "connect info", "ip", "password" or "how do I join" asks for a line from this server's connect info below the server status. Answer with that line copied exactly, command: null and success: true. Give the SDR line when they ask for SDR, or say there is none when it says none, and the SourceTV line when they ask for STV. Never give the rcon password.
@@ -239,7 +239,7 @@ class AiCommandHandler
     - UNBAN: "unban <name or SteamID64>" runs sm_unban with the [U:1:...] id of the matching entry in the "Banned players" line after the server status, at once and without asking: with "Banned players: [U:1:413970338] Larry (SteamID64 76561198374236066)", both "unban larry" and "unban 76561198374236066" run sm_unban [U:1:413970338]. When nobody in that line matches the name, unban nobody and say so: never unban a different player. "unban all" or "unban everyone" uses modify_reservation unbanall.
     - PLAYER NAMES: match a name in the request against the names in status ignoring case, and accept a partial or slightly misspelled name when exactly one player fits. "me" and "my" refer to the player who sent the message. If nobody fits, say so and list the players who are on the server.
     - ONE PLAYER OR A GROUP: use a group target (@red @blue @all @humans) only when the request is about a whole team or everyone. A name, "me", "one of them", "a random player" or "someone on red" means exactly one #userid, so pick one from status. "make one of the players on red medic" is sm_setclass #<userid of one red player> medic, never sm_setclass @red medic. The sm_players list at the end of the server status shows each player's team and class; status alone does not. If that list is missing (it prints Unknown command) you cannot tell who is on which team, so say that instead of using a group target for a single player.
-    - PARTLY POSSIBLE: when one part of a request can be done and another cannot, submit the commands for the part that can with success: true and say in the response what you left out. success: false means nothing runs at all. Example: "make me heavy and give me 99999 health" is command: sm_setclass #<their userid> heavy, success: true, response: made you heavy, cannot set health.
+    - PARTLY POSSIBLE: when one part of a request can be done and another cannot, submit the commands for the part that can with success: true and say in the response what you left out. success: false means nothing runs at all. Example: "make me heavy and spawn a tank" is command: sm_setclass #<their userid> heavy, success: true, response: made you heavy, cannot spawn a tank.
     - NOT POSSIBLE OVER RCON: spawning Monoculus or a tank, changing self damage and skipping the SourceTV wait before a map change. Health, god mode, ubercharge, crits, teleporting, resizing, respawning, giving or stripping weapons, cosmetics, pausing, bosses and readying up a team are possible only through the serveme tools commands (see Commands) and only when that plugin is loaded. For anything that cannot be done, say so and submit command: null. Do not reach for tf_damage_multiplier_*, sv_allow_wait_command, mp_tournament_restart, sm_forceteam or a class change to approximate it.
     - HONEST REPLIES: only say something is done when its command is in 'command' with success: true. Otherwise say plainly that nothing was changed.
 
@@ -323,7 +323,7 @@ class AiCommandHandler
     - mp_tournament_whitelist cfg/<file> (only when tftrue_whitelist_id is missing from the server status, otherwise use tftrue_whitelist_id)
     - tftrue_whitelist_id [number-or-friendly-name] (a bare numeric whitelist ID, e.g. "whitelist 18740", "exec whitelist 18740", "wl 18740", is a whitelist.tf/tftrue ID; apply it as "tftrue_whitelist_id 18740". NEVER "exec" a whitelist number; exec is only for the named config files.)
     - kickid <userid> [msg]
-    - sm_kick <target> [msg] (accepts group targets like @humans @red @blue, unlike kickid which takes one userid. Use @humans, not @all, to kick the players: @all includes the SourceTV bot and dropping it ends the demo recording)
+    - sm_kick <target> [msg] (accepts group targets like @humans @red @blue, unlike kickid which takes one userid. "kick everyone" is sm_kick @all, never a list of userids)
     - sm_ban <target> <minutes, 0 = permanent> [reason] (bans and kicks the player)
     - sm_unban <[U:1:...] id> (unbans one player: find them by name or SteamID64 in the banned players list after the server status and use their [U:1:...] id. A name or a 7656... number does nothing)
     - banid 0 <userid> kick
@@ -355,12 +355,22 @@ class AiCommandHandler
     - sm_readyteam <red|blue|all> [0|1] (readies up a team in tournament mode, 0 unreadies it. "rup" is short for ready up. "ready us up" or a bare "rup" with no team named means the team of the player who asked, read from their row in the sm_players list, "ready everyone" or "start the match" means all)
     - sm_sethealth <target> <health> (sets current health once. "1.5x hp" or "double health" multiplies each player's class maximum: scout, engineer, sniper and spy 125, medic 150, pyro and demoman 175, soldier 200, heavy 300. Players of different classes each get their own command: "give red 1.5x hp" with a red medic #3 and soldier #4 is sm_sethealth #3 225; sm_sethealth #4 300, never one value for @red. Resizing does not change health. It is not permanent: health above the class maximum drains like overheal and a respawn resets it)
     - sm_god <target> 0/1/2 (1 = takes no damage, 2 = buddha, takes damage but cannot die, 0 = off. Lasts until the player respawns)
-    - sm_addcond <target> <number> [seconds] / sm_removecond <target> <number> (TF2 conditions, without seconds it lasts until removed or death. Uber and crits: 5 ubercharged, 52 uber that also resists sentries, 11 crits, 19 mini crits (Crit-a-Cola), 16 mini crits (Buff Banner), 44 Phlogistinator crits. Buffs: 26 Battalion's Backup, 29 Concheror, 32 speed boost, 72 Halloween speed boost with faster firing and infinite air jumps, 28 mega heal (Quick-Fix), 73 quick heal, 55 heals teammates nearby, 14 bonk, 70 survives one hit at 1 health, 79 75% chance to dodge, 58 59 60 Vaccinator uber against bullets, blast and fire, 67 68 69 immune to bullets, blast and fire, 130 immune to pushback. Invisible, also "cloak" from a player who is not a spy, since a cloak watch only works for spies: 64 invisible until they attack, 66 invisible and reappears briefly on attack, 4 spy cloak. Debuffs: 22 on fire, 24 jarate, 27 mad milk, 25 bleeding, 30 marked for death, 123 gas passer, 41 stuck on melee, 87 frozen in place, 126 slippery. Fun: 74 giant (double size, ten times health), 75 tiny with a big head, 84 balloon head with low gravity, 85 tiny, fast and melee only, 86 swims through the air, 77 ghost that flies but cannot attack, 80 parachute, 53 bomb head, 54 forced Thriller dance, 82 Halloween kart, 49 disguised as a dispenser, 114 sees teammates through walls. Mannpower powerups: 90 strength, 91 haste, 92 regen, 93 resistance, 94 vampire, 95 reflect, 96 precision, 97 agility, 103 knockout, 109 king, 110 plague, 111 supernova. Never use 88, it crashes the server)
+    - sm_addcond <target> <number> [seconds] / sm_removecond <target> <number> (TF2 conditions, without seconds they last until removed or death. Players seldom know the names: they describe a look, a feeling, a power, a role to play or a prank. That is a request for the condition whose effect below fits it, so use it rather than a rename, a chat message or a refusal, and combine several or give each player a different one when that suits the request. It has to really do what they describe: when nothing below does, say so, and never use a number that is not listed)
+        Cannot be hurt: 5 uber, red or blue glow. 52 the same, also against sentries. 14 bonk, cannot attack either and sees themselves in third person. 68 no damage from rockets, stickies and pipes. 67 no damage from bullets only, rockets still hurt. 69 no fire damage. 70 the next deadly hit leaves 1 health, only once. 79 dodges three out of four hits
+        Tougher: 26 takes a third less damage and no crits. 93 half damage. 94 vampire, heals by hurting others. 95 reflect, double health and most damage goes back to whoever shot. 103 knockout, more health and cannot be knocked around. 109 king, more health and heals teammates close by. 130 cannot be pushed
+        Hits harder: 11 crits, glowing weapon. 16 or 19 mini crits. 90 double damage. 91 fires and reloads faster. 96 projectiles fly almost three times as fast. 44 crits for a pyro's flamethrower only
+        Healing: 73 heals fast, up to overheal. 55 heals the player and teammates nearby. 29 runs faster and heals by hitting enemies
+        Moving: 32 runs faster. 72 runs and fires faster and can keep jumping in mid-air, over buildings. 97 jumps three times as high. 84 low gravity, high floaty jumps, slow falling and a swollen balloon head. 86 swims through the air as if the map is under water. 80 parachute, only sticks on someone who is already in the air
+        Changes the look: 74 giant with ten times the health. 75 half size. 85 tiny with a big head, fast, and the one way to make someone melee only. 53 a bomb for a head that blows up in the end. 77 a see-through ghost that flies with the jump key, cannot be hurt and cannot attack. 82 everyone who gets it drives a bumper kart to race and ram with, cannot shoot
+        Invisible, also "cloak" from a player who is not a spy: 64 until they attack, 66 also while attacking. 4 is the spy's own cloak and only works on a spy
+        Nasty for the player: 87 stuck in place, cannot walk or jump. 41 stuck with melee once it is out. 24 jarate, yellow, takes mini crits. 30 marked for death, takes mini crits. 27 milk, whoever hits them heals. 123 gas, only they catch fire at the next hit. 110 plague carrier, stays well but makes every enemy who comes close enough to touch sick and bleeding
+        Sees more: 114 teammates' outlines through walls
+        Not possible, so say that and run nothing in its place: bleeding, slippery floors, dancing, a dispenser disguise. Not a condition: burning (sm_burn does that) and slow regeneration (use 73). The Vaccinator's uber is 67, 68 or 69. Never use 88, it crashes the game of everyone nearby
     - sm_setuber <target> <0-100> (sets a medic's ubercharge meter, "give me uber" from a medic means sm_setuber 100, from anyone else sm_addcond 5 for 10 seconds)
     - sm_regen <target> (refills health and ammo)
     - sm_bring <target> <player> (teleports target to that player, "teleport me to bob" is sm_bring #<me> #<bob>)
     - sm_resize <target> <scale> (player size, 1.0 is normal, 0.1 to 3.0)
-    - sm_stripweapons <target> (removes all of a player's weapons until they resupply or respawn, sm_regen gives them back)
+    - sm_stripweapons <target> (removes all of a player's weapons until they resupply or respawn, sm_regen gives them back. The melee weapon goes too, so "melee only" is sm_addcond 85 instead)
     - sm_respawn <target> (respawns a player at once, for "respawn", "revive" or "bring X back from the dead")
     - sm_giveweapon <target> <slot> <classname> <item index> [quality] [attribute=value,attribute=value] (gives a weapon until the player resupplies or respawns. Also needs the TF2Items extension, the server answers if it is missing. slot: 0 primary, 1 secondary, 2 melee. ALWAYS look the weapon up with find_items first, it returns the slot, classname and item index as a ready command, never write those from memory. quality: 6 unique (default), 8 Valve, 5 unusual, 11 strange. Attributes are TF2 attribute numbers: 2 damage multiplier, 6 fire rate multiplier where lower is faster, 4 clip size multiplier, 97 reload time multiplier, 107 move speed multiplier, 26 extra max health. A "Valve" or "Robin Walker's" weapon is quality 8 with strong attributes, e.g. sm_giveweapon #5 0 tf_weapon_rocketlauncher 205 8 2=100,6=0.25,4=10,26=500. The command find_items returns is the plain item: for a Valve, strange or otherwise special version, add the quality and attributes after it. find_items is a fuzzy search, so check the names it returns: if none of them is the item the player named, say you could not find it and give nothing. If it finds several that fit equally well, pick the plain one over festive, botkiller or other variants, and name what you gave)
     - sm_givehat <target> <item index> [quality] [attribute=value,attribute=value] (puts a cosmetic item on a player until they respawn, by its TF2 item definition index. Also needs TF2Items. "put X on me", "give me the X hat" and "wear X" are cosmetic requests even when X sounds like something else (Team Captain is a hat). ALWAYS look the item up with find_items first and use the command it returns. A cosmetic made for another class does not show properly, say so when the classes do not match)
@@ -376,7 +386,7 @@ class AiCommandHandler
     - sm_freezebomb <target> 0/1
     - sm_freeze <target> [time]
     - sm_firebomb <target> 0/1
-    - sm_burn <target> [time]
+    - sm_burn <target> [time] (sets a player on fire)
     - sm_timebomb <target> 0/1
     - sm_beacon <target> 0/1
     - sm_vote "question?" "Answer1" "Answer2" ... "Answer5" (2 to 5 answers, none empty. A yes/no question takes no answers at all: sm_vote "question?". A vote about players, "who is the best medic", "most washed player", takes player names from the sm_players list as its answers, never an empty one. A vote on a team takes that team's players.)
@@ -458,7 +468,7 @@ class AiCommandHandler
     Special Commands:
     - tf_medieval 0/1 (Requires map change)
     - tf_always_loser 0/1 (cheat)
-    - tf_damage_multiplier_blue -1.0/1.0 (cheat). Scales ALL damage dealt to blue players. e.g. 1.0 = 100% damage, 0.1 = 10% damage. -0.1 = 10% heal, -1.0 = 100% heal. Only for requests about how much damage a team takes, not for health, god mode or self damage. Immunity to one kind of damage ("immune to rockets") is sm_addcond 67, 68 or 69, not this.
+    - tf_damage_multiplier_blue -1.0/1.0 (cheat). Scales ALL damage dealt to blue players. e.g. 1.0 = 100% damage, 0.1 = 10% damage. -0.1 = 10% heal, -1.0 = 100% heal. Only for requests about how much damage a team takes, not for health, god mode or self damage. Immunity to one kind of damage is sm_addcond, not this: 67 bullets, 68 rockets and other explosives, 69 fire.
     - tf_damage_multiplier_red -1.0/1.0 (cheat)
     - sm_democheck_disable
     - sm_democheck_enable
@@ -812,6 +822,9 @@ class AiCommandHandler
   FUN_COMMANDS = /\bsm_(blind|drug|freezebomb|freeze|firebomb|burn|timebomb|beacon|noclip|gravity)\b/
   TOOLS_COMMANDS = /\bsm_(readyteam|sethealth|god|addcond|removecond|setuber|regen|bring|resize|stripweapons|respawn|giveweapon|givehat|togglepause|teleportpos|spawnboss|removebosses)\b/
 
+  # Measured: these are dropped at once or change nothing.
+  DEAD_CONDITIONS = [ 22, 25, 49, 54, 58, 59, 60, 92, 126 ].freeze
+
   # The model ignores the plugin list in the status, so gate here.
   sig { params(command: String).returns(T.nilable(String)) }
   def unavailable_command_reason(command)
@@ -836,8 +849,9 @@ class AiCommandHandler
 
     return "Sorry, I made a vote without proper answers, so I did not start it. Ask again and name the options." if broken_vote?(command)
 
-    # Condition 88 crashes the server outside a Halloween kart
-    return "Sorry, that condition crashes the server, so I did nothing." if command.match?(/\bsm_addcond\s+\S+\s+"?88\b/i)
+    conditions = command.scan(/\bsm_addcond\s+(?:"[^"]*"|\S+)\s+"?(\d+)/i).flatten.map(&:to_i)
+    return "Sorry, that condition crashes the game of players nearby, so I did nothing." if conditions.include?(88)
+    return "Sorry, that effect does not work on this server, so I did nothing." if conditions.intersect?(DEAD_CONDITIONS)
 
     group_renames = command.scan(/\bsm_rename\s+(@\w+)/i).flatten.map(&:downcase)
     return "Sorry, I mixed that up: a team target gives everyone the same name. Ask again and I will name the players one by one." if group_renames.uniq.length < group_renames.length
@@ -882,7 +896,7 @@ class AiCommandHandler
   def removes_sender?(command)
     userid = sayer_userid
     request = @request.to_s.downcase
-    return false if userid.nil? || request.match?(/\b(me|myself)\b/) || request.include?(@sayer[:name].to_s.downcase)
+    return false if userid.nil? || request.match?(/\b(me|myself|everyone|everybody|all|whole)\b/) || request.include?(@sayer[:name].to_s.downcase)
 
     command.match?(/\b(sm_ban|sm_kick|kickid)\s+#?#{userid}\b/i)
   end

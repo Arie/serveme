@@ -26,6 +26,19 @@ RSpec.describe OpenaiClient do
       expect(described_class.chat(parameters)).to eq(response)
     end
 
+    it 'turns reasoning off for the default model' do
+      expect(openai_client).to receive(:chat).with(parameters: { model: "gpt-6.1-terra", reasoning_effort: "none", messages: [] }).and_return(response)
+      described_class.chat({ messages: [] })
+    end
+
+    it 'sends no reasoning setting to other providers' do
+      allow(Rails.application.credentials).to receive(:dig).with(:ai_provider).and_return(:deepseek)
+      allow(Rails.application.credentials).to receive(:dig).with(:deepseek, :api_key).and_return(api_key)
+      allow(::OpenAI::Client).to receive(:new).and_return(openai_client)
+      expect(openai_client).to receive(:chat).with(parameters: { model: "deepseek-chat", messages: [] }).and_return(response)
+      described_class.chat({ messages: [] })
+    end
+
     it 'reuses the same client instance' do
       first_instance = described_class.instance
       second_instance = described_class.instance

@@ -8,7 +8,9 @@ class OpenaiClient
   PROVIDERS = {
     openai: {
       uri_base: "https://api.openai.com/",
-      default_model: "gpt-5.4-mini"
+      default_model: "gpt-6.1-terra",
+      # Chat Completions rejects function tools while reasoning is on
+      reasoning_effort: "none"
     },
     deepseek: {
       uri_base: "https://api.deepseek.com/v1/",
@@ -37,7 +39,10 @@ class OpenaiClient
 
   sig { params(parameters: T::Hash[Symbol, T.untyped]).returns(T::Hash[String, T.untyped]) }
   def self.chat(parameters)
-    parameters[:model] ||= PROVIDERS.dig(provider, :default_model)
+    unless parameters[:model]
+      defaults = { model: PROVIDERS.dig(provider, :default_model), reasoning_effort: PROVIDERS.dig(provider, :reasoning_effort) }.compact
+      parameters = defaults.merge(parameters)
+    end
     instance.chat(parameters: parameters)
   end
 end

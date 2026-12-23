@@ -14,7 +14,7 @@ public Plugin myinfo =
 	name        = "serveme tools",
 	author      = "serveme.tf",
 	description = "Player list with teams, team ready state and a few player tweaks for rcon",
-	version     = "1.0",
+	version     = "1.1",
 	url         = "https://serveme.tf"
 };
 
@@ -73,6 +73,14 @@ public void OnPluginStart()
 	RegAdminCmd("sm_givehat", Command_GiveHat, ADMFLAG_RCON, "sm_givehat <target> <item index> [quality] [attribute=value,attribute=value] - gives a cosmetic until respawn, needs the TF2Items extension");
 	RegAdminCmd("sm_respawn", Command_Respawn, ADMFLAG_RCON, "sm_respawn <target> - respawns a player right away");
 	RegAdminCmd("sm_stripweapons", Command_StripWeapons, ADMFLAG_RCON, "sm_stripweapons <target> - removes all weapons until the next resupply");
+}
+
+// Physics objects keep the gravity a map loads with, so do not let moon gravity into the next one.
+public void OnMapEnd()
+{
+	ConVar gravity = FindConVar("sv_gravity");
+	if (gravity.FloatValue != 800.0)
+		gravity.FloatValue = 800.0;
 }
 
 static const char g_ClassNames[][] = { "none", "scout", "sniper", "soldier", "demoman", "medic", "heavy", "pyro", "spy", "engineer" };

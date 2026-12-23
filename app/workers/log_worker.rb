@@ -21,7 +21,7 @@ class LogWorker
   WEB_RCON_COMMAND  = /^[!.\/]webrcon.*/i
   TIMELEFT_COMMAND  = /^[!.\/]timeleft.*/i
   WHOIS_RESERVER    = /^[!.\/]who$/i
-  AI_COMMAND        = /^[!.\/]ai\s+(.+)/i
+  AI_COMMAND        = /^\s*[!.\/]ai\s+(.+)/i
   LOCK_COMMAND      = /^[!.\/]lock.*/i
   UNLOCK_COMMAND    = /^[!.\/]unlock.*/i
   UNBANALL_COMMAND  = /^[!.\/]unbanall.*/i

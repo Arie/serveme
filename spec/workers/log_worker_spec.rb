@@ -415,6 +415,11 @@ describe LogWorker do
       )
       LogWorker.perform_async(ai_command_line)
     end
+
+    it 'accepts a space in front of the command' do
+      expect(ai_handler).to receive(:process_request).with("change map to process", anything)
+      LogWorker.perform_async(ai_command_line.sub('"!ai', '" !ai'))
+    end
   end
 
   describe 'lock/unlock commands' do

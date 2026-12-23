@@ -1095,6 +1095,36 @@ RSpec.describe AiCommandHandler do
       expect(reservation.server).to have_received(:rcon_say).with(/fun commands plugin/)
     end
 
+    context 'when a match is live' do
+      let(:status) { '37 "SOAP Tournament" (3.8.7)' }
+
+      before do
+        handler.instance_variable_set(:@server_status, status)
+        allow(handler).to receive(:server_status).and_return(status)
+      end
+
+      [ "sm_slap #3 0", "sm_slay #4", 'sm_rename #4 "bob"', "sm_gravity @all 1.0", 'sm_vote "map?"' ].each do |command|
+        it "does not run #{command}" do
+          allow(reservation.server).to receive(:rcon_say)
+          expect(reservation.server).not_to receive(:rcon_exec)
+
+          handler.send(:process_ai_result, { "command" => command, "response" => "Done.", "success" => true }, "do it")
+
+          expect(reservation.server).to have_received(:rcon_say).with(/while a match is live/)
+        end
+      end
+
+      it 'tells the model' do
+        expect(handler.send(:live_match_note)).to include("A MATCH IS LIVE")
+      end
+    end
+
+    it 'does not think a match is live when the plugins are loaded' do
+      allow(handler).to receive(:server_status).and_return('06 "Player Commands" (1.12) 37 "SOAP Tournament" (3.8.7)')
+
+      expect(handler.send(:live_match_note)).to be_nil
+    end
+
     it 'blocks the serveme tools commands when the plugin is not loaded on this server' do
       handler.instance_variable_set(:@server_status, '07 "Player Commands" (1.12.0.7264)')
       allow(reservation.server).to receive(:rcon_say)

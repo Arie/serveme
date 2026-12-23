@@ -23,6 +23,7 @@ describe CommandValidator do
       end
 
       it 'returns false for commands that would get around the check or take over the server' do
+        expect(described_class.validate('sv_allow_point_servercommand always')).to be false
         expect(described_class.validate('alias x "kickall"; x')).to be false
         expect(described_class.validate('sm_rcon kickall')).to be false
         expect(described_class.validate('rcon_password hijacked')).to be false

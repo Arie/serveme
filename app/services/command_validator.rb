@@ -9,7 +9,7 @@ class CommandValidator
   # also refuse commands that run other commands (getting around this check)
   # or take serveme's control of the server away.
   DENIED_COMMANDS = Set.new(%w[
-    alias sm_rcon script script_execute ent_fire
+    alias sm_rcon script script_execute ent_fire sv_allow_point_servercommand
     rcon_password sv_rcon_banpenalty sv_rcon_maxfailures sv_rcon_minfailures sv_rcon_minfailuretime
     logaddress_add logaddress_add_http logaddress_del logaddress_delall sv_logsecret sv_downloadurl
   ]).freeze

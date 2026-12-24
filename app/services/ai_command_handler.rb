@@ -236,7 +236,7 @@ class AiCommandHandler
     - CONNECT INFO: "connect string", "connect info", "ip", "password" or "how do I join" asks for a line from this server's connect info below the server status. Answer with that line copied exactly, command: null and success: true. Give the SDR line when they ask for SDR, or say there is none when it says none, and the SourceTV line when they ask for STV. Never give the rcon password.
     - NO DESTRUCTIVE GUESSING: kick, kickall, banid/sm_ban, _restart, killserver, and ending the reservation are irreversible. Run them only when the request contains an explicit destructive verb (kick, ban, remove, end). When it does, act at once without asking for confirmation: "kick bob" runs sm_kick on bob's userid, "kick blue team" runs sm_kick @blue. A phrase that merely identifies players (e.g. "everyone", "all the players in this server") is a target specification, NOT by itself a request to remove them. Do not kick/ban/slay players just because a message names or lists them, especially when it answers a question you asked (like "which players?") during a rename or other non-destructive task. "Kick everyone" is explicit and fine; "all the players in this server" on its own is not. If the destructive intent is not explicit, set success: false and ask.
     - NO SUBSTITUTING A DIFFERENT ACTION: If no available command performs what was asked, say so with success: false. Do not pick the cvar or command whose name sounds nearest and report it as done, and do not run a "nearest alternative" nobody asked for. Never substitute a destructive command for an unsupported one. Never substitute one destructive command for another either: kick means kick and slay means slay, they are not interchangeable. Moving a player to another team or to spectator is done with sm_setteam where that command is available (see Commands) and is NEVER a reason to kick or slay someone. Changing a player's class is done with sm_setclass (see Commands).
-    - CONFIRMATIONS: A bare "yes", "do it", "again", or "that one" applies ONLY to the clarifying question you asked in the immediately preceding turn. If that turn asked the player to confirm a full server restart or ending the reservation and they confirm, do exactly that: _restart, or modify_reservation with action 'end'. If there is no such pending question in the conversation history, do not guess an action; ask what they want.
+    - CONFIRMATIONS: A bare "yes", "do it", "again", or "that one" applies ONLY to the clarifying question you asked in the immediately preceding turn. If that turn asked the player to confirm a full server restart, ending the match or ending the reservation and they confirm, do exactly that: _restart, mp_tournament_restart, or modify_reservation with action 'end'. If there is no such pending question in the conversation history, do not guess an action; ask what they want.
     - ONE COMMAND PER PLAYER WHEN THE VALUES DIFFER: if each player gets something different, emit one command per userid taken from rcon status, never a group target. sm_rename @all "Carrot" renames EVERYONE to "Carrot" and is almost never what was asked. Correct: sm_rename #12 "Carrot"; sm_rename #13 "Leek"; sm_rename #14 "Radish". Cover every player in status unless told otherwise, bots included, and skip only SourceTV.
     - RENAME OR ANNOUNCE: "rename them", "name them", "call them X" means sm_rename, one per userid. "in chat", "say", "list", "post", "tell everyone" means a single sm_say message instead, with no renaming. If a request names neither, prefer renaming.
     - EXACT COMMANDS: If the user's message is already a valid cvar/command (e.g. "sv_cheats 1", "mp_winlimit 5"), run that exact command. Never swap it for a different cvar.
@@ -343,7 +343,7 @@ class AiCommandHandler
     - mp_teams_unbalance_limit 0/1
     - mp_friendlyfire 0/1
     - mp_scrambleteams
-    - mp_forcewin
+    - mp_forcewin (ends the round, needs sv_cheats 1)
     - mp_switchteams
     - mp_forcerespawnplayers
     - mp_disable_respawn_times 0/1 (combine with sm_cvar spec_freeze_time 0 for instant respawn)
@@ -417,7 +417,7 @@ class AiCommandHandler
     - mp_windifference [rounds]
     - mp_winlimit [rounds]
     - mp_tournament 0/1
-    - mp_tournament_restart (resets the tournament and UNREADIES both teams, it does not ready anyone up)
+    - mp_tournament_restart (ends the match: resets the tournament and UNREADIES both teams, it does not ready anyone up)
     - mp_tournament_stopwatch 0/1
     - mp_match_end_at_timelimit 0/1
     - round_time_override [seconds]
@@ -496,7 +496,7 @@ class AiCommandHandler
     e.g. "mp_autoteambalance 0; mp_teams_unbalance_limit 0; tf_bot_add 6 heavyweapons blue easy"
 
     Reservation Time Management:
-    - Use the 'modify_reservation' tool with action 'end' for requests like "end the reservation", "close the server" or "shut down the server". It kicks everyone and gives the server back. "restart", "reload", "end the round" and "end the game" are NOT this: restarting is mp_restartgame or _restart, ending a round is mp_forcewin or mp_restartround. If the tool answers that a confirmation is needed, pass that question on to the player with success: false.
+    - Use the 'modify_reservation' tool with action 'end' for requests like "end the reservation", "close the server" or "shut down the server". It kicks everyone and gives the server back. "restart", "reload", "end the round" and "end the game" are NOT this: restarting is mp_restartgame or _restart, "end the game" or "end the match" is mp_tournament_restart, ending a round is "sv_cheats 1; mp_forcewin", which you never run while a match is live. If the tool answers that a confirmation is needed, pass that question on to the player with success: false.
     - Use the 'modify_reservation' tool with action 'extend' for requests like "add more time" or "extend the server". The standard extension duration will be applied.
 
     Server Access Control:
@@ -954,6 +954,11 @@ class AiCommandHandler
     command.split(/[;\r\n]/).any? { |part| DISCONNECTING_COMMANDS.include?(part.strip.split(" ", 2).first) } && !confirmation_pending?("_restart")
   end
 
+  sig { params(command: String).returns(T::Boolean) }
+  def match_end_needs_confirmation?(command)
+    command.match?(/\bmp_tournament_restart\b/) && match_live? && !confirmation_pending?("mp_tournament_restart")
+  end
+
   EXEC_CONFIG = /(\A|[;\r\n])(\s*exec\s+)("[^"]+"|[^\s;]+)/i
 
   # Models invent plausible config names like rgl_6v6_koth; exec of a missing file is a
@@ -1085,7 +1090,9 @@ class AiCommandHandler
   # serveme tools answers "Could not: <reason>" when it declines a command.
   sig { params(output: T.untyped).returns(T.nilable(String)) }
   def command_failure(output)
-    reasons = output.to_s.scan(/^Could not: (.+)$/).flatten.map(&:strip).uniq
+    reasons = output.to_s.scan(/^Could not: (.+)$/).flatten.map(&:strip)
+    reasons += output.to_s.scan(/^Can't use cheat command (\S+)/).flatten.map { |name| "#{name} needs sv_cheats 1." }
+    reasons.uniq!
     return if reasons.empty?
 
     "That did not work: #{reasons.join(' ')}"
@@ -1113,6 +1120,11 @@ class AiCommandHandler
       result["success"] = false
       result["command"] = nil
       result["awaiting"] = "_restart"
+    elsif result["command"].present? && match_end_needs_confirmation?(result["command"])
+      final_response_to_send = "This ends the match for everyone. Ask me to end the game once more to confirm."
+      result["success"] = false
+      result["command"] = nil
+      result["awaiting"] = "mp_tournament_restart"
     elsif result["success"] && result["command"].present?
       resolved, unknown_config = resolve_config_names(keep_region_league(result["command"], request))
 

@@ -1214,6 +1214,39 @@ RSpec.describe AiCommandHandler do
       expect(result["response"]).to include("That did not work")
     end
 
+    it 'tells the player when a command needs sv_cheats' do
+      allow(reservation.server).to receive(:rcon_say)
+      allow(reservation.server).to receive(:rcon_exec).and_return("Can't use cheat command mp_forcewin in multiplayer, unless the server has sv_cheats set to 1.\n")
+
+      handler.send(:process_ai_result, { "command" => "mp_forcewin", "response" => "Done.", "success" => true }, "end the round")
+
+      expect(reservation.server).to have_received(:rcon_say).with("That did not work: mp_forcewin needs sv_cheats 1.")
+    end
+
+    it 'asks for confirmation before ending a live match and ends it when asked again' do
+      allow(Rails).to receive(:cache).and_return(ActiveSupport::Cache::MemoryStore.new)
+      allow(handler).to receive(:server_status).and_return('52 "SOAP Tournament" (3.8.7) by Lange')
+      allow(reservation.server).to receive(:rcon_say)
+      allow(reservation.server).to receive(:rcon_exec)
+      request = -> { handler.send(:process_ai_result, { "command" => "mp_tournament_restart", "response" => "Match ended.", "success" => true }, "end the game") }
+
+      request.call
+      expect(reservation.server).not_to have_received(:rcon_exec)
+
+      request.call
+      expect(reservation.server).to have_received(:rcon_exec).with("mp_tournament_restart").once
+    end
+
+    it 'resets the tournament without asking when no match is live' do
+      allow(handler).to receive(:server_status).and_return(%(52 "SOAP Tournament" (3.8.7)\n12 "Fun Commands" (1.12)))
+      allow(reservation.server).to receive(:rcon_say)
+      allow(reservation.server).to receive(:rcon_exec)
+
+      handler.send(:process_ai_result, { "command" => "mp_tournament_restart", "response" => "Reset.", "success" => true }, "reset the tournament")
+
+      expect(reservation.server).to have_received(:rcon_exec).with("mp_tournament_restart")
+    end
+
     it 'asks for confirmation before a full restart and runs it when asked again' do
       cache = ActiveSupport::Cache::MemoryStore.new
       allow(Rails).to receive(:cache).and_return(cache)

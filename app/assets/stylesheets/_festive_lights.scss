@@ -1,0 +1,51 @@
+.festive-lights {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  height: 86px;
+  margin-top: -34px;
+  z-index: 10;
+  overflow: hidden;
+  pointer-events: none;
+  background: image-url("festive_lights/cord.webp") 0 0 / 480px 86px repeat-x;
+
+  span {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+  }
+
+  &.is-blinking span { animation: festive-blink 6s step-end infinite; }
+
+  span:nth-child(1) { background: image-url("festive_lights/lit-green.webp") 0 0 / 480px 86px repeat-x; }
+  span:nth-child(2) { background: image-url("festive_lights/lit-red.webp") 0 0 / 480px 86px repeat-x; }
+  &.is-blinking span:nth-child(2) { animation-delay: -1.5s; }
+  span:nth-child(3) { background: image-url("festive_lights/lit-blue.webp") 0 0 / 480px 86px repeat-x; }
+  &.is-blinking span:nth-child(3) { animation-delay: -3s; }
+  span:nth-child(4) { background: image-url("festive_lights/lit-yellow.webp") 0 0 / 480px 86px repeat-x; }
+  &.is-blinking span:nth-child(4) { animation-delay: -4.5s; }
+}
+
+// Keep the bulbs off the first heading. A full-bleed v2 hero takes the room inside its own band.
+nav:has(.festive-lights) + .container,
+nav:has(.festive-lights) + .container-fluid { padding-top: 24px; }
+nav:has(.festive-lights) + .flex-1 > main:not(:has(.v2-bleed:first-child)) { padding-top: 16px; }
+nav:has(.festive-lights) + .flex-1 > main > .v2-bleed:first-child { padding-top: 48px; }
+
+nav:has(.v2-navmenu.is-open) .festive-lights { display: none; }
+
+@keyframes festive-blink {
+  0%, 100% { opacity: 1; }
+  75% { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .festive-lights.is-blinking span { animation: none; }
+}
+
+@media print {
+  .festive-lights { display: none; }
+}

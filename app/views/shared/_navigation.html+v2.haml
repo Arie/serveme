@@ -1,6 +1,7 @@
 -# Its own plane above the page: a token surface, a rule, and a shallow drop so
 -# the content scrolls under something rather than against nothing.
 %nav{class: "relative bg-panel border-b border-line shadow-[0_1px_2px_var(--color-shadow-surface),inset_0_1px_0_var(--color-highlight)]", data: { controller: "navbar" }}
+  = render 'shared/festive_lights'
   %div{class: "mx-auto max-w-[1280px] px-[26px] flex items-center gap-4 h-[60px]"}
     .dropdown{class: "relative"}
       %a{href: "#", data: { "bs-toggle" => "dropdown" }, class: "font-display font-bold text-ink tracking-tight inline-flex items-center gap-1.5", title: "Switch region"}

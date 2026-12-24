@@ -21,7 +21,10 @@ module Bootsnap
     # pkg:gem/bootsnap#lib/bootsnap.rb:58
     def _instrument(event, path); end
 
-    # pkg:gem/bootsnap#lib/bootsnap.rb:189
+    # pkg:gem/bootsnap#lib/bootsnap.rb:62
+    def _warn_untrusted_cache(cache_path); end
+
+    # pkg:gem/bootsnap#lib/bootsnap.rb:200
     def absolute_path?(path); end
 
     # pkg:gem/bootsnap#lib/bootsnap.rb:13
@@ -33,10 +36,10 @@ module Bootsnap
     # pkg:gem/bootsnap#lib/bootsnap.rb:13
     def cache_dir; end
 
-    # pkg:gem/bootsnap#lib/bootsnap.rb:136
+    # pkg:gem/bootsnap#lib/bootsnap.rb:147
     def default_setup; end
 
-    # pkg:gem/bootsnap#lib/bootsnap.rb:111
+    # pkg:gem/bootsnap#lib/bootsnap.rb:122
     def enable_frozen_string_literal(app_only: T.unsafe(nil)); end
 
     # pkg:gem/bootsnap#lib/bootsnap.rb:51
@@ -45,7 +48,7 @@ module Bootsnap
     # pkg:gem/bootsnap#lib/bootsnap/compile_cache/iseq.rb:3
     def instrumentation_enabled=(_arg0); end
 
-    # pkg:gem/bootsnap#lib/bootsnap.rb:102
+    # pkg:gem/bootsnap#lib/bootsnap.rb:113
     def load_config(config_path); end
 
     # pkg:gem/bootsnap#lib/bootsnap.rb:38
@@ -63,7 +66,7 @@ module Bootsnap
     # Keys are made relative (no leading separator) so they can never
     # collide with the absolute path of a file outside the app root.
     #
-    # pkg:gem/bootsnap#lib/bootsnap.rb:196
+    # pkg:gem/bootsnap#lib/bootsnap.rb:207
     def normalize_path(absolute_path); end
 
     # This is a semi-accurate ruby implementation of the native `rb_get_path(VALUE)` function.
@@ -71,30 +74,30 @@ module Bootsnap
     # But we only use it for non-MRI platform.
     # Allow the C extension to redefine `rb_get_path` without warning.
     #
-    # pkg:gem/bootsnap#lib/bootsnap.rb:207
+    # pkg:gem/bootsnap#lib/bootsnap.rb:218
     def rb_get_path(_arg0); end
 
-    # pkg:gem/bootsnap#lib/bootsnap.rb:62
+    # pkg:gem/bootsnap#lib/bootsnap.rb:73
     def setup(cache_dir:, app_root: T.unsafe(nil), development_mode: T.unsafe(nil), load_path_cache: T.unsafe(nil), ignore_directories: T.unsafe(nil), readonly: T.unsafe(nil), revalidation: T.unsafe(nil), compile_cache_iseq: T.unsafe(nil), compile_cache_yaml: T.unsafe(nil), compile_cache_json: T.unsafe(nil), config_path: T.unsafe(nil)); end
 
-    # pkg:gem/bootsnap#lib/bootsnap.rb:131
+    # pkg:gem/bootsnap#lib/bootsnap.rb:142
     def unload_cache!; end
 
     private
 
-    # pkg:gem/bootsnap#lib/bootsnap.rb:221
+    # pkg:gem/bootsnap#lib/bootsnap.rb:232
     def app_root_from_stack(locations); end
 
-    # pkg:gem/bootsnap#lib/bootsnap.rb:247
+    # pkg:gem/bootsnap#lib/bootsnap.rb:258
     def bool_env(key, default: T.unsafe(nil)); end
 
-    # pkg:gem/bootsnap#lib/bootsnap.rb:237
+    # pkg:gem/bootsnap#lib/bootsnap.rb:248
     def bundler_root; end
 
-    # pkg:gem/bootsnap#lib/bootsnap.rb:243
+    # pkg:gem/bootsnap#lib/bootsnap.rb:254
     def enabled?(key); end
 
-    # pkg:gem/bootsnap#lib/bootsnap.rb:217
+    # pkg:gem/bootsnap#lib/bootsnap.rb:228
     def infer_app_root(locations); end
   end
 end
@@ -105,7 +108,7 @@ module Bootsnap::CompileCache
     # pkg:gem/bootsnap#lib/bootsnap/compile_cache.rb:12
     def setup(cache_dir:, iseq:, yaml:, json: T.unsafe(nil), readonly: T.unsafe(nil), revalidation: T.unsafe(nil)); end
 
-    # pkg:gem/bootsnap#lib/bootsnap/compile_cache.rb:40
+    # pkg:gem/bootsnap#lib/bootsnap/compile_cache.rb:42
     def supported?; end
   end
 end
@@ -201,6 +204,9 @@ module Bootsnap::CompileCache::Native
   private
 
   # pkg:gem/bootsnap#lib/bootsnap/compile_cache/iseq.rb:3
+  def _test_euid=(_arg0); end
+
+  # pkg:gem/bootsnap#lib/bootsnap/compile_cache/iseq.rb:3
   def compile_option_crc32=(_arg0); end
 
   # pkg:gem/bootsnap#lib/bootsnap/compile_cache/iseq.rb:3
@@ -222,6 +228,9 @@ module Bootsnap::CompileCache::Native
   def revalidation=(_arg0); end
 
   class << self
+    # pkg:gem/bootsnap#lib/bootsnap/compile_cache/iseq.rb:3
+    def _test_euid=(_arg0); end
+
     # pkg:gem/bootsnap#lib/bootsnap/compile_cache/iseq.rb:3
     def compile_option_crc32=(_arg0); end
 
@@ -262,10 +271,10 @@ module Bootsnap::CompileCache::YAML
     # pkg:gem/bootsnap#lib/bootsnap/compile_cache/yaml.rb:141
     def implementation; end
 
-    # pkg:gem/bootsnap#lib/bootsnap/compile_cache/yaml.rb:183
+    # pkg:gem/bootsnap#lib/bootsnap/compile_cache/yaml.rb:191
     def init!; end
 
-    # pkg:gem/bootsnap#lib/bootsnap/compile_cache/yaml.rb:168
+    # pkg:gem/bootsnap#lib/bootsnap/compile_cache/yaml.rb:176
     def input_to_storage(contents, path); end
 
     # pkg:gem/bootsnap#lib/bootsnap/compile_cache/yaml.rb:162
@@ -277,20 +286,23 @@ module Bootsnap::CompileCache::YAML
     # pkg:gem/bootsnap#lib/bootsnap/compile_cache/yaml.rb:140
     def msgpack_factory=(_arg0); end
 
-    # pkg:gem/bootsnap#lib/bootsnap/compile_cache/yaml.rb:307
+    # pkg:gem/bootsnap#lib/bootsnap/compile_cache/yaml.rb:312
     def msgpack_unpacker_options(kwargs); end
 
     # pkg:gem/bootsnap#lib/bootsnap/compile_cache/yaml.rb:147
     def precompile(path); end
 
-    # pkg:gem/bootsnap#lib/bootsnap/compile_cache/yaml.rb:297
+    # pkg:gem/bootsnap#lib/bootsnap/compile_cache/yaml.rb:302
     def strict_load(payload, filename: T.unsafe(nil)); end
+
+    # pkg:gem/bootsnap#lib/bootsnap/compile_cache/yaml.rb:171
+    def supported?; end
 
     # Psych coerce strings to `Encoding.default_internal` but Message Pack only support
     # UTF-8, US-ASCII and BINARY. So if Encoding.default_internal is set to anything else
     # we can't safely use the cache
     #
-    # pkg:gem/bootsnap#lib/bootsnap/compile_cache/yaml.rb:179
+    # pkg:gem/bootsnap#lib/bootsnap/compile_cache/yaml.rb:187
     def supported_internal_encoding?; end
 
     # pkg:gem/bootsnap#lib/bootsnap/compile_cache/yaml.rb:140
@@ -851,10 +863,10 @@ class Bootsnap::LoadPathCache::Store
   # pkg:gem/bootsnap#lib/bootsnap/load_path_cache/store.rb:66
   def commit_transaction; end
 
-  # pkg:gem/bootsnap#lib/bootsnap/load_path_cache/store.rb:112
+  # pkg:gem/bootsnap#lib/bootsnap/load_path_cache/store.rb:120
   def default_data; end
 
-  # pkg:gem/bootsnap#lib/bootsnap/load_path_cache/store.rb:95
+  # pkg:gem/bootsnap#lib/bootsnap/load_path_cache/store.rb:103
   def dump_data; end
 
   # pkg:gem/bootsnap#lib/bootsnap/load_path_cache/store.rb:73
@@ -863,7 +875,7 @@ class Bootsnap::LoadPathCache::Store
   # pkg:gem/bootsnap#lib/bootsnap/load_path_cache/store.rb:61
   def mark_for_mutation!; end
 
-  # pkg:gem/bootsnap#lib/bootsnap/load_path_cache/store.rb:116
+  # pkg:gem/bootsnap#lib/bootsnap/load_path_cache/store.rb:124
   def mkdir_p(path); end
 end
 

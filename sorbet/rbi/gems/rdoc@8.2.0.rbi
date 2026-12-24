@@ -6375,7 +6375,7 @@ class RDoc::Markup::ToHtml < ::RDoc::Markup::Formatter
 
   # Adds +raw+ to the output
   #
-  # pkg:gem/rdoc#lib/rdoc/markup/to_html.rb:556
+  # pkg:gem/rdoc#lib/rdoc/markup/to_html.rb:560
   def accept_raw(raw); end
 
   # Adds +rule+ to the output
@@ -6385,7 +6385,7 @@ class RDoc::Markup::ToHtml < ::RDoc::Markup::Formatter
 
   # Adds +table+ to the output
   #
-  # pkg:gem/rdoc#lib/rdoc/markup/to_html.rb:563
+  # pkg:gem/rdoc#lib/rdoc/markup/to_html.rb:567
   def accept_table(header, body, aligns); end
 
   # Adds +verbatim+ to the output
@@ -6417,13 +6417,13 @@ class RDoc::Markup::ToHtml < ::RDoc::Markup::Formatter
 
   # CGI-escapes +text+
   #
-  # pkg:gem/rdoc#lib/rdoc/markup/to_html.rb:602
+  # pkg:gem/rdoc#lib/rdoc/markup/to_html.rb:606
   def convert_string(text); end
 
   # Returns a unique heading ID, appending -1, -2, etc. for duplicates.
   # Matches GitHub's behavior for duplicate heading anchors.
   #
-  # pkg:gem/rdoc#lib/rdoc/markup/to_html.rb:589
+  # pkg:gem/rdoc#lib/rdoc/markup/to_html.rb:593
   def deduplicate_heading_id(id); end
 
   # pkg:gem/rdoc#lib/rdoc/markup/to_html.rb:265
@@ -6454,7 +6454,7 @@ class RDoc::Markup::ToHtml < ::RDoc::Markup::Formatter
   # - URLs with an unsafe scheme (javascript:, vbscript:, data:, file:) are not
   #   linked and only +text+ is returned
   #
-  # pkg:gem/rdoc#lib/rdoc/markup/to_html.rb:617
+  # pkg:gem/rdoc#lib/rdoc/markup/to_html.rb:621
   def gen_url(url, text); end
 
   # pkg:gem/rdoc#lib/rdoc/markup/to_html.rb:225
@@ -6536,7 +6536,7 @@ class RDoc::Markup::ToHtml < ::RDoc::Markup::Formatter
 
   # Determines the HTML list element for +list_type+ and +open_tag+
   #
-  # pkg:gem/rdoc#lib/rdoc/markup/to_html.rb:659
+  # pkg:gem/rdoc#lib/rdoc/markup/to_html.rb:663
   def html_list_name(list_type, open_tag); end
 
   # pkg:gem/rdoc#lib/rdoc/markup/to_html.rb:30
@@ -6562,13 +6562,13 @@ class RDoc::Markup::ToHtml < ::RDoc::Markup::Formatter
 
   # Returns the HTML end-tag for +list_type+
   #
-  # pkg:gem/rdoc#lib/rdoc/markup/to_html.rb:685
+  # pkg:gem/rdoc#lib/rdoc/markup/to_html.rb:689
   def list_end_for(list_type); end
 
   # Returns the HTML tag for +list_type+, possible using a label from
   # +list_item+
   #
-  # pkg:gem/rdoc#lib/rdoc/markup/to_html.rb:669
+  # pkg:gem/rdoc#lib/rdoc/markup/to_html.rb:673
   def list_item_start(list_item, list_type); end
 
   # Generate syntax highlighted html for ruby-like text.
@@ -6578,7 +6578,7 @@ class RDoc::Markup::ToHtml < ::RDoc::Markup::Formatter
 
   # Returns true if text is valid ruby syntax
   #
-  # pkg:gem/rdoc#lib/rdoc/markup/to_html.rb:699
+  # pkg:gem/rdoc#lib/rdoc/markup/to_html.rb:703
   def parseable?(text); end
 
   # pkg:gem/rdoc#lib/rdoc/markup/to_html.rb:29
@@ -6591,7 +6591,7 @@ class RDoc::Markup::ToHtml < ::RDoc::Markup::Formatter
 
   # Converts +item+ to HTML using RDoc::Text#to_html
   #
-  # pkg:gem/rdoc#lib/rdoc/markup/to_html.rb:706
+  # pkg:gem/rdoc#lib/rdoc/markup/to_html.rb:710
   def to_html(item); end
 
   # Does +url+ have a scheme in UNSAFE_URL_SCHEME_REGEXP?
@@ -6600,7 +6600,7 @@ class RDoc::Markup::ToHtml < ::RDoc::Markup::Formatter
   # newlines in a URL, so they are removed before checking the scheme.
   # See https://url.spec.whatwg.org/#concept-basic-url-parser
   #
-  # pkg:gem/rdoc#lib/rdoc/markup/to_html.rb:651
+  # pkg:gem/rdoc#lib/rdoc/markup/to_html.rb:655
   def unsafe_url?(url); end
 
   class << self
@@ -7592,7 +7592,7 @@ end
 
 # Abstract class representing either a method or an attribute.
 #
-# pkg:gem/rdoc#lib/rdoc/code_object/method_attr.rb:6
+# pkg:gem/rdoc#lib/rdoc/code_object/method_attr.rb:9
 class RDoc::MethodAttr < ::RDoc::CodeObject
   include ::Comparable
 
@@ -7601,15 +7601,15 @@ class RDoc::MethodAttr < ::RDoc::CodeObject
   #
   # Usually this is called by super from a subclass.
   #
-  # pkg:gem/rdoc#lib/rdoc/code_object/method_attr.rb:74
+  # pkg:gem/rdoc#lib/rdoc/code_object/method_attr.rb:77
   def initialize(name, singleton: T.unsafe(nil)); end
 
   # Order by #singleton then #name
   #
-  # pkg:gem/rdoc#lib/rdoc/code_object/method_attr.rb:108
+  # pkg:gem/rdoc#lib/rdoc/code_object/method_attr.rb:111
   def <=>(other); end
 
-  # pkg:gem/rdoc#lib/rdoc/code_object/method_attr.rb:116
+  # pkg:gem/rdoc#lib/rdoc/code_object/method_attr.rb:119
   def ==(other); end
 
   # Abstract method. Contexts in their building phase call this
@@ -7620,7 +7620,7 @@ class RDoc::MethodAttr < ::RDoc::CodeObject
   # - adds the method or attribute to #aliases
   # - adds the method or attribute to +context+.
   #
-  # pkg:gem/rdoc#lib/rdoc/code_object/method_attr.rb:204
+  # pkg:gem/rdoc#lib/rdoc/code_object/method_attr.rb:216
   def add_alias(an_alias, context); end
 
   # Prepend +src+ with line numbers.
@@ -7635,43 +7635,43 @@ class RDoc::MethodAttr < ::RDoc::CodeObject
 
   # Array of other names for this method/attribute
   #
-  # pkg:gem/rdoc#lib/rdoc/code_object/method_attr.rb:28
+  # pkg:gem/rdoc#lib/rdoc/code_object/method_attr.rb:31
   def aliases; end
 
   # HTML fragment reference for this method
   #
-  # pkg:gem/rdoc#lib/rdoc/code_object/method_attr.rb:211
+  # pkg:gem/rdoc#lib/rdoc/code_object/method_attr.rb:223
   def aref; end
 
   # Prefix for +aref+, defined by subclasses.
   #
-  # pkg:gem/rdoc#lib/rdoc/code_object/method_attr.rb:220
+  # pkg:gem/rdoc#lib/rdoc/code_object/method_attr.rb:232
   def aref_prefix; end
 
   # The call_seq or the param_seq with method name, if there is no call_seq.
   #
-  # pkg:gem/rdoc#lib/rdoc/code_object/method_attr.rb:66
+  # pkg:gem/rdoc#lib/rdoc/code_object/method_attr.rb:69
   def arglists; end
 
   # Parameters yielded by the called block
   #
-  # pkg:gem/rdoc#lib/rdoc/code_object/method_attr.rb:45
+  # pkg:gem/rdoc#lib/rdoc/code_object/method_attr.rb:48
   def block_params; end
 
   # Attempts to sanitize the content passed by the Ruby parser:
   # remove outer parentheses, etc.
   #
-  # pkg:gem/rdoc#lib/rdoc/code_object/method_attr.rb:228
+  # pkg:gem/rdoc#lib/rdoc/code_object/method_attr.rb:240
   def block_params=(value); end
 
   # Different ways to call this method
   #
-  # pkg:gem/rdoc#lib/rdoc/code_object/method_attr.rb:55
+  # pkg:gem/rdoc#lib/rdoc/code_object/method_attr.rb:58
   def call_seq; end
 
   # Different ways to call this method
   #
-  # pkg:gem/rdoc#lib/rdoc/code_object/method_attr.rb:55
+  # pkg:gem/rdoc#lib/rdoc/code_object/method_attr.rb:58
   def call_seq=(_arg0); end
 
   # A method/attribute is documented if any of the following is true:
@@ -7679,39 +7679,39 @@ class RDoc::MethodAttr < ::RDoc::CodeObject
   # - it is an alias for a documented method;
   # - it has a +#see+ method that is documented.
   #
-  # pkg:gem/rdoc#lib/rdoc/code_object/method_attr.rb:127
+  # pkg:gem/rdoc#lib/rdoc/code_object/method_attr.rb:130
   def documented?; end
 
-  # pkg:gem/rdoc#lib/rdoc/code_object/method_attr.rb:173
+  # pkg:gem/rdoc#lib/rdoc/code_object/method_attr.rb:185
   def find_method_or_attribute(name); end
 
-  # pkg:gem/rdoc#lib/rdoc/code_object/method_attr.rb:161
+  # pkg:gem/rdoc#lib/rdoc/code_object/method_attr.rb:173
   def find_see; end
 
   # Full method/attribute name including namespace
   #
-  # pkg:gem/rdoc#lib/rdoc/code_object/method_attr.rb:296
+  # pkg:gem/rdoc#lib/rdoc/code_object/method_attr.rb:305
   def full_name; end
 
   # HTML id-friendly method/attribute name
   #
-  # pkg:gem/rdoc#lib/rdoc/code_object/method_attr.rb:286
+  # pkg:gem/rdoc#lib/rdoc/code_object/method_attr.rb:298
   def html_name; end
 
-  # pkg:gem/rdoc#lib/rdoc/code_object/method_attr.rb:100
+  # pkg:gem/rdoc#lib/rdoc/code_object/method_attr.rb:103
   def initialize_visibility; end
 
-  # pkg:gem/rdoc#lib/rdoc/code_object/method_attr.rb:300
+  # pkg:gem/rdoc#lib/rdoc/code_object/method_attr.rb:309
   def inspect; end
 
   # The method/attribute we're aliasing
   #
-  # pkg:gem/rdoc#lib/rdoc/code_object/method_attr.rb:33
+  # pkg:gem/rdoc#lib/rdoc/code_object/method_attr.rb:36
   def is_alias_for; end
 
   # The method/attribute we're aliasing
   #
-  # pkg:gem/rdoc#lib/rdoc/code_object/method_attr.rb:33
+  # pkg:gem/rdoc#lib/rdoc/code_object/method_attr.rb:36
   def is_alias_for=(_arg0); end
 
   # Turns the method's token stream into HTML.
@@ -7723,48 +7723,48 @@ class RDoc::MethodAttr < ::RDoc::CodeObject
 
   # Name of this method/attribute.
   #
-  # pkg:gem/rdoc#lib/rdoc/code_object/method_attr.rb:13
+  # pkg:gem/rdoc#lib/rdoc/code_object/method_attr.rb:16
   def name; end
 
   # Name of this method/attribute.
   #
-  # pkg:gem/rdoc#lib/rdoc/code_object/method_attr.rb:13
+  # pkg:gem/rdoc#lib/rdoc/code_object/method_attr.rb:16
   def name=(_arg0); end
 
-  # pkg:gem/rdoc#lib/rdoc/code_object/method_attr.rb:411
+  # pkg:gem/rdoc#lib/rdoc/code_object/method_attr.rb:420
   def name_ord_range; end
 
   # '::' for a class method/attribute, '#' for an instance method.
   #
-  # pkg:gem/rdoc#lib/rdoc/code_object/method_attr.rb:320
+  # pkg:gem/rdoc#lib/rdoc/code_object/method_attr.rb:329
   def name_prefix; end
 
   # Parameters for this method
   #
-  # pkg:gem/rdoc#lib/rdoc/code_object/method_attr.rb:50
+  # pkg:gem/rdoc#lib/rdoc/code_object/method_attr.rb:53
   def params; end
 
   # Parameters for this method
   #
-  # pkg:gem/rdoc#lib/rdoc/code_object/method_attr.rb:50
+  # pkg:gem/rdoc#lib/rdoc/code_object/method_attr.rb:53
   def params=(_arg0); end
 
   # Name of our parent with special handling for un-marshaled methods
   #
-  # pkg:gem/rdoc#lib/rdoc/code_object/method_attr.rb:348
+  # pkg:gem/rdoc#lib/rdoc/code_object/method_attr.rb:357
   def parent_name; end
 
   # Path to this method for use with HTML generator output.
   #
-  # pkg:gem/rdoc#lib/rdoc/code_object/method_attr.rb:341
+  # pkg:gem/rdoc#lib/rdoc/code_object/method_attr.rb:350
   def path; end
 
   # Method/attribute name with class/instance indicator
   #
-  # pkg:gem/rdoc#lib/rdoc/code_object/method_attr.rb:327
+  # pkg:gem/rdoc#lib/rdoc/code_object/method_attr.rb:336
   def pretty_name; end
 
-  # pkg:gem/rdoc#lib/rdoc/code_object/method_attr.rb:352
+  # pkg:gem/rdoc#lib/rdoc/code_object/method_attr.rb:361
   def pretty_print(q); end
 
   # Used by RDoc::Generator::JsonIndex to create a record for the search
@@ -7773,12 +7773,12 @@ class RDoc::MethodAttr < ::RDoc::CodeObject
   # TODO: Remove this method after dropping the darkfish theme and JsonIndex generator.
   # Use #search_snippet instead for getting documentation snippets.
   #
-  # pkg:gem/rdoc#lib/rdoc/code_object/method_attr.rb:382
+  # pkg:gem/rdoc#lib/rdoc/code_object/method_attr.rb:391
   def search_record; end
 
   # Returns an HTML snippet of the comment for search results.
   #
-  # pkg:gem/rdoc#lib/rdoc/code_object/method_attr.rb:397
+  # pkg:gem/rdoc#lib/rdoc/code_object/method_attr.rb:406
   def search_snippet; end
 
   # A method/attribute to look at,
@@ -7794,59 +7794,59 @@ class RDoc::MethodAttr < ::RDoc::CodeObject
   # Templates may generate a "see also ..." if this method/attribute
   # has documentation, and "see ..." if it does not.
   #
-  # pkg:gem/rdoc#lib/rdoc/code_object/method_attr.rb:147
+  # pkg:gem/rdoc#lib/rdoc/code_object/method_attr.rb:159
   def see; end
 
   # Is this a singleton method/attribute?
   #
-  # pkg:gem/rdoc#lib/rdoc/code_object/method_attr.rb:23
+  # pkg:gem/rdoc#lib/rdoc/code_object/method_attr.rb:26
   def singleton; end
 
   # Is this a singleton method/attribute?
   #
-  # pkg:gem/rdoc#lib/rdoc/code_object/method_attr.rb:23
+  # pkg:gem/rdoc#lib/rdoc/code_object/method_attr.rb:26
   def singleton=(_arg0); end
 
   # Sets the store for this class or module and its contained code objects.
   #
-  # pkg:gem/rdoc#lib/rdoc/code_object/method_attr.rb:155
+  # pkg:gem/rdoc#lib/rdoc/code_object/method_attr.rb:167
   def store=(store); end
 
-  # pkg:gem/rdoc#lib/rdoc/code_object/method_attr.rb:403
+  # pkg:gem/rdoc#lib/rdoc/code_object/method_attr.rb:412
   def to_s; end
 
   # Type of method/attribute (class or instance)
   #
-  # pkg:gem/rdoc#lib/rdoc/code_object/method_attr.rb:334
+  # pkg:gem/rdoc#lib/rdoc/code_object/method_attr.rb:343
   def type; end
 
   # RBS type signature lines from inline annotations or loaded .rbs files.
   # Each entry is one overload or type expression.
   #
-  # pkg:gem/rdoc#lib/rdoc/code_object/method_attr.rb:61
+  # pkg:gem/rdoc#lib/rdoc/code_object/method_attr.rb:64
   def type_signature_lines; end
 
   # RBS type signature lines from inline annotations or loaded .rbs files.
   # Each entry is one overload or type expression.
   #
-  # pkg:gem/rdoc#lib/rdoc/code_object/method_attr.rb:61
+  # pkg:gem/rdoc#lib/rdoc/code_object/method_attr.rb:64
   def type_signature_lines=(_arg0); end
 
   # public, protected, private
   #
-  # pkg:gem/rdoc#lib/rdoc/code_object/method_attr.rb:18
+  # pkg:gem/rdoc#lib/rdoc/code_object/method_attr.rb:21
   def visibility; end
 
   # public, protected, private
   #
-  # pkg:gem/rdoc#lib/rdoc/code_object/method_attr.rb:18
+  # pkg:gem/rdoc#lib/rdoc/code_object/method_attr.rb:21
   def visibility=(_arg0); end
 
   private
 
   # Resets cached data for the object so it can be rebuilt by accessor methods
   #
-  # pkg:gem/rdoc#lib/rdoc/code_object/method_attr.rb:96
+  # pkg:gem/rdoc#lib/rdoc/code_object/method_attr.rb:99
   def initialize_copy(other); end
 end
 
@@ -9600,150 +9600,150 @@ end
 #
 # pkg:gem/rdoc#lib/rdoc/parser/ruby.rb:129
 class RDoc::Parser::Ruby < ::RDoc::Parser
-  # pkg:gem/rdoc#lib/rdoc/parser/ruby.rb:139
+  # pkg:gem/rdoc#lib/rdoc/parser/ruby.rb:154
   def initialize(top_level, content, options, stats); end
 
   # Handles `alias foo bar` and `alias_method :foo, :bar`
   #
-  # pkg:gem/rdoc#lib/rdoc/parser/ruby.rb:621
+  # pkg:gem/rdoc#lib/rdoc/parser/ruby.rb:638
   def add_alias_method(old_name, new_name, line_no); end
 
   # Handles `attr :a, :b`, `attr_reader :a, :b`, `attr_writer :a, :b` and `attr_accessor :a, :b`
   #
-  # pkg:gem/rdoc#lib/rdoc/parser/ruby.rb:640
+  # pkg:gem/rdoc#lib/rdoc/parser/ruby.rb:657
   def add_attributes(names, rw, line_no); end
 
   # Adds a constant
   #
-  # pkg:gem/rdoc#lib/rdoc/parser/ruby.rb:837
+  # pkg:gem/rdoc#lib/rdoc/parser/ruby.rb:857
   def add_constant(constant_name, rhs_name, start_line, end_line, alias_path: T.unsafe(nil)); end
 
   # Handle `extend Foo, Bar`
   #
-  # pkg:gem/rdoc#lib/rdoc/parser/ruby.rb:689
+  # pkg:gem/rdoc#lib/rdoc/parser/ruby.rb:706
   def add_extends(names, line_no); end
 
   # Handle `include Foo, Bar`
   #
-  # pkg:gem/rdoc#lib/rdoc/parser/ruby.rb:683
+  # pkg:gem/rdoc#lib/rdoc/parser/ruby.rb:700
   def add_includes(names, line_no); end
 
   # Adds includes/extends. Module name is resolved to full before adding.
   #
-  # pkg:gem/rdoc#lib/rdoc/parser/ruby.rb:664
+  # pkg:gem/rdoc#lib/rdoc/parser/ruby.rb:681
   def add_includes_extends(names, rdoc_class, line_no); end
 
   # Adds a method defined by `def` syntax
   #
-  # pkg:gem/rdoc#lib/rdoc/parser/ruby.rb:695
+  # pkg:gem/rdoc#lib/rdoc/parser/ruby.rb:712
   def add_method(method_name, receiver_name:, receiver_fallback_type:, visibility:, singleton:, params:, calls_super:, block_params:, node_id:, start_line:, args_end_line:, end_line:); end
 
   # Adds module or class
   #
-  # pkg:gem/rdoc#lib/rdoc/parser/ruby.rb:874
+  # pkg:gem/rdoc#lib/rdoc/parser/ruby.rb:894
   def add_module_or_class(module_name, start_line, end_line, is_class: T.unsafe(nil), superclass_name: T.unsafe(nil), superclass_expr: T.unsafe(nil)); end
 
   # Applies document control directives (:startdoc:, :stopdoc: and :enddoc:)
   # to the current lexical scope. The state is restored when the enclosing
   # class/module scope is closed.
   #
-  # pkg:gem/rdoc#lib/rdoc/parser/ruby.rb:165
+  # pkg:gem/rdoc#lib/rdoc/parser/ruby.rb:181
   def apply_document_control_directive(directives); end
 
-  # pkg:gem/rdoc#lib/rdoc/parser/ruby.rb:401
+  # pkg:gem/rdoc#lib/rdoc/parser/ruby.rb:420
   def argument_name(argument_node); end
 
-  # pkg:gem/rdoc#lib/rdoc/parser/ruby.rb:396
+  # pkg:gem/rdoc#lib/rdoc/parser/ruby.rb:415
   def call_node_name_argument(call_node); end
 
-  # pkg:gem/rdoc#lib/rdoc/parser/ruby.rb:390
+  # pkg:gem/rdoc#lib/rdoc/parser/ruby.rb:409
   def call_node_name_arguments(call_node); end
 
   # Handles `module_function :foo, :bar`
   #
-  # pkg:gem/rdoc#lib/rdoc/parser/ruby.rb:586
+  # pkg:gem/rdoc#lib/rdoc/parser/ruby.rb:605
   def change_method_to_module_function(names); end
 
   # Handles `public :foo, :bar` `private :foo, :bar` and `protected :foo, :bar`
   #
-  # pkg:gem/rdoc#lib/rdoc/parser/ruby.rb:559
+  # pkg:gem/rdoc#lib/rdoc/parser/ruby.rb:578
   def change_method_visibility(names, visibility, singleton: T.unsafe(nil)); end
 
   # Returns consecutive comment linked to the given line number
   #
-  # pkg:gem/rdoc#lib/rdoc/parser/ruby.rb:517
+  # pkg:gem/rdoc#lib/rdoc/parser/ruby.rb:536
   def consecutive_comment(line_no); end
 
-  # pkg:gem/rdoc#lib/rdoc/parser/ruby.rb:137
+  # pkg:gem/rdoc#lib/rdoc/parser/ruby.rb:136
   def container; end
 
   # Returns true if code objects at the current position should not be
   # documented, that is, inside a :stopdoc: or :enddoc: region.
   #
-  # pkg:gem/rdoc#lib/rdoc/parser/ruby.rb:192
+  # pkg:gem/rdoc#lib/rdoc/parser/ruby.rb:208
   def document_suppressed?; end
 
   # Extracts the comment for this section from the normalized comment block.
   # Removes all lines before the line that contains :section:
   # If the comment also ends with the same content, remove it as well
   #
-  # pkg:gem/rdoc#lib/rdoc/parser/ruby.rb:549
+  # pkg:gem/rdoc#lib/rdoc/parser/ruby.rb:568
   def extract_section_comment(comment_text, prefix_line_count); end
 
   # Returns a pair of owner module and constant name from a given constant path
   # using Ruby lexical nesting. Creates owner module if it does not exist.
   #
-  # pkg:gem/rdoc#lib/rdoc/parser/ruby.rb:821
+  # pkg:gem/rdoc#lib/rdoc/parser/ruby.rb:841
   def find_or_create_lexical_constant_owner_name(constant_path); end
 
   # Find or create module or class from a given module name using Ruby lexical
   # nesting. If module or class does not exist, creates a module or a class
   # according to `create_mode` argument.
   #
-  # pkg:gem/rdoc#lib/rdoc/parser/ruby.rb:766
+  # pkg:gem/rdoc#lib/rdoc/parser/ruby.rb:786
   def find_or_create_lexical_module_path(module_name, create_mode); end
 
-  # pkg:gem/rdoc#lib/rdoc/parser/ruby.rb:610
+  # pkg:gem/rdoc#lib/rdoc/parser/ruby.rb:627
   def handle_code_object_directives(code_object, directives); end
 
   # Handles meta method comments
   #
-  # pkg:gem/rdoc#lib/rdoc/parser/ruby.rb:412
+  # pkg:gem/rdoc#lib/rdoc/parser/ruby.rb:431
   def handle_meta_method_comment(comment, directives, node); end
 
-  # pkg:gem/rdoc#lib/rdoc/parser/ruby.rb:383
+  # pkg:gem/rdoc#lib/rdoc/parser/ruby.rb:402
   def handle_modifier_directive(code_object, line_no); end
 
-  # pkg:gem/rdoc#lib/rdoc/parser/ruby.rb:478
+  # pkg:gem/rdoc#lib/rdoc/parser/ruby.rb:497
   def handle_standalone_consecutive_comment_directive(comment, directives, start_with_sharp_sharp, line_no, start_line); end
 
-  # pkg:gem/rdoc#lib/rdoc/parser/ruby.rb:379
+  # pkg:gem/rdoc#lib/rdoc/parser/ruby.rb:398
   def has_modifier_nodoc?(line_no); end
 
-  # pkg:gem/rdoc#lib/rdoc/parser/ruby.rb:137
+  # pkg:gem/rdoc#lib/rdoc/parser/ruby.rb:136
   def in_proc_block; end
 
   # Makes a container that was created inside a :stopdoc:/:enddoc: region
   # (thus ignored) documentable again when it receives documentable contents
   # outside the region, possibly from another file.
   #
-  # pkg:gem/rdoc#lib/rdoc/parser/ruby.rb:200
+  # pkg:gem/rdoc#lib/rdoc/parser/ruby.rb:216
   def mark_container_documentable(container); end
 
-  # pkg:gem/rdoc#lib/rdoc/parser/ruby.rb:472
+  # pkg:gem/rdoc#lib/rdoc/parser/ruby.rb:491
   def normal_comment_treat_as_ghost_method_for_now?(directives, line_no); end
 
   # Parses comment text and returns +[RDoc::Comment, directives, type_signature_lines]+,
   # or +nil+ if the comment is a section header (which has no associated code
   # object).
   #
-  # pkg:gem/rdoc#lib/rdoc/parser/ruby.rb:527
+  # pkg:gem/rdoc#lib/rdoc/parser/ruby.rb:546
   def parse_comment_text_to_directives(comment_text, start_line); end
 
   # Creates an RDoc::Method on +container+ from +comment+ if there is a
   # Signature section in the comment
   #
-  # pkg:gem/rdoc#lib/rdoc/parser/ruby.rb:358
+  # pkg:gem/rdoc#lib/rdoc/parser/ruby.rb:377
   def parse_comment_tomdoc(container, comment, line_no, start_line); end
 
   # Prepares comments for processing. Comments are grouped into consecutive.
@@ -9762,84 +9762,96 @@ class RDoc::Parser::Ruby < ::RDoc::Parser
   #   10|   def bar; end # consecutive comment 2 linked to this line
   #   11| end
   #
-  # pkg:gem/rdoc#lib/rdoc/parser/ruby.rb:308
+  # pkg:gem/rdoc#lib/rdoc/parser/ruby.rb:327
   def prepare_comments(comments); end
 
   # Assign AST node to a line.
   # This is used to show meta-method source code in the documentation.
   #
-  # pkg:gem/rdoc#lib/rdoc/parser/ruby.rb:282
+  # pkg:gem/rdoc#lib/rdoc/parser/ruby.rb:301
   def prepare_line_nodes(node); end
 
   # Processes consecutive comments that were not linked to any documentable code until the given line number
   #
-  # pkg:gem/rdoc#lib/rdoc/parser/ruby.rb:492
+  # pkg:gem/rdoc#lib/rdoc/parser/ruby.rb:511
   def process_comments_until(line_no_until); end
 
   # Records the location of this +container+ in the file for this parser and
   # adds it to the list of classes and modules in the file.
   #
-  # pkg:gem/rdoc#lib/rdoc/parser/ruby.rb:244
+  # pkg:gem/rdoc#lib/rdoc/parser/ruby.rb:263
   def record_location(container); end
 
   # Resolves constant path to a full path by searching module nesting
   #
-  # pkg:gem/rdoc#lib/rdoc/parser/ruby.rb:805
+  # pkg:gem/rdoc#lib/rdoc/parser/ruby.rb:825
   def resolve_constant_path(constant_path); end
 
   # Scans this Ruby file for Ruby constructs
   #
-  # pkg:gem/rdoc#lib/rdoc/parser/ruby.rb:255
+  # pkg:gem/rdoc#lib/rdoc/parser/ruby.rb:274
   def scan; end
 
-  # pkg:gem/rdoc#lib/rdoc/parser/ruby.rb:273
+  # pkg:gem/rdoc#lib/rdoc/parser/ruby.rb:292
   def should_document?(code_object); end
 
-  # pkg:gem/rdoc#lib/rdoc/parser/ruby.rb:137
+  # pkg:gem/rdoc#lib/rdoc/parser/ruby.rb:136
   def singleton; end
 
   # Skips all undocumentable consecutive comments until the given line number.
   # Undocumentable comments are comments written inside `def` or inside undocumentable class/module
   #
-  # pkg:gem/rdoc#lib/rdoc/parser/ruby.rb:509
+  # pkg:gem/rdoc#lib/rdoc/parser/ruby.rb:528
   def skip_comments_until(line_no_until); end
+
+  # Handles bare `module_function`. Methods defined after this point
+  # become private instance methods with public singleton copies.
+  #
+  # pkg:gem/rdoc#lib/rdoc/parser/ruby.rb:149
+  def start_module_function; end
 
   # pkg:gem/rdoc#lib/rdoc/parser/ruby.rb:136
   def visibility; end
 
-  # pkg:gem/rdoc#lib/rdoc/parser/ruby.rb:136
-  def visibility=(_arg0); end
+  # Sets the default visibility for methods defined after this point.
+  # This ends a bare `module_function` region, as in Ruby.
+  #
+  # pkg:gem/rdoc#lib/rdoc/parser/ruby.rb:141
+  def visibility=(visibility); end
 
   # Dive into another container
   #
-  # pkg:gem/rdoc#lib/rdoc/parser/ruby.rb:220
+  # pkg:gem/rdoc#lib/rdoc/parser/ruby.rb:236
   def with_container(container, singleton: T.unsafe(nil)); end
 
   # Suppress `extend` and `include` within block
   # because they might be a metaprogramming block
   # example: `Module.new { include M }` `M.module_eval { include N }`
   #
-  # pkg:gem/rdoc#lib/rdoc/parser/ruby.rb:211
+  # pkg:gem/rdoc#lib/rdoc/parser/ruby.rb:227
   def with_in_proc_block; end
 
   private
+
+  # pkg:gem/rdoc#lib/rdoc/parser/ruby.rb:614
+  def add_module_function_copy(method); end
 
   # Extracts RBS type signature lines (#: ...) from raw comment text.
   # Mutates the input text to remove the extracted lines.
   # Returns an array of extracted type signature lines, or nil if none are
   # found. The array may contain multiple lines for overloaded signatures.
   #
-  # pkg:gem/rdoc#lib/rdoc/parser/ruby.rb:947
+  # pkg:gem/rdoc#lib/rdoc/parser/ruby.rb:967
   def extract_type_signature!(text, start_line); end
 
-  # pkg:gem/rdoc#lib/rdoc/parser/ruby.rb:720
+  # pkg:gem/rdoc#lib/rdoc/parser/ruby.rb:737
   def internal_add_method(method_name, container, comment:, directives:, line_no:, visibility:, singleton:, params:, calls_super:, block_params:, node_id:, modifier_comment_lines: T.unsafe(nil), type_signature_lines: T.unsafe(nil)); end
 
-  # pkg:gem/rdoc#lib/rdoc/parser/ruby.rb:963
+  # pkg:gem/rdoc#lib/rdoc/parser/ruby.rb:983
   def warn_invalid_type_signature(type_signature_lines, line_no); end
 end
 
-# pkg:gem/rdoc#lib/rdoc/parser/ruby.rb:467
+# pkg:gem/rdoc#lib/rdoc/parser/ruby.rb:486
 RDoc::Parser::Ruby::INVALID_GHOST_METHOD_ACCEPT_DIRECTIVE_LIST = T.let(T.unsafe(nil), Array)
 
 # Matches an RBS inline type annotation line: #: followed by whitespace
@@ -9847,120 +9859,120 @@ RDoc::Parser::Ruby::INVALID_GHOST_METHOD_ACCEPT_DIRECTIVE_LIST = T.let(T.unsafe(
 # pkg:gem/rdoc#lib/rdoc/parser/ruby.rb:134
 RDoc::Parser::Ruby::RBS_SIG_LINE = T.let(T.unsafe(nil), Regexp)
 
-# pkg:gem/rdoc#lib/rdoc/parser/ruby.rb:971
+# pkg:gem/rdoc#lib/rdoc/parser/ruby.rb:991
 class RDoc::Parser::Ruby::RDocVisitor < ::Prism::Visitor
-  # pkg:gem/rdoc#lib/rdoc/parser/ruby.rb:972
+  # pkg:gem/rdoc#lib/rdoc/parser/ruby.rb:992
   def initialize(scanner, top_level, store); end
 
-  # pkg:gem/rdoc#lib/rdoc/parser/ruby.rb:1050
+  # pkg:gem/rdoc#lib/rdoc/parser/ruby.rb:1070
   def visit_alias_method_node(node); end
 
-  # pkg:gem/rdoc#lib/rdoc/parser/ruby.rb:1042
+  # pkg:gem/rdoc#lib/rdoc/parser/ruby.rb:1062
   def visit_block_node(node); end
 
-  # pkg:gem/rdoc#lib/rdoc/parser/ruby.rb:992
+  # pkg:gem/rdoc#lib/rdoc/parser/ruby.rb:1012
   def visit_call_node(node); end
 
-  # pkg:gem/rdoc#lib/rdoc/parser/ruby.rb:1072
+  # pkg:gem/rdoc#lib/rdoc/parser/ruby.rb:1092
   def visit_class_node(node); end
 
-  # pkg:gem/rdoc#lib/rdoc/parser/ruby.rb:1187
+  # pkg:gem/rdoc#lib/rdoc/parser/ruby.rb:1207
   def visit_constant_path_write_node(node); end
 
-  # pkg:gem/rdoc#lib/rdoc/parser/ruby.rb:1204
+  # pkg:gem/rdoc#lib/rdoc/parser/ruby.rb:1224
   def visit_constant_write_node(node); end
 
-  # pkg:gem/rdoc#lib/rdoc/parser/ruby.rb:1127
+  # pkg:gem/rdoc#lib/rdoc/parser/ruby.rb:1147
   def visit_def_node(node); end
 
-  # pkg:gem/rdoc#lib/rdoc/parser/ruby.rb:978
+  # pkg:gem/rdoc#lib/rdoc/parser/ruby.rb:998
   def visit_if_node(node); end
 
-  # pkg:gem/rdoc#lib/rdoc/parser/ruby.rb:1057
+  # pkg:gem/rdoc#lib/rdoc/parser/ruby.rb:1077
   def visit_module_node(node); end
 
-  # pkg:gem/rdoc#lib/rdoc/parser/ruby.rb:1090
+  # pkg:gem/rdoc#lib/rdoc/parser/ruby.rb:1110
   def visit_singleton_class_node(node); end
 
-  # pkg:gem/rdoc#lib/rdoc/parser/ruby.rb:990
+  # pkg:gem/rdoc#lib/rdoc/parser/ruby.rb:1010
   def visit_unless_node(node); end
 
   private
 
-  # pkg:gem/rdoc#lib/rdoc/parser/ruby.rb:1301
+  # pkg:gem/rdoc#lib/rdoc/parser/ruby.rb:1325
   def _visit_call_alias_method(call_node); end
 
-  # pkg:gem/rdoc#lib/rdoc/parser/ruby.rb:1342
+  # pkg:gem/rdoc#lib/rdoc/parser/ruby.rb:1366
   def _visit_call_attr_reader_writer_accessor(call_node, rw); end
 
-  # pkg:gem/rdoc#lib/rdoc/parser/ruby.rb:1323
+  # pkg:gem/rdoc#lib/rdoc/parser/ruby.rb:1347
   def _visit_call_extend(call_node); end
 
-  # pkg:gem/rdoc#lib/rdoc/parser/ruby.rb:1309
+  # pkg:gem/rdoc#lib/rdoc/parser/ruby.rb:1333
   def _visit_call_include(call_node); end
 
-  # pkg:gem/rdoc#lib/rdoc/parser/ruby.rb:1278
+  # pkg:gem/rdoc#lib/rdoc/parser/ruby.rb:1298
   def _visit_call_module_function(call_node); end
 
-  # pkg:gem/rdoc#lib/rdoc/parser/ruby.rb:1336
+  # pkg:gem/rdoc#lib/rdoc/parser/ruby.rb:1360
   def _visit_call_private_constant(call_node); end
 
-  # pkg:gem/rdoc#lib/rdoc/parser/ruby.rb:1330
+  # pkg:gem/rdoc#lib/rdoc/parser/ruby.rb:1354
   def _visit_call_public_constant(call_node); end
 
-  # pkg:gem/rdoc#lib/rdoc/parser/ruby.rb:1284
+  # pkg:gem/rdoc#lib/rdoc/parser/ruby.rb:1308
   def _visit_call_public_private_class_method(call_node, visibility); end
 
-  # pkg:gem/rdoc#lib/rdoc/parser/ruby.rb:1290
+  # pkg:gem/rdoc#lib/rdoc/parser/ruby.rb:1314
   def _visit_call_public_private_protected(call_node, visibility); end
 
-  # pkg:gem/rdoc#lib/rdoc/parser/ruby.rb:1270
+  # pkg:gem/rdoc#lib/rdoc/parser/ruby.rb:1290
   def _visit_call_require(call_node); end
 
-  # pkg:gem/rdoc#lib/rdoc/parser/ruby.rb:1226
+  # pkg:gem/rdoc#lib/rdoc/parser/ruby.rb:1246
   def call_node_name_arguments(call_node); end
 
-  # pkg:gem/rdoc#lib/rdoc/parser/ruby.rb:1220
+  # pkg:gem/rdoc#lib/rdoc/parser/ruby.rb:1240
   def constant_arguments_names(call_node); end
 
-  # pkg:gem/rdoc#lib/rdoc/parser/ruby.rb:1260
+  # pkg:gem/rdoc#lib/rdoc/parser/ruby.rb:1280
   def constant_path_string(node); end
 
-  # pkg:gem/rdoc#lib/rdoc/parser/ruby.rb:1230
+  # pkg:gem/rdoc#lib/rdoc/parser/ruby.rb:1250
   def symbol_arguments(call_node); end
 
-  # pkg:gem/rdoc#lib/rdoc/parser/ruby.rb:1236
+  # pkg:gem/rdoc#lib/rdoc/parser/ruby.rb:1256
   def visibility_method_arguments(call_node, singleton:); end
 end
 
-# pkg:gem/rdoc#lib/rdoc/parser/ruby.rb:1348
+# pkg:gem/rdoc#lib/rdoc/parser/ruby.rb:1372
 class RDoc::Parser::Ruby::RDocVisitor::MethodSignatureVisitor < ::Prism::Visitor
-  # pkg:gem/rdoc#lib/rdoc/parser/ruby.rb:1361
+  # pkg:gem/rdoc#lib/rdoc/parser/ruby.rb:1385
   def initialize; end
 
-  # pkg:gem/rdoc#lib/rdoc/parser/ruby.rb:1359
+  # pkg:gem/rdoc#lib/rdoc/parser/ruby.rb:1383
   def calls_super; end
 
-  # pkg:gem/rdoc#lib/rdoc/parser/ruby.rb:1359
+  # pkg:gem/rdoc#lib/rdoc/parser/ruby.rb:1383
   def params; end
 
-  # pkg:gem/rdoc#lib/rdoc/parser/ruby.rb:1367
+  # pkg:gem/rdoc#lib/rdoc/parser/ruby.rb:1391
   def visit_def_node(node); end
 
-  # pkg:gem/rdoc#lib/rdoc/parser/ruby.rb:1380
+  # pkg:gem/rdoc#lib/rdoc/parser/ruby.rb:1404
   def visit_forwarding_super_node(node); end
 
-  # pkg:gem/rdoc#lib/rdoc/parser/ruby.rb:1375
+  # pkg:gem/rdoc#lib/rdoc/parser/ruby.rb:1399
   def visit_super_node(node); end
 
-  # pkg:gem/rdoc#lib/rdoc/parser/ruby.rb:1371
+  # pkg:gem/rdoc#lib/rdoc/parser/ruby.rb:1395
   def visit_yield_node(node); end
 
-  # pkg:gem/rdoc#lib/rdoc/parser/ruby.rb:1359
+  # pkg:gem/rdoc#lib/rdoc/parser/ruby.rb:1383
   def yields; end
 
   class << self
-    # pkg:gem/rdoc#lib/rdoc/parser/ruby.rb:1350
+    # pkg:gem/rdoc#lib/rdoc/parser/ruby.rb:1374
     def scan_signature(def_node); end
   end
 end
@@ -11645,7 +11657,7 @@ end
 # file changes, re-parses only the changed files, and auto-refreshes the
 # browser via a simple polling script.
 #
-# pkg:gem/rdoc#lib/rdoc/server.rb:20
+# pkg:gem/rdoc#lib/rdoc/server.rb:21
 class RDoc::Server
   # Creates a new server.
   #
@@ -11653,12 +11665,12 @@ class RDoc::Server
   # files.
   # +port+ is the TCP port to listen on.
   #
-  # pkg:gem/rdoc#lib/rdoc/server.rb:101
+  # pkg:gem/rdoc#lib/rdoc/server.rb:105
   def initialize(rdoc, port); end
 
   # Starts the server.  Blocks until interrupted.
   #
-  # pkg:gem/rdoc#lib/rdoc/server.rb:120
+  # pkg:gem/rdoc#lib/rdoc/server.rb:124
   def start; end
 
   private
@@ -11666,84 +11678,93 @@ class RDoc::Server
   # Checks for modified, new, and deleted files.  Returns true if any
   # changes were found and processed.
   #
-  # pkg:gem/rdoc#lib/rdoc/server.rb:358
+  # pkg:gem/rdoc#lib/rdoc/server.rb:400
   def check_for_changes; end
 
-  # pkg:gem/rdoc#lib/rdoc/server.rb:150
+  # pkg:gem/rdoc#lib/rdoc/server.rb:154
   def create_generator; end
 
-  # pkg:gem/rdoc#lib/rdoc/server.rb:398
+  # pkg:gem/rdoc#lib/rdoc/server.rb:440
   def current_watch_files; end
 
-  # pkg:gem/rdoc#lib/rdoc/server.rb:406
+  # pkg:gem/rdoc#lib/rdoc/server.rb:448
   def file_changed?(file); end
 
-  # pkg:gem/rdoc#lib/rdoc/server.rb:348
+  # pkg:gem/rdoc#lib/rdoc/server.rb:390
   def file_mtimes_for(files); end
 
   # Dispatches to the appropriate generator method based on the page name.
   #
-  # pkg:gem/rdoc#lib/rdoc/server.rb:302
+  # pkg:gem/rdoc#lib/rdoc/server.rb:344
   def generate_page(name); end
 
   # Reads an HTTP request from +client+ and dispatches to the router.
   #
-  # pkg:gem/rdoc#lib/rdoc/server.rb:161
+  # pkg:gem/rdoc#lib/rdoc/server.rb:165
   def handle_client(client); end
 
   # Injects the live-reload polling script before +</body>+.
   #
-  # pkg:gem/rdoc#lib/rdoc/server.rb:325
+  # pkg:gem/rdoc#lib/rdoc/server.rb:367
   def inject_live_reload(html, last_change_time); end
 
-  # pkg:gem/rdoc#lib/rdoc/server.rb:144
+  # Returns true if +host+, the value of a Host header, is +localhost+, a
+  # name under <tt>.localhost</tt> or an IP address.  The server binds
+  # 127.0.0.1 only, so a request with a name that is not local came
+  # through something else, such as a web page that pointed its own name
+  # at 127.0.0.1 (DNS rebinding) or a tunnel, and is refused.
+  #
+  # pkg:gem/rdoc#lib/rdoc/server.rb:234
+  def local_host?(host); end
+
+  # pkg:gem/rdoc#lib/rdoc/server.rb:148
   def measure; end
 
-  # pkg:gem/rdoc#lib/rdoc/server.rb:428
+  # pkg:gem/rdoc#lib/rdoc/server.rb:470
   def reload_rbs_signatures; end
 
-  # pkg:gem/rdoc#lib/rdoc/server.rb:416
+  # pkg:gem/rdoc#lib/rdoc/server.rb:458
   def remove_files(files); end
 
   # Renders a page through the Aliki generator and caches the result.
   #
-  # pkg:gem/rdoc#lib/rdoc/server.rb:287
+  # pkg:gem/rdoc#lib/rdoc/server.rb:329
   def render_page(name); end
 
   # Re-parses changed files, removes deleted files from the store,
   # refreshes the generator, and invalidates caches.
   #
-  # pkg:gem/rdoc#lib/rdoc/server.rb:384
+  # pkg:gem/rdoc#lib/rdoc/server.rb:426
   def reparse_and_refresh(changes); end
 
-  # pkg:gem/rdoc#lib/rdoc/server.rb:439
+  # pkg:gem/rdoc#lib/rdoc/server.rb:481
   def reparse_files(files); end
 
   # Routes a request path and returns [status, content_type, body].
   #
-  # pkg:gem/rdoc#lib/rdoc/server.rb:210
+  # pkg:gem/rdoc#lib/rdoc/server.rb:249
   def route(path); end
 
   # Serves a static asset (CSS, JS) from the Aliki template directory.
   #
-  # pkg:gem/rdoc#lib/rdoc/server.rb:247
+  # pkg:gem/rdoc#lib/rdoc/server.rb:289
   def serve_asset(path); end
 
   # Serves an HTML page, rendering from the generator or returning a cached
   # version.
   #
-  # pkg:gem/rdoc#lib/rdoc/server.rb:265
+  # pkg:gem/rdoc#lib/rdoc/server.rb:307
   def serve_page(path); end
 
   # Starts a background thread that polls source file mtimes and triggers
   # re-parsing when changes are detected.
   #
-  # pkg:gem/rdoc#lib/rdoc/server.rb:333
+  # pkg:gem/rdoc#lib/rdoc/server.rb:375
   def start_watcher(source_files); end
 
   # Writes an HTTP/1.1 response to +client+.
   #
-  # pkg:gem/rdoc#lib/rdoc/server.rb:228
+  # pkg:gem/rdoc#lib/rdoc/server.rb:267
   def write_response(client, status, content_type, body); end
 
   class << self
@@ -11752,44 +11773,47 @@ class RDoc::Server
     # received.  This avoids a race where a change that occurs between page
     # generation and the first poll would be silently skipped.
     #
-    # pkg:gem/rdoc#lib/rdoc/server.rb:28
+    # pkg:gem/rdoc#lib/rdoc/server.rb:29
     def live_reload_script(last_change_time); end
   end
 end
 
-# pkg:gem/rdoc#lib/rdoc/server.rb:44
+# pkg:gem/rdoc#lib/rdoc/server.rb:45
 RDoc::Server::CONTENT_TYPES = T.let(T.unsafe(nil), Hash)
 
-# pkg:gem/rdoc#lib/rdoc/server.rb:59
+# pkg:gem/rdoc#lib/rdoc/server.rb:63
 class RDoc::Server::FileChanges
-  # pkg:gem/rdoc#lib/rdoc/server.rb:62
+  # pkg:gem/rdoc#lib/rdoc/server.rb:66
   def initialize(rdoc); end
 
-  # pkg:gem/rdoc#lib/rdoc/server.rb:60
+  # pkg:gem/rdoc#lib/rdoc/server.rb:64
   def changed_files; end
 
-  # pkg:gem/rdoc#lib/rdoc/server.rb:69
+  # pkg:gem/rdoc#lib/rdoc/server.rb:73
   def record_changed(file); end
 
-  # pkg:gem/rdoc#lib/rdoc/server.rb:74
+  # pkg:gem/rdoc#lib/rdoc/server.rb:78
   def record_removed(file); end
 
-  # pkg:gem/rdoc#lib/rdoc/server.rb:79
+  # pkg:gem/rdoc#lib/rdoc/server.rb:83
   def reload_rbs_signatures?; end
 
-  # pkg:gem/rdoc#lib/rdoc/server.rb:60
+  # pkg:gem/rdoc#lib/rdoc/server.rb:64
   def removed_files; end
 
-  # pkg:gem/rdoc#lib/rdoc/server.rb:83
+  # pkg:gem/rdoc#lib/rdoc/server.rb:87
   def source_files_changed?; end
 
   private
 
-  # pkg:gem/rdoc#lib/rdoc/server.rb:89
+  # pkg:gem/rdoc#lib/rdoc/server.rb:93
   def reload_rbs_signatures_if_needed(file); end
 end
 
-# pkg:gem/rdoc#lib/rdoc/server.rb:51
+# pkg:gem/rdoc#lib/rdoc/server.rb:61
+RDoc::Server::REQUEST_HEADERS = T.let(T.unsafe(nil), Array)
+
+# pkg:gem/rdoc#lib/rdoc/server.rb:52
 RDoc::Server::STATUS_TEXTS = T.let(T.unsafe(nil), Hash)
 
 # A singleton class
@@ -12677,7 +12701,7 @@ class RDoc::Task < ::Rake::TaskLib
   # RDoc generator. It is allowed to modify RDoc::Task attributes inside the
   # block.
   #
-  # pkg:gem/rdoc#lib/rdoc/task.rb:284
+  # pkg:gem/rdoc#lib/rdoc/task.rb:285
   def before_running_rdoc(&block); end
 
   # Ensures that +names+ only includes names for the :rdoc, :clobber_rdoc and
@@ -12693,7 +12717,7 @@ class RDoc::Task < ::Rake::TaskLib
 
   # Task description for the coverage task or its renamed description
   #
-  # pkg:gem/rdoc#lib/rdoc/task.rb:305
+  # pkg:gem/rdoc#lib/rdoc/task.rb:306
   def coverage_task_description; end
 
   # Sets default task values
@@ -12764,7 +12788,7 @@ class RDoc::Task < ::Rake::TaskLib
 
   # List of options that will be supplied to RDoc
   #
-  # pkg:gem/rdoc#lib/rdoc/task.rb:268
+  # pkg:gem/rdoc#lib/rdoc/task.rb:269
   def option_list; end
 
   # Additional list of options to be passed rdoc.  (default is [])
@@ -12799,17 +12823,17 @@ class RDoc::Task < ::Rake::TaskLib
 
   # Task description for the rdoc task or its renamed equivalent
   #
-  # pkg:gem/rdoc#lib/rdoc/task.rb:291
+  # pkg:gem/rdoc#lib/rdoc/task.rb:292
   def rdoc_task_description; end
 
   # Task description for the rerdoc task or its renamed description
   #
-  # pkg:gem/rdoc#lib/rdoc/task.rb:298
+  # pkg:gem/rdoc#lib/rdoc/task.rb:299
   def rerdoc_task_description; end
 
   # Task description for the server task
   #
-  # pkg:gem/rdoc#lib/rdoc/task.rb:312
+  # pkg:gem/rdoc#lib/rdoc/task.rb:313
   def server_task_description; end
 
   # Name of template to be used by rdoc. (defaults to rdoc's default)
@@ -12834,83 +12858,83 @@ class RDoc::Task < ::Rake::TaskLib
 
   private
 
-  # pkg:gem/rdoc#lib/rdoc/task.rb:329
+  # pkg:gem/rdoc#lib/rdoc/task.rb:330
   def clobber_task_name; end
 
-  # pkg:gem/rdoc#lib/rdoc/task.rb:343
+  # pkg:gem/rdoc#lib/rdoc/task.rb:344
   def coverage_task_name; end
 
-  # pkg:gem/rdoc#lib/rdoc/task.rb:318
+  # pkg:gem/rdoc#lib/rdoc/task.rb:319
   def rdoc_target; end
 
-  # pkg:gem/rdoc#lib/rdoc/task.rb:322
+  # pkg:gem/rdoc#lib/rdoc/task.rb:323
   def rdoc_task_name; end
 
-  # pkg:gem/rdoc#lib/rdoc/task.rb:336
+  # pkg:gem/rdoc#lib/rdoc/task.rb:337
   def rerdoc_task_name; end
 end
 
 # Methods for manipulating comment text
 #
-# pkg:gem/rdoc#lib/rdoc/text.rb:12
+# pkg:gem/rdoc#lib/rdoc/text.rb:13
 module RDoc::Text
   # Flush +text+ left based on the shortest line
   #
-  # pkg:gem/rdoc#lib/rdoc/text.rb:55
+  # pkg:gem/rdoc#lib/rdoc/text.rb:56
   def flush_left(text); end
 
   # The language for this text.  This affects stripping comments
   # markers.
   #
-  # pkg:gem/rdoc#lib/rdoc/text.rb:18
+  # pkg:gem/rdoc#lib/rdoc/text.rb:19
   def language; end
 
   # The language for this text.  This affects stripping comments
   # markers.
   #
-  # pkg:gem/rdoc#lib/rdoc/text.rb:18
+  # pkg:gem/rdoc#lib/rdoc/text.rb:19
   def language=(_arg0); end
 
   # Convert a string in markup format into HTML.
   #
   # Requires the including class to implement #formatter
   #
-  # pkg:gem/rdoc#lib/rdoc/text.rb:74
+  # pkg:gem/rdoc#lib/rdoc/text.rb:75
   def markup(text); end
 
   # Strips hashes, expands tabs then flushes +text+ to the left
   #
-  # pkg:gem/rdoc#lib/rdoc/text.rb:90
+  # pkg:gem/rdoc#lib/rdoc/text.rb:91
   def normalize_comment(text); end
 
   # Normalizes +text+ then builds a RDoc::Markup::Document from it
   #
-  # pkg:gem/rdoc#lib/rdoc/text.rb:108
+  # pkg:gem/rdoc#lib/rdoc/text.rb:109
   def parse(text, format = T.unsafe(nil)); end
 
   # The first +limit+ characters of +text+ as HTML
   #
-  # pkg:gem/rdoc#lib/rdoc/text.rb:122
+  # pkg:gem/rdoc#lib/rdoc/text.rb:123
   def snippet(text, limit = T.unsafe(nil)); end
 
   # Strips leading # characters from +text+
   #
-  # pkg:gem/rdoc#lib/rdoc/text.rb:131
+  # pkg:gem/rdoc#lib/rdoc/text.rb:132
   def strip_hashes(text); end
 
   # Strips leading and trailing \n characters from +text+
   #
-  # pkg:gem/rdoc#lib/rdoc/text.rb:143
+  # pkg:gem/rdoc#lib/rdoc/text.rb:144
   def strip_newlines(text); end
 
   # Strips /* */ style comments
   #
-  # pkg:gem/rdoc#lib/rdoc/text.rb:150
+  # pkg:gem/rdoc#lib/rdoc/text.rb:151
   def strip_stars(text); end
 
   # Wraps +txt+ to +line_len+
   #
-  # pkg:gem/rdoc#lib/rdoc/text.rb:172
+  # pkg:gem/rdoc#lib/rdoc/text.rb:173
   def wrap(txt, line_len = T.unsafe(nil)); end
 
   private
@@ -12928,12 +12952,12 @@ module RDoc::Text
   #   "Foo-3A-3ABar"   -> "Foo::Bar"     (legacy: -3A is colon)
   #   "Whats-Here"     -> "Whats-Here"   (new format, unchanged)
   #
-  # pkg:gem/rdoc#lib/rdoc/text.rb:236
+  # pkg:gem/rdoc#lib/rdoc/text.rb:245
   def decode_legacy_label(label); end
 
   # Expands tab characters in +text+ to eight spaces
   #
-  # pkg:gem/rdoc#lib/rdoc/text.rb:36
+  # pkg:gem/rdoc#lib/rdoc/text.rb:37
   def expand_tabs(text); end
 
   # Converts +text+ to a GitHub-style anchor ID:
@@ -12941,12 +12965,17 @@ module RDoc::Text
   # - Remove characters that aren't alphanumeric, space, or hyphen
   # - Replace spaces with hyphens
   #
+  # If nothing is left, for example because +text+ only contains symbols
+  # or non-ASCII characters, falls back to the legacy label format so the
+  # anchor is never empty.
+  #
   # Examples:
   #   "Hello World"  -> "hello-world"
   #   "Foo::Bar"     -> "foobar"
   #   "What's New?"  -> "whats-new"
+  #   "$="           -> "label-24-3D"
   #
-  # pkg:gem/rdoc#lib/rdoc/text.rb:218
+  # pkg:gem/rdoc#lib/rdoc/text.rb:224
   def to_anchor(text); end
 
   class << self
@@ -12963,12 +12992,12 @@ module RDoc::Text
     #   "Foo-3A-3ABar"   -> "Foo::Bar"     (legacy: -3A is colon)
     #   "Whats-Here"     -> "Whats-Here"   (new format, unchanged)
     #
-    # pkg:gem/rdoc#lib/rdoc/text.rb:236
+    # pkg:gem/rdoc#lib/rdoc/text.rb:245
     def decode_legacy_label(label); end
 
     # Expands tab characters in +text+ to eight spaces
     #
-    # pkg:gem/rdoc#lib/rdoc/text.rb:36
+    # pkg:gem/rdoc#lib/rdoc/text.rb:37
     def expand_tabs(text); end
 
     # Converts +text+ to a GitHub-style anchor ID:
@@ -12976,12 +13005,17 @@ module RDoc::Text
     # - Remove characters that aren't alphanumeric, space, or hyphen
     # - Replace spaces with hyphens
     #
+    # If nothing is left, for example because +text+ only contains symbols
+    # or non-ASCII characters, falls back to the legacy label format so the
+    # anchor is never empty.
+    #
     # Examples:
     #   "Hello World"  -> "hello-world"
     #   "Foo::Bar"     -> "foobar"
     #   "What's New?"  -> "whats-new"
+    #   "$="           -> "label-24-3D"
     #
-    # pkg:gem/rdoc#lib/rdoc/text.rb:218
+    # pkg:gem/rdoc#lib/rdoc/text.rb:224
     def to_anchor(text); end
   end
 end
@@ -12989,7 +13023,7 @@ end
 # Character class to be separated by a space when concatenating
 # lines.
 #
-# pkg:gem/rdoc#lib/rdoc/text.rb:205
+# pkg:gem/rdoc#lib/rdoc/text.rb:206
 RDoc::Text::SPACE_SEPARATED_LETTER_CLASS = T.let(T.unsafe(nil), Regexp)
 
 # A TokenStream is a list of tokens, gathered during the parse of some entity
@@ -13368,7 +13402,7 @@ end
 
 # :stopdoc:
 #
-# pkg:gem/rdoc#lib/rdoc/task.rb:351
+# pkg:gem/rdoc#lib/rdoc/task.rb:352
 module Rake
   extend ::FileUtils::StreamUtils_
   extend ::FileUtils
@@ -13376,5 +13410,5 @@ end
 
 # For backwards compatibility
 #
-# pkg:gem/rdoc#lib/rdoc/task.rb:356
+# pkg:gem/rdoc#lib/rdoc/task.rb:357
 Rake::RDocTask = RDoc::Task

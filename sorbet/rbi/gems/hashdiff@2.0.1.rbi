@@ -367,14 +367,6 @@ class Hashdiff::LcsCompareArrays
   class << self
     # pkg:gem/hashdiff#lib/hashdiff/lcs_compare_arrays.rb:8
     def call(obj1, obj2, opts = T.unsafe(nil)); end
-
-    private
-
-    # LCS identifies items that remain in the array. A removal and an
-    # addition at the same index therefore represent a replacement.
-    #
-    # pkg:gem/hashdiff#lib/hashdiff/lcs_compare_arrays.rb:35
-    def combine_replacements(changes); end
   end
 end
 

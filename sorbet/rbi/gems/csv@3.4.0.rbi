@@ -291,6 +291,8 @@ end
 #
 # :include: ../doc/csv/options/parsing/field_size_limit.rdoc
 #
+# :include: ../doc/csv/options/parsing/max_field_size.rdoc
+#
 # :include: ../doc/csv/options/parsing/converters.rdoc
 #
 # :include: ../doc/csv/options/parsing/unconverted_fields.rdoc
@@ -662,7 +664,7 @@ end
 #
 # The built-in header \converters are in \Hash CSV::HeaderConverters.
 # The keys there are the names of the \converters:
-#   CSV::HeaderConverters.keys # => [:downcase, :symbol]
+#   CSV::HeaderConverters.keys # => [:downcase, :symbol, :symbol_raw]
 #
 # Converter +:downcase+ converts each header by downcasing it:
 #   string = "Name,Count\nFoo,0\n,Bar,1\nBaz,2"
@@ -680,6 +682,11 @@ end
 # - Replaces embedded spaces with underscores.
 # - Removes non-word characters.
 # - Makes the string into a \Symbol.
+#
+# Converter +:symbol_raw+ converts each header into a \Symbol without other changes:
+#   string = "Name,Count\nFoo,0\n,Bar,1\nBaz,2"
+#   tbl = CSV.parse(string, headers: true, header_converters: :symbol_raw)
+#   tbl.headers # => [:Name, :Count]
 #
 # ===== Custom Header \Converters
 #
@@ -804,7 +811,7 @@ class CSV
   #   # Raises ArgumentError (Cannot parse nil as CSV):
   #   CSV.new(nil)
   #
-  # pkg:gem/csv#lib/csv.rb:2034
+  # pkg:gem/csv#lib/csv.rb:2049
   def initialize(data, col_sep: T.unsafe(nil), row_sep: T.unsafe(nil), quote_char: T.unsafe(nil), field_size_limit: T.unsafe(nil), max_field_size: T.unsafe(nil), converters: T.unsafe(nil), unconverted_fields: T.unsafe(nil), headers: T.unsafe(nil), return_headers: T.unsafe(nil), write_headers: T.unsafe(nil), header_converters: T.unsafe(nil), skip_blanks: T.unsafe(nil), force_quotes: T.unsafe(nil), skip_lines: T.unsafe(nil), liberal_parsing: T.unsafe(nil), internal_encoding: T.unsafe(nil), external_encoding: T.unsafe(nil), encoding: T.unsafe(nil), nil_value: T.unsafe(nil), empty_value: T.unsafe(nil), strip: T.unsafe(nil), quote_empty: T.unsafe(nil), write_converters: T.unsafe(nil), write_nil_value: T.unsafe(nil), write_empty_value: T.unsafe(nil)); end
 
   # :call-seq:
@@ -858,28 +865,28 @@ class CSV
   #     end
   #   end
   #
-  # pkg:gem/csv#lib/csv.rb:2494
+  # pkg:gem/csv#lib/csv.rb:2511
   def <<(row); end
 
-  # pkg:gem/csv#lib/csv.rb:2498
+  # pkg:gem/csv#lib/csv.rb:2515
   def add_row(row); end
 
-  # pkg:gem/csv#lib/csv.rb:2387
+  # pkg:gem/csv#lib/csv.rb:2404
   def binmode(*, **, &); end
 
-  # pkg:gem/csv#lib/csv.rb:2394
+  # pkg:gem/csv#lib/csv.rb:2411
   def binmode?; end
 
-  # pkg:gem/csv#lib/csv.rb:2387
+  # pkg:gem/csv#lib/csv.rb:2404
   def close(*, **, &); end
 
-  # pkg:gem/csv#lib/csv.rb:2387
+  # pkg:gem/csv#lib/csv.rb:2404
   def close_read(*, **, &); end
 
-  # pkg:gem/csv#lib/csv.rb:2387
+  # pkg:gem/csv#lib/csv.rb:2404
   def close_write(*, **, &); end
 
-  # pkg:gem/csv#lib/csv.rb:2387
+  # pkg:gem/csv#lib/csv.rb:2404
   def closed?(*, **, &); end
 
   # :call-seq:
@@ -889,7 +896,7 @@ class CSV
   # see {Option +col_sep+}[#class-CSV-label-Option+col_sep]:
   #   CSV.new('').col_sep # => ","
   #
-  # pkg:gem/csv#lib/csv.rb:2142
+  # pkg:gem/csv#lib/csv.rb:2157
   def col_sep; end
 
   # :call-seq:
@@ -950,14 +957,13 @@ class CSV
   #
   # ---
   #
-  # Raises a parse-time exception if +converter_name+ is not the name of a built-in
+  # Raises an exception if +converter_name+ is not the name of a built-in
   # field converter:
   #   csv = CSV.open(path)
-  #   csv.convert(:nosuch) => [nil]
-  #   # Raises NoMethodError (undefined method `arity' for nil:NilClass)
-  #   csv.read
+  #   # Raises ArgumentError (unknown converter name: :nosuch (not in CSV::Converters))
+  #   csv.convert(:nosuch)
   #
-  # pkg:gem/csv#lib/csv.rb:2565
+  # pkg:gem/csv#lib/csv.rb:2581
   def convert(name = T.unsafe(nil), &converter); end
 
   # :call-seq:
@@ -976,7 +982,7 @@ class CSV
   # +Ractor.make_shareable(CSV::Converters)+ on the main Ractor to use
   # this method.
   #
-  # pkg:gem/csv#lib/csv.rb:2215
+  # pkg:gem/csv#lib/csv.rb:2230
   def converters; end
 
   # :call-seq:
@@ -1019,7 +1025,7 @@ class CSV
   #     p row
   #   end
   #
-  # pkg:gem/csv#lib/csv.rb:2676
+  # pkg:gem/csv#lib/csv.rb:2691
   def each(&block); end
 
   # :call-seq:
@@ -1029,19 +1035,19 @@ class CSV
   # see {Character Encodings (M17n or Multilingualization)}[#class-CSV-label-Character+Encodings+-28M17n+or+Multilingualization-29]:
   #   CSV.new('').encoding # => #<Encoding:UTF-8>
   #
-  # pkg:gem/csv#lib/csv.rb:2325
+  # pkg:gem/csv#lib/csv.rb:2342
   def encoding; end
 
-  # pkg:gem/csv#lib/csv.rb:2433
+  # pkg:gem/csv#lib/csv.rb:2450
   def eof; end
 
-  # pkg:gem/csv#lib/csv.rb:2430
+  # pkg:gem/csv#lib/csv.rb:2447
   def eof?; end
 
-  # pkg:gem/csv#lib/csv.rb:2387
+  # pkg:gem/csv#lib/csv.rb:2404
   def external_encoding(*, **, &); end
 
-  # pkg:gem/csv#lib/csv.rb:2387
+  # pkg:gem/csv#lib/csv.rb:2404
   def fcntl(*, **, &); end
 
   # :call-seq:
@@ -1053,16 +1059,16 @@ class CSV
   #
   # Deprecated since 3.2.3. Use +max_field_size+ instead.
   #
-  # pkg:gem/csv#lib/csv.rb:2174
+  # pkg:gem/csv#lib/csv.rb:2189
   def field_size_limit; end
 
-  # pkg:gem/csv#lib/csv.rb:2387
+  # pkg:gem/csv#lib/csv.rb:2404
   def fileno(*, **, &); end
 
-  # pkg:gem/csv#lib/csv.rb:2402
+  # pkg:gem/csv#lib/csv.rb:2419
   def flock(*args); end
 
-  # pkg:gem/csv#lib/csv.rb:2387
+  # pkg:gem/csv#lib/csv.rb:2404
   def flush(*, **, &); end
 
   # :call-seq:
@@ -1073,13 +1079,13 @@ class CSV
   # see {Option +force_quotes+}[#class-CSV-label-Option+force_quotes]:
   #   CSV.new('').force_quotes? # => false
   #
-  # pkg:gem/csv#lib/csv.rb:2305
+  # pkg:gem/csv#lib/csv.rb:2322
   def force_quotes?; end
 
-  # pkg:gem/csv#lib/csv.rb:2387
+  # pkg:gem/csv#lib/csv.rb:2404
   def fsync(*, **, &); end
 
-  # pkg:gem/csv#lib/csv.rb:2790
+  # pkg:gem/csv#lib/csv.rb:2843
   def gets; end
 
   # The block need not return a \String object:
@@ -1095,14 +1101,13 @@ class CSV
   #   table.headers # => ["name", "value"]
   # ---
   #
-  # Raises a parse-time exception if +converter_name+ is not the name of a built-in
-  # field converter:
+  # Raises an exception if +converter_name+ is not the name of a built-in
+  # header converter:
   #   csv = CSV.open(path, headers: true)
+  #   # Raises ArgumentError (unknown converter name: :nosuch (not in CSV::HeaderConverters))
   #   csv.header_convert(:nosuch)
-  #   # Raises NoMethodError (undefined method `arity' for nil:NilClass)
-  #   csv.read
   #
-  # pkg:gem/csv#lib/csv.rb:2631
+  # pkg:gem/csv#lib/csv.rb:2646
   def header_convert(name = T.unsafe(nil), &converter); end
 
   # :call-seq:
@@ -1116,7 +1121,7 @@ class CSV
   # +Ractor.make_shareable(CSV::HeaderConverters)+ on the main Ractor
   # to use this method.
   #
-  # pkg:gem/csv#lib/csv.rb:2281
+  # pkg:gem/csv#lib/csv.rb:2298
   def header_converters; end
 
   # :call-seq:
@@ -1146,7 +1151,7 @@ class CSV
   #   # Raises IOError (not opened for reading)
   #   csv.header_row?
   #
-  # pkg:gem/csv#lib/csv.rb:2747
+  # pkg:gem/csv#lib/csv.rb:2762
   def header_row?; end
 
   # :call-seq:
@@ -1156,7 +1161,7 @@ class CSV
   # see {Option +headers+}[#class-CSV-label-Option+headers]:
   #   CSV.new('').headers # => nil
   #
-  # pkg:gem/csv#lib/csv.rb:2239
+  # pkg:gem/csv#lib/csv.rb:2254
   def headers; end
 
   # :call-seq:
@@ -1167,16 +1172,16 @@ class CSV
   #   csv = CSV.new(string, headers: true)
   #   s = csv.inspect
   #
-  # pkg:gem/csv#lib/csv.rb:2801
+  # pkg:gem/csv#lib/csv.rb:2854
   def inspect; end
 
-  # pkg:gem/csv#lib/csv.rb:2387
+  # pkg:gem/csv#lib/csv.rb:2404
   def internal_encoding(*, **, &); end
 
-  # pkg:gem/csv#lib/csv.rb:2407
+  # pkg:gem/csv#lib/csv.rb:2424
   def ioctl(*args); end
 
-  # pkg:gem/csv#lib/csv.rb:2387
+  # pkg:gem/csv#lib/csv.rb:2404
   def isatty(*, **, &); end
 
   # :call-seq:
@@ -1186,11 +1191,11 @@ class CSV
   # see {Option +liberal_parsing+}[#class-CSV-label-Option+liberal_parsing]:
   #   CSV.new('').liberal_parsing? # => false
   #
-  # pkg:gem/csv#lib/csv.rb:2315
+  # pkg:gem/csv#lib/csv.rb:2332
   def liberal_parsing?; end
 
   # :call-seq:
-  #   csv.line -> array
+  #   csv.line -> string or nil
   #
   # Returns the line most recently read:
   #   string = "foo,0\nbar,1\nbaz,2\n"
@@ -1206,7 +1211,7 @@ class CSV
   #   [2, "bar,1\n"]
   #   [3, "baz,2\n"]
   #
-  # pkg:gem/csv#lib/csv.rb:2380
+  # pkg:gem/csv#lib/csv.rb:2397
   def line; end
 
   # :call-seq:
@@ -1239,7 +1244,7 @@ class CSV
   #   1
   #   2
   #
-  # pkg:gem/csv#lib/csv.rb:2356
+  # pkg:gem/csv#lib/csv.rb:2373
   def lineno; end
 
   # :call-seq:
@@ -1251,22 +1256,22 @@ class CSV
   #
   # Since 3.2.3.
   #
-  # pkg:gem/csv#lib/csv.rb:2186
+  # pkg:gem/csv#lib/csv.rb:2201
   def max_field_size; end
 
-  # pkg:gem/csv#lib/csv.rb:2412
+  # pkg:gem/csv#lib/csv.rb:2429
   def path; end
 
-  # pkg:gem/csv#lib/csv.rb:2387
+  # pkg:gem/csv#lib/csv.rb:2404
   def pid(*, **, &); end
 
-  # pkg:gem/csv#lib/csv.rb:2387
+  # pkg:gem/csv#lib/csv.rb:2404
   def pos(*, **, &); end
 
-  # pkg:gem/csv#lib/csv.rb:2387
+  # pkg:gem/csv#lib/csv.rb:2404
   def pos=(*, **, &); end
 
-  # pkg:gem/csv#lib/csv.rb:2499
+  # pkg:gem/csv#lib/csv.rb:2516
   def puts(row); end
 
   # :call-seq:
@@ -1276,7 +1281,7 @@ class CSV
   # see {Option +quote_char+}[#class-CSV-label-Option+quote_char]:
   #   CSV.new('').quote_char # => "\""
   #
-  # pkg:gem/csv#lib/csv.rb:2162
+  # pkg:gem/csv#lib/csv.rb:2177
   def quote_char; end
 
   # :call-seq:
@@ -1311,16 +1316,16 @@ class CSV
   #   # Raises IOError (not opened for reading)
   #   csv.read
   #
-  # pkg:gem/csv#lib/csv.rb:2711
+  # pkg:gem/csv#lib/csv.rb:2726
   def read; end
 
-  # pkg:gem/csv#lib/csv.rb:2791
+  # pkg:gem/csv#lib/csv.rb:2844
   def readline; end
 
-  # pkg:gem/csv#lib/csv.rb:2719
+  # pkg:gem/csv#lib/csv.rb:2734
   def readlines; end
 
-  # pkg:gem/csv#lib/csv.rb:2387
+  # pkg:gem/csv#lib/csv.rb:2404
   def reopen(*, **, &); end
 
   # :call-seq:
@@ -1330,12 +1335,12 @@ class CSV
   # see {Option +return_headers+}[#class-CSV-label-Option+return_headers]:
   #   CSV.new('').return_headers? # => false
   #
-  # pkg:gem/csv#lib/csv.rb:2257
+  # pkg:gem/csv#lib/csv.rb:2274
   def return_headers?; end
 
   # Rewinds the underlying IO object and resets CSV's lineno() counter.
   #
-  # pkg:gem/csv#lib/csv.rb:2436
+  # pkg:gem/csv#lib/csv.rb:2453
   def rewind; end
 
   # :call-seq:
@@ -1345,10 +1350,10 @@ class CSV
   # see {Option +row_sep+}[#class-CSV-label-Option+row_sep]:
   #   CSV.new('').row_sep # => "\n"
   #
-  # pkg:gem/csv#lib/csv.rb:2152
+  # pkg:gem/csv#lib/csv.rb:2167
   def row_sep; end
 
-  # pkg:gem/csv#lib/csv.rb:2387
+  # pkg:gem/csv#lib/csv.rb:2404
   def seek(*, **, &); end
 
   # :call-seq:
@@ -1385,7 +1390,45 @@ class CSV
   #   # Raises IOError (not opened for reading)
   #   csv.shift
   #
-  # pkg:gem/csv#lib/csv.rb:2784
+  # Raises CSV::InvalidEncodingError if a line has an invalid byte
+  # sequence or the source IO can't convert a line to its internal
+  # encoding. The line is skipped. So you can continue to read the next
+  # line. CSV#line returns an empty string after the error because the
+  # skipped line isn't kept:
+  #   string = "foo,0\n\xFF,1\nbaz,2\n"
+  #   csv = CSV.new(string)
+  #   csv.shift # => ["foo", "0"]
+  #   # Raises CSV::InvalidEncodingError (Invalid byte sequence in UTF-8 in line 2.)
+  #   csv.shift
+  #   csv.line # => ""
+  #   csv.shift # => ["baz", "2"]
+  #
+  # The parser skips only the invalid line even if the line is in a
+  # quoted field that spans lines. In that case, the row that has the
+  # field is also skipped and the rest of the field is parsed as the
+  # next row. It may raise CSV::MalformedCSVError or return a wrong row:
+  #   string = "foo,\"0\n\xFF\n1\"\nbaz,2\n"
+  #   csv = CSV.new(string)
+  #   # Raises CSV::InvalidEncodingError (Invalid byte sequence in UTF-8 in line 1.)
+  #   csv.shift
+  #   # Raises CSV::MalformedCSVError (Illegal quoting in line 2.)
+  #   csv.shift
+  #   csv.shift # => ["baz", "2"]
+  #
+  # If the header row is invalid with <tt>headers: true</tt>, the
+  # following rows are returned as \Array objects like
+  # <tt>headers: false</tt>. CSV#header_row? is still +true+ right after
+  # the error. So you can detect that the header row is invalid:
+  #   string = "Na\"me,Value\nfoo,0\nbar,1\n"
+  #   csv = CSV.new(string, headers: true)
+  #   # Raises CSV::MalformedCSVError (Illegal quoting in line 1.)
+  #   csv.shift
+  #   csv.header_row? # => true
+  #   csv.shift # => ["foo", "0"]
+  #   csv.header_row? # => false
+  #   csv.shift # => ["bar", "1"]
+  #
+  # pkg:gem/csv#lib/csv.rb:2837
   def shift; end
 
   # :call-seq:
@@ -1395,7 +1438,7 @@ class CSV
   # see {Option +skip_blanks+}[#class-CSV-label-Option+skip_blanks]:
   #   CSV.new('').skip_blanks? # => false
   #
-  # pkg:gem/csv#lib/csv.rb:2294
+  # pkg:gem/csv#lib/csv.rb:2311
   def skip_blanks?; end
 
   # :call-seq:
@@ -1405,34 +1448,34 @@ class CSV
   # see {Option +skip_lines+}[#class-CSV-label-Option+skip_lines]:
   #   CSV.new('').skip_lines # => nil
   #
-  # pkg:gem/csv#lib/csv.rb:2196
+  # pkg:gem/csv#lib/csv.rb:2211
   def skip_lines; end
 
-  # pkg:gem/csv#lib/csv.rb:2416
+  # pkg:gem/csv#lib/csv.rb:2433
   def stat(*args); end
 
-  # pkg:gem/csv#lib/csv.rb:2387
+  # pkg:gem/csv#lib/csv.rb:2404
   def string(*, **, &); end
 
-  # pkg:gem/csv#lib/csv.rb:2387
+  # pkg:gem/csv#lib/csv.rb:2404
   def sync(*, **, &); end
 
-  # pkg:gem/csv#lib/csv.rb:2387
+  # pkg:gem/csv#lib/csv.rb:2404
   def sync=(*, **, &); end
 
-  # pkg:gem/csv#lib/csv.rb:2387
+  # pkg:gem/csv#lib/csv.rb:2404
   def tell(*, **, &); end
 
-  # pkg:gem/csv#lib/csv.rb:2421
+  # pkg:gem/csv#lib/csv.rb:2438
   def to_i; end
 
-  # pkg:gem/csv#lib/csv.rb:2426
+  # pkg:gem/csv#lib/csv.rb:2443
   def to_io; end
 
-  # pkg:gem/csv#lib/csv.rb:2387
+  # pkg:gem/csv#lib/csv.rb:2404
   def truncate(*, **, &); end
 
-  # pkg:gem/csv#lib/csv.rb:2387
+  # pkg:gem/csv#lib/csv.rb:2404
   def tty?(*, **, &); end
 
   # :call-seq:
@@ -1443,7 +1486,7 @@ class CSV
   # see {Option +unconverted_fields+}[#class-CSV-label-Option+unconverted_fields]:
   #   CSV.new('').unconverted_fields? # => nil
   #
-  # pkg:gem/csv#lib/csv.rb:2229
+  # pkg:gem/csv#lib/csv.rb:2244
   def unconverted_fields?; end
 
   # :call-seq:
@@ -1453,21 +1496,21 @@ class CSV
   # see {Option +write_headers+}[#class-CSV-label-Option+write_headers]:
   #   CSV.new('').write_headers? # => nil
   #
-  # pkg:gem/csv#lib/csv.rb:2267
+  # pkg:gem/csv#lib/csv.rb:2284
   def write_headers?; end
 
   private
 
-  # pkg:gem/csv#lib/csv.rb:2933
+  # pkg:gem/csv#lib/csv.rb:2986
   def build_fields_converter(initial_converters, options); end
 
-  # pkg:gem/csv#lib/csv.rb:2915
+  # pkg:gem/csv#lib/csv.rb:2968
   def build_header_fields_converter; end
 
-  # pkg:gem/csv#lib/csv.rb:2903
+  # pkg:gem/csv#lib/csv.rb:2956
   def build_parser_fields_converter; end
 
-  # pkg:gem/csv#lib/csv.rb:2928
+  # pkg:gem/csv#lib/csv.rb:2981
   def build_writer_fields_converter; end
 
   # Processes +fields+ with <tt>@converters</tt>, or <tt>@header_converters</tt>
@@ -1476,39 +1519,39 @@ class CSV
   # the pipeline of conversion for that field. This is primarily an efficiency
   # shortcut.
   #
-  # pkg:gem/csv#lib/csv.rb:2878
+  # pkg:gem/csv#lib/csv.rb:2931
   def convert_fields(fields, headers = T.unsafe(nil)); end
 
-  # pkg:gem/csv#lib/csv.rb:2841
+  # pkg:gem/csv#lib/csv.rb:2894
   def determine_encoding(encoding, internal_encoding); end
 
-  # pkg:gem/csv#lib/csv.rb:2911
+  # pkg:gem/csv#lib/csv.rb:2964
   def header_fields_converter; end
 
-  # pkg:gem/csv#lib/csv.rb:2856
+  # pkg:gem/csv#lib/csv.rb:2909
   def normalize_converters(converters); end
 
-  # pkg:gem/csv#lib/csv.rb:2941
+  # pkg:gem/csv#lib/csv.rb:2994
   def parser; end
 
-  # pkg:gem/csv#lib/csv.rb:2899
+  # pkg:gem/csv#lib/csv.rb:2952
   def parser_fields_converter; end
 
-  # pkg:gem/csv#lib/csv.rb:2945
+  # pkg:gem/csv#lib/csv.rb:2998
   def parser_options; end
 
   # Returns the encoding of the internal IO object.
   #
-  # pkg:gem/csv#lib/csv.rb:2889
+  # pkg:gem/csv#lib/csv.rb:2942
   def raw_encoding; end
 
-  # pkg:gem/csv#lib/csv.rb:2950
+  # pkg:gem/csv#lib/csv.rb:3003
   def writer; end
 
-  # pkg:gem/csv#lib/csv.rb:2924
+  # pkg:gem/csv#lib/csv.rb:2977
   def writer_fields_converter; end
 
-  # pkg:gem/csv#lib/csv.rb:2954
+  # pkg:gem/csv#lib/csv.rb:3007
   def writer_options; end
 
   class << self
@@ -1638,7 +1681,7 @@ class CSV
     #   File.read('t.csv') # => "Name,Value\nFOO,0\nBAR,-1\nBAZ,-2\n"
     #
     # When neither +in_string_or_io+ nor +out_string_or_io+ given,
-    # parses from {ARGF}[rdoc-ref:ARGF]
+    # parses from {ARGF}[https://docs.ruby-lang.org/en/master/ARGF.html]
     # and generates to STDOUT.
     #
     # Without headers:
@@ -1729,7 +1772,7 @@ class CSV
     #
     #   CSV.filter(in_col_sep: ';', col_sep: '|') # '|' for both parsing(!) and generating.
     #
-    # pkg:gem/csv#lib/csv.rb:1259
+    # pkg:gem/csv#lib/csv.rb:1273
     def filter(input = T.unsafe(nil), output = T.unsafe(nil), **options); end
 
     # :call-seq:
@@ -1817,7 +1860,7 @@ class CSV
     #   would read +UTF-32BE+ data from the file
     #   but transcode it to +UTF-8+ before parsing.
     #
-    # pkg:gem/csv#lib/csv.rb:1389
+    # pkg:gem/csv#lib/csv.rb:1404
     def foreach(path_or_io, mode = T.unsafe(nil), **options, &block); end
 
     # :call-seq:
@@ -1878,7 +1921,7 @@ class CSV
     #   # Raises TypeError (no implicit conversion of Integer into String)
     #   CSV.generate(0)
     #
-    # pkg:gem/csv#lib/csv.rb:1455
+    # pkg:gem/csv#lib/csv.rb:1470
     def generate(str = T.unsafe(nil), **options); end
 
     # :call-seq:
@@ -1913,7 +1956,7 @@ class CSV
     #   # Raises NoMethodError (undefined method `find' for :foo:Symbol)
     #   CSV.generate_line(:foo)
     #
-    # pkg:gem/csv#lib/csv.rb:1503
+    # pkg:gem/csv#lib/csv.rb:1518
     def generate_line(row, **options); end
 
     # :call-seq:
@@ -1948,7 +1991,7 @@ class CSV
     #   # Raises NoMethodError (undefined method `each' for :foo:Symbol)
     #   CSV.generate_lines(:foo)
     #
-    # pkg:gem/csv#lib/csv.rb:1558
+    # pkg:gem/csv#lib/csv.rb:1573
     def generate_lines(rows, **options); end
 
     # :call-seq:
@@ -1995,7 +2038,7 @@ class CSV
     # \CSV object; returns the block's return value:
     #   CSV.instance(s0) {|csv| :foo } # => :foo
     #
-    # pkg:gem/csv#lib/csv.rb:1026
+    # pkg:gem/csv#lib/csv.rb:1041
     def instance(data = T.unsafe(nil), **options); end
 
     # :call-seq:
@@ -2069,7 +2112,7 @@ class CSV
     #   # Raises TypeError (no implicit conversion of Symbol into String)
     #   CSV.open(:foo)
     #
-    # pkg:gem/csv#lib/csv.rb:1647
+    # pkg:gem/csv#lib/csv.rb:1662
     def open(path_or_io, mode = T.unsafe(nil), **options); end
 
     # :call-seq:
@@ -2200,7 +2243,7 @@ class CSV
     #   # "bar"
     #   # "baz"
     #
-    # pkg:gem/csv#lib/csv.rb:1825
+    # pkg:gem/csv#lib/csv.rb:1840
     def parse(str, **options, &block); end
 
     # :call-seq:
@@ -2263,7 +2306,7 @@ class CSV
     #   # Raises ArgumentError (Cannot parse nil as CSV):
     #   CSV.parse_line(nil)
     #
-    # pkg:gem/csv#lib/csv.rb:1898
+    # pkg:gem/csv#lib/csv.rb:1913
     def parse_line(line, **options); end
 
     # :call-seq:
@@ -2286,7 +2329,7 @@ class CSV
     #   File.write(path, string)
     #   CSV.read(path, headers: true) # => #<CSV::Table mode:col_or_row row_count:4>
     #
-    # pkg:gem/csv#lib/csv.rb:1922
+    # pkg:gem/csv#lib/csv.rb:1937
     def read(path_or_io, **options); end
 
     # :call-seq:
@@ -2294,7 +2337,7 @@ class CSV
     #
     # Alias for CSV.read.
     #
-    # pkg:gem/csv#lib/csv.rb:1930
+    # pkg:gem/csv#lib/csv.rb:1945
     def readlines(path_or_io, **options); end
 
     # :call-seq:
@@ -2313,32 +2356,32 @@ class CSV
     #   File.write(path, string)
     #   CSV.table(path) # => #<CSV::Table mode:col_or_row row_count:4>
     #
-    # pkg:gem/csv#lib/csv.rb:1949
+    # pkg:gem/csv#lib/csv.rb:1964
     def table(path_or_io, **options); end
 
     private
 
-    # pkg:gem/csv#lib/csv.rb:1990
+    # pkg:gem/csv#lib/csv.rb:2005
     def create_stringio(str, mode, opts); end
 
-    # pkg:gem/csv#lib/csv.rb:1963
+    # pkg:gem/csv#lib/csv.rb:1978
     def may_enable_bom_detection_automatically(path_or_io, mode, options, file_opts); end
   end
 end
 
 # The encoding used by all converters.
 #
-# pkg:gem/csv#lib/csv.rb:895
+# pkg:gem/csv#lib/csv.rb:910
 CSV::ConverterEncoding = T.let(T.unsafe(nil), Encoding)
 
 # A Regexp used to find and convert some common Date formats.
 #
-# pkg:gem/csv#lib/csv.rb:884
+# pkg:gem/csv#lib/csv.rb:899
 CSV::DateMatcher = T.let(T.unsafe(nil), Regexp)
 
 # A Regexp used to find and convert some common (Date)Time formats.
 #
-# pkg:gem/csv#lib/csv.rb:887
+# pkg:gem/csv#lib/csv.rb:902
 CSV::DateTimeMatcher = T.let(T.unsafe(nil), Regexp)
 
 # A FieldInfo Struct contains details about a field's position in the data
@@ -2351,43 +2394,43 @@ CSV::DateTimeMatcher = T.let(T.unsafe(nil), Regexp)
 # <b><tt>header</tt></b>:: The header for the column, when available.
 # <b><tt>quoted?</tt></b>:: True or false, whether the original value is quoted or not.
 #
-# pkg:gem/csv#lib/csv.rb:881
+# pkg:gem/csv#lib/csv.rb:896
 class CSV::FieldInfo < ::Struct
-  # pkg:gem/csv#lib/csv.rb:881
+  # pkg:gem/csv#lib/csv.rb:896
   def header; end
 
-  # pkg:gem/csv#lib/csv.rb:881
+  # pkg:gem/csv#lib/csv.rb:896
   def header=(_); end
 
-  # pkg:gem/csv#lib/csv.rb:881
+  # pkg:gem/csv#lib/csv.rb:896
   def index; end
 
-  # pkg:gem/csv#lib/csv.rb:881
+  # pkg:gem/csv#lib/csv.rb:896
   def index=(_); end
 
-  # pkg:gem/csv#lib/csv.rb:881
+  # pkg:gem/csv#lib/csv.rb:896
   def line; end
 
-  # pkg:gem/csv#lib/csv.rb:881
+  # pkg:gem/csv#lib/csv.rb:896
   def line=(_); end
 
-  # pkg:gem/csv#lib/csv.rb:881
+  # pkg:gem/csv#lib/csv.rb:896
   def quoted?; end
 
   class << self
-    # pkg:gem/csv#lib/csv.rb:881
+    # pkg:gem/csv#lib/csv.rb:896
     def [](*_arg0); end
 
-    # pkg:gem/csv#lib/csv.rb:881
+    # pkg:gem/csv#lib/csv.rb:896
     def inspect; end
 
-    # pkg:gem/csv#lib/csv.rb:881
+    # pkg:gem/csv#lib/csv.rb:896
     def keyword_init?; end
 
-    # pkg:gem/csv#lib/csv.rb:881
+    # pkg:gem/csv#lib/csv.rb:896
     def members; end
 
-    # pkg:gem/csv#lib/csv.rb:881
+    # pkg:gem/csv#lib/csv.rb:896
     def new(*_arg0); end
   end
 end
@@ -2408,24 +2451,24 @@ class CSV::FieldsConverter
   # pkg:gem/csv#lib/csv/fields_converter.rb:30
   def add_converter(name = T.unsafe(nil), &converter); end
 
-  # pkg:gem/csv#lib/csv/fields_converter.rb:54
+  # pkg:gem/csv#lib/csv/fields_converter.rb:64
   def convert(fields, headers, lineno, quoted_fields = T.unsafe(nil)); end
 
-  # pkg:gem/csv#lib/csv/fields_converter.rb:46
+  # pkg:gem/csv#lib/csv/fields_converter.rb:56
   def each(&block); end
 
-  # pkg:gem/csv#lib/csv/fields_converter.rb:50
+  # pkg:gem/csv#lib/csv/fields_converter.rb:60
   def empty?; end
 
   private
 
-  # pkg:gem/csv#lib/csv/fields_converter.rb:92
+  # pkg:gem/csv#lib/csv/fields_converter.rb:102
   def builtin_converters; end
 
-  # pkg:gem/csv#lib/csv/fields_converter.rb:87
+  # pkg:gem/csv#lib/csv/fields_converter.rb:97
   def need_convert?; end
 
-  # pkg:gem/csv#lib/csv/fields_converter.rb:83
+  # pkg:gem/csv#lib/csv/fields_converter.rb:93
   def need_static_convert?; end
 end
 
@@ -2439,7 +2482,7 @@ CSV::FieldsConverter::NO_QUOTED_FIELDS = T.let(T.unsafe(nil), Array)
 # custom field converters.
 # See {Custom Header Converters}[#class-CSV-label-Custom+Header+Converters].
 #
-# pkg:gem/csv#lib/csv.rb:944
+# pkg:gem/csv#lib/csv.rb:959
 CSV::HeaderConverters = T.let(T.unsafe(nil), Hash)
 
 # pkg:gem/csv#lib/csv/input_record_separator.rb:5
@@ -2452,26 +2495,33 @@ end
 
 # The error thrown when the parser encounters invalid encoding in CSV.
 #
-# pkg:gem/csv#lib/csv.rb:862
+# This is also raised when the input IO can't convert data to its
+# internal encoding.
+#
+# The line that has the invalid byte sequence or the data that can't
+# be converted is skipped. You can continue to read the next line
+# after the error.
+#
+# pkg:gem/csv#lib/csv.rb:876
 class CSV::InvalidEncodingError < ::CSV::MalformedCSVError
-  # pkg:gem/csv#lib/csv.rb:864
-  def initialize(encoding, line_number); end
+  # pkg:gem/csv#lib/csv.rb:878
+  def initialize(encoding, line_number, message: T.unsafe(nil)); end
 
-  # pkg:gem/csv#lib/csv.rb:863
+  # pkg:gem/csv#lib/csv.rb:877
   def encoding; end
 end
 
 # The error thrown when the parser encounters illegal CSV formatting.
 #
-# pkg:gem/csv#lib/csv.rb:852
+# pkg:gem/csv#lib/csv.rb:859
 class CSV::MalformedCSVError < ::RuntimeError
-  # pkg:gem/csv#lib/csv.rb:855
+  # pkg:gem/csv#lib/csv.rb:862
   def initialize(message, line_number); end
 
-  # pkg:gem/csv#lib/csv.rb:853
+  # pkg:gem/csv#lib/csv.rb:860
   def line_number; end
 
-  # pkg:gem/csv#lib/csv.rb:854
+  # pkg:gem/csv#lib/csv.rb:861
   def lineno; end
 end
 
@@ -2479,58 +2529,58 @@ end
 #
 # pkg:gem/csv#lib/csv/parser.rb:11
 class CSV::Parser
-  # pkg:gem/csv#lib/csv/parser.rb:348
+  # pkg:gem/csv#lib/csv/parser.rb:499
   def initialize(input, options); end
 
-  # pkg:gem/csv#lib/csv/parser.rb:356
+  # pkg:gem/csv#lib/csv/parser.rb:507
   def column_separator; end
 
-  # pkg:gem/csv#lib/csv/parser.rb:447
+  # pkg:gem/csv#lib/csv/parser.rb:607
   def eof?; end
 
-  # pkg:gem/csv#lib/csv/parser.rb:368
+  # pkg:gem/csv#lib/csv/parser.rb:519
   def field_size_limit; end
 
-  # pkg:gem/csv#lib/csv/parser.rb:388
+  # pkg:gem/csv#lib/csv/parser.rb:539
   def header_row?; end
 
-  # pkg:gem/csv#lib/csv/parser.rb:384
+  # pkg:gem/csv#lib/csv/parser.rb:535
   def headers; end
 
-  # pkg:gem/csv#lib/csv/parser.rb:400
+  # pkg:gem/csv#lib/csv/parser.rb:551
   def liberal_parsing?; end
 
-  # pkg:gem/csv#lib/csv/parser.rb:408
+  # pkg:gem/csv#lib/csv/parser.rb:559
   def line; end
 
-  # pkg:gem/csv#lib/csv/parser.rb:404
+  # pkg:gem/csv#lib/csv/parser.rb:555
   def lineno; end
 
-  # pkg:gem/csv#lib/csv/parser.rb:372
+  # pkg:gem/csv#lib/csv/parser.rb:523
   def max_field_size; end
 
-  # pkg:gem/csv#lib/csv/parser.rb:412
+  # pkg:gem/csv#lib/csv/parser.rb:563
   def parse(&block); end
 
-  # pkg:gem/csv#lib/csv/parser.rb:364
+  # pkg:gem/csv#lib/csv/parser.rb:515
   def quote_character; end
 
-  # pkg:gem/csv#lib/csv/parser.rb:392
+  # pkg:gem/csv#lib/csv/parser.rb:543
   def return_headers?; end
 
-  # pkg:gem/csv#lib/csv/parser.rb:360
+  # pkg:gem/csv#lib/csv/parser.rb:511
   def row_separator; end
 
-  # pkg:gem/csv#lib/csv/parser.rb:396
+  # pkg:gem/csv#lib/csv/parser.rb:547
   def skip_blanks?; end
 
-  # pkg:gem/csv#lib/csv/parser.rb:376
+  # pkg:gem/csv#lib/csv/parser.rb:527
   def skip_lines; end
 
-  # pkg:gem/csv#lib/csv/parser.rb:380
+  # pkg:gem/csv#lib/csv/parser.rb:531
   def unconverted_fields?; end
 
-  # pkg:gem/csv#lib/csv/parser.rb:452
+  # pkg:gem/csv#lib/csv/parser.rb:612
   def use_headers?; end
 
   private
@@ -2539,111 +2589,154 @@ class CSV::Parser
   # +row+ and an accessor method for +row+ called unconverted_fields().  The
   # variable is set to the contents of +fields+.
   #
-  # pkg:gem/csv#lib/csv/parser.rb:1305
+  # pkg:gem/csv#lib/csv/parser.rb:1704
   def add_unconverted_fields(row, fields); end
 
-  # pkg:gem/csv#lib/csv/parser.rb:811
+  # pkg:gem/csv#lib/csv/parser.rb:1160
   def adjust_headers(headers, quoted_fields); end
 
-  # pkg:gem/csv#lib/csv/parser.rb:886
+  # pkg:gem/csv#lib/csv/parser.rb:1536
+  def at_separator?(separator, separator_characters); end
+
+  # pkg:gem/csv#lib/csv/parser.rb:1634
+  def build_invalid_encoding_error(encoding_error); end
+
+  # pkg:gem/csv#lib/csv/parser.rb:1239
   def build_scanner; end
 
-  # pkg:gem/csv#lib/csv/parser.rb:733
+  # pkg:gem/csv#lib/csv/parser.rb:1081
   def detect_row_separator(sample, cr, lf); end
 
-  # pkg:gem/csv#lib/csv/parser.rb:1276
+  # Detects the row separator like detect_row_separator but ignores
+  # CR and LF in quoted fields. Returns nil if detect_row_separator
+  # should be used instead: there is no quote before the first LF or
+  # a quoted field isn't closed (e.g. a line skipped by skip_lines).
+  #
+  # pkg:gem/csv#lib/csv/parser.rb:1044
+  def detect_unquoted_row_separator(sample, cr, lf); end
+
+  # pkg:gem/csv#lib/csv/parser.rb:1663
   def emit_row(row, quoted_fields = T.unsafe(nil), &block); end
 
-  # pkg:gem/csv#lib/csv/parser.rb:1261
+  # Returns the index after the closing quote.
+  #
+  # pkg:gem/csv#lib/csv/parser.rb:1071
+  def find_quoted_field_end(sample, offset); end
+
+  # pkg:gem/csv#lib/csv/parser.rb:1648
   def ignore_broken_line; end
 
-  # pkg:gem/csv#lib/csv/parser.rb:763
+  # pkg:gem/csv#lib/csv/parser.rb:1111
   def last_line; end
 
-  # pkg:gem/csv#lib/csv/parser.rb:828
+  # pkg:gem/csv#lib/csv/parser.rb:1177
   def may_quoted?; end
 
-  # pkg:gem/csv#lib/csv/parser.rb:1216
+  # pkg:gem/csv#lib/csv/parser.rb:1591
   def parse_column_end; end
 
-  # pkg:gem/csv#lib/csv/parser.rb:1116
+  # pkg:gem/csv#lib/csv/parser.rb:1479
   def parse_column_value; end
 
-  # pkg:gem/csv#lib/csv/parser.rb:797
+  # pkg:gem/csv#lib/csv/parser.rb:1146
   def parse_headers(row); end
 
-  # pkg:gem/csv#lib/csv/parser.rb:950
+  # pkg:gem/csv#lib/csv/parser.rb:1320
   def parse_no_quote(&block); end
 
-  # pkg:gem/csv#lib/csv/parser.rb:979
+  # pkg:gem/csv#lib/csv/parser.rb:1344
   def parse_quotable_loose(&block); end
 
-  # pkg:gem/csv#lib/csv/parser.rb:1046
+  # pkg:gem/csv#lib/csv/parser.rb:1410
   def parse_quotable_robust(&block); end
 
-  # pkg:gem/csv#lib/csv/parser.rb:1174
+  # pkg:gem/csv#lib/csv/parser.rb:1549
   def parse_quoted_column_value; end
 
-  # pkg:gem/csv#lib/csv/parser.rb:1230
+  # pkg:gem/csv#lib/csv/parser.rb:1605
   def parse_row_end; end
 
-  # pkg:gem/csv#lib/csv/parser.rb:1146
+  # pkg:gem/csv#lib/csv/parser.rb:1509
   def parse_unquoted_column_value; end
 
   # A set of tasks to prepare the file in order to parse it
   #
-  # pkg:gem/csv#lib/csv/parser.rb:458
+  # pkg:gem/csv#lib/csv/parser.rb:618
   def prepare; end
 
-  # pkg:gem/csv#lib/csv/parser.rb:513
+  # pkg:gem/csv#lib/csv/parser.rb:673
   def prepare_backslash; end
 
-  # pkg:gem/csv#lib/csv/parser.rb:771
+  # pkg:gem/csv#lib/csv/parser.rb:1119
   def prepare_header; end
 
-  # pkg:gem/csv#lib/csv/parser.rb:757
+  # pkg:gem/csv#lib/csv/parser.rb:1105
   def prepare_line; end
 
-  # pkg:gem/csv#lib/csv/parser.rb:817
+  # pkg:gem/csv#lib/csv/parser.rb:1166
   def prepare_parser; end
 
-  # pkg:gem/csv#lib/csv/parser.rb:497
+  # pkg:gem/csv#lib/csv/parser.rb:657
   def prepare_quote_character; end
 
-  # pkg:gem/csv#lib/csv/parser.rb:653
+  # pkg:gem/csv#lib/csv/parser.rb:826
   def prepare_quoted; end
 
-  # pkg:gem/csv#lib/csv/parser.rb:585
+  # pkg:gem/csv#lib/csv/parser.rb:749
   def prepare_separators; end
 
-  # pkg:gem/csv#lib/csv/parser.rb:528
+  # pkg:gem/csv#lib/csv/parser.rb:688
   def prepare_skip_lines; end
 
-  # pkg:gem/csv#lib/csv/parser.rb:545
+  # pkg:gem/csv#lib/csv/parser.rb:705
   def prepare_strip; end
 
-  # pkg:gem/csv#lib/csv/parser.rb:680
+  # pkg:gem/csv#lib/csv/parser.rb:854
   def prepare_unquoted; end
 
-  # pkg:gem/csv#lib/csv/parser.rb:473
+  # pkg:gem/csv#lib/csv/parser.rb:633
   def prepare_variable; end
 
-  # pkg:gem/csv#lib/csv/parser.rb:693
+  # pkg:gem/csv#lib/csv/parser.rb:1063
+  def quote_at_field_start?(sample, quote_index); end
+
+  # Reads a sample to detect the row separator. Returns nil at the
+  # end of the input.
+  #
+  # pkg:gem/csv#lib/csv/parser.rb:944
+  def read_sample(chunk_size, cr, lf); end
+
+  # Reads a sample like read_sample line by line because IO#gets with
+  # an encoding conversion drops the data read before an invalid
+  # data. The EncodingError is put to @samples instead of the lost
+  # line. The scanner skips the rest of the line and reports it.
+  #
+  # pkg:gem/csv#lib/csv/parser.rb:974
+  def read_sample_line_by_line(chunk_size, cr, lf); end
+
+  # pkg:gem/csv#lib/csv/parser.rb:899
   def resolve_row_separator(separator); end
 
-  # pkg:gem/csv#lib/csv/parser.rb:930
+  # Scans a line terminated by the row separator. The row separator
+  # may contain "\r" or "\n" and a line may contain "\r" or "\n"
+  # that isn't the row separator.
+  #
+  # pkg:gem/csv#lib/csv/parser.rb:1285
+  def scan_line; end
+
+  # pkg:gem/csv#lib/csv/parser.rb:1301
   def skip_line?(line); end
 
-  # pkg:gem/csv#lib/csv/parser.rb:913
+  # pkg:gem/csv#lib/csv/parser.rb:1266
   def skip_needless_lines; end
 
-  # pkg:gem/csv#lib/csv/parser.rb:1267
+  # pkg:gem/csv#lib/csv/parser.rb:1654
   def start_row; end
 
-  # pkg:gem/csv#lib/csv/parser.rb:1243
+  # pkg:gem/csv#lib/csv/parser.rb:1618
   def strip_value(value); end
 
-  # pkg:gem/csv#lib/csv/parser.rb:942
+  # pkg:gem/csv#lib/csv/parser.rb:1313
   def validate_field_size(field); end
 
   # This method verifies that there are no (obvious) ambiguities with the
@@ -2651,7 +2744,7 @@ class CSV::Parser
   # and +strip+ were both equal to +\t+, then there would be no clear way to
   # parse the input.
   #
-  # pkg:gem/csv#lib/csv/parser.rb:635
+  # pkg:gem/csv#lib/csv/parser.rb:808
   def validate_strip_and_col_sep_options; end
 
   class << self
@@ -2674,62 +2767,110 @@ end
 # CSV::InputsScanner.rest() returns the "rest" of the string (i.e. everything after the scan pointer).
 # If there is no more data (eos? = true), it returns "".
 #
-# pkg:gem/csv#lib/csv/parser.rb:99
+# pkg:gem/csv#lib/csv/parser.rb:114
 class CSV::Parser::InputsScanner
-  # pkg:gem/csv#lib/csv/parser.rb:100
+  # pkg:gem/csv#lib/csv/parser.rb:115
   def initialize(inputs, encoding, row_separator, chunk_size: T.unsafe(nil)); end
 
-  # pkg:gem/csv#lib/csv/parser.rb:270
+  # pkg:gem/csv#lib/csv/parser.rb:290
   def check(pattern); end
 
-  # pkg:gem/csv#lib/csv/parser.rb:110
+  # pkg:gem/csv#lib/csv/parser.rb:127
   def each_line(row_separator); end
 
-  # pkg:gem/csv#lib/csv/parser.rb:183
+  # pkg:gem/csv#lib/csv/parser.rb:209
   def eos?; end
 
-  # pkg:gem/csv#lib/csv/parser.rb:210
+  # pkg:gem/csv#lib/csv/parser.rb:236
   def keep_back; end
 
-  # pkg:gem/csv#lib/csv/parser.rb:249
+  # pkg:gem/csv#lib/csv/parser.rb:265
   def keep_drop; end
 
-  # pkg:gem/csv#lib/csv/parser.rb:194
+  # pkg:gem/csv#lib/csv/parser.rb:220
   def keep_end; end
 
-  # pkg:gem/csv#lib/csv/parser.rb:187
+  # pkg:gem/csv#lib/csv/parser.rb:213
   def keep_start; end
 
-  # pkg:gem/csv#lib/csv/parser.rb:266
+  # pkg:gem/csv#lib/csv/parser.rb:286
   def rest; end
 
-  # pkg:gem/csv#lib/csv/parser.rb:156
+  # pkg:gem/csv#lib/csv/parser.rb:172
   def scan(pattern); end
 
-  # pkg:gem/csv#lib/csv/parser.rb:167
+  # pkg:gem/csv#lib/csv/parser.rb:187
   def scan_all(pattern); end
 
   private
 
-  # pkg:gem/csv#lib/csv/parser.rb:279
+  # pkg:gem/csv#lib/csv/parser.rb:299
   def adjust_last_keep; end
 
-  # pkg:gem/csv#lib/csv/parser.rb:307
+  # Reads the next chunk because the current chunk is consumed.
+  #
+  # This doesn't report an invalid line because the parser may
+  # not need more data. For example, the parser may need to emit
+  # the current row.
+  #
+  # pkg:gem/csv#lib/csv/parser.rb:336
   def read_chunk; end
 
-  # pkg:gem/csv#lib/csv/parser.rb:275
+  # Reads the next chunk because the parser needs more data.
+  #
+  # This reports an invalid line.
+  #
+  # pkg:gem/csv#lib/csv/parser.rb:417
+  def read_needed_chunk; end
+
+  # Returns the number of bytes at the start of the given chunk
+  # that finish the row separator split by the previous chunk.
+  #
+  # pkg:gem/csv#lib/csv/parser.rb:446
+  def row_separator_rest_bytesize(previous_chunk, chunk); end
+
+  # Skips the invalid line that has the given chunk. The invalid
+  # line is reported when the parser needs more data.
+  #
+  # pkg:gem/csv#lib/csv/parser.rb:438
+  def skip_invalid_line(chunk, encoding_error = T.unsafe(nil)); end
+
+  # Skips the rest of the line that has the given chunk.
+  #
+  # pkg:gem/csv#lib/csv/parser.rb:461
+  def skip_line(chunk); end
+
+  # pkg:gem/csv#lib/csv/parser.rb:295
   def trace(*args); end
+
+  # Uses an empty chunk until the parser needs more data.
+  #
+  # pkg:gem/csv#lib/csv/parser.rb:431
+  def use_empty_chunk; end
 end
 
 # Raised when encoding is invalid.
 #
-# pkg:gem/csv#lib/csv/parser.rb:35
-class CSV::Parser::InvalidEncoding < ::StandardError; end
+# InputsScanner also puts this in its inputs as a marker for a
+# skipped invalid line.
+#
+# pkg:gem/csv#lib/csv/parser.rb:38
+class CSV::Parser::InvalidEncoding < ::StandardError
+  # pkg:gem/csv#lib/csv/parser.rb:43
+  def initialize(encoding_error = T.unsafe(nil)); end
 
-# pkg:gem/csv#lib/csv/parser.rb:860
+  # The EncodingError raised by IO#gets with an encoding
+  # conversion. This is nil for an invalid byte sequence in the
+  # read data.
+  #
+  # pkg:gem/csv#lib/csv/parser.rb:42
+  def encoding_error; end
+end
+
+# pkg:gem/csv#lib/csv/parser.rb:1209
 CSV::Parser::SCANNER_TEST = T.let(T.unsafe(nil), FalseClass)
 
-# pkg:gem/csv#lib/csv/parser.rb:582
+# pkg:gem/csv#lib/csv/parser.rb:746
 CSV::Parser::STRING_SCANNER_SCAN_ACCEPT_STRING = T.let(T.unsafe(nil), TrueClass)
 
 # CSV::Scanner receives a CSV output, scans it and return the content.
@@ -2741,47 +2882,47 @@ CSV::Parser::STRING_SCANNER_SCAN_ACCEPT_STRING = T.let(T.unsafe(nil), TrueClass)
 # on the methods. For more information, please visit:
 # https://docs.ruby-lang.org/en/master/StringScanner.html
 #
-# pkg:gem/csv#lib/csv/parser.rb:52
+# pkg:gem/csv#lib/csv/parser.rb:63
 class CSV::Parser::Scanner < ::StringScanner
-  # pkg:gem/csv#lib/csv/parser.rb:55
+  # pkg:gem/csv#lib/csv/parser.rb:66
   def initialize(*args); end
 
-  # pkg:gem/csv#lib/csv/parser.rb:60
+  # pkg:gem/csv#lib/csv/parser.rb:71
   def each_line(row_separator); end
 
-  # pkg:gem/csv#lib/csv/parser.rb:78
+  # pkg:gem/csv#lib/csv/parser.rb:93
   def keep_back; end
 
-  # pkg:gem/csv#lib/csv/parser.rb:82
+  # pkg:gem/csv#lib/csv/parser.rb:97
   def keep_drop; end
 
-  # pkg:gem/csv#lib/csv/parser.rb:73
+  # pkg:gem/csv#lib/csv/parser.rb:88
   def keep_end; end
 
-  # pkg:gem/csv#lib/csv/parser.rb:69
+  # pkg:gem/csv#lib/csv/parser.rb:84
   def keep_start; end
 
-  # pkg:gem/csv#lib/csv/parser.rb:53
+  # pkg:gem/csv#lib/csv/parser.rb:64
   def scan_all(_arg0); end
 end
 
 # Raised when unexpected case is happen.
 #
-# pkg:gem/csv#lib/csv/parser.rb:39
+# pkg:gem/csv#lib/csv/parser.rb:50
 class CSV::Parser::UnexpectedError < ::StandardError; end
 
-# pkg:gem/csv#lib/csv/parser.rb:842
+# pkg:gem/csv#lib/csv/parser.rb:1191
 class CSV::Parser::UnoptimizedStringIO
-  # pkg:gem/csv#lib/csv/parser.rb:843
+  # pkg:gem/csv#lib/csv/parser.rb:1192
   def initialize(string); end
 
-  # pkg:gem/csv#lib/csv/parser.rb:851
+  # pkg:gem/csv#lib/csv/parser.rb:1200
   def each_line(*args, &block); end
 
-  # pkg:gem/csv#lib/csv/parser.rb:855
+  # pkg:gem/csv#lib/csv/parser.rb:1204
   def eof?; end
 
-  # pkg:gem/csv#lib/csv/parser.rb:847
+  # pkg:gem/csv#lib/csv/parser.rb:1196
   def gets(*args); end
 end
 
@@ -2939,7 +3080,7 @@ class CSV::Row
   #   other_row = table[1]
   #   row == other_row # => false
   #
-  # pkg:gem/csv#lib/csv/row.rb:633
+  # pkg:gem/csv#lib/csv/row.rb:635
   def ==(other); end
 
   # pkg:gem/csv#lib/csv/row.rb:215
@@ -2970,7 +3111,7 @@ class CSV::Row
   #
   # Extends the row with <tt>nil:nil</tt> if positive +index+ is not in the row:
   #   row[4] = 5
-  #   row # => #<CSV::Row "Name":"bad" "Value":4 nil:nil nil:nil nil:5>
+  #   row # => #<CSV::Row "Name":"Bam" "Value":4 nil:nil nil:nil nil:5>
   #
   # Raises IndexError if negative +index+ is too small (too far from zero).
   #
@@ -3006,7 +3147,7 @@ class CSV::Row
   # Returns the new \Array suitable for pattern matching containing the values
   # of the row.
   #
-  # pkg:gem/csv#lib/csv/row.rb:706
+  # pkg:gem/csv#lib/csv/row.rb:712
   def deconstruct; end
 
   # :call-seq:
@@ -3014,21 +3155,25 @@ class CSV::Row
   #
   # Returns the new \Hash suitable for pattern matching containing only the
   # keys specified as an argument.
+  # Hash pattern keys are symbols. The +:symbol+ header converter downcases
+  # headers and replaces spaces with underscores: <tt>"First Name"</tt>
+  # becomes +:first_name+. To keep the original case, use
+  # <tt>header_converters: ->(header) {header.to_sym}</tt> instead.
   #
-  # pkg:gem/csv#lib/csv/row.rb:691
+  # pkg:gem/csv#lib/csv/row.rb:697
   def deconstruct_keys(keys); end
 
   # :call-seq:
   #   delete(index) -> [header, value] or nil
-  #   delete(header) -> [header, value] or empty_array
-  #   delete(header, offset) -> [header, value] or empty_array
+  #   delete(header) -> [header, value] or nil
+  #   delete(header, offset) -> [header, value] or nil
   #
   # Removes a specified field from +self+; returns the 2-element \Array
-  # <tt>[header, value]</tt> if the field exists.
+  # <tt>[header, value]</tt> if the field exists, or returns +nil+ if
+  # the field does not exist.
   #
   # If an \Integer argument +index+ is given,
-  # removes and returns the field at offset +index+,
-  # or returns +nil+ if the field does not exist:
+  # removes and returns the field at offset +index+:
   #   source = "Name,Name,Name\nFoo,Bar,Baz\n"
   #   table = CSV.parse(source, headers: true)
   #   row = table[0]
@@ -3036,13 +3181,12 @@ class CSV::Row
   #   row.delete(50) # => nil
   #
   # Otherwise, if the single argument +header+ is given,
-  # removes and returns the first-found field with the given header,
-  # of returns a new empty \Array if the field does not exist:
+  # removes and returns the first-found field with the given header:
   #   source = "Name,Name,Name\nFoo,Bar,Baz\n"
   #   table = CSV.parse(source, headers: true)
   #   row = table[0]
   #   row.delete('Name') # => ["Name", "Foo"]
-  #   row.delete('NAME') # => []
+  #   row.delete('NAME') # => nil
   #
   # If argument +header+ and \Integer argument +offset+ are given,
   # removes and returns the first-found field with the given header
@@ -3051,9 +3195,9 @@ class CSV::Row
   #   table = CSV.parse(source, headers: true)
   #   row = table[0]
   #   row.delete('Name', 1) # => ["Name", "Bar"]
-  #   row.delete('NAME', 1) # => []
+  #   row.delete('NAME', 1) # => nil
   #
-  # pkg:gem/csv#lib/csv/row.rb:451
+  # pkg:gem/csv#lib/csv/row.rb:450
   def delete(header_or_index, minimum_index = T.unsafe(nil)); end
 
   # :call-seq:
@@ -3065,14 +3209,14 @@ class CSV::Row
   #   source = "Name,Name,Name\nFoo,Bar,Baz\n"
   #   table = CSV.parse(source, headers: true)
   #   row = table[0]
-  #   row.delete_if {|header, value| value.start_with?('B') } # => true
+  #   row.delete_if {|header, value| value.start_with?('B') } # => #<CSV::Row "Name":"Foo">
   #   row # => #<CSV::Row "Name":"Foo">
-  #   row.delete_if {|header, value| header.start_with?('B') } # => false
+  #   row.delete_if {|header, value| header.start_with?('B') } # => #<CSV::Row "Name":"Foo">
   #
   # If no block is given, returns a new Enumerator:
   #   row.delete_if # => #<Enumerator: #<CSV::Row "Name":"Foo">:delete_if>
   #
-  # pkg:gem/csv#lib/csv/row.rb:476
+  # pkg:gem/csv#lib/csv/row.rb:478
   def delete_if(&block); end
 
   # :call-seq:
@@ -3081,8 +3225,8 @@ class CSV::Row
   # Finds and returns the object in nested object that is specified
   # by +index_or_header+ and +specifiers+.
   #
-  # The nested objects may be instances of various classes.
-  # See {Dig Methods}[rdoc-ref:dig_methods.rdoc].
+  # The nested objects may be instances of various classes that respond to +dig+.
+  # See {Dig Methods}[https://docs.ruby-lang.org/en/master/language/dig_methods_rdoc.html].
   #
   # Examples:
   #   source = "Name,Value\nfoo,0\nbar,1\nbaz,2\n"
@@ -3092,7 +3236,7 @@ class CSV::Row
   #   row.dig('Value') # => "0"
   #   row.dig(5) # => nil
   #
-  # pkg:gem/csv#lib/csv/row.rb:739
+  # pkg:gem/csv#lib/csv/row.rb:745
   def dig(index_or_header, *indexes); end
 
   # :call-seq:
@@ -3111,10 +3255,10 @@ class CSV::Row
   # If no block is given, returns a new Enumerator:
   #   row.each # => #<Enumerator: #<CSV::Row "Name":"Foo" "Name":"Bar" "Name":"Baz">:each>
   #
-  # pkg:gem/csv#lib/csv/row.rb:610
+  # pkg:gem/csv#lib/csv/row.rb:612
   def each(&block); end
 
-  # pkg:gem/csv#lib/csv/row.rb:618
+  # pkg:gem/csv#lib/csv/row.rb:620
   def each_pair(&block); end
 
   # pkg:gem/csv#lib/csv/row.rb:124
@@ -3178,7 +3322,7 @@ class CSV::Row
   #   table = CSV.parse(source, headers: true)
   #   row = table[0]
   #   row.field(0) # => "foo"
-  #   row.field(1) # => "bar"
+  #   row.field(1) # => "0"
   #
   # Counts backward from the last column if +index+ is negative:
   #   row.field(-1) # => "0"
@@ -3217,7 +3361,7 @@ class CSV::Row
   #   row.field?('Bar') # => true
   #   row.field?('BAR') # => false
   #
-  # pkg:gem/csv#lib/csv/row.rb:589
+  # pkg:gem/csv#lib/csv/row.rb:591
   def field?(data); end
 
   # :call-seq:
@@ -3275,7 +3419,7 @@ class CSV::Row
   # Returns all fields if no argument given:
   #   row.fields # => ["Foo", "Bar", "Baz"]
   #
-  # pkg:gem/csv#lib/csv/row.rb:530
+  # pkg:gem/csv#lib/csv/row.rb:532
   def fields(*headers_and_or_indices); end
 
   # :call-seq:
@@ -3334,7 +3478,7 @@ class CSV::Row
   #   row.index('Name', 1) # => 1
   #   row.index('Name', 3) # => nil
   #
-  # pkg:gem/csv#lib/csv/row.rb:573
+  # pkg:gem/csv#lib/csv/row.rb:575
   def index(header, minimum_index = T.unsafe(nil)); end
 
   # :call-seq:
@@ -3349,7 +3493,7 @@ class CSV::Row
   #   row = table[0]
   #   row.inspect # => "#<CSV::Row \"Name\":\"foo\" \"Value\":\"0\">"
   #
-  # pkg:gem/csv#lib/csv/row.rb:764
+  # pkg:gem/csv#lib/csv/row.rb:770
   def inspect; end
 
   # pkg:gem/csv#lib/csv/row.rb:283
@@ -3377,7 +3521,7 @@ class CSV::Row
   # pkg:gem/csv#lib/csv/row.rb:124
   def size(*, **, &); end
 
-  # pkg:gem/csv#lib/csv/row.rb:699
+  # pkg:gem/csv#lib/csv/row.rb:705
   def to_ary(*_arg0); end
 
   # :call-seq:
@@ -3389,7 +3533,7 @@ class CSV::Row
   #   row = table[0]
   #   row.to_csv # => "foo,0\n"
   #
-  # pkg:gem/csv#lib/csv/row.rb:718
+  # pkg:gem/csv#lib/csv/row.rb:724
   def to_csv(**options); end
 
   # :call-seq:
@@ -3415,16 +3559,16 @@ class CSV::Row
   #   row = table[0]
   #   row.to_h { |key, value| [key, "#{key}-#{value}"] } # => {"Name"=>"Name-foo", "Value"=>"Value-1"}
   #
-  # pkg:gem/csv#lib/csv/row.rb:660
+  # pkg:gem/csv#lib/csv/row.rb:662
   def to_h; end
 
-  # pkg:gem/csv#lib/csv/row.rb:684
+  # pkg:gem/csv#lib/csv/row.rb:686
   def to_hash; end
 
-  # pkg:gem/csv#lib/csv/row.rb:721
+  # pkg:gem/csv#lib/csv/row.rb:727
   def to_s(**options); end
 
-  # pkg:gem/csv#lib/csv/row.rb:551
+  # pkg:gem/csv#lib/csv/row.rb:553
   def values_at(*headers_and_or_indices); end
 
   protected
@@ -3445,9 +3589,9 @@ class CSV::Row
   def initialize_copy(other); end
 end
 
-# pkg:gem/csv#lib/csv.rb:2130
+# pkg:gem/csv#lib/csv.rb:2145
 class CSV::TSV < ::CSV
-  # pkg:gem/csv#lib/csv.rb:2131
+  # pkg:gem/csv#lib/csv.rb:2146
   def initialize(data, **options); end
 end
 
@@ -3581,7 +3725,7 @@ end
 #   # Set rows, then get them.
 #   table[1] = CSV::Row.new(['Name', 'Value'], ['bat', 4])
 #   table[2] = CSV::Row.new(['Name', 'Value'], ['bad', 5])
-#   table[1..2] # => [["Name", #<CSV::Row "Name":"bat" "Value":4>], ["Value", #<CSV::Row "Name":"bad" "Value":5>]]
+#   table[1..2] # => [#<CSV::Row "Name":"bat" "Value":4>, #<CSV::Row "Name":"bad" "Value":5>]
 #
 # Specify a column by its \String header:
 #   # Get a column.
@@ -3693,7 +3837,7 @@ class CSV::Table
   #   other_table << ['bat', 3]
   #   table == other_table # => false
   #
-  # pkg:gem/csv#lib/csv/table.rb:965
+  # pkg:gem/csv#lib/csv/table.rb:983
   def ==(other); end
 
   # :call-seq:
@@ -3766,14 +3910,14 @@ class CSV::Table
   #   source = "Name,Value\nfoo,0\nbar,1\nbaz,2\n"
   #   table = CSV.parse(source, headers: true)
   #   table.by_row! # => #<CSV::Table mode:row row_count:4>
-  #   rows = table[1..2] # => #<CSV::Row "Name":"bar" "Value":"1">
+  #   rows = table[1..2]
   #   rows # => [#<CSV::Row "Name":"bar" "Value":"1">, #<CSV::Row "Name":"baz" "Value":"2">]
   #   table.by_col_or_row! # => #<CSV::Table mode:col_or_row row_count:4>
-  #   rows = table[1..2] # => #<CSV::Row "Name":"bar" "Value":"1">
+  #   rows = table[1..2]
   #   rows # => [#<CSV::Row "Name":"bar" "Value":"1">, #<CSV::Row "Name":"baz" "Value":"2">]
   #
   # If there are too few rows, returns all from <tt>range.start</tt> to the end:
-  #   rows = table[1..50] # => #<CSV::Row "Name":"bar" "Value":"1">
+  #   rows = table[1..50]
   #   rows # => [#<CSV::Row "Name":"bar" "Value":"1">, #<CSV::Row "Name":"baz" "Value":"2">]
   #
   # Special case: if <tt>range.start == table.size</tt>, returns an empty \Array:
@@ -4088,23 +4232,31 @@ class CSV::Table
   #   table.delete(*indexes) -> deleted_values
   #   table.delete(*headers) -> deleted_values
   #
-  # If the access mode is <tt>:row</tt> or <tt>:col_or_row</tt>,
-  # and each argument is either an \Integer or a \Range,
-  # returns deleted rows.
-  # Otherwise, returns deleted columns data.
+  # Deletes rows or columns specified by the arguments;
+  # returns the deleted values.
   #
-  # In either case, the returned values are in the order
-  # specified by the arguments.  Arguments may be repeated.
+  # Each argument is handled as below:
+  # - If the access mode is <tt>:row</tt>,
+  #   or the access mode is <tt>:col_or_row</tt>
+  #   and the argument is an \Integer,
+  #   deletes the row at the index;
+  #   the deleted value is a \CSV::Row object.
+  # - Otherwise, deletes the column for the header or the index;
+  #   the deleted value is an \Array of the fields in the column.
+  #
+  # Returns the deleted value if one argument is given.
+  # Otherwise, returns an \Array of the deleted values
+  # in the order specified by the arguments.  Arguments may be repeated.
   #
   # ---
   #
-  # Returns rows as an \Array of \CSV::Row objects.
+  # Deletes rows.
   #
   # One index:
   #   source = "Name,Value\nfoo,0\nbar,1\nbaz,2\n"
   #   table = CSV.parse(source, headers: true)
   #   deleted_values = table.delete(0)
-  #   deleted_values # => [#<CSV::Row "Name":"foo" "Value":"0">]
+  #   deleted_values # => #<CSV::Row "Name":"foo" "Value":"0">
   #
   # Two indexes:
   #   table = CSV.parse(source, headers: true)
@@ -4113,7 +4265,7 @@ class CSV::Table
   #
   # ---
   #
-  # Returns columns data as column Arrays.
+  # Deletes columns.
   #
   # One header:
   #   table = CSV.parse(source, headers: true)
@@ -4125,7 +4277,14 @@ class CSV::Table
   #   deleted_values = table.delete('Value', 'Name')
   #   deleted_values # => [["0", "1", "2"], ["foo", "bar", "baz"]]
   #
-  # pkg:gem/csv#lib/csv/table.rb:834
+  # ---
+  #
+  # Deletes a row and a column in the <tt>:col_or_row</tt> access mode:
+  #   table = CSV.parse(source, headers: true)
+  #   deleted_values = table.delete(0, 'Name')
+  #   deleted_values # => [#<CSV::Row "Name":"foo" "Value":"0">, ["bar", "baz"]]
+  #
+  # pkg:gem/csv#lib/csv/table.rb:849
   def delete(*indexes_or_headers); end
 
   # :call-seq:
@@ -4158,13 +4317,13 @@ class CSV::Table
   #   table = CSV.parse(source, headers: true)
   #   table.delete_if # => #<Enumerator: #<CSV::Table mode:col_or_row row_count:4>:delete_if>
   #
-  # pkg:gem/csv#lib/csv/table.rb:887
+  # pkg:gem/csv#lib/csv/table.rb:905
   def delete_if(&block); end
 
   # Extracts the nested value specified by the sequence of +index+ or +header+ objects by calling dig at each step,
   # returning nil if any intermediate step is nil.
   #
-  # pkg:gem/csv#lib/csv/table.rb:1021
+  # pkg:gem/csv#lib/csv/table.rb:1092
   def dig(index_or_header, *index_or_headers); end
 
   # :call-seq:
@@ -4195,7 +4354,7 @@ class CSV::Table
   # Returns a new \Enumerator if no block is given:
   #   table.each # => #<Enumerator: #<CSV::Table mode:col row_count:4>:each>
   #
-  # pkg:gem/csv#lib/csv/table.rb:930
+  # pkg:gem/csv#lib/csv/table.rb:948
   def each(&block); end
 
   # pkg:gem/csv#lib/csv/table.rb:223
@@ -4239,7 +4398,7 @@ class CSV::Table
   #   table = CSV.parse(source, headers: true)
   #   table.inspect # => "#<CSV::Table mode:col_or_row row_count:4>\nName,Value\nfoo,0\nbar,1\nbaz,2\n"
   #
-  # pkg:gem/csv#lib/csv/table.rb:1048
+  # pkg:gem/csv#lib/csv/table.rb:1119
   def inspect; end
 
   # pkg:gem/csv#lib/csv/table.rb:223
@@ -4281,7 +4440,7 @@ class CSV::Table
   #   table = CSV.parse(source, headers: true)
   #   table.to_a # => [["Name", "Value"], ["foo", "0"], ["bar", "1"], ["baz", "2"]]
   #
-  # pkg:gem/csv#lib/csv/table.rb:978
+  # pkg:gem/csv#lib/csv/table.rb:996
   def to_a; end
 
   # :call-seq:
@@ -4302,10 +4461,19 @@ class CSV::Table
   # Limit rows if option +limit+ is given like +2+:
   #   table.to_csv(limit: 2) # => "Name,Value\nfoo,0\nbar,1\n"
   #
-  # pkg:gem/csv#lib/csv/table.rb:1004
+  # Uses the headers of the table unless option +headers+ is given
+  # as an \Array or a \String
+  # (see {Option +headers+}[../CSV.html#class-CSV-label-Option+headers]):
+  #   table.to_csv(headers: ["NAME", "VALUE"]) # => "NAME,VALUE\nfoo,0\nbar,1\nbaz,2\n"
+  #
+  # Field names can be used in option +force_quotes+
+  # (see {Option +force_quotes+}[../CSV.html#class-CSV-label-Option+force_quotes]):
+  #   table.to_csv(force_quotes: ["Name"]) # => "\"Name\",Value\n\"foo\",0\n\"bar\",1\n\"baz\",2\n"
+  #
+  # pkg:gem/csv#lib/csv/table.rb:1031
   def to_csv(write_headers: T.unsafe(nil), limit: T.unsafe(nil), **options); end
 
-  # pkg:gem/csv#lib/csv/table.rb:1015
+  # pkg:gem/csv#lib/csv/table.rb:1086
   def to_s(write_headers: T.unsafe(nil), limit: T.unsafe(nil), **options); end
 
   # :call-seq:
@@ -4403,22 +4571,28 @@ class CSV::Writer
   # pkg:gem/csv#lib/csv/writer.rb:69
   def prepare; end
 
-  # pkg:gem/csv#lib/csv/writer.rb:105
+  # pkg:gem/csv#lib/csv/writer.rb:76
+  def prepare_encoding; end
+
+  # pkg:gem/csv#lib/csv/writer.rb:122
   def prepare_force_quotes_fields(force_quotes); end
 
-  # pkg:gem/csv#lib/csv/writer.rb:132
+  # pkg:gem/csv#lib/csv/writer.rb:152
   def prepare_format; end
 
-  # pkg:gem/csv#lib/csv/writer.rb:77
+  # pkg:gem/csv#lib/csv/writer.rb:94
   def prepare_header; end
 
-  # pkg:gem/csv#lib/csv/writer.rb:162
+  # pkg:gem/csv#lib/csv/writer.rb:207
   def prepare_output; end
 
-  # pkg:gem/csv#lib/csv/writer.rb:189
+  # pkg:gem/csv#lib/csv/writer.rb:194
+  def prepare_quote_character; end
+
+  # pkg:gem/csv#lib/csv/writer.rb:234
   def quote(field, i); end
 
-  # pkg:gem/csv#lib/csv/writer.rb:180
+  # pkg:gem/csv#lib/csv/writer.rb:225
   def quote_field(field); end
 end
 
@@ -4451,7 +4625,7 @@ class Object < ::BasicObject
   #
   # This API is not Ractor-safe.
   #
-  # pkg:gem/csv#lib/csv.rb:2983
+  # pkg:gem/csv#lib/csv.rb:3036
   def CSV(*args, **options, &block); end
 end
 

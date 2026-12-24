@@ -268,213 +268,213 @@ class Puma::Client
   include ::Puma::Const
   include ::Puma::ClientEnv
 
-  # pkg:gem/puma#lib/puma/client.rb:99
+  # pkg:gem/puma#lib/puma/client.rb:96
   def initialize(io, env = T.unsafe(nil), http_parser: T.unsafe(nil)); end
 
-  # pkg:gem/puma#lib/puma/client.rb:93
+  # pkg:gem/puma#lib/puma/client.rb:90
   def allow_underscore_headers=(_arg0); end
 
-  # pkg:gem/puma#lib/puma/client.rb:89
+  # pkg:gem/puma#lib/puma/client.rb:86
   def body; end
 
-  # pkg:gem/puma#lib/puma/client.rb:89
+  # pkg:gem/puma#lib/puma/client.rb:86
   def bytes_read; end
 
   # Returns true if the persistent connection can be closed immediately
   # without waiting for the configured idle/shutdown timeout.
   # @version 5.0.0
   #
-  # pkg:gem/puma#lib/puma/client.rb:500
+  # pkg:gem/puma#lib/puma/client.rb:498
   def can_close?; end
 
-  # pkg:gem/puma#lib/puma/client.rb:226
+  # pkg:gem/puma#lib/puma/client.rb:223
   def close; end
 
-  # pkg:gem/puma#lib/puma/client.rb:148
+  # pkg:gem/puma#lib/puma/client.rb:145
   def closed?; end
 
-  # pkg:gem/puma#lib/puma/client.rb:93
+  # pkg:gem/puma#lib/puma/client.rb:90
   def continue_callback=(_arg0); end
 
-  # pkg:gem/puma#lib/puma/client.rb:319
+  # pkg:gem/puma#lib/puma/client.rb:316
   def eagerly_finish(&deadline); end
 
-  # pkg:gem/puma#lib/puma/client.rb:96
+  # pkg:gem/puma#lib/puma/client.rb:93
   def empty_rack_input; end
 
-  # pkg:gem/puma#lib/puma/client.rb:96
+  # pkg:gem/puma#lib/puma/client.rb:93
   def empty_rack_input=(_arg0); end
 
-  # pkg:gem/puma#lib/puma/client.rb:89
+  # pkg:gem/puma#lib/puma/client.rb:86
   def env; end
 
-  # pkg:gem/puma#lib/puma/client.rb:96
+  # pkg:gem/puma#lib/puma/client.rb:93
   def env_set_http_version; end
 
-  # pkg:gem/puma#lib/puma/client.rb:96
+  # pkg:gem/puma#lib/puma/client.rb:93
   def env_set_http_version=(_arg0); end
 
-  # pkg:gem/puma#lib/puma/client.rb:89
+  # pkg:gem/puma#lib/puma/client.rb:86
   def error_status_code; end
 
-  # pkg:gem/puma#lib/puma/client.rb:505
+  # pkg:gem/puma#lib/puma/client.rb:503
   def expect_proxy_proto=(val); end
 
-  # pkg:gem/puma#lib/puma/client.rb:330
+  # pkg:gem/puma#lib/puma/client.rb:328
   def finish(timeout, &deadline); end
 
   # For the full hijack protocol, `env['rack.hijack']` is set to
   # `client.method :full_hijack`
   #
-  # pkg:gem/puma#lib/puma/client.rb:165
+  # pkg:gem/puma#lib/puma/client.rb:162
   def full_hijack; end
 
   # if a client sends back-to-back requests, the buffer may contain one or more
   # of them.
   #
-  # pkg:gem/puma#lib/puma/client.rb:222
+  # pkg:gem/puma#lib/puma/client.rb:219
   def has_back_to_back_requests?; end
 
-  # pkg:gem/puma#lib/puma/client.rb:89
+  # pkg:gem/puma#lib/puma/client.rb:86
   def hijacked; end
 
-  # pkg:gem/puma#lib/puma/client.rb:93
+  # pkg:gem/puma#lib/puma/client.rb:90
   def http_content_length_limit=(_arg0); end
 
-  # pkg:gem/puma#lib/puma/client.rb:89
+  # pkg:gem/puma#lib/puma/client.rb:86
   def http_content_length_limit_exceeded; end
 
   # @!attribute [r] in_data_phase
   #
-  # pkg:gem/puma#lib/puma/client.rb:171
+  # pkg:gem/puma#lib/puma/client.rb:168
   def in_data_phase; end
 
   # @!attribute [r] inspect
   #
-  # pkg:gem/puma#lib/puma/client.rb:159
+  # pkg:gem/puma#lib/puma/client.rb:156
   def inspect; end
 
-  # pkg:gem/puma#lib/puma/client.rb:89
+  # pkg:gem/puma#lib/puma/client.rb:86
   def io; end
 
-  # pkg:gem/puma#lib/puma/client.rb:89
+  # pkg:gem/puma#lib/puma/client.rb:86
   def io_buffer; end
 
   # Test to see if io meets a bare minimum of functioning, @to_io needs to be
   # used for MiniSSL::Socket
   #
-  # pkg:gem/puma#lib/puma/client.rb:154
+  # pkg:gem/puma#lib/puma/client.rb:151
   def io_ok?; end
 
-  # pkg:gem/puma#lib/puma/client.rb:96
+  # pkg:gem/puma#lib/puma/client.rb:93
   def listener; end
 
-  # pkg:gem/puma#lib/puma/client.rb:96
+  # pkg:gem/puma#lib/puma/client.rb:93
   def listener=(_arg0); end
 
   # Wraps `@parser.execute` and adds meaningful error messages
   # @return [Integer] bytes of buffer read by parser
   #
-  # pkg:gem/puma#lib/puma/client.rb:372
+  # pkg:gem/puma#lib/puma/client.rb:370
   def parser_execute; end
 
-  # pkg:gem/puma#lib/puma/client.rb:486
+  # pkg:gem/puma#lib/puma/client.rb:484
   def peer_family; end
 
-  # pkg:gem/puma#lib/puma/client.rb:474
+  # pkg:gem/puma#lib/puma/client.rb:472
   def peerip; end
 
-  # pkg:gem/puma#lib/puma/client.rb:93
+  # pkg:gem/puma#lib/puma/client.rb:90
   def peerip=(_arg0); end
 
   # only used with back-to-back requests contained in the buffer
   #
-  # pkg:gem/puma#lib/puma/client.rb:210
+  # pkg:gem/puma#lib/puma/client.rb:207
   def process_back_to_back_requests; end
 
   # processes the `env` and the request body
   #
-  # pkg:gem/puma#lib/puma/client.rb:423
+  # pkg:gem/puma#lib/puma/client.rb:421
   def process_env_body; end
 
-  # pkg:gem/puma#lib/puma/client.rb:96
+  # pkg:gem/puma#lib/puma/client.rb:93
   def reactor_error; end
 
-  # pkg:gem/puma#lib/puma/client.rb:96
+  # pkg:gem/puma#lib/puma/client.rb:93
   def reactor_error=(_arg0); end
 
-  # pkg:gem/puma#lib/puma/client.rb:89
+  # pkg:gem/puma#lib/puma/client.rb:86
   def ready; end
 
-  # pkg:gem/puma#lib/puma/client.rb:96
+  # pkg:gem/puma#lib/puma/client.rb:93
   def remote_addr_header; end
 
-  # pkg:gem/puma#lib/puma/client.rb:96
+  # pkg:gem/puma#lib/puma/client.rb:93
   def remote_addr_header=(_arg0); end
 
-  # pkg:gem/puma#lib/puma/client.rb:89
+  # pkg:gem/puma#lib/puma/client.rb:86
   def requests_served; end
 
-  # pkg:gem/puma#lib/puma/client.rb:193
+  # pkg:gem/puma#lib/puma/client.rb:190
   def reset; end
 
-  # pkg:gem/puma#lib/puma/client.rb:179
+  # pkg:gem/puma#lib/puma/client.rb:176
   def set_read_timeout(val); end
 
-  # pkg:gem/puma#lib/puma/client.rb:175
+  # pkg:gem/puma#lib/puma/client.rb:172
   def set_timeout(val); end
 
-  # pkg:gem/puma#lib/puma/client.rb:93
+  # pkg:gem/puma#lib/puma/client.rb:90
   def supported_http_methods=(_arg0); end
 
-  # pkg:gem/puma#lib/puma/client.rb:357
+  # pkg:gem/puma#lib/puma/client.rb:355
   def take_pending_write; end
 
-  # pkg:gem/puma#lib/puma/client.rb:89
+  # pkg:gem/puma#lib/puma/client.rb:86
   def tempfile; end
 
-  # pkg:gem/puma#lib/puma/client.rb:234
+  # pkg:gem/puma#lib/puma/client.rb:231
   def tempfile_close; end
 
   # Number of seconds until the timeout elapses.
   # @!attribute [r] timeout
   #
-  # pkg:gem/puma#lib/puma/client.rb:189
+  # pkg:gem/puma#lib/puma/client.rb:186
   def timeout; end
 
-  # pkg:gem/puma#lib/puma/client.rb:432
+  # pkg:gem/puma#lib/puma/client.rb:430
   def timeout!; end
 
-  # pkg:gem/puma#lib/puma/client.rb:89
+  # pkg:gem/puma#lib/puma/client.rb:86
   def timeout_at; end
 
-  # pkg:gem/puma#lib/puma/client.rb:89
+  # pkg:gem/puma#lib/puma/client.rb:86
   def to_io; end
 
-  # pkg:gem/puma#lib/puma/client.rb:283
+  # pkg:gem/puma#lib/puma/client.rb:280
   def try_to_finish(&deadline); end
 
   # If necessary, read the PROXY protocol from the buffer. Returns
   # false if more data is needed.
   #
-  # pkg:gem/puma#lib/puma/client.rb:245
+  # pkg:gem/puma#lib/puma/client.rb:242
   def try_to_parse_proxy_protocol; end
 
-  # pkg:gem/puma#lib/puma/client.rb:437
+  # pkg:gem/puma#lib/puma/client.rb:435
   def write_error(status_code); end
 
-  # pkg:gem/puma#lib/puma/client.rb:353
+  # pkg:gem/puma#lib/puma/client.rb:351
   def write_pending?; end
 
   private
 
-  # pkg:gem/puma#lib/puma/client.rb:777
+  # pkg:gem/puma#lib/puma/client.rb:774
   def check_chunk_ending(str, left); end
 
-  # pkg:gem/puma#lib/puma/client.rb:726
+  # pkg:gem/puma#lib/puma/client.rb:723
   def check_deadline; end
 
-  # pkg:gem/puma#lib/puma/client.rb:787
+  # pkg:gem/puma#lib/puma/client.rb:784
   def decode_chunk(chunk); end
 
   # Consume the terminator that ends a chunked body. Per RFC 9112 §7.1.2
@@ -482,56 +482,69 @@ class Puma::Client
   # CRLF*2. Puma does not surface trailers, so we skip past them. Bytes
   # past the terminator belong to the next pipelined request.
   #
-  # pkg:gem/puma#lib/puma/client.rb:909
+  # pkg:gem/puma#lib/puma/client.rb:906
   def finish_last_chunk(rest); end
 
-  # pkg:gem/puma#lib/puma/client.rb:461
+  # pkg:gem/puma#lib/puma/client.rb:459
   def flush_pending_write; end
 
-  # pkg:gem/puma#lib/puma/client.rb:957
+  # pkg:gem/puma#lib/puma/client.rb:955
+  def ows?(byte); end
+
+  # pkg:gem/puma#lib/puma/client.rb:974
   def raise_above_http_content_limit; end
 
-  # pkg:gem/puma#lib/puma/client.rb:656
+  # pkg:gem/puma#lib/puma/client.rb:654
   def read_body(&deadline); end
 
-  # pkg:gem/puma#lib/puma/client.rb:698
+  # pkg:gem/puma#lib/puma/client.rb:696
   def read_chunked_body(&deadline); end
 
-  # pkg:gem/puma#lib/puma/client.rb:950
+  # pkg:gem/puma#lib/puma/client.rb:967
   def reject_continue(response); end
 
-  # pkg:gem/puma#lib/puma/client.rb:942
+  # pkg:gem/puma#lib/puma/client.rb:949
+  def rstrip_ows(str); end
+
+  # pkg:gem/puma#lib/puma/client.rb:959
   def set_ready; end
 
   # Checks the request `Transfer-Encoding` and/or `Content-Length` to see if
   # they are valid.  Raises errors if not, otherwise reads the body.
   # @return [Boolean] true if the body can be completely read, false otherwise
   #
-  # pkg:gem/puma#lib/puma/client.rb:536
+  # pkg:gem/puma#lib/puma/client.rb:534
   def setup_body; end
 
-  # pkg:gem/puma#lib/puma/client.rb:737
+  # pkg:gem/puma#lib/puma/client.rb:734
   def setup_chunked_body(body); end
 
-  # pkg:gem/puma#lib/puma/client.rb:521
+  # pkg:gem/puma#lib/puma/client.rb:519
   def socket_peerip; end
+
+  # See:
+  # https://httpwg.org/specs/rfc9110.html#rfc.section.5.6.1.1
+  # https://httpwg.org/specs/rfc9112.html#rfc.section.6.1
+  #
+  # pkg:gem/puma#lib/puma/client.rb:942
+  def strip_ows(str); end
 
   # Converts IPv4-mapped IPv6 addresses (e.g. ::ffff:127.0.0.1) back to
   # their IPv4 form. These addresses appear when IPv4 clients connect to
   # a dual-stack IPv6 socket.
   #
-  # pkg:gem/puma#lib/puma/client.rb:528
+  # pkg:gem/puma#lib/puma/client.rb:526
   def unmap_ipv6(addr); end
 
-  # pkg:gem/puma#lib/puma/client.rb:363
+  # pkg:gem/puma#lib/puma/client.rb:361
   def wait_io(timeout); end
 
   # @version 5.0.0
   #
-  # pkg:gem/puma#lib/puma/client.rb:756
+  # pkg:gem/puma#lib/puma/client.rb:753
   def write_chunk(str); end
 
-  # pkg:gem/puma#lib/puma/client.rb:444
+  # pkg:gem/puma#lib/puma/client.rb:442
   def write_interim(str); end
 end
 
@@ -568,22 +581,25 @@ Puma::Client::CHUNK_VALID_ENDING_SIZE = T.let(T.unsafe(nil), Integer)
 
 # Content-Length header value validation
 #
-# pkg:gem/puma#lib/puma/client.rb:76
+# pkg:gem/puma#lib/puma/client.rb:78
 Puma::Client::CONTENT_LENGTH_VALUE_INVALID = T.let(T.unsafe(nil), Regexp)
+
+# pkg:gem/puma#lib/puma/client.rb:71
+Puma::Client::EAGER_READ_LIMIT = T.let(T.unsafe(nil), Integer)
 
 # The object used for a request with no body. All requests with
 # no body share this one object since it has no state.
 #
-# pkg:gem/puma#lib/puma/client.rb:87
+# pkg:gem/puma#lib/puma/client.rb:84
 Puma::Client::EmptyBody = T.let(T.unsafe(nil), Puma::NullIO)
 
-# pkg:gem/puma#lib/puma/client.rb:518
+# pkg:gem/puma#lib/puma/client.rb:516
 Puma::Client::IPV4_MAPPED_IPV6_PREFIX = T.let(T.unsafe(nil), String)
 
 # The maximum amount of excess data the client sends
 # using chunk size extensions before we abort the connection.
 #
-# pkg:gem/puma#lib/puma/client.rb:73
+# pkg:gem/puma#lib/puma/client.rb:75
 Puma::Client::MAX_CHUNK_EXCESS = T.let(T.unsafe(nil), Integer)
 
 # The maximum number of bytes we'll buffer looking for a valid
@@ -595,14 +611,7 @@ Puma::Client::MAX_CHUNK_HEADER_SIZE = T.let(T.unsafe(nil), Integer)
 # pkg:gem/puma#lib/puma/client.rb:69
 Puma::Client::SHUTDOWN_READ_GRACE = T.let(T.unsafe(nil), Integer)
 
-# See:
-# https://httpwg.org/specs/rfc9110.html#rfc.section.5.6.1.1
-# https://httpwg.org/specs/rfc9112.html#rfc.section.6.1
-#
-# pkg:gem/puma#lib/puma/client.rb:83
-Puma::Client::STRIP_OWS = T.let(T.unsafe(nil), Regexp)
-
-# pkg:gem/puma#lib/puma/client.rb:78
+# pkg:gem/puma#lib/puma/client.rb:80
 Puma::Client::TE_ERR_MSG = T.let(T.unsafe(nil), String)
 
 # This module is included in `Client`.  It contains code to process the `env`
@@ -4229,45 +4238,45 @@ class Puma::Reactor
 
   # Shutdown the reactor, blocking until the background thread is finished.
   #
-  # pkg:gem/puma#lib/puma/reactor.rb:72
+  # pkg:gem/puma#lib/puma/reactor.rb:75
   def shutdown; end
 
   private
 
-  # pkg:gem/puma#lib/puma/reactor.rb:204
+  # pkg:gem/puma#lib/puma/reactor.rb:207
   def delete_timeout(client); end
 
-  # pkg:gem/puma#lib/puma/reactor.rb:146
+  # pkg:gem/puma#lib/puma/reactor.rb:149
   def expire_timeouts(map); end
 
-  # pkg:gem/puma#lib/puma/reactor.rb:185
+  # pkg:gem/puma#lib/puma/reactor.rb:188
   def insert_timeout(client); end
 
-  # pkg:gem/puma#lib/puma/reactor.rb:223
+  # pkg:gem/puma#lib/puma/reactor.rb:226
   def interests(client); end
 
   # Start monitoring the object.
   #
-  # pkg:gem/puma#lib/puma/reactor.rb:161
+  # pkg:gem/puma#lib/puma/reactor.rb:164
   def register(client); end
 
   # Timeouts are ordered by the timeout each client had when it was queued.
   # Timeouts that moved earlier are requeued in `wakeup!`. Timeouts that moved
   # later are requeued here, once the client reaches the front of its lane.
   #
-  # pkg:gem/puma#lib/puma/reactor.rb:255
+  # pkg:gem/puma#lib/puma/reactor.rb:258
   def requeue_moved_timeouts; end
 
-  # pkg:gem/puma#lib/puma/reactor.rb:83
+  # pkg:gem/puma#lib/puma/reactor.rb:86
   def select_loop; end
 
-  # pkg:gem/puma#lib/puma/reactor.rb:214
+  # pkg:gem/puma#lib/puma/reactor.rb:217
   def sort_early_timeouts!; end
 
   # 'Wake up' a monitored object by calling the provided block.
   # Stop monitoring the object if the block returns `true`.
   #
-  # pkg:gem/puma#lib/puma/reactor.rb:229
+  # pkg:gem/puma#lib/puma/reactor.rb:232
   def wakeup!(client); end
 end
 
@@ -4551,18 +4560,18 @@ class Puma::Server
   # The connection stays in the backlog, so retrying at once would spin and
   # log at full speed. Wait briefly and log at most once per second.
   #
-  # pkg:gem/puma#lib/puma/server.rb:618
+  # pkg:gem/puma#lib/puma/server.rb:621
   def accept_resource_error(error); end
 
-  # pkg:gem/puma#lib/puma/server.rb:812
+  # pkg:gem/puma#lib/puma/server.rb:815
   def add_ssl_listener(host, port, ctx, optimize_for_latency = T.unsafe(nil), backlog = T.unsafe(nil)); end
 
   # below are 'delegations' to binder
   #
-  # pkg:gem/puma#lib/puma/server.rb:808
+  # pkg:gem/puma#lib/puma/server.rb:811
   def add_tcp_listener(host, port, optimize_for_latency = T.unsafe(nil), backlog = T.unsafe(nil)); end
 
-  # pkg:gem/puma#lib/puma/server.rb:817
+  # pkg:gem/puma#lib/puma/server.rb:820
   def add_unix_listener(path, umask = T.unsafe(nil), mode = T.unsafe(nil), backlog = T.unsafe(nil)); end
 
   # pkg:gem/puma#lib/puma/server.rb:54
@@ -4581,7 +4590,7 @@ class Puma::Server
   # pkg:gem/puma#lib/puma/server.rb:231
   def backlog; end
 
-  # pkg:gem/puma#lib/puma/server.rb:766
+  # pkg:gem/puma#lib/puma/server.rb:769
   def begin_restart(sync = T.unsafe(nil)); end
 
   # pkg:gem/puma#lib/puma/server.rb:55
@@ -4592,10 +4601,10 @@ class Puma::Server
 
   # Handle various error types thrown by Client I/O operations.
   #
-  # pkg:gem/puma#lib/puma/server.rb:654
+  # pkg:gem/puma#lib/puma/server.rb:657
   def client_error(e, client, requests = T.unsafe(nil)); end
 
-  # pkg:gem/puma#lib/puma/server.rb:635
+  # pkg:gem/puma#lib/puma/server.rb:638
   def close_client_safely(client); end
 
   # pkg:gem/puma#lib/puma/server.rb:209
@@ -4603,7 +4612,7 @@ class Puma::Server
 
   # @!attribute [r] connected_ports
   #
-  # pkg:gem/puma#lib/puma/server.rb:865
+  # pkg:gem/puma#lib/puma/server.rb:868
   def connected_ports; end
 
   # 6 == Socket::IPPROTO_TCP
@@ -4628,10 +4637,10 @@ class Puma::Server
 
   # Wait for all outstanding requests to finish.
   #
-  # pkg:gem/puma#lib/puma/server.rb:726
+  # pkg:gem/puma#lib/puma/server.rb:729
   def graceful_shutdown; end
 
-  # pkg:gem/puma#lib/puma/server.rb:761
+  # pkg:gem/puma#lib/puma/server.rb:764
   def halt(sync = T.unsafe(nil)); end
 
   # pkg:gem/puma#lib/puma/server.rb:349
@@ -4656,7 +4665,7 @@ class Puma::Server
 
   # A fallback rack response if +@app+ raises as exception.
   #
-  # pkg:gem/puma#lib/puma/server.rb:683
+  # pkg:gem/puma#lib/puma/server.rb:686
   def lowlevel_error(e, env, status = T.unsafe(nil)); end
 
   # pkg:gem/puma#lib/puma/server.rb:46
@@ -4747,7 +4756,7 @@ class Puma::Server
   # pkg:gem/puma#lib/puma/server.rb:47
   def requests_count; end
 
-  # pkg:gem/puma#lib/puma/server.rb:802
+  # pkg:gem/puma#lib/puma/server.rb:805
   def reset_max; end
 
   # Runs the server.
@@ -4764,10 +4773,10 @@ class Puma::Server
   # pkg:gem/puma#lib/puma/server.rb:236
   def running; end
 
-  # pkg:gem/puma#lib/puma/server.rb:716
+  # pkg:gem/puma#lib/puma/server.rb:719
   def shutdown_body_deadline; end
 
-  # pkg:gem/puma#lib/puma/server.rb:720
+  # pkg:gem/puma#lib/puma/server.rb:723
   def shutdown_body_limit; end
 
   # @todo the following may be deprecated in the future
@@ -4775,7 +4784,7 @@ class Puma::Server
   # pkg:gem/puma#lib/puma/server.rb:50
   def shutdown_body_timeout; end
 
-  # pkg:gem/puma#lib/puma/server.rb:772
+  # pkg:gem/puma#lib/puma/server.rb:775
   def shutting_down?; end
 
   # Returns a hash of stats about the running server for reporting purposes.
@@ -4783,13 +4792,13 @@ class Puma::Server
   # @!attribute [r] stats
   # @return [Hash] hash containing stat info from `Server` and `ThreadPool`
   #
-  # pkg:gem/puma#lib/puma/server.rb:793
+  # pkg:gem/puma#lib/puma/server.rb:796
   def stats; end
 
   # Stops the acceptor thread and then causes the processor threads to finish
   # off the request queue before finally exiting.
   #
-  # pkg:gem/puma#lib/puma/server.rb:755
+  # pkg:gem/puma#lib/puma/server.rb:758
   def stop(sync = T.unsafe(nil)); end
 
   # pkg:gem/puma#lib/puma/server.rb:43
@@ -4824,21 +4833,21 @@ class Puma::Server
   # @example Update only the maximum threads
   #   server.update_thread_pool_min_max(max: 16)
   #
-  # pkg:gem/puma#lib/puma/server.rb:847
+  # pkg:gem/puma#lib/puma/server.rb:850
   def update_thread_pool_min_max(min: T.unsafe(nil), max: T.unsafe(nil)); end
 
   # Triggers a client timeout if the thread-pool shuts down
   # during execution of the provided block.
   #
-  # pkg:gem/puma#lib/puma/server.rb:647
+  # pkg:gem/puma#lib/puma/server.rb:650
   def with_force_shutdown(client, &block); end
 
   private
 
-  # pkg:gem/puma#lib/puma/server.rb:736
+  # pkg:gem/puma#lib/puma/server.rb:739
   def notify_safely(message); end
 
-  # pkg:gem/puma#lib/puma/server.rb:702
+  # pkg:gem/puma#lib/puma/server.rb:705
   def response_to_error(client, requests, err, status_code); end
 
   class << self
@@ -4870,7 +4879,7 @@ end
 # List of methods invoked by #stats.
 # @version 5.0.0
 #
-# pkg:gem/puma#lib/puma/server.rb:778
+# pkg:gem/puma#lib/puma/server.rb:781
 Puma::Server::STAT_METHODS = T.let(T.unsafe(nil), Array)
 
 # pkg:gem/puma#lib/puma/server.rb:207

@@ -29,23 +29,14 @@ module RSpec::Rails::FeatureCheck
   # pkg:gem/rspec-rails#lib/rspec/rails/feature_check.rb:26
   def has_action_cable_testing?; end
 
-  # pkg:gem/rspec-rails#lib/rspec/rails/feature_check.rb:42
+  # pkg:gem/rspec-rails#lib/rspec/rails/feature_check.rb:30
   def has_action_mailbox?; end
 
   # pkg:gem/rspec-rails#lib/rspec/rails/feature_check.rb:18
   def has_action_mailer?; end
 
-  # pkg:gem/rspec-rails#lib/rspec/rails/feature_check.rb:38
-  def has_action_mailer_legacy_delivery_job?; end
-
-  # pkg:gem/rspec-rails#lib/rspec/rails/feature_check.rb:30
-  def has_action_mailer_parameterized?; end
-
   # pkg:gem/rspec-rails#lib/rspec/rails/feature_check.rb:22
   def has_action_mailer_preview?; end
-
-  # pkg:gem/rspec-rails#lib/rspec/rails/feature_check.rb:34
-  def has_action_mailer_unified_delivery?; end
 
   # pkg:gem/rspec-rails#lib/rspec/rails/feature_check.rb:6
   def has_active_job?; end
@@ -56,30 +47,21 @@ module RSpec::Rails::FeatureCheck
   # pkg:gem/rspec-rails#lib/rspec/rails/feature_check.rb:14
   def has_active_record_migration?; end
 
-  # pkg:gem/rspec-rails#lib/rspec/rails/feature_check.rb:46
+  # pkg:gem/rspec-rails#lib/rspec/rails/feature_check.rb:34
   def type_metatag(type); end
 
   class << self
     # pkg:gem/rspec-rails#lib/rspec/rails/feature_check.rb:26
     def has_action_cable_testing?; end
 
-    # pkg:gem/rspec-rails#lib/rspec/rails/feature_check.rb:42
+    # pkg:gem/rspec-rails#lib/rspec/rails/feature_check.rb:30
     def has_action_mailbox?; end
 
     # pkg:gem/rspec-rails#lib/rspec/rails/feature_check.rb:18
     def has_action_mailer?; end
 
-    # pkg:gem/rspec-rails#lib/rspec/rails/feature_check.rb:38
-    def has_action_mailer_legacy_delivery_job?; end
-
-    # pkg:gem/rspec-rails#lib/rspec/rails/feature_check.rb:30
-    def has_action_mailer_parameterized?; end
-
     # pkg:gem/rspec-rails#lib/rspec/rails/feature_check.rb:22
     def has_action_mailer_preview?; end
-
-    # pkg:gem/rspec-rails#lib/rspec/rails/feature_check.rb:34
-    def has_action_mailer_unified_delivery?; end
 
     # pkg:gem/rspec-rails#lib/rspec/rails/feature_check.rb:6
     def has_active_job?; end
@@ -90,7 +72,7 @@ module RSpec::Rails::FeatureCheck
     # pkg:gem/rspec-rails#lib/rspec/rails/feature_check.rb:14
     def has_active_record_migration?; end
 
-    # pkg:gem/rspec-rails#lib/rspec/rails/feature_check.rb:46
+    # pkg:gem/rspec-rails#lib/rspec/rails/feature_check.rb:34
     def type_metatag(type); end
   end
 end

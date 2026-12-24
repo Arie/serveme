@@ -3225,60 +3225,84 @@ SimpleCov::Formatter::HTMLFormatter::LEGACY_REPORT_FILES = T.let(T.unsafe(nil), 
 # pkg:gem/simplecov#lib/simplecov/formatter/html_formatter/viewer_data_validator.rb:8
 module SimpleCov::Formatter::HTMLFormatter::ViewerDataValidator
   class << self
-    # pkg:gem/simplecov#lib/simplecov/formatter/html_formatter/viewer_data_validator.rb:19
+    # pkg:gem/simplecov#lib/simplecov/formatter/html_formatter/viewer_data_validator.rb:24
     def call(data); end
 
     private
 
-    # pkg:gem/simplecov#lib/simplecov/formatter/html_formatter/viewer_data_validator.rb:70
+    # pkg:gem/simplecov#lib/simplecov/formatter/html_formatter/viewer_data_validator.rb:107
     def context_entry?(key, value, count); end
 
-    # pkg:gem/simplecov#lib/simplecov/formatter/html_formatter/viewer_data_validator.rb:96
-    def production_lines?(entry); end
-
-    # pkg:gem/simplecov#lib/simplecov/formatter/html_formatter/viewer_data_validator.rb:144
-    def validate_boolean!(meta, key); end
-
-    # pkg:gem/simplecov#lib/simplecov/formatter/html_formatter/viewer_data_validator.rb:110
-    def validate_command_names!(meta); end
-
-    # pkg:gem/simplecov#lib/simplecov/formatter/html_formatter/viewer_data_validator.rb:61
-    def validate_context_table!(filename, table, count); end
-
-    # pkg:gem/simplecov#lib/simplecov/formatter/html_formatter/viewer_data_validator.rb:52
-    def validate_contexts!(data); end
-
-    # pkg:gem/simplecov#lib/simplecov/formatter/html_formatter/viewer_data_validator.rb:39
-    def validate_file!(filename, file); end
-
-    # pkg:gem/simplecov#lib/simplecov/formatter/html_formatter/viewer_data_validator.rb:126
-    def validate_group!(name, group, meta); end
-
-    # pkg:gem/simplecov#lib/simplecov/formatter/html_formatter/viewer_data_validator.rb:101
-    def validate_meta!(meta); end
-
-    # pkg:gem/simplecov#lib/simplecov/formatter/html_formatter/viewer_data_validator.rb:75
-    def validate_production!(data); end
+    # pkg:gem/simplecov#lib/simplecov/formatter/html_formatter/viewer_data_validator.rb:80
+    def entry?(entry, fields); end
 
     # pkg:gem/simplecov#lib/simplecov/formatter/html_formatter/viewer_data_validator.rb:85
+    def hit_count?(coverage); end
+
+    # pkg:gem/simplecov#lib/simplecov/formatter/html_formatter/viewer_data_validator.rb:133
+    def production_lines?(entry); end
+
+    # pkg:gem/simplecov#lib/simplecov/formatter/html_formatter/viewer_data_validator.rb:181
+    def validate_boolean!(meta, key); end
+
+    # pkg:gem/simplecov#lib/simplecov/formatter/html_formatter/viewer_data_validator.rb:147
+    def validate_command_names!(meta); end
+
+    # pkg:gem/simplecov#lib/simplecov/formatter/html_formatter/viewer_data_validator.rb:98
+    def validate_context_table!(filename, table, count); end
+
+    # pkg:gem/simplecov#lib/simplecov/formatter/html_formatter/viewer_data_validator.rb:89
+    def validate_contexts!(data); end
+
+    # pkg:gem/simplecov#lib/simplecov/formatter/html_formatter/viewer_data_validator.rb:72
+    def validate_entries!(filename, file, key, fields, described); end
+
+    # pkg:gem/simplecov#lib/simplecov/formatter/html_formatter/viewer_data_validator.rb:44
+    def validate_file!(filename, file); end
+
+    # pkg:gem/simplecov#lib/simplecov/formatter/html_formatter/viewer_data_validator.rb:63
+    def validate_file_statistics!(filename, file); end
+
+    # pkg:gem/simplecov#lib/simplecov/formatter/html_formatter/viewer_data_validator.rb:163
+    def validate_group!(name, group, meta); end
+
+    # pkg:gem/simplecov#lib/simplecov/formatter/html_formatter/viewer_data_validator.rb:138
+    def validate_meta!(meta); end
+
+    # pkg:gem/simplecov#lib/simplecov/formatter/html_formatter/viewer_data_validator.rb:112
+    def validate_production!(data); end
+
+    # pkg:gem/simplecov#lib/simplecov/formatter/html_formatter/viewer_data_validator.rb:122
     def validate_production_file!(filename, entry); end
 
-    # pkg:gem/simplecov#lib/simplecov/formatter/html_formatter/viewer_data_validator.rb:33
+    # pkg:gem/simplecov#lib/simplecov/formatter/html_formatter/viewer_data_validator.rb:38
     def validate_section!(data, key); end
 
-    # pkg:gem/simplecov#lib/simplecov/formatter/html_formatter/viewer_data_validator.rb:117
+    # pkg:gem/simplecov#lib/simplecov/formatter/html_formatter/viewer_data_validator.rb:55
+    def validate_source!(filename, source); end
+
+    # pkg:gem/simplecov#lib/simplecov/formatter/html_formatter/viewer_data_validator.rb:154
     def validate_statistics!(statistics, meta, location); end
 
-    # pkg:gem/simplecov#lib/simplecov/formatter/html_formatter/viewer_data_validator.rb:137
+    # pkg:gem/simplecov#lib/simplecov/formatter/html_formatter/viewer_data_validator.rb:174
     def validate_type!(object, key, type, location); end
   end
 end
 
+# pkg:gem/simplecov#lib/simplecov/formatter/html_formatter/viewer_data_validator.rb:19
+SimpleCov::Formatter::HTMLFormatter::ViewerDataValidator::BRANCH_FIELDS = T.let(T.unsafe(nil), Hash)
+
 # pkg:gem/simplecov#lib/simplecov/formatter/html_formatter/viewer_data_validator.rb:10
 SimpleCov::Formatter::HTMLFormatter::ViewerDataValidator::COVERAGE_FLAGS = T.let(T.unsafe(nil), Hash)
 
+# pkg:gem/simplecov#lib/simplecov/formatter/html_formatter/viewer_data_validator.rb:16
+SimpleCov::Formatter::HTMLFormatter::ViewerDataValidator::FILE_STAT_FIELDS = T.let(T.unsafe(nil), Array)
+
 # pkg:gem/simplecov#lib/simplecov/formatter/html_formatter/viewer_data_validator.rb:9
 SimpleCov::Formatter::HTMLFormatter::ViewerDataValidator::META_STRINGS = T.let(T.unsafe(nil), Array)
+
+# pkg:gem/simplecov#lib/simplecov/formatter/html_formatter/viewer_data_validator.rb:20
+SimpleCov::Formatter::HTMLFormatter::ViewerDataValidator::METHOD_FIELDS = T.let(T.unsafe(nil), Hash)
 
 # pkg:gem/simplecov#lib/simplecov/formatter/html_formatter/viewer_data_validator.rb:15
 SimpleCov::Formatter::HTMLFormatter::ViewerDataValidator::STAT_FIELDS = T.let(T.unsafe(nil), Array)

@@ -5275,13 +5275,13 @@ class Net::SSH::Transport::Algorithms
   # Instantiates a new Algorithms object, and prepares the hash of preferred
   # algorithms based on the options parameter and the ALGORITHMS constant.
   #
-  # pkg:gem/net-ssh#lib/net/ssh/transport/algorithms.rb:179
+  # pkg:gem/net-ssh#lib/net/ssh/transport/algorithms.rb:185
   def initialize(session, options = T.unsafe(nil)); end
 
   # A convenience method for accessing the list of preferred types for a
   # specific algorithm (see #algorithms).
   #
-  # pkg:gem/net-ssh#lib/net/ssh/transport/algorithms.rb:223
+  # pkg:gem/net-ssh#lib/net/ssh/transport/algorithms.rb:229
   def [](key); end
 
   # Called by the transport layer when a KEXINIT packet is received, indicating
@@ -5289,84 +5289,84 @@ class Net::SSH::Transport::Algorithms
   # can be in response to a client-initiated rekey request (see #rekey!). Either
   # way, this will block until the key exchange completes.
   #
-  # pkg:gem/net-ssh#lib/net/ssh/transport/algorithms.rb:210
+  # pkg:gem/net-ssh#lib/net/ssh/transport/algorithms.rb:216
   def accept_kexinit(packet); end
 
   # The hash of algorithms preferred by the client, which will be told to
   # the server during algorithm negotiation.
   #
-  # pkg:gem/net-ssh#lib/net/ssh/transport/algorithms.rb:165
+  # pkg:gem/net-ssh#lib/net/ssh/transport/algorithms.rb:171
   def algorithms; end
 
   # Returns true if no exchange is pending, and otherwise returns true or
   # false depending on whether the given packet is of a type that is allowed
   # during a key exchange.
   #
-  # pkg:gem/net-ssh#lib/net/ssh/transport/algorithms.rb:239
+  # pkg:gem/net-ssh#lib/net/ssh/transport/algorithms.rb:245
   def allow?(packet); end
 
   # The type of compression to use to compress packets being sent by the client.
   #
-  # pkg:gem/net-ssh#lib/net/ssh/transport/algorithms.rb:152
+  # pkg:gem/net-ssh#lib/net/ssh/transport/algorithms.rb:158
   def compression_client; end
 
   # The type of compression to use to decompress packets arriving from the server.
   #
-  # pkg:gem/net-ssh#lib/net/ssh/transport/algorithms.rb:155
+  # pkg:gem/net-ssh#lib/net/ssh/transport/algorithms.rb:161
   def compression_server; end
 
   # The type of the cipher to use to encrypt packets sent from the client to
   # the server.
   #
-  # pkg:gem/net-ssh#lib/net/ssh/transport/algorithms.rb:140
+  # pkg:gem/net-ssh#lib/net/ssh/transport/algorithms.rb:146
   def encryption_client; end
 
   # The type of the cipher to use to decrypt packets arriving from the server.
   #
-  # pkg:gem/net-ssh#lib/net/ssh/transport/algorithms.rb:143
+  # pkg:gem/net-ssh#lib/net/ssh/transport/algorithms.rb:149
   def encryption_server; end
 
   # The type of HMAC to use to sign packets sent by the client.
   #
-  # pkg:gem/net-ssh#lib/net/ssh/transport/algorithms.rb:146
+  # pkg:gem/net-ssh#lib/net/ssh/transport/algorithms.rb:152
   def hmac_client; end
 
   # The type of HMAC to use to validate packets arriving from the server.
   #
-  # pkg:gem/net-ssh#lib/net/ssh/transport/algorithms.rb:149
+  # pkg:gem/net-ssh#lib/net/ssh/transport/algorithms.rb:155
   def hmac_server; end
 
   # The type of host key that will be used for this session.
   #
-  # pkg:gem/net-ssh#lib/net/ssh/transport/algorithms.rb:136
+  # pkg:gem/net-ssh#lib/net/ssh/transport/algorithms.rb:142
   def host_key; end
 
-  # pkg:gem/net-ssh#lib/net/ssh/transport/algorithms.rb:248
+  # pkg:gem/net-ssh#lib/net/ssh/transport/algorithms.rb:254
   def host_key_format; end
 
   # Returns true if the algorithms have been negotiated at all.
   #
-  # pkg:gem/net-ssh#lib/net/ssh/transport/algorithms.rb:244
+  # pkg:gem/net-ssh#lib/net/ssh/transport/algorithms.rb:250
   def initialized?; end
 
   # The kex algorithm to use settled on between the client and server.
   #
-  # pkg:gem/net-ssh#lib/net/ssh/transport/algorithms.rb:133
+  # pkg:gem/net-ssh#lib/net/ssh/transport/algorithms.rb:139
   def kex; end
 
   # The language that will be used in messages sent by the client.
   #
-  # pkg:gem/net-ssh#lib/net/ssh/transport/algorithms.rb:158
+  # pkg:gem/net-ssh#lib/net/ssh/transport/algorithms.rb:164
   def language_client; end
 
   # The language that will be used in messages sent from the server.
   #
-  # pkg:gem/net-ssh#lib/net/ssh/transport/algorithms.rb:161
+  # pkg:gem/net-ssh#lib/net/ssh/transport/algorithms.rb:167
   def language_server; end
 
   # The hash of options used to initialize this object
   #
-  # pkg:gem/net-ssh#lib/net/ssh/transport/algorithms.rb:130
+  # pkg:gem/net-ssh#lib/net/ssh/transport/algorithms.rb:136
   def options; end
 
   # Returns +true+ if a key-exchange is pending. This will be true from the
@@ -5375,7 +5375,7 @@ class Net::SSH::Transport::Algorithms
   # of packets are allowed, so event processing essentially stops during this
   # period.
   #
-  # pkg:gem/net-ssh#lib/net/ssh/transport/algorithms.rb:232
+  # pkg:gem/net-ssh#lib/net/ssh/transport/algorithms.rb:238
   def pending?; end
 
   # Request a rekey operation. This will return immediately, and does not
@@ -5383,22 +5383,22 @@ class Net::SSH::Transport::Algorithms
   # state, however--until the key exchange finishes, no new packets will be
   # processed.
   #
-  # pkg:gem/net-ssh#lib/net/ssh/transport/algorithms.rb:200
+  # pkg:gem/net-ssh#lib/net/ssh/transport/algorithms.rb:206
   def rekey!; end
 
   # The underlying transport layer session that supports this object
   #
-  # pkg:gem/net-ssh#lib/net/ssh/transport/algorithms.rb:127
+  # pkg:gem/net-ssh#lib/net/ssh/transport/algorithms.rb:133
   def session; end
 
   # The session-id for this session, as decided during the initial key exchange.
   #
-  # pkg:gem/net-ssh#lib/net/ssh/transport/algorithms.rb:168
+  # pkg:gem/net-ssh#lib/net/ssh/transport/algorithms.rb:174
   def session_id; end
 
   # Start the algorithm negotation
   #
-  # pkg:gem/net-ssh#lib/net/ssh/transport/algorithms.rb:190
+  # pkg:gem/net-ssh#lib/net/ssh/transport/algorithms.rb:196
   def start; end
 
   private
@@ -5407,12 +5407,12 @@ class Net::SSH::Transport::Algorithms
   # a KEXINIT packet to send to the server. It does not actually send it,
   # it simply builds the packet and returns it.
   #
-  # pkg:gem/net-ssh#lib/net/ssh/transport/algorithms.rb:428
+  # pkg:gem/net-ssh#lib/net/ssh/transport/algorithms.rb:438
   def build_client_algorithm_packet; end
 
   # Composes the list of algorithms by taking supported algorithms and matching with supplied options.
   #
-  # pkg:gem/net-ssh#lib/net/ssh/transport/algorithms.rb:329
+  # pkg:gem/net-ssh#lib/net/ssh/transport/algorithms.rb:335
   def compose_algorithm_list(supported, defaults, option, append_all_supported_algorithms = T.unsafe(nil), appendable = T.unsafe(nil)); end
 
   # Instantiates one of the Transport::Kex classes (based on the negotiated
@@ -5420,24 +5420,24 @@ class Net::SSH::Transport::Algorithms
   # HMACs are initialized and fed to the transport layer, to be used in
   # further communication with the server.
   #
-  # pkg:gem/net-ssh#lib/net/ssh/transport/algorithms.rb:506
+  # pkg:gem/net-ssh#lib/net/ssh/transport/algorithms.rb:527
   def exchange_keys; end
 
-  # pkg:gem/net-ssh#lib/net/ssh/transport/algorithms.rb:380
+  # pkg:gem/net-ssh#lib/net/ssh/transport/algorithms.rb:390
   def host_key_explicitly_named?(name); end
 
   # Considers the sizes of the keys and block-sizes for the selected ciphers,
   # and the lengths of the hmacs, and returns the largest as the byte requirement
   # for the key-exchange algorithm.
   #
-  # pkg:gem/net-ssh#lib/net/ssh/transport/algorithms.rb:490
+  # pkg:gem/net-ssh#lib/net/ssh/transport/algorithms.rb:511
   def kex_byte_requirement; end
 
   # Negotiates a single algorithm based on the preferences reported by the
   # server and those set by the client. This is called by
   # #negotiate_algorithms.
   #
-  # pkg:gem/net-ssh#lib/net/ssh/transport/algorithms.rb:475
+  # pkg:gem/net-ssh#lib/net/ssh/transport/algorithms.rb:485
   def negotiate(algorithm); end
 
   # Given the parsed server KEX packet, and the client's preferred algorithm
@@ -5445,18 +5445,18 @@ class Net::SSH::Transport::Algorithms
   # in common and set those as the selected algorithms. If, for any algorithm,
   # no type can be settled on, an exception is raised.
   #
-  # pkg:gem/net-ssh#lib/net/ssh/transport/algorithms.rb:450
+  # pkg:gem/net-ssh#lib/net/ssh/transport/algorithms.rb:460
   def negotiate_algorithms; end
 
   # Given the SSH name for some compression algorithm, return a normalized
   # name as a symbol.
   #
-  # pkg:gem/net-ssh#lib/net/ssh/transport/algorithms.rb:580
+  # pkg:gem/net-ssh#lib/net/ssh/transport/algorithms.rb:601
   def normalize_compression_name(name); end
 
   # Parses a KEXINIT packet from the server.
   #
-  # pkg:gem/net-ssh#lib/net/ssh/transport/algorithms.rb:394
+  # pkg:gem/net-ssh#lib/net/ssh/transport/algorithms.rb:404
   def parse_server_algorithm_packet(packet); end
 
   # Prepares the list of preferred algorithms, based on the options hash
@@ -5466,19 +5466,19 @@ class Net::SSH::Transport::Algorithms
   # before, and if so, that key type is used as the preferred type for
   # communicating with this server.
   #
-  # pkg:gem/net-ssh#lib/net/ssh/transport/algorithms.rb:288
+  # pkg:gem/net-ssh#lib/net/ssh/transport/algorithms.rb:294
   def prepare_preferred_algorithms!; end
 
   # After both client and server have sent their KEXINIT packets, this
   # will do the algorithm negotiation and key exchange. Once both finish,
   # the object leaves the pending state and the method returns.
   #
-  # pkg:gem/net-ssh#lib/net/ssh/transport/algorithms.rb:275
+  # pkg:gem/net-ssh#lib/net/ssh/transport/algorithms.rb:281
   def proceed!; end
 
   # Reads one comma-separated algorithm name-list from a KEXINIT packet.
   #
-  # pkg:gem/net-ssh#lib/net/ssh/transport/algorithms.rb:419
+  # pkg:gem/net-ssh#lib/net/ssh/transport/algorithms.rb:429
   def read_name_list(packet); end
 
   # Sends a KEXINIT packet to the server. If a server KEXINIT has already
@@ -5486,16 +5486,19 @@ class Net::SSH::Transport::Algorithms
   # exchange, otherwise it returns immediately (but sets the object to the
   # pending state).
   #
-  # pkg:gem/net-ssh#lib/net/ssh/transport/algorithms.rb:263
+  # pkg:gem/net-ssh#lib/net/ssh/transport/algorithms.rb:269
   def send_kexinit; end
 
-  # pkg:gem/net-ssh#lib/net/ssh/transport/algorithms.rb:385
+  # pkg:gem/net-ssh#lib/net/ssh/transport/algorithms.rb:500
+  def unavailable_hint(names); end
+
+  # pkg:gem/net-ssh#lib/net/ssh/transport/algorithms.rb:395
   def warn_deprecated_host_key; end
 
   class << self
     # Returns true if the given packet can be processed during a key-exchange.
     #
-    # pkg:gem/net-ssh#lib/net/ssh/transport/algorithms.rb:171
+    # pkg:gem/net-ssh#lib/net/ssh/transport/algorithms.rb:177
     def allowed_packet?(packet); end
   end
 end
@@ -5517,6 +5520,14 @@ Net::SSH::Transport::Algorithms::DEPRECATED_HOST_KEY = T.let(T.unsafe(nil), Stri
 #
 # pkg:gem/net-ssh#lib/net/ssh/transport/algorithms.rb:119
 Net::SSH::Transport::Algorithms::EXPLICIT_ONLY_ALGORITHMS = T.let(T.unsafe(nil), Hash)
+
+# How to enable algorithms that the Ruby and OpenSSL in use can't provide
+#
+# pkg:gem/net-ssh#lib/net/ssh/transport/algorithms.rb:127
+Net::SSH::Transport::Algorithms::UNAVAILABLE_HINTS = T.let(T.unsafe(nil), Hash)
+
+# pkg:gem/net-ssh#lib/net/ssh/transport/algorithms.rb:130
+Net::SSH::Transport::Algorithms::UNAVAILABLE_HINTS_URL = T.let(T.unsafe(nil), String)
 
 # Pure-Ruby implementation of Stateful Decryption Counter(SDCTR) Mode
 # for Block Ciphers. See RFC4344 for detail.
@@ -6516,7 +6527,7 @@ class Net::SSH::Transport::Kex::Mlkem768X25519Sha256::NetSSHExtKey < ::Struct
 end
 
 # pkg:gem/net-ssh#lib/net/ssh/transport/kex/mlkem768x25519_sha256.rb:81
-Net::SSH::Transport::Kex::Mlkem768X25519Sha256::SUPPORTED = T.let(T.unsafe(nil), FalseClass)
+Net::SSH::Transport::Kex::Mlkem768X25519Sha256::SUPPORTED = T.let(T.unsafe(nil), TrueClass)
 
 # K is the SHA-256 of both shared secrets, which the exchange hash and
 # key derivation encode as a string, not an mpint like OpenSSL::BN#to_ssh
@@ -7462,36 +7473,39 @@ end
 class OpenSSL::PKey::EC < ::OpenSSL::PKey::PKey
   # Returns the signature for the given data.
   #
-  # pkg:gem/net-ssh#lib/net/ssh/transport/openssl.rb:245
+  # pkg:gem/net-ssh#lib/net/ssh/transport/openssl.rb:261
   def ssh_do_sign(data, sig_alg = T.unsafe(nil)); end
 
   # Verifies the given signature matches the given data.
   #
-  # pkg:gem/net-ssh#lib/net/ssh/transport/openssl.rb:219
+  # pkg:gem/net-ssh#lib/net/ssh/transport/openssl.rb:235
   def ssh_do_verify(sig, data, options = T.unsafe(nil)); end
 
-  # pkg:gem/net-ssh#lib/net/ssh/transport/openssl.rb:192
+  # pkg:gem/net-ssh#lib/net/ssh/transport/openssl.rb:208
   def ssh_signature_type; end
 
   # Returns the description of this key type used by the
   # SSH2 protocol, like "ecdsa-sha2-nistp256"
   #
-  # pkg:gem/net-ssh#lib/net/ssh/transport/openssl.rb:188
+  # pkg:gem/net-ssh#lib/net/ssh/transport/openssl.rb:204
   def ssh_type; end
 
   # Converts the key to a blob, according to the SSH2 protocol.
   #
-  # pkg:gem/net-ssh#lib/net/ssh/transport/openssl.rb:211
+  # pkg:gem/net-ssh#lib/net/ssh/transport/openssl.rb:227
   def to_blob; end
 
   private
 
-  # pkg:gem/net-ssh#lib/net/ssh/transport/openssl.rb:194
+  # pkg:gem/net-ssh#lib/net/ssh/transport/openssl.rb:210
   def digester; end
 
   class << self
     # pkg:gem/net-ssh#lib/net/ssh/transport/openssl.rb:154
     def read_keyblob(curve_name_in_type, buffer); end
+
+    # pkg:gem/net-ssh#lib/net/ssh/transport/openssl.rb:186
+    def read_private_keyblob(curve_name_in_type, buffer); end
   end
 end
 
@@ -7501,20 +7515,20 @@ OpenSSL::PKey::EC::CurveNameAlias = T.let(T.unsafe(nil), Hash)
 # pkg:gem/net-ssh#lib/net/ssh/transport/openssl.rb:148
 OpenSSL::PKey::EC::CurveNameAliasInv = T.let(T.unsafe(nil), Hash)
 
-# pkg:gem/net-ssh#lib/net/ssh/transport/openssl.rb:256
+# pkg:gem/net-ssh#lib/net/ssh/transport/openssl.rb:272
 class OpenSSL::PKey::EC::Point
-  # pkg:gem/net-ssh#lib/net/ssh/transport/openssl.rb:263
+  # pkg:gem/net-ssh#lib/net/ssh/transport/openssl.rb:279
   def ssh_signature_type; end
 
   # Returns the description of this key type used by the
   # SSH2 protocol, like "ecdsa-sha2-nistp256"
   #
-  # pkg:gem/net-ssh#lib/net/ssh/transport/openssl.rb:259
+  # pkg:gem/net-ssh#lib/net/ssh/transport/openssl.rb:275
   def ssh_type; end
 
   # Converts the key to a blob, according to the SSH2 protocol.
   #
-  # pkg:gem/net-ssh#lib/net/ssh/transport/openssl.rb:266
+  # pkg:gem/net-ssh#lib/net/ssh/transport/openssl.rb:282
   def to_blob; end
 end
 

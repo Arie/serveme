@@ -3953,36 +3953,42 @@ Aws::Log::ParamFilter::SENSITIVE = T.let(T.unsafe(nil), Array)
 #
 # pkg:gem/aws-sdk-core#lib/aws-sdk-core/log/param_formatter.rb:8
 class Aws::Log::ParamFormatter
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/log/param_formatter.rb:13
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/log/param_formatter.rb:16
   def initialize(options = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/log/param_formatter.rb:17
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/log/param_formatter.rb:20
   def summarize(value); end
 
   private
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/log/param_formatter.rb:68
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/log/param_formatter.rb:86
   def summarize_array(array); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/log/param_formatter.rb:60
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/log/param_formatter.rb:78
   def summarize_file(file); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/log/param_formatter.rb:64
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/log/param_formatter.rb:82
   def summarize_filepath(path); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/log/param_formatter.rb:23
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/log/param_formatter.rb:26
   def summarize_hash(hash); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/log/param_formatter.rb:41
+  # Returns the key with its separator. Only plain ASCII identifier
+  # symbols are written bare, every other key is inspected.
+  #
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/log/param_formatter.rb:40
+  def summarize_key(key); end
+
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/log/param_formatter.rb:59
   def summarize_string(str); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/log/param_formatter.rb:35
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/log/param_formatter.rb:53
   def summarize_string_hash(hash); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/log/param_formatter.rb:29
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/log/param_formatter.rb:32
   def summarize_symbol_hash(hash); end
 
-  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/log/param_formatter.rb:49
+  # pkg:gem/aws-sdk-core#lib/aws-sdk-core/log/param_formatter.rb:67
   def summarize_value(value); end
 end
 
@@ -3990,6 +3996,11 @@ end
 #
 # pkg:gem/aws-sdk-core#lib/aws-sdk-core/log/param_formatter.rb:11
 Aws::Log::ParamFormatter::MAX_STRING_SIZE = T.let(T.unsafe(nil), Integer)
+
+# Symbol keys matching this pattern are logged without quoting
+#
+# pkg:gem/aws-sdk-core#lib/aws-sdk-core/log/param_formatter.rb:14
+Aws::Log::ParamFormatter::SAFE_SYMBOL_KEY = T.let(T.unsafe(nil), Regexp)
 
 # An auto-refreshing credential provider that retrieves credentials from
 # a cached login token. This class does NOT implement the AWS Sign-In
@@ -25154,10 +25165,10 @@ class Seahorse::Client::H2::Connection
   # pkg:gem/aws-sdk-core#lib/seahorse/client/h2/connection.rb:169
   def _debug_entry(str); end
 
-  # pkg:gem/aws-sdk-core#lib/seahorse/client/h2/connection.rb:239
+  # pkg:gem/aws-sdk-core#lib/seahorse/client/h2/connection.rb:240
   def _default_ca_bundle; end
 
-  # pkg:gem/aws-sdk-core#lib/seahorse/client/h2/connection.rb:243
+  # pkg:gem/aws-sdk-core#lib/seahorse/client/h2/connection.rb:244
   def _default_ca_directory; end
 
   # pkg:gem/aws-sdk-core#lib/seahorse/client/h2/connection.rb:205
@@ -25935,15 +25946,15 @@ class Seahorse::Client::Logging::Formatter
   #   request parameters, strings longer than this value will be
   #   truncated.
   #
-  # pkg:gem/aws-sdk-core#lib/seahorse/client/logging/formatter.rb:84
+  # pkg:gem/aws-sdk-core#lib/seahorse/client/logging/formatter.rb:87
   def initialize(pattern, options = T.unsafe(nil)); end
 
-  # pkg:gem/aws-sdk-core#lib/seahorse/client/logging/formatter.rb:107
+  # pkg:gem/aws-sdk-core#lib/seahorse/client/logging/formatter.rb:110
   def ==(other); end
 
   # @api private
   #
-  # pkg:gem/aws-sdk-core#lib/seahorse/client/logging/formatter.rb:104
+  # pkg:gem/aws-sdk-core#lib/seahorse/client/logging/formatter.rb:107
   def eql?(other); end
 
   # Given a {Response}, this will format a log message and return it
@@ -25951,79 +25962,79 @@ class Seahorse::Client::Logging::Formatter
   # @param [Response] response
   # @return [String]
   #
-  # pkg:gem/aws-sdk-core#lib/seahorse/client/logging/formatter.rb:99
+  # pkg:gem/aws-sdk-core#lib/seahorse/client/logging/formatter.rb:102
   def format(response); end
 
   # @return [Integer]
   #
-  # pkg:gem/aws-sdk-core#lib/seahorse/client/logging/formatter.rb:93
+  # pkg:gem/aws-sdk-core#lib/seahorse/client/logging/formatter.rb:96
   def max_string_size; end
 
   # @return [String]
   #
-  # pkg:gem/aws-sdk-core#lib/seahorse/client/logging/formatter.rb:90
+  # pkg:gem/aws-sdk-core#lib/seahorse/client/logging/formatter.rb:93
   def pattern; end
 
   private
 
-  # pkg:gem/aws-sdk-core#lib/seahorse/client/logging/formatter.rb:119
+  # pkg:gem/aws-sdk-core#lib/seahorse/client/logging/formatter.rb:122
   def _client_class(response); end
 
-  # pkg:gem/aws-sdk-core#lib/seahorse/client/logging/formatter.rb:185
+  # pkg:gem/aws-sdk-core#lib/seahorse/client/logging/formatter.rb:188
   def _error_class(response); end
 
-  # pkg:gem/aws-sdk-core#lib/seahorse/client/logging/formatter.rb:189
+  # pkg:gem/aws-sdk-core#lib/seahorse/client/logging/formatter.rb:192
   def _error_message(response); end
 
-  # pkg:gem/aws-sdk-core#lib/seahorse/client/logging/formatter.rb:165
+  # pkg:gem/aws-sdk-core#lib/seahorse/client/logging/formatter.rb:168
   def _http_request_body(response); end
 
-  # pkg:gem/aws-sdk-core#lib/seahorse/client/logging/formatter.rb:141
+  # pkg:gem/aws-sdk-core#lib/seahorse/client/logging/formatter.rb:144
   def _http_request_endpoint(response); end
 
-  # pkg:gem/aws-sdk-core#lib/seahorse/client/logging/formatter.rb:161
+  # pkg:gem/aws-sdk-core#lib/seahorse/client/logging/formatter.rb:164
   def _http_request_headers(response); end
 
-  # pkg:gem/aws-sdk-core#lib/seahorse/client/logging/formatter.rb:149
+  # pkg:gem/aws-sdk-core#lib/seahorse/client/logging/formatter.rb:152
   def _http_request_host(response); end
 
-  # pkg:gem/aws-sdk-core#lib/seahorse/client/logging/formatter.rb:157
+  # pkg:gem/aws-sdk-core#lib/seahorse/client/logging/formatter.rb:160
   def _http_request_method(response); end
 
-  # pkg:gem/aws-sdk-core#lib/seahorse/client/logging/formatter.rb:153
+  # pkg:gem/aws-sdk-core#lib/seahorse/client/logging/formatter.rb:156
   def _http_request_port(response); end
 
-  # pkg:gem/aws-sdk-core#lib/seahorse/client/logging/formatter.rb:145
+  # pkg:gem/aws-sdk-core#lib/seahorse/client/logging/formatter.rb:148
   def _http_request_scheme(response); end
 
-  # pkg:gem/aws-sdk-core#lib/seahorse/client/logging/formatter.rb:177
+  # pkg:gem/aws-sdk-core#lib/seahorse/client/logging/formatter.rb:180
   def _http_response_body(response); end
 
-  # pkg:gem/aws-sdk-core#lib/seahorse/client/logging/formatter.rb:173
+  # pkg:gem/aws-sdk-core#lib/seahorse/client/logging/formatter.rb:176
   def _http_response_headers(response); end
 
-  # pkg:gem/aws-sdk-core#lib/seahorse/client/logging/formatter.rb:169
+  # pkg:gem/aws-sdk-core#lib/seahorse/client/logging/formatter.rb:172
   def _http_response_status_code(response); end
 
-  # pkg:gem/aws-sdk-core#lib/seahorse/client/logging/formatter.rb:123
+  # pkg:gem/aws-sdk-core#lib/seahorse/client/logging/formatter.rb:126
   def _operation(response); end
 
-  # pkg:gem/aws-sdk-core#lib/seahorse/client/logging/formatter.rb:127
+  # pkg:gem/aws-sdk-core#lib/seahorse/client/logging/formatter.rb:130
   def _request_params(response); end
 
-  # pkg:gem/aws-sdk-core#lib/seahorse/client/logging/formatter.rb:137
+  # pkg:gem/aws-sdk-core#lib/seahorse/client/logging/formatter.rb:140
   def _retries(response); end
 
-  # pkg:gem/aws-sdk-core#lib/seahorse/client/logging/formatter.rb:131
+  # pkg:gem/aws-sdk-core#lib/seahorse/client/logging/formatter.rb:134
   def _time(response); end
 
-  # pkg:gem/aws-sdk-core#lib/seahorse/client/logging/formatter.rb:111
+  # pkg:gem/aws-sdk-core#lib/seahorse/client/logging/formatter.rb:114
   def method_missing(method_name, *args); end
 
   # @param [Array] array
   # @return [String]
   #
-  # pkg:gem/aws-sdk-core#lib/seahorse/client/logging/formatter.rb:247
+  # pkg:gem/aws-sdk-core#lib/seahorse/client/logging/formatter.rb:265
   def summarize_array(array); end
 
   # Given the path to a file on disk, this method returns a summarized
@@ -26031,31 +26042,37 @@ class Seahorse::Client::Logging::Formatter
   # @param [String] path
   # @return [String]
   #
-  # pkg:gem/aws-sdk-core#lib/seahorse/client/logging/formatter.rb:241
+  # pkg:gem/aws-sdk-core#lib/seahorse/client/logging/formatter.rb:259
   def summarize_file(path); end
 
   # @param [Hash] hash
   # @return [String]
   #
-  # pkg:gem/aws-sdk-core#lib/seahorse/client/logging/formatter.rb:195
+  # pkg:gem/aws-sdk-core#lib/seahorse/client/logging/formatter.rb:198
   def summarize_hash(hash); end
+
+  # Returns the key with its separator. Only plain ASCII identifier
+  # symbols are written bare, every other key is inspected.
+  #
+  # pkg:gem/aws-sdk-core#lib/seahorse/client/logging/formatter.rb:212
+  def summarize_key(key); end
 
   # @param [String] str
   # @return [String]
   #
-  # pkg:gem/aws-sdk-core#lib/seahorse/client/logging/formatter.rb:228
+  # pkg:gem/aws-sdk-core#lib/seahorse/client/logging/formatter.rb:246
   def summarize_string(str); end
 
-  # pkg:gem/aws-sdk-core#lib/seahorse/client/logging/formatter.rb:207
+  # pkg:gem/aws-sdk-core#lib/seahorse/client/logging/formatter.rb:225
   def summarize_string_hash(hash); end
 
-  # pkg:gem/aws-sdk-core#lib/seahorse/client/logging/formatter.rb:201
+  # pkg:gem/aws-sdk-core#lib/seahorse/client/logging/formatter.rb:204
   def summarize_symbol_hash(hash); end
 
   # @param [Object] value
   # @return [String]
   #
-  # pkg:gem/aws-sdk-core#lib/seahorse/client/logging/formatter.rb:215
+  # pkg:gem/aws-sdk-core#lib/seahorse/client/logging/formatter.rb:233
   def summarize_value(value); end
 
   class << self
@@ -26067,7 +26084,7 @@ class Seahorse::Client::Logging::Formatter
     #
     # @return [Formatter]
     #
-    # pkg:gem/aws-sdk-core#lib/seahorse/client/logging/formatter.rb:300
+    # pkg:gem/aws-sdk-core#lib/seahorse/client/logging/formatter.rb:318
     def colored; end
 
     # The default log format.
@@ -26078,7 +26095,7 @@ class Seahorse::Client::Logging::Formatter
     #
     # @return [Formatter]
     #
-    # pkg:gem/aws-sdk-core#lib/seahorse/client/logging/formatter.rb:261
+    # pkg:gem/aws-sdk-core#lib/seahorse/client/logging/formatter.rb:279
     def default; end
 
     # The short log format.  Similar to default, but it does not
@@ -26090,10 +26107,15 @@ class Seahorse::Client::Logging::Formatter
     #
     # @return [Formatter]
     #
-    # pkg:gem/aws-sdk-core#lib/seahorse/client/logging/formatter.rb:282
+    # pkg:gem/aws-sdk-core#lib/seahorse/client/logging/formatter.rb:300
     def short; end
   end
 end
+
+# Symbol keys matching this pattern are logged without quoting
+#
+# pkg:gem/aws-sdk-core#lib/seahorse/client/logging/formatter.rb:78
+Seahorse::Client::Logging::Formatter::SAFE_SYMBOL_KEY = T.let(T.unsafe(nil), Regexp)
 
 # pkg:gem/aws-sdk-core#lib/seahorse/client/logging/handler.rb:8
 class Seahorse::Client::Logging::Handler < ::Seahorse::Client::Handler

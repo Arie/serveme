@@ -233,7 +233,7 @@ end
 # A class that defines the set of Attributes of an Element and provides
 # operations for accessing elements in that set.
 #
-# pkg:gem/rexml#lib/rexml/element.rb:2178
+# pkg:gem/rexml#lib/rexml/element.rb:2196
 class REXML::Attributes < ::Hash
   # :call-seq:
   #   new(element)
@@ -252,10 +252,10 @@ class REXML::Attributes < ::Hash
   # - +element.prefix+.
   # - +element.expanded_name+.
   #
-  # pkg:gem/rexml#lib/rexml/element.rb:2197
+  # pkg:gem/rexml#lib/rexml/element.rb:2215
   def initialize(element); end
 
-  # pkg:gem/rexml#lib/rexml/element.rb:2485
+  # pkg:gem/rexml#lib/rexml/element.rb:2507
   def <<(attribute); end
 
   # :call-seq:
@@ -279,7 +279,7 @@ class REXML::Attributes < ::Hash
   #
   # Related: get_attribute (returns an \Attribute object).
   #
-  # pkg:gem/rexml#lib/rexml/element.rb:2222
+  # pkg:gem/rexml#lib/rexml/element.rb:2240
   def [](name); end
 
   # :call-seq:
@@ -305,11 +305,14 @@ class REXML::Attributes < ::Hash
   #   attrs['baz:att'] = nil
   #   attrs.include?('baz:att') # => false
   #
-  # pkg:gem/rexml#lib/rexml/element.rb:2373
+  # pkg:gem/rexml#lib/rexml/element.rb:2395
   def []=(name, value); end
 
-  # pkg:gem/rexml#lib/rexml/element.rb:2565
+  # pkg:gem/rexml#lib/rexml/element.rb:2587
   def _calculate_namespaces(attlist_mappings = T.unsafe(nil)); end
+
+  # pkg:gem/rexml#lib/rexml/element.rb:2368
+  def _get_attribute(name, attlist_mappings = T.unsafe(nil)); end
 
   # :call-seq:
   #   add(attribute) -> attribute
@@ -331,7 +334,7 @@ class REXML::Attributes < ::Hash
   #   attrs.add(REXML::Attribute.new('baz', '3')) # => baz='3'
   #   attrs.include?('baz') # => true
   #
-  # pkg:gem/rexml#lib/rexml/element.rb:2481
+  # pkg:gem/rexml#lib/rexml/element.rb:2503
   def add(attribute); end
 
   # :call-seq:
@@ -362,7 +365,7 @@ class REXML::Attributes < ::Hash
   #   attrs.delete(attr) # => <ele att='&lt;'/> # => <ele att='&lt;'/>
   #   attrs.delete(attr) # => <ele att='&lt;'/> # => <ele/>
   #
-  # pkg:gem/rexml#lib/rexml/element.rb:2453
+  # pkg:gem/rexml#lib/rexml/element.rb:2475
   def delete(attribute_or_name); end
 
   # :call-seq:
@@ -382,7 +385,7 @@ class REXML::Attributes < ::Hash
   #   attrs.delete_all('att') # => [foo:att='1', att='&lt;']
   #   attrs.each_attribute.map(&:expanded_name) #=> ['foo:other', 'other']
   #
-  # pkg:gem/rexml#lib/rexml/element.rb:2504
+  # pkg:gem/rexml#lib/rexml/element.rb:2526
   def delete_all(name); end
 
   # :call-seq:
@@ -409,7 +412,7 @@ class REXML::Attributes < ::Hash
   #
   # This method doesn't iterate attributes in the DTD. This may be a bug.
   #
-  # pkg:gem/rexml#lib/rexml/element.rb:2320
+  # pkg:gem/rexml#lib/rexml/element.rb:2338
   def each; end
 
   # :call-seq:
@@ -436,7 +439,7 @@ class REXML::Attributes < ::Hash
   #
   # This method doesn't iterate attributes in the DTD. This may be a bug.
   #
-  # pkg:gem/rexml#lib/rexml/element.rb:2292
+  # pkg:gem/rexml#lib/rexml/element.rb:2310
   def each_attribute(&block); end
 
   # :call-seq:
@@ -458,7 +461,7 @@ class REXML::Attributes < ::Hash
   #   attrs.get_attribute('att')           # => att='&lt;'
   #   attrs.get_attribute('nosuch')        # => nil
   #
-  # pkg:gem/rexml#lib/rexml/element.rb:2346
+  # pkg:gem/rexml#lib/rexml/element.rb:2364
   def get_attribute(name); end
 
   # :call-seq:
@@ -490,7 +493,7 @@ class REXML::Attributes < ::Hash
   # REXML::Element#attribute matches more loosely and returns the attribute
   # for both of those.
   #
-  # pkg:gem/rexml#lib/rexml/element.rb:2546
+  # pkg:gem/rexml#lib/rexml/element.rb:2568
   def get_attribute_ns(namespace, name); end
 
   # :call-seq:
@@ -507,7 +510,7 @@ class REXML::Attributes < ::Hash
   #   ele = d.root.elements['//ele']   # => <a foo:att='1' bar:att='2' att='&lt;'/>
   #   ele.attributes.length # => 3
   #
-  # pkg:gem/rexml#lib/rexml/element.rb:2261
+  # pkg:gem/rexml#lib/rexml/element.rb:2279
   def length; end
 
   # :call-seq:
@@ -519,7 +522,7 @@ class REXML::Attributes < ::Hash
   #   d = REXML::Document.new(xml_string)
   #   d.root.attributes.namespaces # => {"xmlns"=>"foo", "x"=>"bar", "y"=>"twee"}
   #
-  # pkg:gem/rexml#lib/rexml/element.rb:2421
+  # pkg:gem/rexml#lib/rexml/element.rb:2443
   def namespaces; end
 
   # :call-seq:
@@ -533,10 +536,10 @@ class REXML::Attributes < ::Hash
   #   d = REXML::Document.new(xml_string)
   #   d.root.attributes.prefixes # => ["x", "y"]
   #
-  # pkg:gem/rexml#lib/rexml/element.rb:2408
+  # pkg:gem/rexml#lib/rexml/element.rb:2430
   def prefixes; end
 
-  # pkg:gem/rexml#lib/rexml/element.rb:2266
+  # pkg:gem/rexml#lib/rexml/element.rb:2284
   def size; end
 
   # :call-seq:
@@ -555,23 +558,26 @@ class REXML::Attributes < ::Hash
   #   attrs = ele.attributes.to_a      # => [foo:att='1', bar:att='2', att='&lt;']
   #   attrs.first.class                # => REXML::Attribute
   #
-  # pkg:gem/rexml#lib/rexml/element.rb:2243
+  # pkg:gem/rexml#lib/rexml/element.rb:2261
   def to_a; end
 
   private
 
-  # pkg:gem/rexml#lib/rexml/element.rb:2590
-  def attlist_attributes(attlist_mappings = T.unsafe(nil)); end
+  # pkg:gem/rexml#lib/rexml/element.rb:2627
+  def attlist_attribute(name, attlist_mappings = T.unsafe(nil)); end
 
   # Iterates over the attributes of the element and those in the DTD.
   # If the element has an attribute with the same name as one in the DTD,
   # the element's attribute takes precedence.
   #
-  # pkg:gem/rexml#lib/rexml/element.rb:2578
+  # pkg:gem/rexml#lib/rexml/element.rb:2600
   def each_effective_attribute(attlist_mappings = T.unsafe(nil)); end
 
-  # pkg:gem/rexml#lib/rexml/element.rb:2587
+  # pkg:gem/rexml#lib/rexml/element.rb:2616
   def each_own_attribute; end
+
+  # pkg:gem/rexml#lib/rexml/element.rb:2619
+  def raw_attlist_attributes(attlist_mappings = T.unsafe(nil)); end
 end
 
 # pkg:gem/rexml#lib/rexml/cdata.rb:5
@@ -1620,18 +1626,21 @@ class REXML::Element < ::REXML::Parent
   # pkg:gem/rexml#lib/rexml/element.rb:1244
   def [](name_or_index); end
 
-  # pkg:gem/rexml#lib/rexml/element.rb:1549
+  # pkg:gem/rexml#lib/rexml/element.rb:1567
   def _calculate_namespaces(cache_hash = T.unsafe(nil), attlist_mappings = T.unsafe(nil)); end
+
+  # pkg:gem/rexml#lib/rexml/element.rb:1551
+  def _lookup_namespace(prefix, cache_by_prefix, attlist_mappings); end
 
   # Returns namespace of the element
   #
   # pkg:gem/rexml#lib/rexml/element.rb:1537
-  def _namespace_internal(namespaces = T.unsafe(nil)); end
+  def _namespace_internal; end
 
   # Lookup namespace for the given prefix in the context of the element
   #
   # pkg:gem/rexml#lib/rexml/element.rb:1542
-  def _namespace_lookup_internal(prefix, namespaces = T.unsafe(nil)); end
+  def _namespace_lookup_internal(prefix, cache_by_prefix = T.unsafe(nil), attlist_mappings = T.unsafe(nil), default_empty: T.unsafe(nil)); end
 
   # :call-seq:
   #   add_attribute(name, value) -> value
@@ -2603,12 +2612,12 @@ class REXML::Element < ::REXML::Parent
 
   private
 
-  # pkg:gem/rexml#lib/rexml/element.rb:1562
+  # pkg:gem/rexml#lib/rexml/element.rb:1580
   def __to_xpath_helper(node); end
 
   # A private helper method
   #
-  # pkg:gem/rexml#lib/rexml/element.rb:1577
+  # pkg:gem/rexml#lib/rexml/element.rb:1595
   def each_with_something(test, max = T.unsafe(nil), name = T.unsafe(nil)); end
 end
 
@@ -2660,7 +2669,7 @@ end
 #   elements = d.root.elements
 #   elements # => #<REXML::Elements @element=<bookstore> ... </>>
 #
-# pkg:gem/rexml#lib/rexml/element.rb:1632
+# pkg:gem/rexml#lib/rexml/element.rb:1650
 class REXML::Elements
   include ::Enumerable
 
@@ -2675,10 +2684,10 @@ class REXML::Elements
   #   eles # => #<REXML::Elements @element=<bookstore> ... </>>
   #   eles == d.root.elements # => false
   #
-  # pkg:gem/rexml#lib/rexml/element.rb:1645
+  # pkg:gem/rexml#lib/rexml/element.rb:1663
   def initialize(parent); end
 
-  # pkg:gem/rexml#lib/rexml/element.rb:1970
+  # pkg:gem/rexml#lib/rexml/element.rb:1988
   def <<(element = T.unsafe(nil)); end
 
   # :call-seq:
@@ -2734,7 +2743,7 @@ class REXML::Elements
   #   eles[4, 'book'] # => <book category='web' cover='paperback'> ... </>
   #   eles[5, 'book'] # => nil
   #
-  # pkg:gem/rexml#lib/rexml/element.rb:1717
+  # pkg:gem/rexml#lib/rexml/element.rb:1735
   def [](index, name = T.unsafe(nil)); end
 
   # :call-seq:
@@ -2773,7 +2782,7 @@ class REXML::Elements
   #   eles[50] = REXML::Text.new('bar') # => "bar"
   #   eles.size # => 5
   #
-  # pkg:gem/rexml#lib/rexml/element.rb:1768
+  # pkg:gem/rexml#lib/rexml/element.rb:1786
   def []=(index, element); end
 
   # :call-seq:
@@ -2838,7 +2847,7 @@ class REXML::Elements
   #   element.parent                # => <bookstore> ... </>
   #   element.context               # => {:raw=>:all}
   #
-  # pkg:gem/rexml#lib/rexml/element.rb:1958
+  # pkg:gem/rexml#lib/rexml/element.rb:1976
   def add(element = T.unsafe(nil)); end
 
   # :call-seq:
@@ -2858,7 +2867,7 @@ class REXML::Elements
   #   xpath = '//book [@category="web"]'
   #   elements.collect(xpath) {|element| element.size } # => [17, 9]
   #
-  # pkg:gem/rexml#lib/rexml/element.rb:2025
+  # pkg:gem/rexml#lib/rexml/element.rb:2043
   def collect(xpath = T.unsafe(nil)); end
 
   # :call-seq:
@@ -2902,7 +2911,7 @@ class REXML::Elements
   #   elements.delete('//book [@category="children"]') # => <book category='children'> ... </>
   #   elements.delete('//nosuch') # => nil
   #
-  # pkg:gem/rexml#lib/rexml/element.rb:1858
+  # pkg:gem/rexml#lib/rexml/element.rb:1876
   def delete(element); end
 
   # :call-seq:
@@ -2922,7 +2931,7 @@ class REXML::Elements
   #   elements.size # => 0
   #   elements.delete_all('//book') # => []
   #
-  # pkg:gem/rexml#lib/rexml/element.rb:1884
+  # pkg:gem/rexml#lib/rexml/element.rb:1902
   def delete_all(xpath); end
 
   # :call-seq:
@@ -2953,7 +2962,7 @@ class REXML::Elements
   #   <book category='web'> ... </>
   #   <book category='web' cover='paperback'> ... </>
   #
-  # pkg:gem/rexml#lib/rexml/element.rb:2000
+  # pkg:gem/rexml#lib/rexml/element.rb:2018
   def each(xpath = T.unsafe(nil)); end
 
   # :call-seq:
@@ -2966,7 +2975,7 @@ class REXML::Elements
   #   d = REXML::Document.new(xml_string)
   #   d.elements.empty? # => false
   #
-  # pkg:gem/rexml#lib/rexml/element.rb:1788
+  # pkg:gem/rexml#lib/rexml/element.rb:1806
   def empty?; end
 
   # :call-seq:
@@ -2983,7 +2992,7 @@ class REXML::Elements
   #   elements.index(ele_4) # => 3
   #   elements.index(ele_3) # => -1
   #
-  # pkg:gem/rexml#lib/rexml/element.rb:1806
+  # pkg:gem/rexml#lib/rexml/element.rb:1824
   def index(element); end
 
   # :call-seq:
@@ -3063,7 +3072,7 @@ class REXML::Elements
   #     total += element.size
   #   end # => 26
   #
-  # pkg:gem/rexml#lib/rexml/element.rb:2110
+  # pkg:gem/rexml#lib/rexml/element.rb:2128
   def inject(xpath = T.unsafe(nil), initial = T.unsafe(nil)); end
 
   # :call-seq:
@@ -3077,7 +3086,7 @@ class REXML::Elements
   #   elements = REXML::Elements.new(d.root)
   #   elements.parent == d.root # => true
   #
-  # pkg:gem/rexml#lib/rexml/element.rb:1660
+  # pkg:gem/rexml#lib/rexml/element.rb:1678
   def parent; end
 
   # :call-seq:
@@ -3089,7 +3098,7 @@ class REXML::Elements
   #   d.root.elements.size # => 3 # Three elements.
   #   d.root.size          # => 6 # Three elements plus three text nodes..
   #
-  # pkg:gem/rexml#lib/rexml/element.rb:2134
+  # pkg:gem/rexml#lib/rexml/element.rb:2152
   def size; end
 
   # :call-seq:
@@ -3110,14 +3119,14 @@ class REXML::Elements
   #
   #   elements.to_a('//c') # => [<c/>]
   #
-  # pkg:gem/rexml#lib/rexml/element.rb:2158
+  # pkg:gem/rexml#lib/rexml/element.rb:2176
   def to_a(xpath = T.unsafe(nil)); end
 
   private
 
   # Private helper class.  Removes quotes from quoted strings
   #
-  # pkg:gem/rexml#lib/rexml/element.rb:2166
+  # pkg:gem/rexml#lib/rexml/element.rb:2184
   def literalize(name); end
 end
 
@@ -3334,21 +3343,24 @@ class REXML::Formatters::Pretty < ::REXML::Formatters::Default
   # pkg:gem/rexml#lib/rexml/formatters/pretty.rb:96
   def write_comment(node, output); end
 
-  # pkg:gem/rexml#lib/rexml/formatters/pretty.rb:106
+  # pkg:gem/rexml#lib/rexml/formatters/pretty.rb:111
   def write_document(node, output); end
 
   # pkg:gem/rexml#lib/rexml/formatters/pretty.rb:39
   def write_element(node, output); end
+
+  # pkg:gem/rexml#lib/rexml/formatters/pretty.rb:106
+  def write_instruction(node, output); end
 
   # pkg:gem/rexml#lib/rexml/formatters/pretty.rb:88
   def write_text(node, output); end
 
   private
 
-  # pkg:gem/rexml#lib/rexml/formatters/pretty.rb:123
+  # pkg:gem/rexml#lib/rexml/formatters/pretty.rb:128
   def indent_text(string, level = T.unsafe(nil), style = T.unsafe(nil), indentfirstline = T.unsafe(nil)); end
 
-  # pkg:gem/rexml#lib/rexml/formatters/pretty.rb:128
+  # pkg:gem/rexml#lib/rexml/formatters/pretty.rb:133
   def wrap(string, width); end
 end
 
@@ -4325,44 +4337,44 @@ end
 class REXML::Parsers::XPathParser
   include ::REXML::XMLTokens
 
-  # pkg:gem/rexml#lib/rexml/parsers/xpathparser.rb:38
+  # pkg:gem/rexml#lib/rexml/parsers/xpathparser.rb:43
   def abbreviate(path_or_parsed); end
 
-  # pkg:gem/rexml#lib/rexml/parsers/xpathparser.rb:130
+  # pkg:gem/rexml#lib/rexml/parsers/xpathparser.rb:135
   def expand(path_or_parsed); end
 
-  # pkg:gem/rexml#lib/rexml/parsers/xpathparser.rb:16
+  # pkg:gem/rexml#lib/rexml/parsers/xpathparser.rb:21
   def namespaces=(namespaces); end
 
-  # pkg:gem/rexml#lib/rexml/parsers/xpathparser.rb:20
+  # pkg:gem/rexml#lib/rexml/parsers/xpathparser.rb:25
   def parse(path); end
 
   # For backward compatibility
   #
-  # pkg:gem/rexml#lib/rexml/parsers/xpathparser.rb:234
+  # pkg:gem/rexml#lib/rexml/parsers/xpathparser.rb:239
   def preciate_to_string(parsed, &block); end
 
-  # pkg:gem/rexml#lib/rexml/parsers/xpathparser.rb:32
+  # pkg:gem/rexml#lib/rexml/parsers/xpathparser.rb:37
   def predicate(path); end
 
-  # pkg:gem/rexml#lib/rexml/parsers/xpathparser.rb:172
+  # pkg:gem/rexml#lib/rexml/parsers/xpathparser.rb:177
   def predicate_to_path(parsed, &block); end
 
   private
 
-  # pkg:gem/rexml#lib/rexml/parsers/xpathparser.rb:518
+  # pkg:gem/rexml#lib/rexml/parsers/xpathparser.rb:523
   def AdditiveExpr(path, parsed); end
 
-  # pkg:gem/rexml#lib/rexml/parsers/xpathparser.rb:451
+  # pkg:gem/rexml#lib/rexml/parsers/xpathparser.rb:456
   def AndExpr(path, parsed); end
 
-  # pkg:gem/rexml#lib/rexml/parsers/xpathparser.rb:470
+  # pkg:gem/rexml#lib/rexml/parsers/xpathparser.rb:475
   def EqualityExpr(path, parsed); end
 
-  # pkg:gem/rexml#lib/rexml/parsers/xpathparser.rb:629
+  # pkg:gem/rexml#lib/rexml/parsers/xpathparser.rb:634
   def FilterExpr(path, parsed); end
 
-  # pkg:gem/rexml#lib/rexml/parsers/xpathparser.rb:684
+  # pkg:gem/rexml#lib/rexml/parsers/xpathparser.rb:689
   def FunctionCall(rest, parsed); end
 
   # LocationPath
@@ -4370,54 +4382,54 @@ class REXML::Parsers::XPathParser
   #  | '/' RelativeLocationPath?
   #  | '//' RelativeLocationPath
   #
-  # pkg:gem/rexml#lib/rexml/parsers/xpathparser.rb:256
+  # pkg:gem/rexml#lib/rexml/parsers/xpathparser.rb:261
   def LocationPath(path, parsed); end
 
-  # pkg:gem/rexml#lib/rexml/parsers/xpathparser.rb:541
+  # pkg:gem/rexml#lib/rexml/parsers/xpathparser.rb:546
   def MultiplicativeExpr(path, parsed); end
 
-  # pkg:gem/rexml#lib/rexml/parsers/xpathparser.rb:356
+  # pkg:gem/rexml#lib/rexml/parsers/xpathparser.rb:361
   def NodeTest(path, parsed); end
 
-  # pkg:gem/rexml#lib/rexml/parsers/xpathparser.rb:432
+  # pkg:gem/rexml#lib/rexml/parsers/xpathparser.rb:437
   def OrExpr(path, parsed); end
 
-  # pkg:gem/rexml#lib/rexml/parsers/xpathparser.rb:602
+  # pkg:gem/rexml#lib/rexml/parsers/xpathparser.rb:607
   def PathExpr(path, parsed); end
 
   # Filters the supplied nodeset on the predicate(s)
   #
-  # pkg:gem/rexml#lib/rexml/parsers/xpathparser.rb:406
+  # pkg:gem/rexml#lib/rexml/parsers/xpathparser.rb:411
   def Predicate(path, parsed); end
 
-  # pkg:gem/rexml#lib/rexml/parsers/xpathparser.rb:647
+  # pkg:gem/rexml#lib/rexml/parsers/xpathparser.rb:652
   def PrimaryExpr(path, parsed); end
 
-  # pkg:gem/rexml#lib/rexml/parsers/xpathparser.rb:493
+  # pkg:gem/rexml#lib/rexml/parsers/xpathparser.rb:498
   def RelationalExpr(path, parsed); end
 
-  # pkg:gem/rexml#lib/rexml/parsers/xpathparser.rb:280
+  # pkg:gem/rexml#lib/rexml/parsers/xpathparser.rb:285
   def RelativeLocationPath(path, parsed); end
 
-  # pkg:gem/rexml#lib/rexml/parsers/xpathparser.rb:566
+  # pkg:gem/rexml#lib/rexml/parsers/xpathparser.rb:571
   def UnaryExpr(path, parsed); end
 
-  # pkg:gem/rexml#lib/rexml/parsers/xpathparser.rb:583
+  # pkg:gem/rexml#lib/rexml/parsers/xpathparser.rb:588
   def UnionExpr(path, parsed); end
 
   # get_group( '[foo]bar' ) -> ['bar', '[foo]']
   #
-  # pkg:gem/rexml#lib/rexml/parsers/xpathparser.rb:697
+  # pkg:gem/rexml#lib/rexml/parsers/xpathparser.rb:702
   def get_group(string); end
 
-  # pkg:gem/rexml#lib/rexml/parsers/xpathparser.rb:725
+  # pkg:gem/rexml#lib/rexml/parsers/xpathparser.rb:730
   def parse_args(string); end
 
-  # pkg:gem/rexml#lib/rexml/parsers/xpathparser.rb:237
+  # pkg:gem/rexml#lib/rexml/parsers/xpathparser.rb:242
   def quote_literal(literal); end
 end
 
-# pkg:gem/rexml#lib/rexml/parsers/xpathparser.rb:352
+# pkg:gem/rexml#lib/rexml/parsers/xpathparser.rb:357
 REXML::Parsers::XPathParser::LOCAL_NAME_WILDCARD = T.let(T.unsafe(nil), Regexp)
 
 # Returns a 1-1 map of the nodeset
@@ -4431,7 +4443,7 @@ REXML::Parsers::XPathParser::LOCAL_NAME_WILDCARD = T.let(T.unsafe(nil), Regexp)
 #  | PI '(' LITERAL ')'                            PI
 #    | '[' expr ']'                                Predicate
 #
-# pkg:gem/rexml#lib/rexml/parsers/xpathparser.rb:351
+# pkg:gem/rexml#lib/rexml/parsers/xpathparser.rb:356
 REXML::Parsers::XPathParser::PREFIX_WILDCARD = T.let(T.unsafe(nil), Regexp)
 
 # pkg:gem/rexml#lib/rexml/doctype.rb:10
@@ -5003,15 +5015,15 @@ class REXML::XPathParser
 
   # Scanner for ancestor axis
   #
-  # pkg:gem/rexml#lib/rexml/xpath_parser.rb:553
+  # pkg:gem/rexml#lib/rexml/xpath_parser.rb:547
   def ancestor(nodeset, tester, selector, include_self: T.unsafe(nil)); end
 
   # Scanner for ancestor-or-self axis
   #
-  # pkg:gem/rexml#lib/rexml/xpath_parser.rb:521
+  # pkg:gem/rexml#lib/rexml/xpath_parser.rb:515
   def ancestor_or_self(nodeset, tester, selector); end
 
-  # pkg:gem/rexml#lib/rexml/xpath_parser.rb:379
+  # pkg:gem/rexml#lib/rexml/xpath_parser.rb:373
   def apply_remaining_predicates(path_stack, value); end
 
   # Returns attribute's namespace URI while caching the
@@ -5022,46 +5034,46 @@ class REXML::XPathParser
 
   # Recursively checks if the expression contains position-dependent functions such as position() or last()
   #
-  # pkg:gem/rexml#lib/rexml/xpath_parser.rb:449
+  # pkg:gem/rexml#lib/rexml/xpath_parser.rb:443
   def calls_position_dependent_function?(expr); end
 
-  # pkg:gem/rexml#lib/rexml/xpath_parser.rb:1132
+  # pkg:gem/rexml#lib/rexml/xpath_parser.rb:1126
   def child(nodeset); end
 
   # Validates and coerces a variable value to a type that can be used in XPath expressions.
   #
-  # pkg:gem/rexml#lib/rexml/xpath_parser.rb:388
+  # pkg:gem/rexml#lib/rexml/xpath_parser.rb:382
   def coerce_variable(value); end
 
-  # pkg:gem/rexml#lib/rexml/xpath_parser.rb:1262
+  # pkg:gem/rexml#lib/rexml/xpath_parser.rb:1256
   def compare(a, operator, b); end
 
   # Scanner for descendant axis
   #
-  # pkg:gem/rexml#lib/rexml/xpath_parser.rb:932
+  # pkg:gem/rexml#lib/rexml/xpath_parser.rb:926
   def descendant(nodeset, tester, selector, include_self: T.unsafe(nil)); end
 
-  # pkg:gem/rexml#lib/rexml/xpath_parser.rb:940
+  # pkg:gem/rexml#lib/rexml/xpath_parser.rb:934
   def descendant_anchor_roots(nodes); end
 
   # Scanner for descendant-or-self axis
   #
-  # pkg:gem/rexml#lib/rexml/xpath_parser.rb:927
+  # pkg:gem/rexml#lib/rexml/xpath_parser.rb:921
   def descendant_or_self(nodeset, tester, selector); end
 
-  # pkg:gem/rexml#lib/rexml/xpath_parser.rb:953
+  # pkg:gem/rexml#lib/rexml/xpath_parser.rb:947
   def descendant_positional_scan(root, targets, tester, selector, include_self); end
 
   # Scans the descendants of a node in document order and yields each node to the block.
   # If a block returns falsy value, the node's descendants are not traversed.
   #
-  # pkg:gem/rexml#lib/rexml/xpath_parser.rb:1057
+  # pkg:gem/rexml#lib/rexml/xpath_parser.rb:1051
   def descendant_traverse(anchor_node, include_self:); end
 
   # Scans the node and its descendants in document order
   # and dispatches two types of events: :enter and :leave for each node.
   #
-  # pkg:gem/rexml#lib/rexml/xpath_parser.rb:1032
+  # pkg:gem/rexml#lib/rexml/xpath_parser.rb:1026
   def descendant_traverse_event(node); end
 
   # Return element's namespace URI while caching the
@@ -5073,38 +5085,32 @@ class REXML::XPathParser
   # Returns namespace of the prefix in the context of the element,
   # while caching the intermediate result to speed up retrieval of namespaces
   #
-  # pkg:gem/rexml#lib/rexml/xpath_parser.rb:215
-  def element_namespace_lookup(element, prefix); end
-
-  # Returns a hash of namespaces for the given element while caching the
-  # intermediate result to speed up retrieval of namespaces
-  #
   # pkg:gem/rexml#lib/rexml/xpath_parser.rb:208
-  def element_namespaces(element); end
+  def element_namespace_lookup(element, prefix, default_empty: T.unsafe(nil)); end
 
-  # pkg:gem/rexml#lib/rexml/xpath_parser.rb:807
+  # pkg:gem/rexml#lib/rexml/xpath_parser.rb:801
   def enter(tag, *args); end
 
-  # pkg:gem/rexml#lib/rexml/xpath_parser.rb:1166
+  # pkg:gem/rexml#lib/rexml/xpath_parser.rb:1160
   def equality_relational_compare(set1, op, set2); end
 
-  # pkg:gem/rexml#lib/rexml/xpath_parser.rb:775
+  # pkg:gem/rexml#lib/rexml/xpath_parser.rb:769
   def evaluate_predicate(expression, nodesets); end
 
   # Expr takes a stack of path elements and a set of nodes (either a Parent
   # or an Array and returns an Array of matching nodes
   #
-  # pkg:gem/rexml#lib/rexml/xpath_parser.rb:221
+  # pkg:gem/rexml#lib/rexml/xpath_parser.rb:215
   def expr(path_stack, nodeset, context = T.unsafe(nil)); end
 
   # Scanner for following axis
   #
-  # pkg:gem/rexml#lib/rexml/xpath_parser.rb:1121
+  # pkg:gem/rexml#lib/rexml/xpath_parser.rb:1115
   def following(nodeset, tester, selector); end
 
   # Scanner for following-sibling axis
   #
-  # pkg:gem/rexml#lib/rexml/xpath_parser.rb:531
+  # pkg:gem/rexml#lib/rexml/xpath_parser.rb:525
   def following_sibling(nodeset, tester, selector); end
 
   # Returns a String namespace for a prefix used in xpath
@@ -5118,58 +5124,58 @@ class REXML::XPathParser
 
   # Pseudo scanner for axis scanning step that nodesets are already collected
   #
-  # pkg:gem/rexml#lib/rexml/xpath_parser.rb:516
+  # pkg:gem/rexml#lib/rexml/xpath_parser.rb:510
   def iterate_nodesets(nodesets, tester, selector); end
 
   # If the expression is `last()-INTEGER` or `last()` (equivalent to `last()-0`), returns the integer part.
   # Otherwise, returns nil.
   #
-  # pkg:gem/rexml#lib/rexml/xpath_parser.rb:507
+  # pkg:gem/rexml#lib/rexml/xpath_parser.rb:501
   def last_minus_integer(expr); end
 
-  # pkg:gem/rexml#lib/rexml/xpath_parser.rb:812
+  # pkg:gem/rexml#lib/rexml/xpath_parser.rb:806
   def leave(tag, *args); end
 
-  # pkg:gem/rexml#lib/rexml/xpath_parser.rb:1215
+  # pkg:gem/rexml#lib/rexml/xpath_parser.rb:1209
   def node_set_item_value(node, other); end
 
-  # pkg:gem/rexml#lib/rexml/xpath_parser.rb:697
+  # pkg:gem/rexml#lib/rexml/xpath_parser.rb:691
   def node_test(path_stack, any_type: T.unsafe(nil)); end
 
   # Scanner fallback step for axis that is not optimized for position-based predicates.
   #
-  # pkg:gem/rexml#lib/rexml/xpath_parser.rb:585
+  # pkg:gem/rexml#lib/rexml/xpath_parser.rb:579
   def non_optimized_nodesets_select(nodesets, tester, selector); end
 
-  # pkg:gem/rexml#lib/rexml/xpath_parser.rb:1153
+  # pkg:gem/rexml#lib/rexml/xpath_parser.rb:1147
   def norm(b); end
 
-  # pkg:gem/rexml#lib/rexml/xpath_parser.rb:1236
+  # pkg:gem/rexml#lib/rexml/xpath_parser.rb:1230
   def normalize_compare_values(a, operator, b); end
 
   # Determines if a predicate expression is dependent on the position of nodes.
   # Returns false if the expression is guaranteed to be position-independent.
   # Returns true if the expression might be position-dependent.
   #
-  # pkg:gem/rexml#lib/rexml/xpath_parser.rb:410
+  # pkg:gem/rexml#lib/rexml/xpath_parser.rb:404
   def position_dependent?(predicate_expr); end
 
   # Detects simple position-based predicates that can be optimized in axis scanning, such as [1], [position()=1], [position() < 2], [last()-3], etc.
   # Returns operators and values such as [:index_eq, 0], [:index_lt, 1], [:index_gt, 2], [:reverse_index_eq, 0], [:reverse_index_lt, 1], [:reverse_index_gt, 2]
   # Returns nil if the predicate is not a simple position-based predicate
   #
-  # pkg:gem/rexml#lib/rexml/xpath_parser.rb:458
+  # pkg:gem/rexml#lib/rexml/xpath_parser.rb:452
   def position_operation(predicate_expr); end
 
   # Scanner for preceding axis
   #
-  # pkg:gem/rexml#lib/rexml/xpath_parser.rb:1075
+  # pkg:gem/rexml#lib/rexml/xpath_parser.rb:1069
   def preceding(nodeset, tester, selector); end
 
-  # pkg:gem/rexml#lib/rexml/xpath_parser.rb:535
+  # pkg:gem/rexml#lib/rexml/xpath_parser.rb:529
   def preceding_following_sibling(nodeset, tester, selector, reverse:); end
 
-  # pkg:gem/rexml#lib/rexml/xpath_parser.rb:1105
+  # pkg:gem/rexml#lib/rexml/xpath_parser.rb:1099
   def preceding_node_of(node); end
 
   # Builds a nodeset of all of the preceding nodes of the supplied node,
@@ -5177,19 +5183,19 @@ class REXML::XPathParser
   # preceding:: includes every element in the document that precedes this node,
   # except for ancestors
   #
-  # pkg:gem/rexml#lib/rexml/xpath_parser.rb:1084
+  # pkg:gem/rexml#lib/rexml/xpath_parser.rb:1078
   def preceding_nodes(node); end
 
   # Scanner for preceding-sibling axis
   #
-  # pkg:gem/rexml#lib/rexml/xpath_parser.rb:526
+  # pkg:gem/rexml#lib/rexml/xpath_parser.rb:520
   def preceding_sibling(nodeset, tester, selector); end
 
   # Select nodes matching the positional predicate from a sequence of events.
   # Events are: :push, :pop, and node
   # push/pop is an event that pushes/pops an anchor of position-based predicate
   #
-  # pkg:gem/rexml#lib/rexml/xpath_parser.rb:974
+  # pkg:gem/rexml#lib/rexml/xpath_parser.rb:968
   def sequence_positional_scan(events, selector); end
 
   # Split predicates into several groups based on their dependency on the position of nodes
@@ -5200,7 +5206,7 @@ class REXML::XPathParser
   # If there are multiple position-based predicates or complex position-based predicates,
   # return [position_independent_predicates, nil, nil, complex_predicates]
   #
-  # pkg:gem/rexml#lib/rexml/xpath_parser.rb:626
+  # pkg:gem/rexml#lib/rexml/xpath_parser.rb:620
   def split_positional_predicates(predicates); end
 
   # Performs an axis scanning step.
@@ -5215,16 +5221,16 @@ class REXML::XPathParser
   # `[position_comparator, value]` means the scanner should return nodes matching the position comparator and value.
   # Each scanner method can implement optimized scanning strategy for each selector.
   #
-  # pkg:gem/rexml#lib/rexml/xpath_parser.rb:651
+  # pkg:gem/rexml#lib/rexml/xpath_parser.rb:645
   def step(path_stack, any_type: T.unsafe(nil)); end
 
   # pkg:gem/rexml#lib/rexml/xpath_parser.rb:175
   def strict?; end
 
-  # pkg:gem/rexml#lib/rexml/xpath_parser.rb:800
+  # pkg:gem/rexml#lib/rexml/xpath_parser.rb:794
   def trace(*args); end
 
-  # pkg:gem/rexml#lib/rexml/xpath_parser.rb:1223
+  # pkg:gem/rexml#lib/rexml/xpath_parser.rb:1217
   def value_type(value); end
 
   class << self
@@ -5241,7 +5247,7 @@ class REXML::XPathParser
     # candidate node), and those sorts usually revisit the same parents.
     # Passing nothing just means the caching lasts for this one call.
     #
-    # pkg:gem/rexml#lib/rexml/xpath_parser.rb:834
+    # pkg:gem/rexml#lib/rexml/xpath_parser.rb:828
     def sort(array_of_nodes, node_indexes = T.unsafe(nil)); end
 
     private
@@ -5250,7 +5256,7 @@ class REXML::XPathParser
     # outermost first.  Ancestors at or above +stop+ are shared by every node
     # being sorted, so their indexes are equal and need not be looked up.
     #
-    # pkg:gem/rexml#lib/rexml/xpath_parser.rb:853
+    # pkg:gem/rexml#lib/rexml/xpath_parser.rb:847
     def ancestor_indexes(node, node_indexes, stop = T.unsafe(nil)); end
 
     # Where the attribute sits among the attributes of its element.  XPath 1.0
@@ -5258,21 +5264,21 @@ class REXML::XPathParser
     # order is a total ordering, so they do need one; this keeps them in the
     # order they were written in.
     #
-    # pkg:gem/rexml#lib/rexml/xpath_parser.rb:893
+    # pkg:gem/rexml#lib/rexml/xpath_parser.rb:887
     def attribute_position(attribute, node_indexes); end
 
     # Index the whole child list at once.  A node set normally has many nodes
     # under the same few parents, and walking that list once per node is what
     # made sorting quadratic in the number of children.
     #
-    # pkg:gem/rexml#lib/rexml/xpath_parser.rb:912
+    # pkg:gem/rexml#lib/rexml/xpath_parser.rb:906
     def child_index_of(node, parent, node_indexes); end
 
     # Lowest ancestor-or-self shared by every node in +nodes+, or nil if they
     # do not share a tree.  Uses only #parent links so wide ancestors above the
     # result are never walked.
     #
-    # pkg:gem/rexml#lib/rexml/xpath_parser.rb:867
+    # pkg:gem/rexml#lib/rexml/xpath_parser.rb:861
     def common_ancestor(nodes); end
   end
 end
@@ -5280,7 +5286,7 @@ end
 # Sorts before any real child index, so that the attributes of an element
 # come after the element itself but before its children.
 #
-# pkg:gem/rexml#lib/rexml/xpath_parser.rb:819
+# pkg:gem/rexml#lib/rexml/xpath_parser.rb:813
 REXML::XPathParser::ATTRIBUTE_POSITION = T.let(T.unsafe(nil), Integer)
 
 # pkg:gem/rexml#lib/rexml/xpath_parser.rb:59

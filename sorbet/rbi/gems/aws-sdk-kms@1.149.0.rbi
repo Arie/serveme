@@ -462,7 +462,7 @@ class Aws::KMS::Client < ::Seahorse::Client::Base
   # @param params ({})
   # @api private
   #
-  # pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/client.rb:12093
+  # pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/client.rb:12133
   def build_request(operation_name, params = T.unsafe(nil)); end
 
   # Cancels the deletion of a KMS key. When this operation succeeds, the
@@ -1968,10 +1968,13 @@ class Aws::KMS::Client < ::Seahorse::Client::Base
   #
   #       * **Note:** For ECC\_NIST\_EDWARDS25519 KMS keys, the
   #         ED25519\_SHA\_512 signing algorithm requires [ `MessageType:RAW`
-  #         ](kms/latest/APIReference/API_Sign.html#KMS-Sign-request-MessageType),
-  #         while ED25519\_PH\_SHA\_512 requires [ `MessageType:DIGEST`
   #         ](kms/latest/APIReference/API_Sign.html#KMS-Sign-request-MessageType).
-  #         These message types cannot be used interchangeably.
+  #         The ED25519\_PH\_SHA\_512 signing algorithm accepts
+  #         `MessageType:RAW` for a full message. It also accepts
+  #         `MessageType:PRE_HASH` for the SHA-512 digest of a message. With
+  #         `MessageType:DIGEST`, ED25519\_PH\_SHA\_512 hashes the input
+  #         again. In the China Regions, ED25519\_PH\_SHA\_512 supports only
+  #         `MessageType:DIGEST`. `RAW` and `PRE_HASH` are not available.
   #
   #       ^
   #   * Other asymmetric elliptic curve key pairs (signing and verification)
@@ -2557,7 +2560,7 @@ class Aws::KMS::Client < ::Seahorse::Client::Base
   # @overload create_key(params = {})
   # @param [Hash] params ({})
   #
-  # pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/client.rb:2594
+  # pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/client.rb:2597
   def create_key(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
   # Recovers the shared secret that was encapsulated with the public key
@@ -2723,7 +2726,7 @@ class Aws::KMS::Client < ::Seahorse::Client::Base
   # @overload decapsulate(params = {})
   # @param [Hash] params ({})
   #
-  # pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/client.rb:2761
+  # pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/client.rb:2764
   def decapsulate(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
   # Decrypts ciphertext that was encrypted by a KMS key using any of the
@@ -3069,7 +3072,7 @@ class Aws::KMS::Client < ::Seahorse::Client::Base
   # @overload decrypt(params = {})
   # @param [Hash] params ({})
   #
-  # pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/client.rb:3108
+  # pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/client.rb:3111
   def decrypt(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
   # Deletes the specified alias.
@@ -3146,7 +3149,7 @@ class Aws::KMS::Client < ::Seahorse::Client::Base
   # @overload delete_alias(params = {})
   # @param [Hash] params ({})
   #
-  # pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/client.rb:3186
+  # pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/client.rb:3189
   def delete_alias(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
   # Deletes a [custom key store][1]. This operation does not affect any
@@ -3248,7 +3251,7 @@ class Aws::KMS::Client < ::Seahorse::Client::Base
   # @overload delete_custom_key_store(params = {})
   # @param [Hash] params ({})
   #
-  # pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/client.rb:3289
+  # pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/client.rb:3292
   def delete_custom_key_store(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
   # Deletes key material that was previously imported. This operation
@@ -3356,7 +3359,7 @@ class Aws::KMS::Client < ::Seahorse::Client::Base
   # @overload delete_imported_key_material(params = {})
   # @param [Hash] params ({})
   #
-  # pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/client.rb:3398
+  # pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/client.rb:3401
   def delete_imported_key_material(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
   # Derives a shared secret using a key agreement algorithm.
@@ -3649,7 +3652,7 @@ class Aws::KMS::Client < ::Seahorse::Client::Base
   # @overload derive_shared_secret(params = {})
   # @param [Hash] params ({})
   #
-  # pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/client.rb:3692
+  # pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/client.rb:3695
   def derive_shared_secret(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
   # Gets information about [custom key stores][1] in the account and
@@ -3884,7 +3887,7 @@ class Aws::KMS::Client < ::Seahorse::Client::Base
   # @overload describe_custom_key_stores(params = {})
   # @param [Hash] params ({})
   #
-  # pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/client.rb:3928
+  # pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/client.rb:3931
   def describe_custom_key_stores(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
   # Provides detailed information about a KMS key. You can run
@@ -4275,7 +4278,7 @@ class Aws::KMS::Client < ::Seahorse::Client::Base
   # @overload describe_key(params = {})
   # @param [Hash] params ({})
   #
-  # pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/client.rb:4320
+  # pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/client.rb:4323
   def describe_key(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
   # Sets the state of a KMS key to disabled. This change temporarily
@@ -4340,7 +4343,7 @@ class Aws::KMS::Client < ::Seahorse::Client::Base
   # @overload disable_key(params = {})
   # @param [Hash] params ({})
   #
-  # pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/client.rb:4386
+  # pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/client.rb:4389
   def disable_key(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
   # Disables [automatic rotation of the key material][1] of the specified
@@ -4449,7 +4452,7 @@ class Aws::KMS::Client < ::Seahorse::Client::Base
   # @overload disable_key_rotation(params = {})
   # @param [Hash] params ({})
   #
-  # pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/client.rb:4496
+  # pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/client.rb:4499
   def disable_key_rotation(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
   # Disconnects the [custom key store][1] from its backing key store. This
@@ -4543,7 +4546,7 @@ class Aws::KMS::Client < ::Seahorse::Client::Base
   # @overload disconnect_custom_key_store(params = {})
   # @param [Hash] params ({})
   #
-  # pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/client.rb:4591
+  # pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/client.rb:4594
   def disconnect_custom_key_store(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
   # Sets the key state of a KMS key to enabled. This allows you to use the
@@ -4607,7 +4610,7 @@ class Aws::KMS::Client < ::Seahorse::Client::Base
   # @overload enable_key(params = {})
   # @param [Hash] params ({})
   #
-  # pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/client.rb:4656
+  # pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/client.rb:4659
   def enable_key(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
   # Enables [automatic rotation of the key material][1] of the specified
@@ -4766,7 +4769,7 @@ class Aws::KMS::Client < ::Seahorse::Client::Base
   # @overload enable_key_rotation(params = {})
   # @param [Hash] params ({})
   #
-  # pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/client.rb:4816
+  # pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/client.rb:4819
   def enable_key_rotation(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
   # Generates a shared secret and its encapsulated (ciphertext) form using
@@ -4916,7 +4919,7 @@ class Aws::KMS::Client < ::Seahorse::Client::Base
   # @overload encapsulate(params = {})
   # @param [Hash] params ({})
   #
-  # pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/client.rb:4967
+  # pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/client.rb:4970
   def encapsulate(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
   # Encrypts plaintext of up to 4,096 bytes using a KMS key. You can use a
@@ -5162,7 +5165,7 @@ class Aws::KMS::Client < ::Seahorse::Client::Base
   # @overload encrypt(params = {})
   # @param [Hash] params ({})
   #
-  # pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/client.rb:5214
+  # pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/client.rb:5217
   def encrypt(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
   # Returns a unique symmetric data key for use outside of KMS. This
@@ -5483,7 +5486,7 @@ class Aws::KMS::Client < ::Seahorse::Client::Base
   # @overload generate_data_key(params = {})
   # @param [Hash] params ({})
   #
-  # pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/client.rb:5536
+  # pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/client.rb:5539
   def generate_data_key(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
   # Returns a unique asymmetric data key pair for use outside of KMS. This
@@ -5506,12 +5509,14 @@ class Aws::KMS::Client < ::Seahorse::Client::Base
   # an asymmetric KMS key or a KMS key in a custom key store. To get the
   # type and origin of your KMS key, use the DescribeKey operation.
   #
-  # Use the `KeyPairSpec` parameter to choose an RSA or Elliptic Curve
-  # (ECC) data key pair. In China Regions, you can also choose an SM2 data
-  # key pair. KMS recommends that you use ECC key pairs for signing, and
-  # use RSA and SM2 key pairs for either encryption or signing, but not
-  # both. However, KMS cannot enforce any restrictions on the use of data
-  # key pairs outside of KMS.
+  # Use the `KeyPairSpec` parameter to choose an RSA, ECC, ML-KEM, or
+  # ML-DSA data key pair. In the China Regions, you can also choose an SM2
+  # data key pair. Use ECC key pairs for either ECDSA signing or ECDH key
+  # agreement, but not both. Use RSA key pairs for either encryption or
+  # signing, but not both. Use SM2 key pairs for encryption, signing, or
+  # ECDH key agreement, but only one of these purposes. However, KMS
+  # cannot enforce any restrictions on the use of data key pairs outside
+  # of KMS.
   #
   # If you are using the data key pair to encrypt data, or for any
   # operation where you don't immediately need a private key, consider
@@ -5529,9 +5534,9 @@ class Aws::KMS::Client < ::Seahorse::Client::Base
   # 5280][1]. The private key is a DER-encoded PKCS8 PrivateKeyInfo, as
   # specified in [RFC 5958][2].
   #
-  # <note markdown="1"> For ML-KEM data key pairs, the DER-encoded PKCS8 PrivateKeyInfo
-  # contains the private key in seed format. As a result, the length of
-  # the private key is the same for all ML-KEM key pair specs.
+  # <note markdown="1"> For ML-KEM and ML-DSA data key pairs, the DER-encoded PKCS8
+  # PrivateKeyInfo contains the private key in seed format. The private
+  # key length is the same for all key pair specs within each family.
   #
   #  </note>
   #
@@ -5647,13 +5652,15 @@ class Aws::KMS::Client < ::Seahorse::Client::Base
   # @option params [required, String] :key_pair_spec
   #   Determines the type of data key pair that is generated.
   #
-  #   The KMS rule that restricts the use of asymmetric RSA and SM2 KMS keys
-  #   to encrypt and decrypt or to sign and verify (but not both), the rule
-  #   that permits you to use ECC KMS keys only to sign and verify, and the
-  #   rule that permits you to use ML-DSA key pairs to sign and verify only
-  #   are not effective on data key pairs, which are used outside of KMS.
-  #   The SM2 key spec is only available in China Regions. The ML-KEM key
-  #   specs are not available in China Regions.
+  #   RSA KMS keys can be used for either encryption and decryption or
+  #   signing and verification. ECC KMS keys can be used for signing and
+  #   verification or, for supported key specs, key agreement. SM2 KMS keys
+  #   can be used for encryption and decryption, signing and verification,
+  #   or key agreement. Each KMS key is limited to one of these usages, but
+  #   these restrictions do not apply to data key pairs, which are used
+  #   outside of KMS. The SM2 key spec is only available in the China
+  #   Regions. The ML-KEM and ML-DSA key specs are not available in the
+  #   China Regions.
   #
   # @option params [Array<String>] :grant_tokens
   #   A list of grant tokens.
@@ -5782,7 +5789,7 @@ class Aws::KMS::Client < ::Seahorse::Client::Base
   #       "EncryptionContextKey" => "EncryptionContextValue",
   #     },
   #     key_id: "KeyIdType", # required
-  #     key_pair_spec: "RSA_2048", # required, accepts RSA_2048, RSA_3072, RSA_4096, ECC_NIST_P256, ECC_NIST_P384, ECC_NIST_P521, ECC_SECG_P256K1, SM2, ECC_NIST_EDWARDS25519, ML_KEM_512, ML_KEM_768, ML_KEM_1024
+  #     key_pair_spec: "RSA_2048", # required, accepts RSA_2048, RSA_3072, RSA_4096, ECC_NIST_P256, ECC_NIST_P384, ECC_NIST_P521, ECC_SECG_P256K1, SM2, ECC_NIST_EDWARDS25519, ML_KEM_512, ML_KEM_768, ML_KEM_1024, ML_DSA_44, ML_DSA_65, ML_DSA_87
   #     grant_tokens: ["GrantTokenType"],
   #     recipient: {
   #       key_encryption_algorithm: "RSAES_OAEP_SHA_256", # accepts RSAES_OAEP_SHA_256
@@ -5797,7 +5804,7 @@ class Aws::KMS::Client < ::Seahorse::Client::Base
   #   resp.private_key_plaintext #=> String
   #   resp.public_key #=> String
   #   resp.key_id #=> String
-  #   resp.key_pair_spec #=> String, one of "RSA_2048", "RSA_3072", "RSA_4096", "ECC_NIST_P256", "ECC_NIST_P384", "ECC_NIST_P521", "ECC_SECG_P256K1", "SM2", "ECC_NIST_EDWARDS25519", "ML_KEM_512", "ML_KEM_768", "ML_KEM_1024"
+  #   resp.key_pair_spec #=> String, one of "RSA_2048", "RSA_3072", "RSA_4096", "ECC_NIST_P256", "ECC_NIST_P384", "ECC_NIST_P521", "ECC_SECG_P256K1", "SM2", "ECC_NIST_EDWARDS25519", "ML_KEM_512", "ML_KEM_768", "ML_KEM_1024", "ML_DSA_44", "ML_DSA_65", "ML_DSA_87"
   #   resp.ciphertext_for_recipient #=> String
   #   resp.key_material_id #=> String
   #
@@ -5806,7 +5813,7 @@ class Aws::KMS::Client < ::Seahorse::Client::Base
   # @overload generate_data_key_pair(params = {})
   # @param [Hash] params ({})
   #
-  # pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/client.rb:5860
+  # pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/client.rb:5867
   def generate_data_key_pair(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
   # Returns a unique asymmetric data key pair for use outside of KMS. This
@@ -5827,12 +5834,14 @@ class Aws::KMS::Client < ::Seahorse::Client::Base
   # an asymmetric KMS key or a KMS key in a custom key store. To get the
   # type and origin of your KMS key, use the DescribeKey operation.
   #
-  # Use the `KeyPairSpec` parameter to choose an RSA or Elliptic Curve
-  # (ECC) data key pair. In China Regions, you can also choose an SM2 data
-  # key pair. KMS recommends that you use ECC key pairs for signing, and
-  # use RSA and SM2 key pairs for either encryption or signing, but not
-  # both. However, KMS cannot enforce any restrictions on the use of data
-  # key pairs outside of KMS.
+  # Use the `KeyPairSpec` parameter to choose an RSA, ECC, ML-KEM, or
+  # ML-DSA data key pair. In the China Regions, you can also choose an SM2
+  # data key pair. Use ECC key pairs for either ECDSA signing or ECDH key
+  # agreement, but not both. Use RSA key pairs for either encryption or
+  # signing, but not both. Use SM2 key pairs for encryption, signing, or
+  # ECDH key agreement, but only one of these purposes. However, KMS
+  # cannot enforce any restrictions on the use of data key pairs outside
+  # of KMS.
   #
   # `GenerateDataKeyPairWithoutPlaintext` returns a unique data key pair
   # for each request. The bytes in the key are not related to the caller
@@ -5840,9 +5849,9 @@ class Aws::KMS::Client < ::Seahorse::Client::Base
   # a DER-encoded X.509 SubjectPublicKeyInfo, as specified in [RFC
   # 5280][1].
   #
-  # <note markdown="1"> For ML-KEM data key pairs, the DER-encoded PKCS8 PrivateKeyInfo
-  # contains the private key in seed format. As a result, the length of
-  # the private key is the same for all ML-KEM key pair specs.
+  # <note markdown="1"> For ML-KEM and ML-DSA data key pairs, the DER-encoded PKCS8
+  # PrivateKeyInfo contains the private key in seed format. The private
+  # key length is the same for all key pair specs within each family.
   #
   #  </note>
   #
@@ -5939,13 +5948,15 @@ class Aws::KMS::Client < ::Seahorse::Client::Base
   # @option params [required, String] :key_pair_spec
   #   Determines the type of data key pair that is generated.
   #
-  #   The KMS rule that restricts the use of asymmetric RSA and SM2 KMS keys
-  #   to encrypt and decrypt or to sign and verify (but not both), the rule
-  #   that permits you to use ECC KMS keys only to sign and verify, and the
-  #   rule that permits you to use ML-DSA key pairs to sign and verify only
-  #   are not effective on data key pairs, which are used outside of KMS.
-  #   The SM2 key spec is only available in China Regions. The ML-KEM key
-  #   specs are not available in China Regions.
+  #   RSA KMS keys can be used for either encryption and decryption or
+  #   signing and verification. ECC KMS keys can be used for signing and
+  #   verification or, for supported key specs, key agreement. SM2 KMS keys
+  #   can be used for encryption and decryption, signing and verification,
+  #   or key agreement. Each KMS key is limited to one of these usages, but
+  #   these restrictions do not apply to data key pairs, which are used
+  #   outside of KMS. The SM2 key spec is only available in the China
+  #   Regions. The ML-KEM and ML-DSA key specs are not available in the
+  #   China Regions.
   #
   # @option params [Array<String>] :grant_tokens
   #   A list of grant tokens.
@@ -6006,7 +6017,7 @@ class Aws::KMS::Client < ::Seahorse::Client::Base
   #       "EncryptionContextKey" => "EncryptionContextValue",
   #     },
   #     key_id: "KeyIdType", # required
-  #     key_pair_spec: "RSA_2048", # required, accepts RSA_2048, RSA_3072, RSA_4096, ECC_NIST_P256, ECC_NIST_P384, ECC_NIST_P521, ECC_SECG_P256K1, SM2, ECC_NIST_EDWARDS25519, ML_KEM_512, ML_KEM_768, ML_KEM_1024
+  #     key_pair_spec: "RSA_2048", # required, accepts RSA_2048, RSA_3072, RSA_4096, ECC_NIST_P256, ECC_NIST_P384, ECC_NIST_P521, ECC_SECG_P256K1, SM2, ECC_NIST_EDWARDS25519, ML_KEM_512, ML_KEM_768, ML_KEM_1024, ML_DSA_44, ML_DSA_65, ML_DSA_87
   #     grant_tokens: ["GrantTokenType"],
   #     dry_run: false,
   #   })
@@ -6016,7 +6027,7 @@ class Aws::KMS::Client < ::Seahorse::Client::Base
   #   resp.private_key_ciphertext_blob #=> String
   #   resp.public_key #=> String
   #   resp.key_id #=> String
-  #   resp.key_pair_spec #=> String, one of "RSA_2048", "RSA_3072", "RSA_4096", "ECC_NIST_P256", "ECC_NIST_P384", "ECC_NIST_P521", "ECC_SECG_P256K1", "SM2", "ECC_NIST_EDWARDS25519", "ML_KEM_512", "ML_KEM_768", "ML_KEM_1024"
+  #   resp.key_pair_spec #=> String, one of "RSA_2048", "RSA_3072", "RSA_4096", "ECC_NIST_P256", "ECC_NIST_P384", "ECC_NIST_P521", "ECC_SECG_P256K1", "SM2", "ECC_NIST_EDWARDS25519", "ML_KEM_512", "ML_KEM_768", "ML_KEM_1024", "ML_DSA_44", "ML_DSA_65", "ML_DSA_87"
   #   resp.key_material_id #=> String
   #
   # @see http://docs.aws.amazon.com/goto/WebAPI/kms-2014-11-01/GenerateDataKeyPairWithoutPlaintext AWS API Documentation
@@ -6024,7 +6035,7 @@ class Aws::KMS::Client < ::Seahorse::Client::Base
   # @overload generate_data_key_pair_without_plaintext(params = {})
   # @param [Hash] params ({})
   #
-  # pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/client.rb:6079
+  # pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/client.rb:6090
   def generate_data_key_pair_without_plaintext(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
   # Returns a unique symmetric data key for use outside of KMS. This
@@ -6241,7 +6252,7 @@ class Aws::KMS::Client < ::Seahorse::Client::Base
   # @overload generate_data_key_without_plaintext(params = {})
   # @param [Hash] params ({})
   #
-  # pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/client.rb:6297
+  # pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/client.rb:6308
   def generate_data_key_without_plaintext(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
   # Generates a hash-based message authentication code (HMAC) for a
@@ -6386,7 +6397,7 @@ class Aws::KMS::Client < ::Seahorse::Client::Base
   # @overload generate_mac(params = {})
   # @param [Hash] params ({})
   #
-  # pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/client.rb:6443
+  # pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/client.rb:6454
   def generate_mac(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
   # Returns a random byte string that is cryptographically secure.
@@ -6532,7 +6543,7 @@ class Aws::KMS::Client < ::Seahorse::Client::Base
   # @overload generate_random(params = {})
   # @param [Hash] params ({})
   #
-  # pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/client.rb:6590
+  # pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/client.rb:6601
   def generate_random(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
   # Returns usage information about the last successful cryptographic
@@ -6669,7 +6680,7 @@ class Aws::KMS::Client < ::Seahorse::Client::Base
   # @overload get_key_last_usage(params = {})
   # @param [Hash] params ({})
   #
-  # pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/client.rb:6728
+  # pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/client.rb:6739
   def get_key_last_usage(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
   # Gets a key policy attached to the specified KMS key.
@@ -6787,7 +6798,7 @@ class Aws::KMS::Client < ::Seahorse::Client::Base
   # @overload get_key_policy(params = {})
   # @param [Hash] params ({})
   #
-  # pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/client.rb:6847
+  # pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/client.rb:6858
   def get_key_policy(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
   # Provides detailed information about the rotation status for a KMS key,
@@ -6935,7 +6946,7 @@ class Aws::KMS::Client < ::Seahorse::Client::Base
   # @overload get_key_rotation_status(params = {})
   # @param [Hash] params ({})
   #
-  # pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/client.rb:6996
+  # pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/client.rb:7007
   def get_key_rotation_status(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
   # Returns the public key and an import token you need to import or
@@ -7195,7 +7206,7 @@ class Aws::KMS::Client < ::Seahorse::Client::Base
   # @overload get_parameters_for_import(params = {})
   # @param [Hash] params ({})
   #
-  # pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/client.rb:7257
+  # pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/client.rb:7268
   def get_parameters_for_import(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
   # Returns the public key of an asymmetric KMS key. Unlike the private
@@ -7367,7 +7378,7 @@ class Aws::KMS::Client < ::Seahorse::Client::Base
   # @overload get_public_key(params = {})
   # @param [Hash] params ({})
   #
-  # pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/client.rb:7430
+  # pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/client.rb:7441
   def get_public_key(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
   # Imports or reimports key material into an existing KMS key that was
@@ -7697,7 +7708,7 @@ class Aws::KMS::Client < ::Seahorse::Client::Base
   # @overload import_key_material(params = {})
   # @param [Hash] params ({})
   #
-  # pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/client.rb:7761
+  # pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/client.rb:7772
   def import_key_material(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
   # Gets a list of aliases in the caller's Amazon Web Services account
@@ -7865,7 +7876,7 @@ class Aws::KMS::Client < ::Seahorse::Client::Base
   # @overload list_aliases(params = {})
   # @param [Hash] params ({})
   #
-  # pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/client.rb:7930
+  # pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/client.rb:7941
   def list_aliases(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
   # Gets a list of all grants for the specified KMS key.
@@ -8117,7 +8128,7 @@ class Aws::KMS::Client < ::Seahorse::Client::Base
   # @overload list_grants(params = {})
   # @param [Hash] params ({})
   #
-  # pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/client.rb:8183
+  # pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/client.rb:8194
   def list_grants(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
   # Gets the names of the key policies that are attached to a KMS key.
@@ -8243,7 +8254,7 @@ class Aws::KMS::Client < ::Seahorse::Client::Base
   # @overload list_key_policies(params = {})
   # @param [Hash] params ({})
   #
-  # pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/client.rb:8310
+  # pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/client.rb:8321
   def list_key_policies(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
   # Returns information about the key materials associated with the
@@ -8387,7 +8398,7 @@ class Aws::KMS::Client < ::Seahorse::Client::Base
   # @overload list_key_rotations(params = {})
   # @param [Hash] params ({})
   #
-  # pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/client.rb:8455
+  # pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/client.rb:8466
   def list_key_rotations(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
   # Gets a list of all KMS keys in the caller's Amazon Web Services
@@ -8598,7 +8609,7 @@ class Aws::KMS::Client < ::Seahorse::Client::Base
   # @overload list_keys(params = {})
   # @param [Hash] params ({})
   #
-  # pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/client.rb:8667
+  # pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/client.rb:8678
   def list_keys(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
   # Returns all tags on the specified KMS key.
@@ -8721,7 +8732,7 @@ class Aws::KMS::Client < ::Seahorse::Client::Base
   # @overload list_resource_tags(params = {})
   # @param [Hash] params ({})
   #
-  # pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/client.rb:8791
+  # pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/client.rb:8802
   def list_resource_tags(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
   # Returns information about all grants in the Amazon Web Services
@@ -8927,7 +8938,7 @@ class Aws::KMS::Client < ::Seahorse::Client::Base
   # @overload list_retirable_grants(params = {})
   # @param [Hash] params ({})
   #
-  # pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/client.rb:8998
+  # pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/client.rb:9009
   def list_retirable_grants(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
   # Attaches a key policy to the specified KMS key. You can use this
@@ -9113,7 +9124,7 @@ class Aws::KMS::Client < ::Seahorse::Client::Base
   # @overload put_key_policy(params = {})
   # @param [Hash] params ({})
   #
-  # pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/client.rb:9185
+  # pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/client.rb:9196
   def put_key_policy(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
   # Decrypts ciphertext and then reencrypts it entirely within KMS. You
@@ -9476,7 +9487,7 @@ class Aws::KMS::Client < ::Seahorse::Client::Base
   # @overload re_encrypt(params = {})
   # @param [Hash] params ({})
   #
-  # pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/client.rb:9549
+  # pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/client.rb:9560
   def re_encrypt(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
   # Replicates a multi-Region key into the specified Region. This
@@ -9862,7 +9873,7 @@ class Aws::KMS::Client < ::Seahorse::Client::Base
   # @overload replicate_key(params = {})
   # @param [Hash] params ({})
   #
-  # pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/client.rb:9936
+  # pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/client.rb:9947
   def replicate_key(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
   # Deletes a grant. Typically, you retire a grant when you no longer need
@@ -9976,7 +9987,7 @@ class Aws::KMS::Client < ::Seahorse::Client::Base
   # @overload retire_grant(params = {})
   # @param [Hash] params ({})
   #
-  # pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/client.rb:10051
+  # pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/client.rb:10062
   def retire_grant(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
   # Deletes the specified grant. You revoke a grant to terminate the
@@ -10081,7 +10092,7 @@ class Aws::KMS::Client < ::Seahorse::Client::Base
   # @overload revoke_grant(params = {})
   # @param [Hash] params ({})
   #
-  # pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/client.rb:10157
+  # pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/client.rb:10168
   def revoke_grant(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
   # Immediately initiates rotation of the key material of the specified
@@ -10228,7 +10239,7 @@ class Aws::KMS::Client < ::Seahorse::Client::Base
   # @overload rotate_key_on_demand(params = {})
   # @param [Hash] params ({})
   #
-  # pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/client.rb:10305
+  # pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/client.rb:10316
   def rotate_key_on_demand(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
   # Schedules the deletion of a KMS key. By default, KMS applies a waiting
@@ -10381,7 +10392,7 @@ class Aws::KMS::Client < ::Seahorse::Client::Base
   # @overload schedule_key_deletion(params = {})
   # @param [Hash] params ({})
   #
-  # pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/client.rb:10459
+  # pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/client.rb:10470
   def schedule_key_deletion(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
   # Creates a [digital signature][1] for a message or message digest by
@@ -10409,8 +10420,9 @@ class Aws::KMS::Client < ::Seahorse::Client::Base
   #   to sign. You can submit messages of up to 4096 bytes. To sign a
   #   larger message, generate a hash digest of the message, and then
   #   provide the hash digest in the `Message` parameter. To indicate
-  #   whether the message is a full message, a digest, or an ML-DSA
-  #   EXTERNAL\_MU, use the `MessageType` parameter.
+  #   whether the message is a full message, a digest, an ML-DSA
+  #   EXTERNAL\_MU, or an Ed25519ph pre-hash, use the `MessageType`
+  #   parameter.
   #
   # * Choose a signing algorithm that is compatible with the KMS key.
   #
@@ -10485,37 +10497,46 @@ class Aws::KMS::Client < ::Seahorse::Client::Base
   #
   #   If you provide a message digest, use the `DIGEST` value of
   #   `MessageType` to prevent the digest from being hashed again while
-  #   signing.
+  #   signing. For ED25519\_PH\_SHA\_512, provide the SHA-512 digest and use
+  #   the `PRE_HASH` value instead.
   #
   # @option params [String] :message_type
   #   Tells KMS whether the value of the `Message` parameter should be
   #   hashed as part of the signing algorithm. Use `RAW` for unhashed
   #   messages; use `DIGEST` for message digests, which are already hashed;
   #   use `EXTERNAL_MU` for 64-byte representative μ used in ML-DSA signing
-  #   as defined in NIST FIPS 204 Section 6.2.
+  #   as defined in NIST FIPS 204 Section 6.2; use `PRE_HASH` for the
+  #   64-byte SHA-512 digest of a message used in ED25519\_PH\_SHA\_512
+  #   (HashEdDSA) signing as defined in NIST FIPS 186-5 Section 7.8.
   #
   #   When the value of `MessageType` is `RAW`, KMS uses the standard
   #   signing algorithm, which begins with a hash function. When the value
   #   is `DIGEST`, KMS skips the hashing step in the signing algorithm. When
   #   the value is `EXTERNAL_MU` KMS skips the concatenated hashing of the
   #   public key hash and the message done in the ML-DSA signing algorithm.
+  #   When the value is `PRE_HASH`, KMS skips the SHA-512 hash of the
+  #   message done in the HashEdDSA signing algorithm.
   #
-  #   Use the `DIGEST` or `EXTERNAL_MU` value only when the value of the
-  #   `Message` parameter is a message digest. If you use the `DIGEST` value
-  #   with an unhashed message, the security of the signing operation can be
-  #   compromised.
+  #   Use the `DIGEST`, `EXTERNAL_MU`, or `PRE_HASH` value only when the
+  #   value of the `Message` parameter is a message digest. If you use the
+  #   `DIGEST` value with an unhashed message, the security of the signing
+  #   operation can be compromised.
   #
   #   When using ECC\_NIST\_EDWARDS25519 KMS keys:
   #
-  #   * ED25519\_SHA\_512 signing algorithm requires KMS `MessageType:RAW`
+  #   * The ED25519\_SHA\_512 signing algorithm requires `MessageType:RAW`.
   #
-  #   * ED25519\_PH\_SHA\_512 signing algorithm requires KMS
-  #     `MessageType:DIGEST`
+  #   * The ED25519\_PH\_SHA\_512 signing algorithm accepts
+  #     `MessageType:RAW` for a full message and `MessageType:PRE_HASH` for
+  #     the 64-byte SHA-512 digest of a message. Both produce the same
+  #     standard HashEdDSA signature. Use `PRE_HASH` to sign messages larger
+  #     than 4096 bytes.
   #
   #   When you specify the ED25519\_PH\_SHA\_512 signing algorithm with
   #   `MessageType:DIGEST`, KMS still performs the SHA-512 prehash described
   #   in [Step 1 of Section 7.8.1 in FIPS 186-5][1]. This means the input is
-  #   hashed twice: once by you and once by KMS.
+  #   hashed twice: once by you and once by KMS. To sign a SHA-512 digest
+  #   without hashing it again, use `MessageType:PRE_HASH`.
   #
   #   When the value of `MessageType` is `DIGEST`, the length of the
   #   `Message` value must match the length of hashed messages for the
@@ -10523,6 +10544,11 @@ class Aws::KMS::Client < ::Seahorse::Client::Base
   #
   #   When the value of `MessageType` is `EXTERNAL_MU` the length of the
   #   `Message` value must be 64 bytes.
+  #
+  #   When the value of `MessageType` is `PRE_HASH`, the signing algorithm
+  #   must be ED25519\_PH\_SHA\_512 and the length of the `Message` value
+  #   must be 64 bytes. In the China Regions, ED25519\_PH\_SHA\_512 supports
+  #   only `MessageType:DIGEST`. `RAW` and `PRE_HASH` are not available.
   #
   #   You can submit a message digest and omit the `MessageType` or specify
   #   `RAW` so the digest is hashed again while signing. However, this can
@@ -10635,7 +10661,7 @@ class Aws::KMS::Client < ::Seahorse::Client::Base
   #   resp = client.sign({
   #     key_id: "KeyIdType", # required
   #     message: "data", # required
-  #     message_type: "RAW", # accepts RAW, DIGEST, EXTERNAL_MU
+  #     message_type: "RAW", # accepts RAW, DIGEST, EXTERNAL_MU, PRE_HASH
   #     grant_tokens: ["GrantTokenType"],
   #     signing_algorithm: "RSASSA_PSS_SHA_256", # required, accepts RSASSA_PSS_SHA_256, RSASSA_PSS_SHA_384, RSASSA_PSS_SHA_512, RSASSA_PKCS1_V1_5_SHA_256, RSASSA_PKCS1_V1_5_SHA_384, RSASSA_PKCS1_V1_5_SHA_512, ECDSA_SHA_256, ECDSA_SHA_384, ECDSA_SHA_512, SM2DSA, ML_DSA_SHAKE_256, ED25519_SHA_512, ED25519_PH_SHA_512
   #     dry_run: false,
@@ -10652,7 +10678,7 @@ class Aws::KMS::Client < ::Seahorse::Client::Base
   # @overload sign(params = {})
   # @param [Hash] params ({})
   #
-  # pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/client.rb:10731
+  # pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/client.rb:10757
   def sign(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
   # Adds or edits tags on a [customer managed key][1].
@@ -10777,7 +10803,7 @@ class Aws::KMS::Client < ::Seahorse::Client::Base
   # @overload tag_resource(params = {})
   # @param [Hash] params ({})
   #
-  # pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/client.rb:10857
+  # pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/client.rb:10883
   def tag_resource(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
   # Deletes tags from a [customer managed key][1]. To delete a tag,
@@ -10876,7 +10902,7 @@ class Aws::KMS::Client < ::Seahorse::Client::Base
   # @overload untag_resource(params = {})
   # @param [Hash] params ({})
   #
-  # pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/client.rb:10957
+  # pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/client.rb:10983
   def untag_resource(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
   # Associates an existing KMS alias with a different KMS key. Each alias
@@ -11007,7 +11033,7 @@ class Aws::KMS::Client < ::Seahorse::Client::Base
   # @overload update_alias(params = {})
   # @param [Hash] params ({})
   #
-  # pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/client.rb:11089
+  # pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/client.rb:11115
   def update_alias(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
   # Changes the properties of a custom key store. You can use this
@@ -11373,7 +11399,7 @@ class Aws::KMS::Client < ::Seahorse::Client::Base
   # @overload update_custom_key_store(params = {})
   # @param [Hash] params ({})
   #
-  # pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/client.rb:11456
+  # pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/client.rb:11482
   def update_custom_key_store(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
   # Updates the description of a KMS key. To see the description of a KMS
@@ -11449,7 +11475,7 @@ class Aws::KMS::Client < ::Seahorse::Client::Base
   # @overload update_key_description(params = {})
   # @param [Hash] params ({})
   #
-  # pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/client.rb:11533
+  # pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/client.rb:11559
   def update_key_description(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
   # Changes the primary key of a multi-Region key.
@@ -11592,7 +11618,7 @@ class Aws::KMS::Client < ::Seahorse::Client::Base
   # @overload update_primary_region(params = {})
   # @param [Hash] params ({})
   #
-  # pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/client.rb:11677
+  # pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/client.rb:11703
   def update_primary_region(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
   # Verifies a digital signature that was generated by the Sign operation.
@@ -11685,7 +11711,8 @@ class Aws::KMS::Client < ::Seahorse::Client::Base
   # @option params [required, String, StringIO, File] :message
   #   Specifies the message that was signed. You can submit a raw message of
   #   up to 4096 bytes, or a hash digest of the message. If you submit a
-  #   digest, use the `MessageType` parameter with a value of `DIGEST`.
+  #   digest, use the `MessageType` parameter with a value of `DIGEST`, or
+  #   `PRE_HASH` for ED25519\_PH\_SHA\_512.
   #
   #   If the message specified here is different from the message that was
   #   signed, the signature verification fails. A message and its hash
@@ -11696,30 +11723,38 @@ class Aws::KMS::Client < ::Seahorse::Client::Base
   #   hashed as part of the signing algorithm. Use `RAW` for unhashed
   #   messages; use `DIGEST` for message digests, which are already hashed;
   #   use `EXTERNAL_MU` for 64-byte representative μ used in ML-DSA signing
-  #   as defined in NIST FIPS 204 Section 6.2.
+  #   as defined in NIST FIPS 204 Section 6.2; use `PRE_HASH` for the
+  #   64-byte SHA-512 digest of a message used in ED25519\_PH\_SHA\_512
+  #   (HashEdDSA) signing as defined in NIST FIPS 186-5 Section 7.8.
   #
   #   When the value of `MessageType` is `RAW`, KMS uses the standard
   #   signing algorithm, which begins with a hash function. When the value
   #   is `DIGEST`, KMS skips the hashing step in the signing algorithm. When
   #   the value is `EXTERNAL_MU` KMS skips the concatenated hashing of the
   #   public key hash and the message done in the ML-DSA signing algorithm.
+  #   When the value is `PRE_HASH`, KMS skips the SHA-512 hash of the
+  #   message done in the HashEdDSA signing algorithm.
   #
-  #   Use the `DIGEST` or `EXTERNAL_MU` value only when the value of the
-  #   `Message` parameter is a message digest. If you use the `DIGEST` value
-  #   with an unhashed message, the security of the signing operation can be
-  #   compromised.
+  #   Use the `DIGEST`, `EXTERNAL_MU`, or `PRE_HASH` value only when the
+  #   value of the `Message` parameter is a message digest. If you use the
+  #   `DIGEST` value with an unhashed message, the security of the signing
+  #   operation can be compromised.
   #
   #   When using ECC\_NIST\_EDWARDS25519 KMS keys:
   #
-  #   * ED25519\_SHA\_512 signing algorithm requires KMS `MessageType:RAW`
+  #   * The ED25519\_SHA\_512 signing algorithm requires `MessageType:RAW`.
   #
-  #   * ED25519\_PH\_SHA\_512 signing algorithm requires KMS
-  #     `MessageType:DIGEST`
+  #   * The ED25519\_PH\_SHA\_512 signing algorithm accepts
+  #     `MessageType:RAW` for a full message and `MessageType:PRE_HASH` for
+  #     the 64-byte SHA-512 digest of a message. Both verify the same
+  #     standard HashEdDSA signature. Use `PRE_HASH` to verify signatures
+  #     over messages larger than 4096 bytes.
   #
   #   When you specify the ED25519\_PH\_SHA\_512 signing algorithm with
   #   `MessageType:DIGEST`, KMS still performs the SHA-512 prehash described
   #   in [Step 1 of Section 7.8.1 in FIPS 186-5][1]. This means the input is
-  #   hashed twice: once by you and once by KMS.
+  #   hashed twice: once by you and once by KMS. To verify a signature over
+  #   a SHA-512 digest without hashing it again, use `MessageType:PRE_HASH`.
   #
   #   When the value of `MessageType` is `DIGEST`, the length of the
   #   `Message` value must match the length of hashed messages for the
@@ -11727,6 +11762,11 @@ class Aws::KMS::Client < ::Seahorse::Client::Base
   #
   #   When the value of `MessageType` is `EXTERNAL_MU` the length of the
   #   `Message` value must be 64 bytes.
+  #
+  #   When the value of `MessageType` is `PRE_HASH`, the signing algorithm
+  #   must be ED25519\_PH\_SHA\_512 and the length of the `Message` value
+  #   must be 64 bytes. In the China Regions, ED25519\_PH\_SHA\_512 supports
+  #   only `MessageType:DIGEST`. `RAW` and `PRE_HASH` are not available.
   #
   #   You can submit a message digest and omit the `MessageType` or specify
   #   `RAW` so the digest is hashed again while signing. However, if the
@@ -11840,7 +11880,7 @@ class Aws::KMS::Client < ::Seahorse::Client::Base
   #   resp = client.verify({
   #     key_id: "KeyIdType", # required
   #     message: "data", # required
-  #     message_type: "RAW", # accepts RAW, DIGEST, EXTERNAL_MU
+  #     message_type: "RAW", # accepts RAW, DIGEST, EXTERNAL_MU, PRE_HASH
   #     signature: "data", # required
   #     signing_algorithm: "RSASSA_PSS_SHA_256", # required, accepts RSASSA_PSS_SHA_256, RSASSA_PSS_SHA_384, RSASSA_PSS_SHA_512, RSASSA_PKCS1_V1_5_SHA_256, RSASSA_PKCS1_V1_5_SHA_384, RSASSA_PKCS1_V1_5_SHA_512, ECDSA_SHA_256, ECDSA_SHA_384, ECDSA_SHA_512, SM2DSA, ML_DSA_SHAKE_256, ED25519_SHA_512, ED25519_PH_SHA_512
   #     grant_tokens: ["GrantTokenType"],
@@ -11858,7 +11898,7 @@ class Aws::KMS::Client < ::Seahorse::Client::Base
   # @overload verify(params = {})
   # @param [Hash] params ({})
   #
-  # pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/client.rb:11944
+  # pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/client.rb:11984
   def verify(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
   # Verifies the hash-based message authentication code (HMAC) for a
@@ -11997,24 +12037,24 @@ class Aws::KMS::Client < ::Seahorse::Client::Base
   # @overload verify_mac(params = {})
   # @param [Hash] params ({})
   #
-  # pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/client.rb:12084
+  # pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/client.rb:12124
   def verify_mac(params = T.unsafe(nil), options = T.unsafe(nil)); end
 
   # @api private
   # @deprecated
   #
-  # pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/client.rb:12113
+  # pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/client.rb:12153
   def waiter_names; end
 
   class << self
     # @api private
     #
-    # pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/client.rb:12123
+    # pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/client.rb:12163
     def errors_module; end
 
     # @api private
     #
-    # pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/client.rb:12120
+    # pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/client.rb:12160
     def identifier; end
   end
 end
@@ -14755,10 +14795,14 @@ Aws::KMS::Types::CreateGrantResponse::SENSITIVE = T.let(T.unsafe(nil), Array)
 #       * **Note:** For ECC\_NIST\_EDWARDS25519 KMS keys, the
 #         ED25519\_SHA\_512 signing algorithm requires [
 #         `MessageType:RAW`
-#         ](kms/latest/APIReference/API_Sign.html#KMS-Sign-request-MessageType),
-#         while ED25519\_PH\_SHA\_512 requires [ `MessageType:DIGEST`
 #         ](kms/latest/APIReference/API_Sign.html#KMS-Sign-request-MessageType).
-#         These message types cannot be used interchangeably.
+#         The ED25519\_PH\_SHA\_512 signing algorithm accepts
+#         `MessageType:RAW` for a full message. It also accepts
+#         `MessageType:PRE_HASH` for the SHA-512 digest of a message.
+#         With `MessageType:DIGEST`, ED25519\_PH\_SHA\_512 hashes the
+#         input again. In the China Regions, ED25519\_PH\_SHA\_512
+#         supports only `MessageType:DIGEST`. `RAW` and `PRE_HASH` are
+#         not available.
 #
 #       ^
 #   * Other asymmetric elliptic curve key pairs (signing and
@@ -14981,12 +15025,12 @@ Aws::KMS::Types::CreateGrantResponse::SENSITIVE = T.let(T.unsafe(nil), Array)
 #
 # @see http://docs.aws.amazon.com/goto/WebAPI/kms-2014-11-01/CreateKeyRequest AWS API Documentation
 #
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:1245
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:1249
 class Aws::KMS::Types::CreateKeyRequest < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:1257
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:1261
 Aws::KMS::Types::CreateKeyRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 
 # @!attribute [rw] key_metadata
@@ -14995,12 +15039,12 @@ Aws::KMS::Types::CreateKeyRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 #
 # @see http://docs.aws.amazon.com/goto/WebAPI/kms-2014-11-01/CreateKeyResponse AWS API Documentation
 #
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:1267
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:1271
 class Aws::KMS::Types::CreateKeyResponse < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:1269
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:1273
 Aws::KMS::Types::CreateKeyResponse::SENSITIVE = T.let(T.unsafe(nil), Array)
 
 # The request was rejected because the custom key store contains KMS
@@ -15013,12 +15057,12 @@ Aws::KMS::Types::CreateKeyResponse::SENSITIVE = T.let(T.unsafe(nil), Array)
 #
 # @see http://docs.aws.amazon.com/goto/WebAPI/kms-2014-11-01/CustomKeyStoreHasCMKsException AWS API Documentation
 #
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:1283
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:1287
 class Aws::KMS::Types::CustomKeyStoreHasCMKsException < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:1285
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:1289
 Aws::KMS::Types::CustomKeyStoreHasCMKsException::SENSITIVE = T.let(T.unsafe(nil), Array)
 
 # The request was rejected because of the `ConnectionState` of the
@@ -15058,12 +15102,12 @@ Aws::KMS::Types::CustomKeyStoreHasCMKsException::SENSITIVE = T.let(T.unsafe(nil)
 #
 # @see http://docs.aws.amazon.com/goto/WebAPI/kms-2014-11-01/CustomKeyStoreInvalidStateException AWS API Documentation
 #
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:1326
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:1330
 class Aws::KMS::Types::CustomKeyStoreInvalidStateException < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:1328
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:1332
 Aws::KMS::Types::CustomKeyStoreInvalidStateException::SENSITIVE = T.let(T.unsafe(nil), Array)
 
 # The request was rejected because the specified custom key store name
@@ -15075,12 +15119,12 @@ Aws::KMS::Types::CustomKeyStoreInvalidStateException::SENSITIVE = T.let(T.unsafe
 #
 # @see http://docs.aws.amazon.com/goto/WebAPI/kms-2014-11-01/CustomKeyStoreNameInUseException AWS API Documentation
 #
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:1341
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:1345
 class Aws::KMS::Types::CustomKeyStoreNameInUseException < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:1343
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:1347
 Aws::KMS::Types::CustomKeyStoreNameInUseException::SENSITIVE = T.let(T.unsafe(nil), Array)
 
 # The request was rejected because KMS cannot find a custom key store
@@ -15091,12 +15135,12 @@ Aws::KMS::Types::CustomKeyStoreNameInUseException::SENSITIVE = T.let(T.unsafe(ni
 #
 # @see http://docs.aws.amazon.com/goto/WebAPI/kms-2014-11-01/CustomKeyStoreNotFoundException AWS API Documentation
 #
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:1355
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:1359
 class Aws::KMS::Types::CustomKeyStoreNotFoundException < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:1357
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:1361
 Aws::KMS::Types::CustomKeyStoreNotFoundException::SENSITIVE = T.let(T.unsafe(nil), Array)
 
 # Contains information about each custom key store in the custom key
@@ -15348,12 +15392,12 @@ Aws::KMS::Types::CustomKeyStoreNotFoundException::SENSITIVE = T.let(T.unsafe(nil
 #
 # @see http://docs.aws.amazon.com/goto/WebAPI/kms-2014-11-01/CustomKeyStoresListEntry AWS API Documentation
 #
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:1610
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:1614
 class Aws::KMS::Types::CustomKeyStoresListEntry < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:1620
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:1624
 Aws::KMS::Types::CustomKeyStoresListEntry::SENSITIVE = T.let(T.unsafe(nil), Array)
 
 # @!attribute [rw] key_id
@@ -15422,12 +15466,12 @@ Aws::KMS::Types::CustomKeyStoresListEntry::SENSITIVE = T.let(T.unsafe(nil), Arra
 #
 # @see http://docs.aws.amazon.com/goto/WebAPI/kms-2014-11-01/DecapsulateRequest AWS API Documentation
 #
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:1690
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:1694
 class Aws::KMS::Types::DecapsulateRequest < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:1696
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:1700
 Aws::KMS::Types::DecapsulateRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 
 # @!attribute [rw] key_id
@@ -15449,12 +15493,12 @@ Aws::KMS::Types::DecapsulateRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 #
 # @see http://docs.aws.amazon.com/goto/WebAPI/kms-2014-11-01/DecapsulateResponse AWS API Documentation
 #
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:1719
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:1723
 class Aws::KMS::Types::DecapsulateResponse < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:1723
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:1727
 Aws::KMS::Types::DecapsulateResponse::SENSITIVE = T.let(T.unsafe(nil), Array)
 
 # @!attribute [rw] ciphertext_blob
@@ -15611,12 +15655,12 @@ Aws::KMS::Types::DecapsulateResponse::SENSITIVE = T.let(T.unsafe(nil), Array)
 #
 # @see http://docs.aws.amazon.com/goto/WebAPI/kms-2014-11-01/DecryptRequest AWS API Documentation
 #
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:1881
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:1885
 class Aws::KMS::Types::DecryptRequest < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:1890
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:1894
 Aws::KMS::Types::DecryptRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 
 # @!attribute [rw] key_id
@@ -15668,12 +15712,12 @@ Aws::KMS::Types::DecryptRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 #
 # @see http://docs.aws.amazon.com/goto/WebAPI/kms-2014-11-01/DecryptResponse AWS API Documentation
 #
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:1943
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:1947
 class Aws::KMS::Types::DecryptResponse < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:1949
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:1953
 Aws::KMS::Types::DecryptResponse::SENSITIVE = T.let(T.unsafe(nil), Array)
 
 # @!attribute [rw] alias_name
@@ -15683,12 +15727,12 @@ Aws::KMS::Types::DecryptResponse::SENSITIVE = T.let(T.unsafe(nil), Array)
 #
 # @see http://docs.aws.amazon.com/goto/WebAPI/kms-2014-11-01/DeleteAliasRequest AWS API Documentation
 #
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:1960
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:1964
 class Aws::KMS::Types::DeleteAliasRequest < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:1962
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:1966
 Aws::KMS::Types::DeleteAliasRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 
 # @!attribute [rw] custom_key_store_id
@@ -15698,17 +15742,17 @@ Aws::KMS::Types::DeleteAliasRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 #
 # @see http://docs.aws.amazon.com/goto/WebAPI/kms-2014-11-01/DeleteCustomKeyStoreRequest AWS API Documentation
 #
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:1973
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:1977
 class Aws::KMS::Types::DeleteCustomKeyStoreRequest < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:1975
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:1979
 Aws::KMS::Types::DeleteCustomKeyStoreRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 
 # @see http://docs.aws.amazon.com/goto/WebAPI/kms-2014-11-01/DeleteCustomKeyStoreResponse AWS API Documentation
 #
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:1981
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:1985
 class Aws::KMS::Types::DeleteCustomKeyStoreResponse < ::Aws::EmptyStructure; end
 
 # @!attribute [rw] key_id
@@ -15740,12 +15784,12 @@ class Aws::KMS::Types::DeleteCustomKeyStoreResponse < ::Aws::EmptyStructure; end
 #
 # @see http://docs.aws.amazon.com/goto/WebAPI/kms-2014-11-01/DeleteImportedKeyMaterialRequest AWS API Documentation
 #
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:2012
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:2016
 class Aws::KMS::Types::DeleteImportedKeyMaterialRequest < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:2015
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:2019
 Aws::KMS::Types::DeleteImportedKeyMaterialRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 
 # @!attribute [rw] key_id
@@ -15763,12 +15807,12 @@ Aws::KMS::Types::DeleteImportedKeyMaterialRequest::SENSITIVE = T.let(T.unsafe(ni
 #
 # @see http://docs.aws.amazon.com/goto/WebAPI/kms-2014-11-01/DeleteImportedKeyMaterialResponse AWS API Documentation
 #
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:2034
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:2038
 class Aws::KMS::Types::DeleteImportedKeyMaterialResponse < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:2037
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:2041
 Aws::KMS::Types::DeleteImportedKeyMaterialResponse::SENSITIVE = T.let(T.unsafe(nil), Array)
 
 # The system timed out while trying to fulfill the request. You can
@@ -15779,12 +15823,12 @@ Aws::KMS::Types::DeleteImportedKeyMaterialResponse::SENSITIVE = T.let(T.unsafe(n
 #
 # @see http://docs.aws.amazon.com/goto/WebAPI/kms-2014-11-01/DependencyTimeoutException AWS API Documentation
 #
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:2049
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:2053
 class Aws::KMS::Types::DependencyTimeoutException < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:2051
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:2055
 Aws::KMS::Types::DependencyTimeoutException::SENSITIVE = T.let(T.unsafe(nil), Array)
 
 # @!attribute [rw] key_id
@@ -15912,12 +15956,12 @@ Aws::KMS::Types::DependencyTimeoutException::SENSITIVE = T.let(T.unsafe(nil), Ar
 #
 # @see http://docs.aws.amazon.com/goto/WebAPI/kms-2014-11-01/DeriveSharedSecretRequest AWS API Documentation
 #
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:2180
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:2184
 class Aws::KMS::Types::DeriveSharedSecretRequest < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:2187
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:2191
 Aws::KMS::Types::DeriveSharedSecretRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 
 # @!attribute [rw] key_id
@@ -15969,12 +16013,12 @@ Aws::KMS::Types::DeriveSharedSecretRequest::SENSITIVE = T.let(T.unsafe(nil), Arr
 #
 # @see http://docs.aws.amazon.com/goto/WebAPI/kms-2014-11-01/DeriveSharedSecretResponse AWS API Documentation
 #
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:2240
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:2244
 class Aws::KMS::Types::DeriveSharedSecretResponse < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:2246
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:2250
 Aws::KMS::Types::DeriveSharedSecretResponse::SENSITIVE = T.let(T.unsafe(nil), Array)
 
 # @!attribute [rw] custom_key_store_id
@@ -16011,12 +16055,12 @@ Aws::KMS::Types::DeriveSharedSecretResponse::SENSITIVE = T.let(T.unsafe(nil), Ar
 #
 # @see http://docs.aws.amazon.com/goto/WebAPI/kms-2014-11-01/DescribeCustomKeyStoresRequest AWS API Documentation
 #
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:2284
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:2288
 class Aws::KMS::Types::DescribeCustomKeyStoresRequest < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:2289
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:2293
 Aws::KMS::Types::DescribeCustomKeyStoresRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 
 # @!attribute [rw] custom_key_stores
@@ -16037,12 +16081,12 @@ Aws::KMS::Types::DescribeCustomKeyStoresRequest::SENSITIVE = T.let(T.unsafe(nil)
 #
 # @see http://docs.aws.amazon.com/goto/WebAPI/kms-2014-11-01/DescribeCustomKeyStoresResponse AWS API Documentation
 #
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:2311
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:2315
 class Aws::KMS::Types::DescribeCustomKeyStoresResponse < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:2315
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:2319
 Aws::KMS::Types::DescribeCustomKeyStoresResponse::SENSITIVE = T.let(T.unsafe(nil), Array)
 
 # @!attribute [rw] key_id
@@ -16093,12 +16137,12 @@ Aws::KMS::Types::DescribeCustomKeyStoresResponse::SENSITIVE = T.let(T.unsafe(nil
 #
 # @see http://docs.aws.amazon.com/goto/WebAPI/kms-2014-11-01/DescribeKeyRequest AWS API Documentation
 #
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:2367
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:2371
 class Aws::KMS::Types::DescribeKeyRequest < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:2370
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:2374
 Aws::KMS::Types::DescribeKeyRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 
 # @!attribute [rw] key_metadata
@@ -16107,12 +16151,12 @@ Aws::KMS::Types::DescribeKeyRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 #
 # @see http://docs.aws.amazon.com/goto/WebAPI/kms-2014-11-01/DescribeKeyResponse AWS API Documentation
 #
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:2380
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:2384
 class Aws::KMS::Types::DescribeKeyResponse < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:2382
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:2386
 Aws::KMS::Types::DescribeKeyResponse::SENSITIVE = T.let(T.unsafe(nil), Array)
 
 # @!attribute [rw] key_id
@@ -16133,12 +16177,12 @@ Aws::KMS::Types::DescribeKeyResponse::SENSITIVE = T.let(T.unsafe(nil), Array)
 #
 # @see http://docs.aws.amazon.com/goto/WebAPI/kms-2014-11-01/DisableKeyRequest AWS API Documentation
 #
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:2404
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:2408
 class Aws::KMS::Types::DisableKeyRequest < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:2406
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:2410
 Aws::KMS::Types::DisableKeyRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 
 # @!attribute [rw] key_id
@@ -16169,12 +16213,12 @@ Aws::KMS::Types::DisableKeyRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 #
 # @see http://docs.aws.amazon.com/goto/WebAPI/kms-2014-11-01/DisableKeyRotationRequest AWS API Documentation
 #
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:2438
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:2442
 class Aws::KMS::Types::DisableKeyRotationRequest < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:2440
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:2444
 Aws::KMS::Types::DisableKeyRotationRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 
 # The request was rejected because the specified KMS key is not enabled.
@@ -16184,12 +16228,12 @@ Aws::KMS::Types::DisableKeyRotationRequest::SENSITIVE = T.let(T.unsafe(nil), Arr
 #
 # @see http://docs.aws.amazon.com/goto/WebAPI/kms-2014-11-01/DisabledException AWS API Documentation
 #
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:2451
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:2455
 class Aws::KMS::Types::DisabledException < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:2453
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:2457
 Aws::KMS::Types::DisabledException::SENSITIVE = T.let(T.unsafe(nil), Array)
 
 # @!attribute [rw] custom_key_store_id
@@ -16200,17 +16244,17 @@ Aws::KMS::Types::DisabledException::SENSITIVE = T.let(T.unsafe(nil), Array)
 #
 # @see http://docs.aws.amazon.com/goto/WebAPI/kms-2014-11-01/DisconnectCustomKeyStoreRequest AWS API Documentation
 #
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:2465
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:2469
 class Aws::KMS::Types::DisconnectCustomKeyStoreRequest < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:2467
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:2471
 Aws::KMS::Types::DisconnectCustomKeyStoreRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 
 # @see http://docs.aws.amazon.com/goto/WebAPI/kms-2014-11-01/DisconnectCustomKeyStoreResponse AWS API Documentation
 #
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:2473
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:2477
 class Aws::KMS::Types::DisconnectCustomKeyStoreResponse < ::Aws::EmptyStructure; end
 
 # The request was rejected because the DryRun parameter was specified.
@@ -16220,12 +16264,12 @@ class Aws::KMS::Types::DisconnectCustomKeyStoreResponse < ::Aws::EmptyStructure;
 #
 # @see http://docs.aws.amazon.com/goto/WebAPI/kms-2014-11-01/DryRunOperationException AWS API Documentation
 #
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:2482
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:2486
 class Aws::KMS::Types::DryRunOperationException < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:2484
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:2488
 Aws::KMS::Types::DryRunOperationException::SENSITIVE = T.let(T.unsafe(nil), Array)
 
 # @!attribute [rw] key_id
@@ -16246,12 +16290,12 @@ Aws::KMS::Types::DryRunOperationException::SENSITIVE = T.let(T.unsafe(nil), Arra
 #
 # @see http://docs.aws.amazon.com/goto/WebAPI/kms-2014-11-01/EnableKeyRequest AWS API Documentation
 #
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:2506
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:2510
 class Aws::KMS::Types::EnableKeyRequest < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:2508
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:2512
 Aws::KMS::Types::EnableKeyRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 
 # @!attribute [rw] key_id
@@ -16304,12 +16348,12 @@ Aws::KMS::Types::EnableKeyRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 #
 # @see http://docs.aws.amazon.com/goto/WebAPI/kms-2014-11-01/EnableKeyRotationRequest AWS API Documentation
 #
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:2562
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:2566
 class Aws::KMS::Types::EnableKeyRotationRequest < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:2565
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:2569
 Aws::KMS::Types::EnableKeyRotationRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 
 # @!attribute [rw] key_id
@@ -16374,12 +16418,12 @@ Aws::KMS::Types::EnableKeyRotationRequest::SENSITIVE = T.let(T.unsafe(nil), Arra
 #
 # @see http://docs.aws.amazon.com/goto/WebAPI/kms-2014-11-01/EncapsulateRequest AWS API Documentation
 #
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:2631
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:2635
 class Aws::KMS::Types::EncapsulateRequest < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:2636
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:2640
 Aws::KMS::Types::EncapsulateRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 
 # @!attribute [rw] key_id
@@ -16412,12 +16456,12 @@ Aws::KMS::Types::EncapsulateRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 #
 # @see http://docs.aws.amazon.com/goto/WebAPI/kms-2014-11-01/EncapsulateResponse AWS API Documentation
 #
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:2670
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:2674
 class Aws::KMS::Types::EncapsulateResponse < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:2675
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:2679
 Aws::KMS::Types::EncapsulateResponse::SENSITIVE = T.let(T.unsafe(nil), Array)
 
 # @!attribute [rw] key_id
@@ -16519,12 +16563,12 @@ Aws::KMS::Types::EncapsulateResponse::SENSITIVE = T.let(T.unsafe(nil), Array)
 #
 # @see http://docs.aws.amazon.com/goto/WebAPI/kms-2014-11-01/EncryptRequest AWS API Documentation
 #
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:2778
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:2782
 class Aws::KMS::Types::EncryptRequest < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:2785
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:2789
 Aws::KMS::Types::EncryptRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 
 # @!attribute [rw] ciphertext_blob
@@ -16548,12 +16592,12 @@ Aws::KMS::Types::EncryptRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 #
 # @see http://docs.aws.amazon.com/goto/WebAPI/kms-2014-11-01/EncryptResponse AWS API Documentation
 #
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:2810
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:2814
 class Aws::KMS::Types::EncryptResponse < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:2814
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:2818
 Aws::KMS::Types::EncryptResponse::SENSITIVE = T.let(T.unsafe(nil), Array)
 
 # The request was rejected because the specified import token is
@@ -16566,12 +16610,12 @@ Aws::KMS::Types::EncryptResponse::SENSITIVE = T.let(T.unsafe(nil), Array)
 #
 # @see http://docs.aws.amazon.com/goto/WebAPI/kms-2014-11-01/ExpiredImportTokenException AWS API Documentation
 #
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:2828
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:2832
 class Aws::KMS::Types::ExpiredImportTokenException < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:2830
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:2834
 Aws::KMS::Types::ExpiredImportTokenException::SENSITIVE = T.let(T.unsafe(nil), Array)
 
 # @!attribute [rw] encryption_context
@@ -16628,13 +16672,15 @@ Aws::KMS::Types::ExpiredImportTokenException::SENSITIVE = T.let(T.unsafe(nil), A
 # @!attribute [rw] key_pair_spec
 #   Determines the type of data key pair that is generated.
 #
-#   The KMS rule that restricts the use of asymmetric RSA and SM2 KMS
-#   keys to encrypt and decrypt or to sign and verify (but not both),
-#   the rule that permits you to use ECC KMS keys only to sign and
-#   verify, and the rule that permits you to use ML-DSA key pairs to
-#   sign and verify only are not effective on data key pairs, which are
-#   used outside of KMS. The SM2 key spec is only available in China
-#   Regions. The ML-KEM key specs are not available in China Regions.
+#   RSA KMS keys can be used for either encryption and decryption or
+#   signing and verification. ECC KMS keys can be used for signing and
+#   verification or, for supported key specs, key agreement. SM2 KMS
+#   keys can be used for encryption and decryption, signing and
+#   verification, or key agreement. Each KMS key is limited to one of
+#   these usages, but these restrictions do not apply to data key pairs,
+#   which are used outside of KMS. The SM2 key spec is only available in
+#   the China Regions. The ML-KEM and ML-DSA key specs are not available
+#   in the China Regions.
 #   @return [String]
 #
 # @!attribute [rw] grant_tokens
@@ -16703,12 +16749,12 @@ Aws::KMS::Types::ExpiredImportTokenException::SENSITIVE = T.let(T.unsafe(nil), A
 #
 # @see http://docs.aws.amazon.com/goto/WebAPI/kms-2014-11-01/GenerateDataKeyPairRequest AWS API Documentation
 #
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:2963
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:2969
 class Aws::KMS::Types::GenerateDataKeyPairRequest < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:2970
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:2976
 Aws::KMS::Types::GenerateDataKeyPairRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 
 # @!attribute [rw] private_key_ciphertext_blob
@@ -16769,12 +16815,12 @@ Aws::KMS::Types::GenerateDataKeyPairRequest::SENSITIVE = T.let(T.unsafe(nil), Ar
 #
 # @see http://docs.aws.amazon.com/goto/WebAPI/kms-2014-11-01/GenerateDataKeyPairResponse AWS API Documentation
 #
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:3032
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:3038
 class Aws::KMS::Types::GenerateDataKeyPairResponse < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:3040
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:3046
 Aws::KMS::Types::GenerateDataKeyPairResponse::SENSITIVE = T.let(T.unsafe(nil), Array)
 
 # @!attribute [rw] encryption_context
@@ -16831,13 +16877,15 @@ Aws::KMS::Types::GenerateDataKeyPairResponse::SENSITIVE = T.let(T.unsafe(nil), A
 # @!attribute [rw] key_pair_spec
 #   Determines the type of data key pair that is generated.
 #
-#   The KMS rule that restricts the use of asymmetric RSA and SM2 KMS
-#   keys to encrypt and decrypt or to sign and verify (but not both),
-#   the rule that permits you to use ECC KMS keys only to sign and
-#   verify, and the rule that permits you to use ML-DSA key pairs to
-#   sign and verify only are not effective on data key pairs, which are
-#   used outside of KMS. The SM2 key spec is only available in China
-#   Regions. The ML-KEM key specs are not available in China Regions.
+#   RSA KMS keys can be used for either encryption and decryption or
+#   signing and verification. ECC KMS keys can be used for signing and
+#   verification or, for supported key specs, key agreement. SM2 KMS
+#   keys can be used for encryption and decryption, signing and
+#   verification, or key agreement. Each KMS key is limited to one of
+#   these usages, but these restrictions do not apply to data key pairs,
+#   which are used outside of KMS. The SM2 key spec is only available in
+#   the China Regions. The ML-KEM and ML-DSA key specs are not available
+#   in the China Regions.
 #   @return [String]
 #
 # @!attribute [rw] grant_tokens
@@ -16868,12 +16916,12 @@ Aws::KMS::Types::GenerateDataKeyPairResponse::SENSITIVE = T.let(T.unsafe(nil), A
 #
 # @see http://docs.aws.amazon.com/goto/WebAPI/kms-2014-11-01/GenerateDataKeyPairWithoutPlaintextRequest AWS API Documentation
 #
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:3135
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:3143
 class Aws::KMS::Types::GenerateDataKeyPairWithoutPlaintextRequest < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:3141
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:3149
 Aws::KMS::Types::GenerateDataKeyPairWithoutPlaintextRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 
 # @!attribute [rw] private_key_ciphertext_blob
@@ -16907,12 +16955,12 @@ Aws::KMS::Types::GenerateDataKeyPairWithoutPlaintextRequest::SENSITIVE = T.let(T
 #
 # @see http://docs.aws.amazon.com/goto/WebAPI/kms-2014-11-01/GenerateDataKeyPairWithoutPlaintextResponse AWS API Documentation
 #
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:3176
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:3184
 class Aws::KMS::Types::GenerateDataKeyPairWithoutPlaintextResponse < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:3182
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:3190
 Aws::KMS::Types::GenerateDataKeyPairWithoutPlaintextResponse::SENSITIVE = T.let(T.unsafe(nil), Array)
 
 # @!attribute [rw] key_id
@@ -17045,12 +17093,12 @@ Aws::KMS::Types::GenerateDataKeyPairWithoutPlaintextResponse::SENSITIVE = T.let(
 #
 # @see http://docs.aws.amazon.com/goto/WebAPI/kms-2014-11-01/GenerateDataKeyRequest AWS API Documentation
 #
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:3316
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:3324
 class Aws::KMS::Types::GenerateDataKeyRequest < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:3324
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:3332
 Aws::KMS::Types::GenerateDataKeyRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 
 # @!attribute [rw] ciphertext_blob
@@ -17104,12 +17152,12 @@ Aws::KMS::Types::GenerateDataKeyRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 #
 # @see http://docs.aws.amazon.com/goto/WebAPI/kms-2014-11-01/GenerateDataKeyResponse AWS API Documentation
 #
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:3379
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:3387
 class Aws::KMS::Types::GenerateDataKeyResponse < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:3385
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:3393
 Aws::KMS::Types::GenerateDataKeyResponse::SENSITIVE = T.let(T.unsafe(nil), Array)
 
 # @!attribute [rw] key_id
@@ -17203,12 +17251,12 @@ Aws::KMS::Types::GenerateDataKeyResponse::SENSITIVE = T.let(T.unsafe(nil), Array
 #
 # @see http://docs.aws.amazon.com/goto/WebAPI/kms-2014-11-01/GenerateDataKeyWithoutPlaintextRequest AWS API Documentation
 #
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:3480
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:3488
 class Aws::KMS::Types::GenerateDataKeyWithoutPlaintextRequest < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:3487
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:3495
 Aws::KMS::Types::GenerateDataKeyWithoutPlaintextRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 
 # @!attribute [rw] ciphertext_blob
@@ -17232,12 +17280,12 @@ Aws::KMS::Types::GenerateDataKeyWithoutPlaintextRequest::SENSITIVE = T.let(T.uns
 #
 # @see http://docs.aws.amazon.com/goto/WebAPI/kms-2014-11-01/GenerateDataKeyWithoutPlaintextResponse AWS API Documentation
 #
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:3512
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:3520
 class Aws::KMS::Types::GenerateDataKeyWithoutPlaintextResponse < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:3516
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:3524
 Aws::KMS::Types::GenerateDataKeyWithoutPlaintextResponse::SENSITIVE = T.let(T.unsafe(nil), Array)
 
 # @!attribute [rw] message
@@ -17297,12 +17345,12 @@ Aws::KMS::Types::GenerateDataKeyWithoutPlaintextResponse::SENSITIVE = T.let(T.un
 #
 # @see http://docs.aws.amazon.com/goto/WebAPI/kms-2014-11-01/GenerateMacRequest AWS API Documentation
 #
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:3577
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:3585
 class Aws::KMS::Types::GenerateMacRequest < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:3583
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:3591
 Aws::KMS::Types::GenerateMacRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 
 # @!attribute [rw] mac
@@ -17326,12 +17374,12 @@ Aws::KMS::Types::GenerateMacRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 #
 # @see http://docs.aws.amazon.com/goto/WebAPI/kms-2014-11-01/GenerateMacResponse AWS API Documentation
 #
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:3608
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:3616
 class Aws::KMS::Types::GenerateMacResponse < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:3612
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:3620
 Aws::KMS::Types::GenerateMacResponse::SENSITIVE = T.let(T.unsafe(nil), Array)
 
 # @!attribute [rw] number_of_bytes
@@ -17380,12 +17428,12 @@ Aws::KMS::Types::GenerateMacResponse::SENSITIVE = T.let(T.unsafe(nil), Array)
 #
 # @see http://docs.aws.amazon.com/goto/WebAPI/kms-2014-11-01/GenerateRandomRequest AWS API Documentation
 #
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:3662
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:3670
 class Aws::KMS::Types::GenerateRandomRequest < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:3666
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:3674
 Aws::KMS::Types::GenerateRandomRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 
 # @!attribute [rw] plaintext
@@ -17417,12 +17465,12 @@ Aws::KMS::Types::GenerateRandomRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 #
 # @see http://docs.aws.amazon.com/goto/WebAPI/kms-2014-11-01/GenerateRandomResponse AWS API Documentation
 #
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:3699
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:3707
 class Aws::KMS::Types::GenerateRandomResponse < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:3702
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:3710
 Aws::KMS::Types::GenerateRandomResponse::SENSITIVE = T.let(T.unsafe(nil), Array)
 
 # @!attribute [rw] key_id
@@ -17444,12 +17492,12 @@ Aws::KMS::Types::GenerateRandomResponse::SENSITIVE = T.let(T.unsafe(nil), Array)
 #
 # @see http://docs.aws.amazon.com/goto/WebAPI/kms-2014-11-01/GetKeyLastUsageRequest AWS API Documentation
 #
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:3725
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:3733
 class Aws::KMS::Types::GetKeyLastUsageRequest < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:3727
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:3735
 Aws::KMS::Types::GetKeyLastUsageRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 
 # @!attribute [rw] key_id
@@ -17473,12 +17521,12 @@ Aws::KMS::Types::GetKeyLastUsageRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 #
 # @see http://docs.aws.amazon.com/goto/WebAPI/kms-2014-11-01/GetKeyLastUsageResponse AWS API Documentation
 #
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:3752
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:3760
 class Aws::KMS::Types::GetKeyLastUsageResponse < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:3757
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:3765
 Aws::KMS::Types::GetKeyLastUsageResponse::SENSITIVE = T.let(T.unsafe(nil), Array)
 
 # @!attribute [rw] key_id
@@ -17509,12 +17557,12 @@ Aws::KMS::Types::GetKeyLastUsageResponse::SENSITIVE = T.let(T.unsafe(nil), Array
 #
 # @see http://docs.aws.amazon.com/goto/WebAPI/kms-2014-11-01/GetKeyPolicyRequest AWS API Documentation
 #
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:3789
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:3797
 class Aws::KMS::Types::GetKeyPolicyRequest < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:3792
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:3800
 Aws::KMS::Types::GetKeyPolicyRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 
 # @!attribute [rw] policy
@@ -17536,12 +17584,12 @@ Aws::KMS::Types::GetKeyPolicyRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 #
 # @see http://docs.aws.amazon.com/goto/WebAPI/kms-2014-11-01/GetKeyPolicyResponse AWS API Documentation
 #
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:3815
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:3823
 class Aws::KMS::Types::GetKeyPolicyResponse < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:3818
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:3826
 Aws::KMS::Types::GetKeyPolicyResponse::SENSITIVE = T.let(T.unsafe(nil), Array)
 
 # @!attribute [rw] key_id
@@ -17564,12 +17612,12 @@ Aws::KMS::Types::GetKeyPolicyResponse::SENSITIVE = T.let(T.unsafe(nil), Array)
 #
 # @see http://docs.aws.amazon.com/goto/WebAPI/kms-2014-11-01/GetKeyRotationStatusRequest AWS API Documentation
 #
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:3842
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:3850
 class Aws::KMS::Types::GetKeyRotationStatusRequest < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:3844
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:3852
 Aws::KMS::Types::GetKeyRotationStatusRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 
 # @!attribute [rw] key_rotation_enabled
@@ -17603,12 +17651,12 @@ Aws::KMS::Types::GetKeyRotationStatusRequest::SENSITIVE = T.let(T.unsafe(nil), A
 #
 # @see http://docs.aws.amazon.com/goto/WebAPI/kms-2014-11-01/GetKeyRotationStatusResponse AWS API Documentation
 #
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:3879
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:3887
 class Aws::KMS::Types::GetKeyRotationStatusResponse < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:3885
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:3893
 Aws::KMS::Types::GetKeyRotationStatusResponse::SENSITIVE = T.let(T.unsafe(nil), Array)
 
 # @!attribute [rw] key_id
@@ -17689,12 +17737,12 @@ Aws::KMS::Types::GetKeyRotationStatusResponse::SENSITIVE = T.let(T.unsafe(nil), 
 #
 # @see http://docs.aws.amazon.com/goto/WebAPI/kms-2014-11-01/GetParametersForImportRequest AWS API Documentation
 #
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:3967
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:3975
 class Aws::KMS::Types::GetParametersForImportRequest < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:3971
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:3979
 Aws::KMS::Types::GetParametersForImportRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 
 # @!attribute [rw] key_id
@@ -17725,12 +17773,12 @@ Aws::KMS::Types::GetParametersForImportRequest::SENSITIVE = T.let(T.unsafe(nil),
 #
 # @see http://docs.aws.amazon.com/goto/WebAPI/kms-2014-11-01/GetParametersForImportResponse AWS API Documentation
 #
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:4003
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:4011
 class Aws::KMS::Types::GetParametersForImportResponse < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:4008
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:4016
 Aws::KMS::Types::GetParametersForImportResponse::SENSITIVE = T.let(T.unsafe(nil), Array)
 
 # @!attribute [rw] key_id
@@ -17772,12 +17820,12 @@ Aws::KMS::Types::GetParametersForImportResponse::SENSITIVE = T.let(T.unsafe(nil)
 #
 # @see http://docs.aws.amazon.com/goto/WebAPI/kms-2014-11-01/GetPublicKeyRequest AWS API Documentation
 #
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:4051
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:4059
 class Aws::KMS::Types::GetPublicKeyRequest < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:4054
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:4062
 Aws::KMS::Types::GetPublicKeyRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 
 # @!attribute [rw] key_id
@@ -17857,12 +17905,12 @@ Aws::KMS::Types::GetPublicKeyRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 #
 # @see http://docs.aws.amazon.com/goto/WebAPI/kms-2014-11-01/GetPublicKeyResponse AWS API Documentation
 #
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:4135
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:4143
 class Aws::KMS::Types::GetPublicKeyResponse < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:4145
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:4153
 Aws::KMS::Types::GetPublicKeyResponse::SENSITIVE = T.let(T.unsafe(nil), Array)
 
 # Use this structure to allow [cryptographic operations][1] in the grant
@@ -17949,12 +17997,12 @@ Aws::KMS::Types::GetPublicKeyResponse::SENSITIVE = T.let(T.unsafe(nil), Array)
 #
 # @see http://docs.aws.amazon.com/goto/WebAPI/kms-2014-11-01/GrantConstraints AWS API Documentation
 #
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:4233
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:4241
 class Aws::KMS::Types::GrantConstraints < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:4237
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:4245
 Aws::KMS::Types::GrantConstraints::SENSITIVE = T.let(T.unsafe(nil), Array)
 
 # Contains information about a grant.
@@ -18030,12 +18078,12 @@ Aws::KMS::Types::GrantConstraints::SENSITIVE = T.let(T.unsafe(nil), Array)
 #
 # @see http://docs.aws.amazon.com/goto/WebAPI/kms-2014-11-01/GrantListEntry AWS API Documentation
 #
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:4314
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:4322
 class Aws::KMS::Types::GrantListEntry < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:4326
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:4334
 Aws::KMS::Types::GrantListEntry::SENSITIVE = T.let(T.unsafe(nil), Array)
 
 # @!attribute [rw] key_id
@@ -18168,12 +18216,12 @@ Aws::KMS::Types::GrantListEntry::SENSITIVE = T.let(T.unsafe(nil), Array)
 #
 # @see http://docs.aws.amazon.com/goto/WebAPI/kms-2014-11-01/ImportKeyMaterialRequest AWS API Documentation
 #
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:4460
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:4468
 class Aws::KMS::Types::ImportKeyMaterialRequest < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:4469
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:4477
 Aws::KMS::Types::ImportKeyMaterialRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 
 # @!attribute [rw] key_id
@@ -18191,12 +18239,12 @@ Aws::KMS::Types::ImportKeyMaterialRequest::SENSITIVE = T.let(T.unsafe(nil), Arra
 #
 # @see http://docs.aws.amazon.com/goto/WebAPI/kms-2014-11-01/ImportKeyMaterialResponse AWS API Documentation
 #
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:4488
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:4496
 class Aws::KMS::Types::ImportKeyMaterialResponse < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:4491
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:4499
 Aws::KMS::Types::ImportKeyMaterialResponse::SENSITIVE = T.let(T.unsafe(nil), Array)
 
 # The request was rejected because the specified KMS key cannot decrypt
@@ -18209,12 +18257,12 @@ Aws::KMS::Types::ImportKeyMaterialResponse::SENSITIVE = T.let(T.unsafe(nil), Arr
 #
 # @see http://docs.aws.amazon.com/goto/WebAPI/kms-2014-11-01/IncorrectKeyException AWS API Documentation
 #
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:4505
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:4513
 class Aws::KMS::Types::IncorrectKeyException < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:4507
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:4515
 Aws::KMS::Types::IncorrectKeyException::SENSITIVE = T.let(T.unsafe(nil), Array)
 
 # The request was rejected because the key material in the request is,
@@ -18228,12 +18276,12 @@ Aws::KMS::Types::IncorrectKeyException::SENSITIVE = T.let(T.unsafe(nil), Array)
 #
 # @see http://docs.aws.amazon.com/goto/WebAPI/kms-2014-11-01/IncorrectKeyMaterialException AWS API Documentation
 #
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:4522
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:4530
 class Aws::KMS::Types::IncorrectKeyMaterialException < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:4524
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:4532
 Aws::KMS::Types::IncorrectKeyMaterialException::SENSITIVE = T.let(T.unsafe(nil), Array)
 
 # The request was rejected because the trust anchor certificate in the
@@ -18252,12 +18300,12 @@ Aws::KMS::Types::IncorrectKeyMaterialException::SENSITIVE = T.let(T.unsafe(nil),
 #
 # @see http://docs.aws.amazon.com/goto/WebAPI/kms-2014-11-01/IncorrectTrustAnchorException AWS API Documentation
 #
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:4544
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:4552
 class Aws::KMS::Types::IncorrectTrustAnchorException < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:4546
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:4554
 Aws::KMS::Types::IncorrectTrustAnchorException::SENSITIVE = T.let(T.unsafe(nil), Array)
 
 # The request was rejected because the specified alias name is not
@@ -18268,12 +18316,12 @@ Aws::KMS::Types::IncorrectTrustAnchorException::SENSITIVE = T.let(T.unsafe(nil),
 #
 # @see http://docs.aws.amazon.com/goto/WebAPI/kms-2014-11-01/InvalidAliasNameException AWS API Documentation
 #
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:4558
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:4566
 class Aws::KMS::Types::InvalidAliasNameException < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:4560
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:4568
 Aws::KMS::Types::InvalidAliasNameException::SENSITIVE = T.let(T.unsafe(nil), Array)
 
 # The request was rejected because a specified ARN, or an ARN in a key
@@ -18284,12 +18332,12 @@ Aws::KMS::Types::InvalidAliasNameException::SENSITIVE = T.let(T.unsafe(nil), Arr
 #
 # @see http://docs.aws.amazon.com/goto/WebAPI/kms-2014-11-01/InvalidArnException AWS API Documentation
 #
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:4572
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:4580
 class Aws::KMS::Types::InvalidArnException < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:4574
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:4582
 Aws::KMS::Types::InvalidArnException::SENSITIVE = T.let(T.unsafe(nil), Array)
 
 # From the Decrypt or ReEncrypt operation, the request was rejected
@@ -18309,12 +18357,12 @@ Aws::KMS::Types::InvalidArnException::SENSITIVE = T.let(T.unsafe(nil), Array)
 #
 # @see http://docs.aws.amazon.com/goto/WebAPI/kms-2014-11-01/InvalidCiphertextException AWS API Documentation
 #
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:4595
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:4603
 class Aws::KMS::Types::InvalidCiphertextException < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:4597
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:4605
 Aws::KMS::Types::InvalidCiphertextException::SENSITIVE = T.let(T.unsafe(nil), Array)
 
 # The request was rejected because the specified `GrantId` is not valid.
@@ -18324,12 +18372,12 @@ Aws::KMS::Types::InvalidCiphertextException::SENSITIVE = T.let(T.unsafe(nil), Ar
 #
 # @see http://docs.aws.amazon.com/goto/WebAPI/kms-2014-11-01/InvalidGrantIdException AWS API Documentation
 #
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:4608
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:4616
 class Aws::KMS::Types::InvalidGrantIdException < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:4610
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:4618
 Aws::KMS::Types::InvalidGrantIdException::SENSITIVE = T.let(T.unsafe(nil), Array)
 
 # The request was rejected because the specified grant token is not
@@ -18340,12 +18388,12 @@ Aws::KMS::Types::InvalidGrantIdException::SENSITIVE = T.let(T.unsafe(nil), Array
 #
 # @see http://docs.aws.amazon.com/goto/WebAPI/kms-2014-11-01/InvalidGrantTokenException AWS API Documentation
 #
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:4622
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:4630
 class Aws::KMS::Types::InvalidGrantTokenException < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:4624
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:4632
 Aws::KMS::Types::InvalidGrantTokenException::SENSITIVE = T.let(T.unsafe(nil), Array)
 
 # The request was rejected because the provided import token is invalid
@@ -18356,12 +18404,12 @@ Aws::KMS::Types::InvalidGrantTokenException::SENSITIVE = T.let(T.unsafe(nil), Ar
 #
 # @see http://docs.aws.amazon.com/goto/WebAPI/kms-2014-11-01/InvalidImportTokenException AWS API Documentation
 #
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:4636
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:4644
 class Aws::KMS::Types::InvalidImportTokenException < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:4638
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:4646
 Aws::KMS::Types::InvalidImportTokenException::SENSITIVE = T.let(T.unsafe(nil), Array)
 
 # The request was rejected for one of the following reasons:
@@ -18391,12 +18439,12 @@ Aws::KMS::Types::InvalidImportTokenException::SENSITIVE = T.let(T.unsafe(nil), A
 #
 # @see http://docs.aws.amazon.com/goto/WebAPI/kms-2014-11-01/InvalidKeyUsageException AWS API Documentation
 #
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:4669
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:4677
 class Aws::KMS::Types::InvalidKeyUsageException < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:4671
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:4679
 Aws::KMS::Types::InvalidKeyUsageException::SENSITIVE = T.let(T.unsafe(nil), Array)
 
 # The request was rejected because the marker that specifies where
@@ -18407,12 +18455,12 @@ Aws::KMS::Types::InvalidKeyUsageException::SENSITIVE = T.let(T.unsafe(nil), Arra
 #
 # @see http://docs.aws.amazon.com/goto/WebAPI/kms-2014-11-01/InvalidMarkerException AWS API Documentation
 #
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:4683
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:4691
 class Aws::KMS::Types::InvalidMarkerException < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:4685
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:4693
 Aws::KMS::Types::InvalidMarkerException::SENSITIVE = T.let(T.unsafe(nil), Array)
 
 # The request was rejected because an internal exception occurred. The
@@ -18423,12 +18471,12 @@ Aws::KMS::Types::InvalidMarkerException::SENSITIVE = T.let(T.unsafe(nil), Array)
 #
 # @see http://docs.aws.amazon.com/goto/WebAPI/kms-2014-11-01/KMSInternalException AWS API Documentation
 #
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:4697
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:4705
 class Aws::KMS::Types::KMSInternalException < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:4699
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:4707
 Aws::KMS::Types::KMSInternalException::SENSITIVE = T.let(T.unsafe(nil), Array)
 
 # The request was rejected because the HMAC verification failed. HMAC
@@ -18441,12 +18489,12 @@ Aws::KMS::Types::KMSInternalException::SENSITIVE = T.let(T.unsafe(nil), Array)
 #
 # @see http://docs.aws.amazon.com/goto/WebAPI/kms-2014-11-01/KMSInvalidMacException AWS API Documentation
 #
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:4713
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:4721
 class Aws::KMS::Types::KMSInvalidMacException < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:4715
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:4723
 Aws::KMS::Types::KMSInvalidMacException::SENSITIVE = T.let(T.unsafe(nil), Array)
 
 # The request was rejected because the signature verification failed.
@@ -18459,12 +18507,12 @@ Aws::KMS::Types::KMSInvalidMacException::SENSITIVE = T.let(T.unsafe(nil), Array)
 #
 # @see http://docs.aws.amazon.com/goto/WebAPI/kms-2014-11-01/KMSInvalidSignatureException AWS API Documentation
 #
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:4729
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:4737
 class Aws::KMS::Types::KMSInvalidSignatureException < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:4731
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:4739
 Aws::KMS::Types::KMSInvalidSignatureException::SENSITIVE = T.let(T.unsafe(nil), Array)
 
 # The request was rejected because the state of the specified resource
@@ -18493,12 +18541,12 @@ Aws::KMS::Types::KMSInvalidSignatureException::SENSITIVE = T.let(T.unsafe(nil), 
 #
 # @see http://docs.aws.amazon.com/goto/WebAPI/kms-2014-11-01/KMSInvalidStateException AWS API Documentation
 #
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:4761
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:4769
 class Aws::KMS::Types::KMSInvalidStateException < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:4763
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:4771
 Aws::KMS::Types::KMSInvalidStateException::SENSITIVE = T.let(T.unsafe(nil), Array)
 
 # Contains usage information about the last time the KMS key was used
@@ -18529,12 +18577,12 @@ Aws::KMS::Types::KMSInvalidStateException::SENSITIVE = T.let(T.unsafe(nil), Arra
 #
 # @see http://docs.aws.amazon.com/goto/WebAPI/kms-2014-11-01/KeyLastUsageData AWS API Documentation
 #
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:4795
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:4803
 class Aws::KMS::Types::KeyLastUsageData < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:4800
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:4808
 Aws::KMS::Types::KeyLastUsageData::SENSITIVE = T.let(T.unsafe(nil), Array)
 
 # Contains information about each entry in the key list.
@@ -18549,12 +18597,12 @@ Aws::KMS::Types::KeyLastUsageData::SENSITIVE = T.let(T.unsafe(nil), Array)
 #
 # @see http://docs.aws.amazon.com/goto/WebAPI/kms-2014-11-01/KeyListEntry AWS API Documentation
 #
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:4816
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:4824
 class Aws::KMS::Types::KeyListEntry < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:4819
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:4827
 Aws::KMS::Types::KeyListEntry::SENSITIVE = T.let(T.unsafe(nil), Array)
 
 # Contains metadata about a KMS key.
@@ -18802,12 +18850,12 @@ Aws::KMS::Types::KeyListEntry::SENSITIVE = T.let(T.unsafe(nil), Array)
 #
 # @see http://docs.aws.amazon.com/goto/WebAPI/kms-2014-11-01/KeyMetadata AWS API Documentation
 #
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:5068
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:5076
 class Aws::KMS::Types::KeyMetadata < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:5096
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:5104
 Aws::KMS::Types::KeyMetadata::SENSITIVE = T.let(T.unsafe(nil), Array)
 
 # The request was rejected because the specified KMS key was not
@@ -18818,12 +18866,12 @@ Aws::KMS::Types::KeyMetadata::SENSITIVE = T.let(T.unsafe(nil), Array)
 #
 # @see http://docs.aws.amazon.com/goto/WebAPI/kms-2014-11-01/KeyUnavailableException AWS API Documentation
 #
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:5108
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:5116
 class Aws::KMS::Types::KeyUnavailableException < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:5110
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:5118
 Aws::KMS::Types::KeyUnavailableException::SENSITIVE = T.let(T.unsafe(nil), Array)
 
 # The request was rejected because a length constraint or quota was
@@ -18839,12 +18887,12 @@ Aws::KMS::Types::KeyUnavailableException::SENSITIVE = T.let(T.unsafe(nil), Array
 #
 # @see http://docs.aws.amazon.com/goto/WebAPI/kms-2014-11-01/LimitExceededException AWS API Documentation
 #
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:5127
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:5135
 class Aws::KMS::Types::LimitExceededException < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:5129
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:5137
 Aws::KMS::Types::LimitExceededException::SENSITIVE = T.let(T.unsafe(nil), Array)
 
 # @!attribute [rw] key_id
@@ -18885,12 +18933,12 @@ Aws::KMS::Types::LimitExceededException::SENSITIVE = T.let(T.unsafe(nil), Array)
 #
 # @see http://docs.aws.amazon.com/goto/WebAPI/kms-2014-11-01/ListAliasesRequest AWS API Documentation
 #
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:5171
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:5179
 class Aws::KMS::Types::ListAliasesRequest < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:5175
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:5183
 Aws::KMS::Types::ListAliasesRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 
 # @!attribute [rw] aliases
@@ -18911,12 +18959,12 @@ Aws::KMS::Types::ListAliasesRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 #
 # @see http://docs.aws.amazon.com/goto/WebAPI/kms-2014-11-01/ListAliasesResponse AWS API Documentation
 #
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:5197
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:5205
 class Aws::KMS::Types::ListAliasesResponse < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:5201
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:5209
 Aws::KMS::Types::ListAliasesResponse::SENSITIVE = T.let(T.unsafe(nil), Array)
 
 # @!attribute [rw] limit
@@ -18978,12 +19026,12 @@ Aws::KMS::Types::ListAliasesResponse::SENSITIVE = T.let(T.unsafe(nil), Array)
 #
 # @see http://docs.aws.amazon.com/goto/WebAPI/kms-2014-11-01/ListGrantsRequest AWS API Documentation
 #
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:5264
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:5272
 class Aws::KMS::Types::ListGrantsRequest < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:5271
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:5279
 Aws::KMS::Types::ListGrantsRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 
 # @!attribute [rw] grants
@@ -19004,12 +19052,12 @@ Aws::KMS::Types::ListGrantsRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 #
 # @see http://docs.aws.amazon.com/goto/WebAPI/kms-2014-11-01/ListGrantsResponse AWS API Documentation
 #
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:5293
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:5301
 class Aws::KMS::Types::ListGrantsResponse < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:5297
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:5305
 Aws::KMS::Types::ListGrantsResponse::SENSITIVE = T.let(T.unsafe(nil), Array)
 
 # @!attribute [rw] key_id
@@ -19049,12 +19097,12 @@ Aws::KMS::Types::ListGrantsResponse::SENSITIVE = T.let(T.unsafe(nil), Array)
 #
 # @see http://docs.aws.amazon.com/goto/WebAPI/kms-2014-11-01/ListKeyPoliciesRequest AWS API Documentation
 #
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:5338
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:5346
 class Aws::KMS::Types::ListKeyPoliciesRequest < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:5342
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:5350
 Aws::KMS::Types::ListKeyPoliciesRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 
 # @!attribute [rw] policy_names
@@ -19084,12 +19132,12 @@ Aws::KMS::Types::ListKeyPoliciesRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 #
 # @see http://docs.aws.amazon.com/goto/WebAPI/kms-2014-11-01/ListKeyPoliciesResponse AWS API Documentation
 #
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:5373
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:5381
 class Aws::KMS::Types::ListKeyPoliciesResponse < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:5377
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:5385
 Aws::KMS::Types::ListKeyPoliciesResponse::SENSITIVE = T.let(T.unsafe(nil), Array)
 
 # @!attribute [rw] key_id
@@ -19138,12 +19186,12 @@ Aws::KMS::Types::ListKeyPoliciesResponse::SENSITIVE = T.let(T.unsafe(nil), Array
 #
 # @see http://docs.aws.amazon.com/goto/WebAPI/kms-2014-11-01/ListKeyRotationsRequest AWS API Documentation
 #
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:5427
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:5435
 class Aws::KMS::Types::ListKeyRotationsRequest < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:5432
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:5440
 Aws::KMS::Types::ListKeyRotationsRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 
 # @!attribute [rw] rotations
@@ -19167,12 +19215,12 @@ Aws::KMS::Types::ListKeyRotationsRequest::SENSITIVE = T.let(T.unsafe(nil), Array
 #
 # @see http://docs.aws.amazon.com/goto/WebAPI/kms-2014-11-01/ListKeyRotationsResponse AWS API Documentation
 #
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:5457
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:5465
 class Aws::KMS::Types::ListKeyRotationsResponse < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:5461
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:5469
 Aws::KMS::Types::ListKeyRotationsResponse::SENSITIVE = T.let(T.unsafe(nil), Array)
 
 # @!attribute [rw] limit
@@ -19234,12 +19282,12 @@ Aws::KMS::Types::ListKeyRotationsResponse::SENSITIVE = T.let(T.unsafe(nil), Arra
 #
 # @see http://docs.aws.amazon.com/goto/WebAPI/kms-2014-11-01/ListKeysRequest AWS API Documentation
 #
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:5524
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:5532
 class Aws::KMS::Types::ListKeysRequest < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:5528
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:5536
 Aws::KMS::Types::ListKeysRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 
 # @!attribute [rw] keys
@@ -19262,12 +19310,12 @@ Aws::KMS::Types::ListKeysRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 #
 # @see http://docs.aws.amazon.com/goto/WebAPI/kms-2014-11-01/ListKeysResponse AWS API Documentation
 #
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:5552
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:5560
 class Aws::KMS::Types::ListKeysResponse < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:5556
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:5564
 Aws::KMS::Types::ListKeysResponse::SENSITIVE = T.let(T.unsafe(nil), Array)
 
 # @!attribute [rw] key_id
@@ -19306,12 +19354,12 @@ Aws::KMS::Types::ListKeysResponse::SENSITIVE = T.let(T.unsafe(nil), Array)
 #
 # @see http://docs.aws.amazon.com/goto/WebAPI/kms-2014-11-01/ListResourceTagsRequest AWS API Documentation
 #
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:5596
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:5604
 class Aws::KMS::Types::ListResourceTagsRequest < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:5600
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:5608
 Aws::KMS::Types::ListResourceTagsRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 
 # @!attribute [rw] tags
@@ -19344,12 +19392,12 @@ Aws::KMS::Types::ListResourceTagsRequest::SENSITIVE = T.let(T.unsafe(nil), Array
 #
 # @see http://docs.aws.amazon.com/goto/WebAPI/kms-2014-11-01/ListResourceTagsResponse AWS API Documentation
 #
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:5634
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:5642
 class Aws::KMS::Types::ListResourceTagsResponse < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:5638
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:5646
 Aws::KMS::Types::ListResourceTagsResponse::SENSITIVE = T.let(T.unsafe(nil), Array)
 
 # @!attribute [rw] limit
@@ -19398,12 +19446,12 @@ Aws::KMS::Types::ListResourceTagsResponse::SENSITIVE = T.let(T.unsafe(nil), Arra
 #
 # @see http://docs.aws.amazon.com/goto/WebAPI/kms-2014-11-01/ListRetirableGrantsRequest AWS API Documentation
 #
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:5688
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:5696
 class Aws::KMS::Types::ListRetirableGrantsRequest < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:5693
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:5701
 Aws::KMS::Types::ListRetirableGrantsRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 
 # The request was rejected because the specified policy is not
@@ -19414,12 +19462,12 @@ Aws::KMS::Types::ListRetirableGrantsRequest::SENSITIVE = T.let(T.unsafe(nil), Ar
 #
 # @see http://docs.aws.amazon.com/goto/WebAPI/kms-2014-11-01/MalformedPolicyDocumentException AWS API Documentation
 #
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:5705
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:5713
 class Aws::KMS::Types::MalformedPolicyDocumentException < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:5707
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:5715
 Aws::KMS::Types::MalformedPolicyDocumentException::SENSITIVE = T.let(T.unsafe(nil), Array)
 
 # Describes the configuration of this multi-Region key. This field
@@ -19445,12 +19493,12 @@ Aws::KMS::Types::MalformedPolicyDocumentException::SENSITIVE = T.let(T.unsafe(ni
 #
 # @see http://docs.aws.amazon.com/goto/WebAPI/kms-2014-11-01/MultiRegionConfiguration AWS API Documentation
 #
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:5734
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:5742
 class Aws::KMS::Types::MultiRegionConfiguration < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:5738
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:5746
 Aws::KMS::Types::MultiRegionConfiguration::SENSITIVE = T.let(T.unsafe(nil), Array)
 
 # Describes the primary or replica key in a multi-Region key.
@@ -19467,12 +19515,12 @@ Aws::KMS::Types::MultiRegionConfiguration::SENSITIVE = T.let(T.unsafe(nil), Arra
 #
 # @see http://docs.aws.amazon.com/goto/WebAPI/kms-2014-11-01/MultiRegionKey AWS API Documentation
 #
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:5756
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:5764
 class Aws::KMS::Types::MultiRegionKey < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:5759
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:5767
 Aws::KMS::Types::MultiRegionKey::SENSITIVE = T.let(T.unsafe(nil), Array)
 
 # The request was rejected because the specified entity or resource
@@ -19483,12 +19531,12 @@ Aws::KMS::Types::MultiRegionKey::SENSITIVE = T.let(T.unsafe(nil), Array)
 #
 # @see http://docs.aws.amazon.com/goto/WebAPI/kms-2014-11-01/NotFoundException AWS API Documentation
 #
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:5771
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:5779
 class Aws::KMS::Types::NotFoundException < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:5773
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:5781
 Aws::KMS::Types::NotFoundException::SENSITIVE = T.let(T.unsafe(nil), Array)
 
 # @!attribute [rw] key_id
@@ -19610,12 +19658,12 @@ Aws::KMS::Types::NotFoundException::SENSITIVE = T.let(T.unsafe(nil), Array)
 #
 # @see http://docs.aws.amazon.com/goto/WebAPI/kms-2014-11-01/PutKeyPolicyRequest AWS API Documentation
 #
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:5896
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:5904
 class Aws::KMS::Types::PutKeyPolicyRequest < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:5901
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:5909
 Aws::KMS::Types::PutKeyPolicyRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 
 # @!attribute [rw] ciphertext_blob
@@ -19806,12 +19854,12 @@ Aws::KMS::Types::PutKeyPolicyRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 #
 # @see http://docs.aws.amazon.com/goto/WebAPI/kms-2014-11-01/ReEncryptRequest AWS API Documentation
 #
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:6093
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:6101
 class Aws::KMS::Types::ReEncryptRequest < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:6104
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:6112
 Aws::KMS::Types::ReEncryptRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 
 # @!attribute [rw] ciphertext_blob
@@ -19857,12 +19905,12 @@ Aws::KMS::Types::ReEncryptRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 #
 # @see http://docs.aws.amazon.com/goto/WebAPI/kms-2014-11-01/ReEncryptResponse AWS API Documentation
 #
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:6151
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:6159
 class Aws::KMS::Types::ReEncryptResponse < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:6159
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:6167
 Aws::KMS::Types::ReEncryptResponse::SENSITIVE = T.let(T.unsafe(nil), Array)
 
 # Contains information about the party that receives the response from
@@ -19893,12 +19941,12 @@ Aws::KMS::Types::ReEncryptResponse::SENSITIVE = T.let(T.unsafe(nil), Array)
 #
 # @see http://docs.aws.amazon.com/goto/WebAPI/kms-2014-11-01/RecipientInfo AWS API Documentation
 #
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:6191
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:6199
 class Aws::KMS::Types::RecipientInfo < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:6194
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:6202
 Aws::KMS::Types::RecipientInfo::SENSITIVE = T.let(T.unsafe(nil), Array)
 
 # @!attribute [rw] key_id
@@ -20079,12 +20127,12 @@ Aws::KMS::Types::RecipientInfo::SENSITIVE = T.let(T.unsafe(nil), Array)
 #
 # @see http://docs.aws.amazon.com/goto/WebAPI/kms-2014-11-01/ReplicateKeyRequest AWS API Documentation
 #
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:6376
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:6384
 class Aws::KMS::Types::ReplicateKeyRequest < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:6383
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:6391
 Aws::KMS::Types::ReplicateKeyRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 
 # @!attribute [rw] replica_key_metadata
@@ -20111,12 +20159,12 @@ Aws::KMS::Types::ReplicateKeyRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 #
 # @see http://docs.aws.amazon.com/goto/WebAPI/kms-2014-11-01/ReplicateKeyResponse AWS API Documentation
 #
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:6411
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:6419
 class Aws::KMS::Types::ReplicateKeyResponse < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:6415
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:6423
 Aws::KMS::Types::ReplicateKeyResponse::SENSITIVE = T.let(T.unsafe(nil), Array)
 
 # @!attribute [rw] grant_token
@@ -20166,12 +20214,12 @@ Aws::KMS::Types::ReplicateKeyResponse::SENSITIVE = T.let(T.unsafe(nil), Array)
 #
 # @see http://docs.aws.amazon.com/goto/WebAPI/kms-2014-11-01/RetireGrantRequest AWS API Documentation
 #
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:6466
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:6474
 class Aws::KMS::Types::RetireGrantRequest < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:6471
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:6479
 Aws::KMS::Types::RetireGrantRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 
 # @!attribute [rw] key_id
@@ -20213,12 +20261,12 @@ Aws::KMS::Types::RetireGrantRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 #
 # @see http://docs.aws.amazon.com/goto/WebAPI/kms-2014-11-01/RevokeGrantRequest AWS API Documentation
 #
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:6514
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:6522
 class Aws::KMS::Types::RevokeGrantRequest < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:6518
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:6526
 Aws::KMS::Types::RevokeGrantRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 
 # @!attribute [rw] key_id
@@ -20252,12 +20300,12 @@ Aws::KMS::Types::RevokeGrantRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 #
 # @see http://docs.aws.amazon.com/goto/WebAPI/kms-2014-11-01/RotateKeyOnDemandRequest AWS API Documentation
 #
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:6553
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:6561
 class Aws::KMS::Types::RotateKeyOnDemandRequest < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:6555
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:6563
 Aws::KMS::Types::RotateKeyOnDemandRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 
 # @!attribute [rw] key_id
@@ -20267,12 +20315,12 @@ Aws::KMS::Types::RotateKeyOnDemandRequest::SENSITIVE = T.let(T.unsafe(nil), Arra
 #
 # @see http://docs.aws.amazon.com/goto/WebAPI/kms-2014-11-01/RotateKeyOnDemandResponse AWS API Documentation
 #
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:6566
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:6574
 class Aws::KMS::Types::RotateKeyOnDemandResponse < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:6568
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:6576
 Aws::KMS::Types::RotateKeyOnDemandResponse::SENSITIVE = T.let(T.unsafe(nil), Array)
 
 # Each entry contains information about one of the key materials
@@ -20358,12 +20406,12 @@ Aws::KMS::Types::RotateKeyOnDemandResponse::SENSITIVE = T.let(T.unsafe(nil), Arr
 #
 # @see http://docs.aws.amazon.com/goto/WebAPI/kms-2014-11-01/RotationsListEntry AWS API Documentation
 #
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:6655
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:6663
 class Aws::KMS::Types::RotationsListEntry < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:6665
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:6673
 Aws::KMS::Types::RotationsListEntry::SENSITIVE = T.let(T.unsafe(nil), Array)
 
 # @!attribute [rw] key_id
@@ -20403,12 +20451,12 @@ Aws::KMS::Types::RotationsListEntry::SENSITIVE = T.let(T.unsafe(nil), Array)
 #
 # @see http://docs.aws.amazon.com/goto/WebAPI/kms-2014-11-01/ScheduleKeyDeletionRequest AWS API Documentation
 #
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:6706
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:6714
 class Aws::KMS::Types::ScheduleKeyDeletionRequest < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:6709
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:6717
 Aws::KMS::Types::ScheduleKeyDeletionRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 
 # @!attribute [rw] key_id
@@ -20450,12 +20498,12 @@ Aws::KMS::Types::ScheduleKeyDeletionRequest::SENSITIVE = T.let(T.unsafe(nil), Ar
 #
 # @see http://docs.aws.amazon.com/goto/WebAPI/kms-2014-11-01/ScheduleKeyDeletionResponse AWS API Documentation
 #
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:6752
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:6760
 class Aws::KMS::Types::ScheduleKeyDeletionResponse < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:6757
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:6765
 Aws::KMS::Types::ScheduleKeyDeletionResponse::SENSITIVE = T.let(T.unsafe(nil), Array)
 
 # @!attribute [rw] key_id
@@ -20490,7 +20538,8 @@ Aws::KMS::Types::ScheduleKeyDeletionResponse::SENSITIVE = T.let(T.unsafe(nil), A
 #
 #   If you provide a message digest, use the `DIGEST` value of
 #   `MessageType` to prevent the digest from being hashed again while
-#   signing.
+#   signing. For ED25519\_PH\_SHA\_512, provide the SHA-512 digest and
+#   use the `PRE_HASH` value instead.
 #   @return [String]
 #
 # @!attribute [rw] message_type
@@ -20498,31 +20547,40 @@ Aws::KMS::Types::ScheduleKeyDeletionResponse::SENSITIVE = T.let(T.unsafe(nil), A
 #   hashed as part of the signing algorithm. Use `RAW` for unhashed
 #   messages; use `DIGEST` for message digests, which are already
 #   hashed; use `EXTERNAL_MU` for 64-byte representative μ used in
-#   ML-DSA signing as defined in NIST FIPS 204 Section 6.2.
+#   ML-DSA signing as defined in NIST FIPS 204 Section 6.2; use
+#   `PRE_HASH` for the 64-byte SHA-512 digest of a message used in
+#   ED25519\_PH\_SHA\_512 (HashEdDSA) signing as defined in NIST FIPS
+#   186-5 Section 7.8.
 #
 #   When the value of `MessageType` is `RAW`, KMS uses the standard
 #   signing algorithm, which begins with a hash function. When the value
 #   is `DIGEST`, KMS skips the hashing step in the signing algorithm.
 #   When the value is `EXTERNAL_MU` KMS skips the concatenated hashing
 #   of the public key hash and the message done in the ML-DSA signing
-#   algorithm.
+#   algorithm. When the value is `PRE_HASH`, KMS skips the SHA-512 hash
+#   of the message done in the HashEdDSA signing algorithm.
 #
-#   Use the `DIGEST` or `EXTERNAL_MU` value only when the value of the
-#   `Message` parameter is a message digest. If you use the `DIGEST`
-#   value with an unhashed message, the security of the signing
+#   Use the `DIGEST`, `EXTERNAL_MU`, or `PRE_HASH` value only when the
+#   value of the `Message` parameter is a message digest. If you use the
+#   `DIGEST` value with an unhashed message, the security of the signing
 #   operation can be compromised.
 #
 #   When using ECC\_NIST\_EDWARDS25519 KMS keys:
 #
-#   * ED25519\_SHA\_512 signing algorithm requires KMS `MessageType:RAW`
+#   * The ED25519\_SHA\_512 signing algorithm requires
+#     `MessageType:RAW`.
 #
-#   * ED25519\_PH\_SHA\_512 signing algorithm requires KMS
-#     `MessageType:DIGEST`
+#   * The ED25519\_PH\_SHA\_512 signing algorithm accepts
+#     `MessageType:RAW` for a full message and `MessageType:PRE_HASH`
+#     for the 64-byte SHA-512 digest of a message. Both produce the same
+#     standard HashEdDSA signature. Use `PRE_HASH` to sign messages
+#     larger than 4096 bytes.
 #
 #   When you specify the ED25519\_PH\_SHA\_512 signing algorithm with
 #   `MessageType:DIGEST`, KMS still performs the SHA-512 prehash
 #   described in [Step 1 of Section 7.8.1 in FIPS 186-5][1]. This means
-#   the input is hashed twice: once by you and once by KMS.
+#   the input is hashed twice: once by you and once by KMS. To sign a
+#   SHA-512 digest without hashing it again, use `MessageType:PRE_HASH`.
 #
 #   When the value of `MessageType` is `DIGEST`, the length of the
 #   `Message` value must match the length of hashed messages for the
@@ -20530,6 +20588,12 @@ Aws::KMS::Types::ScheduleKeyDeletionResponse::SENSITIVE = T.let(T.unsafe(nil), A
 #
 #   When the value of `MessageType` is `EXTERNAL_MU` the length of the
 #   `Message` value must be 64 bytes.
+#
+#   When the value of `MessageType` is `PRE_HASH`, the signing algorithm
+#   must be ED25519\_PH\_SHA\_512 and the length of the `Message` value
+#   must be 64 bytes. In the China Regions, ED25519\_PH\_SHA\_512
+#   supports only `MessageType:DIGEST`. `RAW` and `PRE_HASH` are not
+#   available.
 #
 #   You can submit a message digest and omit the `MessageType` or
 #   specify `RAW` so the digest is hashed again while signing. However,
@@ -20597,12 +20661,12 @@ Aws::KMS::Types::ScheduleKeyDeletionResponse::SENSITIVE = T.let(T.unsafe(nil), A
 #
 # @see http://docs.aws.amazon.com/goto/WebAPI/kms-2014-11-01/SignRequest AWS API Documentation
 #
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:6900
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:6924
 class Aws::KMS::Types::SignRequest < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:6907
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:6931
 Aws::KMS::Types::SignRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 
 # @!attribute [rw] key_id
@@ -20641,12 +20705,12 @@ Aws::KMS::Types::SignRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 #
 # @see http://docs.aws.amazon.com/goto/WebAPI/kms-2014-11-01/SignResponse AWS API Documentation
 #
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:6947
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:6971
 class Aws::KMS::Types::SignResponse < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:6951
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:6975
 Aws::KMS::Types::SignResponse::SENSITIVE = T.let(T.unsafe(nil), Array)
 
 # A key-value pair. A tag consists of a tag key and a tag value. Tag
@@ -20675,12 +20739,12 @@ Aws::KMS::Types::SignResponse::SENSITIVE = T.let(T.unsafe(nil), Array)
 #
 # @see http://docs.aws.amazon.com/goto/WebAPI/kms-2014-11-01/Tag AWS API Documentation
 #
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:6981
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:7005
 class Aws::KMS::Types::Tag < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:6984
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:7008
 Aws::KMS::Types::Tag::SENSITIVE = T.let(T.unsafe(nil), Array)
 
 # The request was rejected because one or more tags are not valid.
@@ -20690,12 +20754,12 @@ Aws::KMS::Types::Tag::SENSITIVE = T.let(T.unsafe(nil), Array)
 #
 # @see http://docs.aws.amazon.com/goto/WebAPI/kms-2014-11-01/TagException AWS API Documentation
 #
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:6995
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:7019
 class Aws::KMS::Types::TagException < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:6997
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:7021
 Aws::KMS::Types::TagException::SENSITIVE = T.let(T.unsafe(nil), Array)
 
 # @!attribute [rw] key_id
@@ -20729,12 +20793,12 @@ Aws::KMS::Types::TagException::SENSITIVE = T.let(T.unsafe(nil), Array)
 #
 # @see http://docs.aws.amazon.com/goto/WebAPI/kms-2014-11-01/TagResourceRequest AWS API Documentation
 #
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:7032
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:7056
 class Aws::KMS::Types::TagResourceRequest < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:7035
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:7059
 Aws::KMS::Types::TagResourceRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 
 # The request was rejected because a specified parameter is not
@@ -20745,12 +20809,12 @@ Aws::KMS::Types::TagResourceRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 #
 # @see http://docs.aws.amazon.com/goto/WebAPI/kms-2014-11-01/UnsupportedOperationException AWS API Documentation
 #
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:7047
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:7071
 class Aws::KMS::Types::UnsupportedOperationException < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:7049
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:7073
 Aws::KMS::Types::UnsupportedOperationException::SENSITIVE = T.let(T.unsafe(nil), Array)
 
 # @!attribute [rw] key_id
@@ -20775,12 +20839,12 @@ Aws::KMS::Types::UnsupportedOperationException::SENSITIVE = T.let(T.unsafe(nil),
 #
 # @see http://docs.aws.amazon.com/goto/WebAPI/kms-2014-11-01/UntagResourceRequest AWS API Documentation
 #
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:7075
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:7099
 class Aws::KMS::Types::UntagResourceRequest < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:7078
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:7102
 Aws::KMS::Types::UntagResourceRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 
 # @!attribute [rw] alias_name
@@ -20827,12 +20891,12 @@ Aws::KMS::Types::UntagResourceRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 #
 # @see http://docs.aws.amazon.com/goto/WebAPI/kms-2014-11-01/UpdateAliasRequest AWS API Documentation
 #
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:7126
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:7150
 class Aws::KMS::Types::UpdateAliasRequest < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:7129
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:7153
 Aws::KMS::Types::UpdateAliasRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 
 # @!attribute [rw] custom_key_store_id
@@ -20986,17 +21050,17 @@ Aws::KMS::Types::UpdateAliasRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 #
 # @see http://docs.aws.amazon.com/goto/WebAPI/kms-2014-11-01/UpdateCustomKeyStoreRequest AWS API Documentation
 #
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:7284
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:7308
 class Aws::KMS::Types::UpdateCustomKeyStoreRequest < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:7295
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:7319
 Aws::KMS::Types::UpdateCustomKeyStoreRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 
 # @see http://docs.aws.amazon.com/goto/WebAPI/kms-2014-11-01/UpdateCustomKeyStoreResponse AWS API Documentation
 #
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:7301
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:7325
 class Aws::KMS::Types::UpdateCustomKeyStoreResponse < ::Aws::EmptyStructure; end
 
 # @!attribute [rw] key_id
@@ -21025,12 +21089,12 @@ class Aws::KMS::Types::UpdateCustomKeyStoreResponse < ::Aws::EmptyStructure; end
 #
 # @see http://docs.aws.amazon.com/goto/WebAPI/kms-2014-11-01/UpdateKeyDescriptionRequest AWS API Documentation
 #
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:7329
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:7353
 class Aws::KMS::Types::UpdateKeyDescriptionRequest < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:7332
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:7356
 Aws::KMS::Types::UpdateKeyDescriptionRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 
 # @!attribute [rw] key_id
@@ -21061,12 +21125,12 @@ Aws::KMS::Types::UpdateKeyDescriptionRequest::SENSITIVE = T.let(T.unsafe(nil), A
 #
 # @see http://docs.aws.amazon.com/goto/WebAPI/kms-2014-11-01/UpdatePrimaryRegionRequest AWS API Documentation
 #
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:7364
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:7388
 class Aws::KMS::Types::UpdatePrimaryRegionRequest < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:7367
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:7391
 Aws::KMS::Types::UpdatePrimaryRegionRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 
 # @!attribute [rw] message
@@ -21126,12 +21190,12 @@ Aws::KMS::Types::UpdatePrimaryRegionRequest::SENSITIVE = T.let(T.unsafe(nil), Ar
 #
 # @see http://docs.aws.amazon.com/goto/WebAPI/kms-2014-11-01/VerifyMacRequest AWS API Documentation
 #
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:7428
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:7452
 class Aws::KMS::Types::VerifyMacRequest < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:7435
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:7459
 Aws::KMS::Types::VerifyMacRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 
 # @!attribute [rw] key_id
@@ -21154,12 +21218,12 @@ Aws::KMS::Types::VerifyMacRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 #
 # @see http://docs.aws.amazon.com/goto/WebAPI/kms-2014-11-01/VerifyMacResponse AWS API Documentation
 #
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:7459
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:7483
 class Aws::KMS::Types::VerifyMacResponse < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:7463
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:7487
 Aws::KMS::Types::VerifyMacResponse::SENSITIVE = T.let(T.unsafe(nil), Array)
 
 # @!attribute [rw] key_id
@@ -21191,7 +21255,8 @@ Aws::KMS::Types::VerifyMacResponse::SENSITIVE = T.let(T.unsafe(nil), Array)
 # @!attribute [rw] message
 #   Specifies the message that was signed. You can submit a raw message
 #   of up to 4096 bytes, or a hash digest of the message. If you submit
-#   a digest, use the `MessageType` parameter with a value of `DIGEST`.
+#   a digest, use the `MessageType` parameter with a value of `DIGEST`,
+#   or `PRE_HASH` for ED25519\_PH\_SHA\_512.
 #
 #   If the message specified here is different from the message that was
 #   signed, the signature verification fails. A message and its hash
@@ -21203,31 +21268,41 @@ Aws::KMS::Types::VerifyMacResponse::SENSITIVE = T.let(T.unsafe(nil), Array)
 #   hashed as part of the signing algorithm. Use `RAW` for unhashed
 #   messages; use `DIGEST` for message digests, which are already
 #   hashed; use `EXTERNAL_MU` for 64-byte representative μ used in
-#   ML-DSA signing as defined in NIST FIPS 204 Section 6.2.
+#   ML-DSA signing as defined in NIST FIPS 204 Section 6.2; use
+#   `PRE_HASH` for the 64-byte SHA-512 digest of a message used in
+#   ED25519\_PH\_SHA\_512 (HashEdDSA) signing as defined in NIST FIPS
+#   186-5 Section 7.8.
 #
 #   When the value of `MessageType` is `RAW`, KMS uses the standard
 #   signing algorithm, which begins with a hash function. When the value
 #   is `DIGEST`, KMS skips the hashing step in the signing algorithm.
 #   When the value is `EXTERNAL_MU` KMS skips the concatenated hashing
 #   of the public key hash and the message done in the ML-DSA signing
-#   algorithm.
+#   algorithm. When the value is `PRE_HASH`, KMS skips the SHA-512 hash
+#   of the message done in the HashEdDSA signing algorithm.
 #
-#   Use the `DIGEST` or `EXTERNAL_MU` value only when the value of the
-#   `Message` parameter is a message digest. If you use the `DIGEST`
-#   value with an unhashed message, the security of the signing
+#   Use the `DIGEST`, `EXTERNAL_MU`, or `PRE_HASH` value only when the
+#   value of the `Message` parameter is a message digest. If you use the
+#   `DIGEST` value with an unhashed message, the security of the signing
 #   operation can be compromised.
 #
 #   When using ECC\_NIST\_EDWARDS25519 KMS keys:
 #
-#   * ED25519\_SHA\_512 signing algorithm requires KMS `MessageType:RAW`
+#   * The ED25519\_SHA\_512 signing algorithm requires
+#     `MessageType:RAW`.
 #
-#   * ED25519\_PH\_SHA\_512 signing algorithm requires KMS
-#     `MessageType:DIGEST`
+#   * The ED25519\_PH\_SHA\_512 signing algorithm accepts
+#     `MessageType:RAW` for a full message and `MessageType:PRE_HASH`
+#     for the 64-byte SHA-512 digest of a message. Both verify the same
+#     standard HashEdDSA signature. Use `PRE_HASH` to verify signatures
+#     over messages larger than 4096 bytes.
 #
 #   When you specify the ED25519\_PH\_SHA\_512 signing algorithm with
 #   `MessageType:DIGEST`, KMS still performs the SHA-512 prehash
 #   described in [Step 1 of Section 7.8.1 in FIPS 186-5][1]. This means
-#   the input is hashed twice: once by you and once by KMS.
+#   the input is hashed twice: once by you and once by KMS. To verify a
+#   signature over a SHA-512 digest without hashing it again, use
+#   `MessageType:PRE_HASH`.
 #
 #   When the value of `MessageType` is `DIGEST`, the length of the
 #   `Message` value must match the length of hashed messages for the
@@ -21235,6 +21310,12 @@ Aws::KMS::Types::VerifyMacResponse::SENSITIVE = T.let(T.unsafe(nil), Array)
 #
 #   When the value of `MessageType` is `EXTERNAL_MU` the length of the
 #   `Message` value must be 64 bytes.
+#
+#   When the value of `MessageType` is `PRE_HASH`, the signing algorithm
+#   must be ED25519\_PH\_SHA\_512 and the length of the `Message` value
+#   must be 64 bytes. In the China Regions, ED25519\_PH\_SHA\_512
+#   supports only `MessageType:DIGEST`. `RAW` and `PRE_HASH` are not
+#   available.
 #
 #   You can submit a message digest and omit the `MessageType` or
 #   specify `RAW` so the digest is hashed again while signing. However,
@@ -21303,12 +21384,12 @@ Aws::KMS::Types::VerifyMacResponse::SENSITIVE = T.let(T.unsafe(nil), Array)
 #
 # @see http://docs.aws.amazon.com/goto/WebAPI/kms-2014-11-01/VerifyRequest AWS API Documentation
 #
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:7608
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:7649
 class Aws::KMS::Types::VerifyRequest < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:7616
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:7657
 Aws::KMS::Types::VerifyRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 
 # @!attribute [rw] key_id
@@ -21334,12 +21415,12 @@ Aws::KMS::Types::VerifyRequest::SENSITIVE = T.let(T.unsafe(nil), Array)
 #
 # @see http://docs.aws.amazon.com/goto/WebAPI/kms-2014-11-01/VerifyResponse AWS API Documentation
 #
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:7643
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:7684
 class Aws::KMS::Types::VerifyResponse < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:7647
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:7688
 Aws::KMS::Types::VerifyResponse::SENSITIVE = T.let(T.unsafe(nil), Array)
 
 # The request was rejected because the (`XksKeyId`) is already
@@ -21352,12 +21433,12 @@ Aws::KMS::Types::VerifyResponse::SENSITIVE = T.let(T.unsafe(nil), Array)
 #
 # @see http://docs.aws.amazon.com/goto/WebAPI/kms-2014-11-01/XksKeyAlreadyInUseException AWS API Documentation
 #
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:7661
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:7702
 class Aws::KMS::Types::XksKeyAlreadyInUseException < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:7663
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:7704
 Aws::KMS::Types::XksKeyAlreadyInUseException::SENSITIVE = T.let(T.unsafe(nil), Array)
 
 # Information about the [external key ][1]that is associated with a KMS
@@ -21385,12 +21466,12 @@ Aws::KMS::Types::XksKeyAlreadyInUseException::SENSITIVE = T.let(T.unsafe(nil), A
 #
 # @see http://docs.aws.amazon.com/goto/WebAPI/kms-2014-11-01/XksKeyConfigurationType AWS API Documentation
 #
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:7692
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:7733
 class Aws::KMS::Types::XksKeyConfigurationType < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:7694
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:7735
 Aws::KMS::Types::XksKeyConfigurationType::SENSITIVE = T.let(T.unsafe(nil), Array)
 
 # The request was rejected because the external key specified by the
@@ -21405,12 +21486,12 @@ Aws::KMS::Types::XksKeyConfigurationType::SENSITIVE = T.let(T.unsafe(nil), Array
 #
 # @see http://docs.aws.amazon.com/goto/WebAPI/kms-2014-11-01/XksKeyInvalidConfigurationException AWS API Documentation
 #
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:7710
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:7751
 class Aws::KMS::Types::XksKeyInvalidConfigurationException < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:7712
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:7753
 Aws::KMS::Types::XksKeyInvalidConfigurationException::SENSITIVE = T.let(T.unsafe(nil), Array)
 
 # The request was rejected because the external key store proxy could
@@ -21428,12 +21509,12 @@ Aws::KMS::Types::XksKeyInvalidConfigurationException::SENSITIVE = T.let(T.unsafe
 #
 # @see http://docs.aws.amazon.com/goto/WebAPI/kms-2014-11-01/XksKeyNotFoundException AWS API Documentation
 #
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:7731
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:7772
 class Aws::KMS::Types::XksKeyNotFoundException < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:7733
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:7774
 Aws::KMS::Types::XksKeyNotFoundException::SENSITIVE = T.let(T.unsafe(nil), Array)
 
 # KMS uses the authentication credential to sign requests that it sends
@@ -21454,12 +21535,12 @@ Aws::KMS::Types::XksKeyNotFoundException::SENSITIVE = T.let(T.unsafe(nil), Array
 #
 # @see http://docs.aws.amazon.com/goto/WebAPI/kms-2014-11-01/XksProxyAuthenticationCredentialType AWS API Documentation
 #
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:7755
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:7796
 class Aws::KMS::Types::XksProxyAuthenticationCredentialType < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:7758
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:7799
 Aws::KMS::Types::XksProxyAuthenticationCredentialType::SENSITIVE = T.let(T.unsafe(nil), Array)
 
 # Detailed information about the external key store proxy (XKS proxy).
@@ -21513,12 +21594,12 @@ Aws::KMS::Types::XksProxyAuthenticationCredentialType::SENSITIVE = T.let(T.unsaf
 #
 # @see http://docs.aws.amazon.com/goto/WebAPI/kms-2014-11-01/XksProxyConfigurationType AWS API Documentation
 #
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:7813
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:7854
 class Aws::KMS::Types::XksProxyConfigurationType < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:7820
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:7861
 Aws::KMS::Types::XksProxyConfigurationType::SENSITIVE = T.let(T.unsafe(nil), Array)
 
 # The request was rejected because the proxy credentials failed to
@@ -21532,12 +21613,12 @@ Aws::KMS::Types::XksProxyConfigurationType::SENSITIVE = T.let(T.unsafe(nil), Arr
 #
 # @see http://docs.aws.amazon.com/goto/WebAPI/kms-2014-11-01/XksProxyIncorrectAuthenticationCredentialException AWS API Documentation
 #
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:7835
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:7876
 class Aws::KMS::Types::XksProxyIncorrectAuthenticationCredentialException < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:7837
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:7878
 Aws::KMS::Types::XksProxyIncorrectAuthenticationCredentialException::SENSITIVE = T.let(T.unsafe(nil), Array)
 
 # The request was rejected because the external key store proxy is not
@@ -21549,12 +21630,12 @@ Aws::KMS::Types::XksProxyIncorrectAuthenticationCredentialException::SENSITIVE =
 #
 # @see http://docs.aws.amazon.com/goto/WebAPI/kms-2014-11-01/XksProxyInvalidConfigurationException AWS API Documentation
 #
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:7850
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:7891
 class Aws::KMS::Types::XksProxyInvalidConfigurationException < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:7852
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:7893
 Aws::KMS::Types::XksProxyInvalidConfigurationException::SENSITIVE = T.let(T.unsafe(nil), Array)
 
 # KMS cannot interpret the response it received from the external key
@@ -21567,12 +21648,12 @@ Aws::KMS::Types::XksProxyInvalidConfigurationException::SENSITIVE = T.let(T.unsa
 #
 # @see http://docs.aws.amazon.com/goto/WebAPI/kms-2014-11-01/XksProxyInvalidResponseException AWS API Documentation
 #
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:7866
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:7907
 class Aws::KMS::Types::XksProxyInvalidResponseException < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:7868
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:7909
 Aws::KMS::Types::XksProxyInvalidResponseException::SENSITIVE = T.let(T.unsafe(nil), Array)
 
 # The request was rejected because the `XksProxyUriEndpoint` is already
@@ -21585,12 +21666,12 @@ Aws::KMS::Types::XksProxyInvalidResponseException::SENSITIVE = T.let(T.unsafe(ni
 #
 # @see http://docs.aws.amazon.com/goto/WebAPI/kms-2014-11-01/XksProxyUriEndpointInUseException AWS API Documentation
 #
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:7882
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:7923
 class Aws::KMS::Types::XksProxyUriEndpointInUseException < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:7884
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:7925
 Aws::KMS::Types::XksProxyUriEndpointInUseException::SENSITIVE = T.let(T.unsafe(nil), Array)
 
 # The request was rejected because the concatenation of the
@@ -21604,12 +21685,12 @@ Aws::KMS::Types::XksProxyUriEndpointInUseException::SENSITIVE = T.let(T.unsafe(n
 #
 # @see http://docs.aws.amazon.com/goto/WebAPI/kms-2014-11-01/XksProxyUriInUseException AWS API Documentation
 #
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:7899
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:7940
 class Aws::KMS::Types::XksProxyUriInUseException < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:7901
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:7942
 Aws::KMS::Types::XksProxyUriInUseException::SENSITIVE = T.let(T.unsafe(nil), Array)
 
 # KMS was unable to reach the specified `XksProxyUriPath`. The path must
@@ -21625,12 +21706,12 @@ Aws::KMS::Types::XksProxyUriInUseException::SENSITIVE = T.let(T.unsafe(nil), Arr
 #
 # @see http://docs.aws.amazon.com/goto/WebAPI/kms-2014-11-01/XksProxyUriUnreachableException AWS API Documentation
 #
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:7918
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:7959
 class Aws::KMS::Types::XksProxyUriUnreachableException < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:7920
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:7961
 Aws::KMS::Types::XksProxyUriUnreachableException::SENSITIVE = T.let(T.unsafe(nil), Array)
 
 # The request was rejected because the specified Amazon VPC endpoint
@@ -21643,12 +21724,12 @@ Aws::KMS::Types::XksProxyUriUnreachableException::SENSITIVE = T.let(T.unsafe(nil
 #
 # @see http://docs.aws.amazon.com/goto/WebAPI/kms-2014-11-01/XksProxyVpcEndpointServiceInUseException AWS API Documentation
 #
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:7934
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:7975
 class Aws::KMS::Types::XksProxyVpcEndpointServiceInUseException < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:7936
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:7977
 Aws::KMS::Types::XksProxyVpcEndpointServiceInUseException::SENSITIVE = T.let(T.unsafe(nil), Array)
 
 # The request was rejected because the Amazon VPC endpoint service
@@ -21666,12 +21747,12 @@ Aws::KMS::Types::XksProxyVpcEndpointServiceInUseException::SENSITIVE = T.let(T.u
 #
 # @see http://docs.aws.amazon.com/goto/WebAPI/kms-2014-11-01/XksProxyVpcEndpointServiceInvalidConfigurationException AWS API Documentation
 #
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:7955
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:7996
 class Aws::KMS::Types::XksProxyVpcEndpointServiceInvalidConfigurationException < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:7957
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:7998
 Aws::KMS::Types::XksProxyVpcEndpointServiceInvalidConfigurationException::SENSITIVE = T.let(T.unsafe(nil), Array)
 
 # The request was rejected because KMS could not find the specified VPC
@@ -21686,10 +21767,10 @@ Aws::KMS::Types::XksProxyVpcEndpointServiceInvalidConfigurationException::SENSIT
 #
 # @see http://docs.aws.amazon.com/goto/WebAPI/kms-2014-11-01/XksProxyVpcEndpointServiceNotFoundException AWS API Documentation
 #
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:7973
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:8014
 class Aws::KMS::Types::XksProxyVpcEndpointServiceNotFoundException < ::Struct
   include ::Aws::Structure
 end
 
-# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:7975
+# pkg:gem/aws-sdk-kms#lib/aws-sdk-kms/types.rb:8016
 Aws::KMS::Types::XksProxyVpcEndpointServiceNotFoundException::SENSITIVE = T.let(T.unsafe(nil), Array)

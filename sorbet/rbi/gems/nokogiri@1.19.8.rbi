@@ -1855,6 +1855,22 @@ end
 #   # raises ArgumentError: Document tree depth limit exceeded
 #   doc = Nokogiri.HTML5(html, max_tree_depth: -1)
 #
+# === Limit on cloned formatting elements
+#
+# The HTML standard requires the parser to reopen unclosed formatting elements, such as +<b>+, by
+# cloning them each time content follows the block that contained them, so a small document can
+# expand into a very large tree. If the clones use more than 32 MiB plus 128 bytes for each byte of
+# input, then an +ArgumentError+ is thrown. The parser counts only the clones themselves, so
+# total memory use can be a few times higher.
+#
+# This limit can be removed, together with the maximum tree depth, by giving the option
+# <tt>max_tree_depth: -1</tt>.
+#
+#   html = '<p>' + (1..350).map { |x| "<b class=#{x}>" }.join + '<p>x' * 1000
+#   doc = Nokogiri.HTML5(html)
+#   # raises ArgumentError: Cloned formatting elements limit exceeded
+#   doc = Nokogiri.HTML5(html, max_tree_depth: -1)
+#
 # === Attribute limit per element: +max_attributes:+
 #
 # The maximum number of attributes per DOM element is configurable by the +:max_attributes+
@@ -2013,15 +2029,15 @@ module Nokogiri::HTML5
   class << self
     # Convenience method for Nokogiri::HTML5::DocumentFragment.parse
     #
-    # pkg:gem/nokogiri#lib/nokogiri/html5.rb:296
+    # pkg:gem/nokogiri#lib/nokogiri/html5.rb:312
     def fragment(*, **, &); end
 
     # Convenience method for Nokogiri::HTML5::Document.parse
     #
-    # pkg:gem/nokogiri#lib/nokogiri/html5.rb:291
+    # pkg:gem/nokogiri#lib/nokogiri/html5.rb:307
     def parse(*, **, &); end
 
-    # pkg:gem/nokogiri#lib/nokogiri/html5.rb:301
+    # pkg:gem/nokogiri#lib/nokogiri/html5.rb:317
     def read_and_encode(string, encoding); end
 
     private
@@ -2038,7 +2054,7 @@ module Nokogiri::HTML5
     # http://bugs.ruby-lang.org/issues/2567
     # http://www.w3.org/TR/html5/syntax.html#determining-the-character-encoding
     #
-    # pkg:gem/nokogiri#lib/nokogiri/html5.rb:339
+    # pkg:gem/nokogiri#lib/nokogiri/html5.rb:355
     def reencode(body, content_type = T.unsafe(nil)); end
   end
 end
@@ -3618,7 +3634,7 @@ class Nokogiri::XML::DocumentFragment < ::Nokogiri::XML::Node
   #
   # For more information see Nokogiri::XML::Searchable#css
   #
-  # pkg:gem/nokogiri#lib/nokogiri/xml/document_fragment.rb:173
+  # pkg:gem/nokogiri#lib/nokogiri/xml/document_fragment.rb:177
   def css(*args); end
 
   #  :call-seq: deconstruct() → Array
@@ -3662,26 +3678,26 @@ class Nokogiri::XML::DocumentFragment < ::Nokogiri::XML::Node
   #
   #  Since v1.14.0
   #
-  # pkg:gem/nokogiri#lib/nokogiri/xml/document_fragment.rb:261
+  # pkg:gem/nokogiri#lib/nokogiri/xml/document_fragment.rb:265
   def deconstruct; end
 
-  # pkg:gem/nokogiri#lib/nokogiri/xml/document_fragment.rb:113
+  # pkg:gem/nokogiri#lib/nokogiri/xml/document_fragment.rb:117
   def dup; end
 
   # A list of Nokogiri::XML::SyntaxError found when parsing a document
   #
-  # pkg:gem/nokogiri#lib/nokogiri/xml/document_fragment.rb:207
+  # pkg:gem/nokogiri#lib/nokogiri/xml/document_fragment.rb:211
   def errors; end
 
-  # pkg:gem/nokogiri#lib/nokogiri/xml/document_fragment.rb:211
+  # pkg:gem/nokogiri#lib/nokogiri/xml/document_fragment.rb:215
   def errors=(things); end
 
-  # pkg:gem/nokogiri#lib/nokogiri/xml/document_fragment.rb:215
+  # pkg:gem/nokogiri#lib/nokogiri/xml/document_fragment.rb:219
   def fragment(data); end
 
   # return the name for DocumentFragment
   #
-  # pkg:gem/nokogiri#lib/nokogiri/xml/document_fragment.rb:125
+  # pkg:gem/nokogiri#lib/nokogiri/xml/document_fragment.rb:129
   def name; end
 
   # The options used to parse the document fragment. Returns the value of any options that were
@@ -3697,40 +3713,40 @@ class Nokogiri::XML::DocumentFragment < ::Nokogiri::XML::Node
   #
   # For more information see Nokogiri::XML::Searchable#search
   #
-  # pkg:gem/nokogiri#lib/nokogiri/xml/document_fragment.rb:192
+  # pkg:gem/nokogiri#lib/nokogiri/xml/document_fragment.rb:196
   def search(*rules); end
 
-  # pkg:gem/nokogiri#lib/nokogiri/xml/document_fragment.rb:204
+  # pkg:gem/nokogiri#lib/nokogiri/xml/document_fragment.rb:208
   def serialize; end
 
   # Convert this DocumentFragment to html
   # See Nokogiri::XML::NodeSet#to_html
   #
-  # pkg:gem/nokogiri#lib/nokogiri/xml/document_fragment.rb:138
+  # pkg:gem/nokogiri#lib/nokogiri/xml/document_fragment.rb:142
   def to_html(*args); end
 
   # Convert this DocumentFragment to a string
   #
-  # pkg:gem/nokogiri#lib/nokogiri/xml/document_fragment.rb:131
+  # pkg:gem/nokogiri#lib/nokogiri/xml/document_fragment.rb:135
   def to_s; end
 
   # Convert this DocumentFragment to xhtml
   # See Nokogiri::XML::NodeSet#to_xhtml
   #
-  # pkg:gem/nokogiri#lib/nokogiri/xml/document_fragment.rb:150
+  # pkg:gem/nokogiri#lib/nokogiri/xml/document_fragment.rb:154
   def to_xhtml(*args); end
 
   # Convert this DocumentFragment to xml
   # See Nokogiri::XML::NodeSet#to_xml
   #
-  # pkg:gem/nokogiri#lib/nokogiri/xml/document_fragment.rb:162
+  # pkg:gem/nokogiri#lib/nokogiri/xml/document_fragment.rb:166
   def to_xml(*args); end
 
   private
 
   # fix for issue 770
   #
-  # pkg:gem/nokogiri#lib/nokogiri/xml/document_fragment.rb:268
+  # pkg:gem/nokogiri#lib/nokogiri/xml/document_fragment.rb:272
   def namespace_declarations(ctx); end
 
   class << self

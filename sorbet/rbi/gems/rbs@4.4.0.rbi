@@ -2245,9 +2245,9 @@ class RBS::CLI::ColoredIO
   def can_display_colors?; end
 end
 
-# pkg:gem/rbs#lib/rbs/errors.rb:347
+# pkg:gem/rbs#lib/rbs/errors.rb:350
 class RBS::ClassInstanceVariableDuplicationError < ::RBS::VariableDuplicationError
-  # pkg:gem/rbs#lib/rbs/errors.rb:348
+  # pkg:gem/rbs#lib/rbs/errors.rb:351
   def kind; end
 end
 
@@ -2367,56 +2367,56 @@ end
 
 # pkg:gem/rbs#lib/rbs/collection/config/lockfile_generator.rb:6
 class RBS::Collection::Config::LockfileGenerator
-  # pkg:gem/rbs#lib/rbs/collection/config/lockfile_generator.rb:68
+  # pkg:gem/rbs#lib/rbs/collection/config/lockfile_generator.rb:70
   def initialize(config:, definition:, with_lockfile:); end
 
-  # pkg:gem/rbs#lib/rbs/collection/config/lockfile_generator.rb:60
+  # pkg:gem/rbs#lib/rbs/collection/config/lockfile_generator.rb:62
   def config; end
 
-  # pkg:gem/rbs#lib/rbs/collection/config/lockfile_generator.rb:60
+  # pkg:gem/rbs#lib/rbs/collection/config/lockfile_generator.rb:62
   def definition; end
 
-  # pkg:gem/rbs#lib/rbs/collection/config/lockfile_generator.rb:60
+  # pkg:gem/rbs#lib/rbs/collection/config/lockfile_generator.rb:62
   def existing_lockfile; end
 
-  # pkg:gem/rbs#lib/rbs/collection/config/lockfile_generator.rb:60
+  # pkg:gem/rbs#lib/rbs/collection/config/lockfile_generator.rb:62
   def gem_entries; end
 
-  # pkg:gem/rbs#lib/rbs/collection/config/lockfile_generator.rb:60
+  # pkg:gem/rbs#lib/rbs/collection/config/lockfile_generator.rb:62
   def gem_hash; end
 
-  # pkg:gem/rbs#lib/rbs/collection/config/lockfile_generator.rb:96
+  # pkg:gem/rbs#lib/rbs/collection/config/lockfile_generator.rb:98
   def generate; end
 
-  # pkg:gem/rbs#lib/rbs/collection/config/lockfile_generator.rb:60
+  # pkg:gem/rbs#lib/rbs/collection/config/lockfile_generator.rb:62
   def lockfile; end
 
   private
 
-  # pkg:gem/rbs#lib/rbs/collection/config/lockfile_generator.rb:129
+  # pkg:gem/rbs#lib/rbs/collection/config/lockfile_generator.rb:131
   def assign_gem(name:, version:, skip: T.unsafe(nil)); end
 
-  # pkg:gem/rbs#lib/rbs/collection/config/lockfile_generator.rb:197
+  # pkg:gem/rbs#lib/rbs/collection/config/lockfile_generator.rb:199
   def assign_stdlib(name:, from_gem: T.unsafe(nil)); end
 
-  # pkg:gem/rbs#lib/rbs/collection/config/lockfile_generator.rb:272
+  # pkg:gem/rbs#lib/rbs/collection/config/lockfile_generator.rb:275
   def find_best_version(version:, versions:); end
 
-  # pkg:gem/rbs#lib/rbs/collection/config/lockfile_generator.rb:266
+  # pkg:gem/rbs#lib/rbs/collection/config/lockfile_generator.rb:269
   def find_source(name:); end
 
-  # pkg:gem/rbs#lib/rbs/collection/config/lockfile_generator.rb:121
+  # pkg:gem/rbs#lib/rbs/collection/config/lockfile_generator.rb:123
   def validate_gemfile_lock_path!(lock:, gemfile_lock_path:); end
 
   class << self
-    # pkg:gem/rbs#lib/rbs/collection/config/lockfile_generator.rb:62
+    # pkg:gem/rbs#lib/rbs/collection/config/lockfile_generator.rb:64
     def generate(config:, definition:, with_lockfile: T.unsafe(nil)); end
   end
 end
 
 # Stdlibs in `ALUMNI_STDLIBS` whose gem name differs from the library name.
 #
-# pkg:gem/rbs#lib/rbs/collection/config/lockfile_generator.rb:29
+# pkg:gem/rbs#lib/rbs/collection/config/lockfile_generator.rb:31
 RBS::Collection::Config::LockfileGenerator::ALUMNI_GEM_NAMES = T.let(T.unsafe(nil), Hash)
 
 # Stdlibs that used to be bundled in rbs-gem but are now maintained in their own gems.
@@ -2428,16 +2428,16 @@ RBS::Collection::Config::LockfileGenerator::ALUMNI_GEM_NAMES = T.let(T.unsafe(ni
 # pkg:gem/rbs#lib/rbs/collection/config/lockfile_generator.rb:12
 RBS::Collection::Config::LockfileGenerator::ALUMNI_STDLIBS = T.let(T.unsafe(nil), Hash)
 
-# pkg:gem/rbs#lib/rbs/collection/config/lockfile_generator.rb:44
+# pkg:gem/rbs#lib/rbs/collection/config/lockfile_generator.rb:46
 class RBS::Collection::Config::LockfileGenerator::GemfileLockMismatchError < ::StandardError
-  # pkg:gem/rbs#lib/rbs/collection/config/lockfile_generator.rb:45
+  # pkg:gem/rbs#lib/rbs/collection/config/lockfile_generator.rb:47
   def initialize(expected:, actual:); end
 
-  # pkg:gem/rbs#lib/rbs/collection/config/lockfile_generator.rb:50
+  # pkg:gem/rbs#lib/rbs/collection/config/lockfile_generator.rb:52
   def message; end
 end
 
-# pkg:gem/rbs#lib/rbs/collection/config/lockfile_generator.rb:33
+# pkg:gem/rbs#lib/rbs/collection/config/lockfile_generator.rb:35
 RBS::Collection::Config::LockfileGenerator::NONGEM_STDLIBS = T.let(T.unsafe(nil), Set)
 
 # pkg:gem/rbs#lib/rbs/collection/config.rb:17
@@ -2708,37 +2708,37 @@ class RBS::Constant
   def type; end
 end
 
-# pkg:gem/rbs#lib/rbs/errors.rb:600
+# pkg:gem/rbs#lib/rbs/errors.rb:603
 class RBS::CyclicClassAliasDefinitionError < ::RBS::BaseError
   include ::RBS::DetailedMessageable
 
-  # pkg:gem/rbs#lib/rbs/errors.rb:605
+  # pkg:gem/rbs#lib/rbs/errors.rb:608
   def initialize(entry); end
 
-  # pkg:gem/rbs#lib/rbs/errors.rb:603
+  # pkg:gem/rbs#lib/rbs/errors.rb:606
   def alias_entry; end
 
-  # pkg:gem/rbs#lib/rbs/errors.rb:611
+  # pkg:gem/rbs#lib/rbs/errors.rb:614
   def location; end
 end
 
-# pkg:gem/rbs#lib/rbs/errors.rb:561
+# pkg:gem/rbs#lib/rbs/errors.rb:564
 class RBS::CyclicTypeParameterBound < ::RBS::BaseError
   include ::RBS::DetailedMessageable
 
-  # pkg:gem/rbs#lib/rbs/errors.rb:566
+  # pkg:gem/rbs#lib/rbs/errors.rb:569
   def initialize(type_name:, method_name:, params:, location:); end
 
-  # pkg:gem/rbs#lib/rbs/errors.rb:564
+  # pkg:gem/rbs#lib/rbs/errors.rb:567
   def location; end
 
-  # pkg:gem/rbs#lib/rbs/errors.rb:564
+  # pkg:gem/rbs#lib/rbs/errors.rb:567
   def method_name; end
 
-  # pkg:gem/rbs#lib/rbs/errors.rb:564
+  # pkg:gem/rbs#lib/rbs/errors.rb:567
   def params; end
 
-  # pkg:gem/rbs#lib/rbs/errors.rb:564
+  # pkg:gem/rbs#lib/rbs/errors.rb:567
   def type_name; end
 end
 
@@ -3224,13 +3224,13 @@ class RBS::DefinitionBuilder
   # pkg:gem/rbs#lib/rbs/definition_builder.rb:5
   def env; end
 
-  # pkg:gem/rbs#lib/rbs/definition_builder.rb:770
+  # pkg:gem/rbs#lib/rbs/definition_builder.rb:772
   def expand_alias(type_name); end
 
-  # pkg:gem/rbs#lib/rbs/definition_builder.rb:774
+  # pkg:gem/rbs#lib/rbs/definition_builder.rb:776
   def expand_alias1(type_name); end
 
-  # pkg:gem/rbs#lib/rbs/definition_builder.rb:781
+  # pkg:gem/rbs#lib/rbs/definition_builder.rb:783
   def expand_alias2(type_name, args); end
 
   # pkg:gem/rbs#lib/rbs/definition_builder.rb:19
@@ -3325,22 +3325,22 @@ class RBS::DefinitionBuilder
   # pkg:gem/rbs#lib/rbs/definition_builder.rb:99
   def tapp_subst(name, args); end
 
-  # pkg:gem/rbs#lib/rbs/definition_builder.rb:766
+  # pkg:gem/rbs#lib/rbs/definition_builder.rb:768
   def try_cache(type_name, cache:); end
 
-  # pkg:gem/rbs#lib/rbs/definition_builder.rb:805
+  # pkg:gem/rbs#lib/rbs/definition_builder.rb:807
   def update(env:, except:, ancestor_builder:); end
 
   # pkg:gem/rbs#lib/rbs/definition_builder.rb:600
   def validate_params_with(type_params, result:); end
 
-  # pkg:gem/rbs#lib/rbs/definition_builder.rb:846
+  # pkg:gem/rbs#lib/rbs/definition_builder.rb:848
   def validate_type_name(name, location); end
 
   # pkg:gem/rbs#lib/rbs/definition_builder.rb:628
   def validate_type_params(definition, ancestors:, methods:); end
 
-  # pkg:gem/rbs#lib/rbs/definition_builder.rb:835
+  # pkg:gem/rbs#lib/rbs/definition_builder.rb:837
   def validate_type_presence(type); end
 
   # pkg:gem/rbs#lib/rbs/definition_builder.rb:726
@@ -3839,7 +3839,7 @@ class RBS::DefinitionBuilder::SingletonMethods
   # pkg:gem/rbs#lib/rbs/definition_builder/method_layer.rb:875
   def build_new_methods; end
 
-  # pkg:gem/rbs#lib/rbs/definition_builder/method_layer.rb:883
+  # pkg:gem/rbs#lib/rbs/definition_builder/method_layer.rb:894
   def build_typed_new(new_method, initialize); end
 
   # Returns the pair of `.new` defined in `::Class` and the one with the types of `#initialize`
@@ -3853,6 +3853,11 @@ class RBS::DefinitionBuilder::SingletonMethods
   #
   # pkg:gem/rbs#lib/rbs/definition_builder/method_layer.rb:843
   def replace(name, method, new_method, typed_new); end
+
+  # Returns true if the member defines a singleton method, like `def self.new` in `::Class`
+  #
+  # pkg:gem/rbs#lib/rbs/definition_builder/method_layer.rb:885
+  def singleton_member?(member); end
 end
 
 # pkg:gem/rbs#lib/rbs/errors.rb:21
@@ -3896,70 +3901,70 @@ class RBS::Diff
   def each_diff_methods(kind, before_methods, after_methods); end
 end
 
-# pkg:gem/rbs#lib/rbs/errors.rb:421
+# pkg:gem/rbs#lib/rbs/errors.rb:424
 class RBS::DuplicatedDeclarationError < ::RBS::LoadingError
-  # pkg:gem/rbs#lib/rbs/errors.rb:425
+  # pkg:gem/rbs#lib/rbs/errors.rb:428
   def initialize(name, *decls); end
 
-  # pkg:gem/rbs#lib/rbs/errors.rb:423
+  # pkg:gem/rbs#lib/rbs/errors.rb:426
   def decls; end
 
-  # pkg:gem/rbs#lib/rbs/errors.rb:422
+  # pkg:gem/rbs#lib/rbs/errors.rb:425
   def name; end
 end
 
-# pkg:gem/rbs#lib/rbs/errors.rb:294
+# pkg:gem/rbs#lib/rbs/errors.rb:297
 class RBS::DuplicatedInterfaceMethodDefinitionError < ::RBS::DefinitionError
   include ::RBS::DetailedMessageable
 
-  # pkg:gem/rbs#lib/rbs/errors.rb:301
+  # pkg:gem/rbs#lib/rbs/errors.rb:304
   def initialize(type:, method_name:, member:); end
 
-  # pkg:gem/rbs#lib/rbs/errors.rb:309
+  # pkg:gem/rbs#lib/rbs/errors.rb:312
   def location; end
 
-  # pkg:gem/rbs#lib/rbs/errors.rb:299
+  # pkg:gem/rbs#lib/rbs/errors.rb:302
   def member; end
 
-  # pkg:gem/rbs#lib/rbs/errors.rb:298
+  # pkg:gem/rbs#lib/rbs/errors.rb:301
   def method_name; end
 
-  # pkg:gem/rbs#lib/rbs/errors.rb:313
+  # pkg:gem/rbs#lib/rbs/errors.rb:316
   def qualified_method_name; end
 
-  # pkg:gem/rbs#lib/rbs/errors.rb:297
+  # pkg:gem/rbs#lib/rbs/errors.rb:300
   def type; end
 
-  # pkg:gem/rbs#lib/rbs/errors.rb:322
+  # pkg:gem/rbs#lib/rbs/errors.rb:325
   def type_name; end
 end
 
-# pkg:gem/rbs#lib/rbs/errors.rb:253
+# pkg:gem/rbs#lib/rbs/errors.rb:256
 class RBS::DuplicatedMethodDefinitionError < ::RBS::DefinitionError
   include ::RBS::DetailedMessageable
 
-  # pkg:gem/rbs#lib/rbs/errors.rb:260
+  # pkg:gem/rbs#lib/rbs/errors.rb:263
   def initialize(type:, method_name:, members:); end
 
-  # pkg:gem/rbs#lib/rbs/errors.rb:285
+  # pkg:gem/rbs#lib/rbs/errors.rb:288
   def location; end
 
-  # pkg:gem/rbs#lib/rbs/errors.rb:258
+  # pkg:gem/rbs#lib/rbs/errors.rb:261
   def members; end
 
-  # pkg:gem/rbs#lib/rbs/errors.rb:257
+  # pkg:gem/rbs#lib/rbs/errors.rb:260
   def method_name; end
 
-  # pkg:gem/rbs#lib/rbs/errors.rb:289
+  # pkg:gem/rbs#lib/rbs/errors.rb:292
   def other_locations; end
 
-  # pkg:gem/rbs#lib/rbs/errors.rb:272
+  # pkg:gem/rbs#lib/rbs/errors.rb:275
   def qualified_method_name; end
 
-  # pkg:gem/rbs#lib/rbs/errors.rb:256
+  # pkg:gem/rbs#lib/rbs/errors.rb:259
   def type; end
 
-  # pkg:gem/rbs#lib/rbs/errors.rb:281
+  # pkg:gem/rbs#lib/rbs/errors.rb:284
   def type_name; end
 end
 
@@ -4523,47 +4528,47 @@ module RBS::FileFinder
   end
 end
 
-# pkg:gem/rbs#lib/rbs/errors.rb:409
+# pkg:gem/rbs#lib/rbs/errors.rb:412
 class RBS::GenericParameterMismatchError < ::RBS::LoadingError
-  # pkg:gem/rbs#lib/rbs/errors.rb:413
+  # pkg:gem/rbs#lib/rbs/errors.rb:416
   def initialize(name:, decl:, location: T.unsafe(nil)); end
 
-  # pkg:gem/rbs#lib/rbs/errors.rb:411
+  # pkg:gem/rbs#lib/rbs/errors.rb:414
   def decl; end
 
-  # pkg:gem/rbs#lib/rbs/errors.rb:410
+  # pkg:gem/rbs#lib/rbs/errors.rb:413
   def name; end
 end
 
-# pkg:gem/rbs#lib/rbs/errors.rb:576
+# pkg:gem/rbs#lib/rbs/errors.rb:579
 class RBS::InconsistentClassModuleAliasError < ::RBS::BaseError
   include ::RBS::DetailedMessageable
 
-  # pkg:gem/rbs#lib/rbs/errors.rb:581
+  # pkg:gem/rbs#lib/rbs/errors.rb:584
   def initialize(entry); end
 
-  # pkg:gem/rbs#lib/rbs/errors.rb:579
+  # pkg:gem/rbs#lib/rbs/errors.rb:582
   def alias_entry; end
 
-  # pkg:gem/rbs#lib/rbs/errors.rb:595
+  # pkg:gem/rbs#lib/rbs/errors.rb:598
   def location; end
 end
 
-# pkg:gem/rbs#lib/rbs/errors.rb:182
+# pkg:gem/rbs#lib/rbs/errors.rb:183
 class RBS::InheritModuleError < ::RBS::DefinitionError
   include ::RBS::DetailedMessageable
 
-  # pkg:gem/rbs#lib/rbs/errors.rb:187
+  # pkg:gem/rbs#lib/rbs/errors.rb:188
   def initialize(super_decl); end
 
-  # pkg:gem/rbs#lib/rbs/errors.rb:193
+  # pkg:gem/rbs#lib/rbs/errors.rb:194
   def location; end
 
-  # pkg:gem/rbs#lib/rbs/errors.rb:185
+  # pkg:gem/rbs#lib/rbs/errors.rb:186
   def super_decl; end
 
   class << self
-    # pkg:gem/rbs#lib/rbs/errors.rb:197
+    # pkg:gem/rbs#lib/rbs/errors.rb:198
     def check!(super_decl, env:); end
   end
 end
@@ -4785,32 +4790,32 @@ class RBS::InlineParser::Result
   def type_fingerprint; end
 end
 
-# pkg:gem/rbs#lib/rbs/errors.rb:343
+# pkg:gem/rbs#lib/rbs/errors.rb:346
 class RBS::InstanceVariableDuplicationError < ::RBS::VariableDuplicationError
-  # pkg:gem/rbs#lib/rbs/errors.rb:344
+  # pkg:gem/rbs#lib/rbs/errors.rb:347
   def kind; end
 end
 
-# pkg:gem/rbs#lib/rbs/errors.rb:380
+# pkg:gem/rbs#lib/rbs/errors.rb:383
 class RBS::InvalidOverloadMethodError < ::RBS::DefinitionError
   include ::RBS::DetailedMessageable
 
-  # pkg:gem/rbs#lib/rbs/errors.rb:388
+  # pkg:gem/rbs#lib/rbs/errors.rb:391
   def initialize(type_name:, method_name:, kind:, members:); end
 
-  # pkg:gem/rbs#lib/rbs/errors.rb:385
+  # pkg:gem/rbs#lib/rbs/errors.rb:388
   def kind; end
 
-  # pkg:gem/rbs#lib/rbs/errors.rb:404
+  # pkg:gem/rbs#lib/rbs/errors.rb:407
   def location; end
 
-  # pkg:gem/rbs#lib/rbs/errors.rb:386
+  # pkg:gem/rbs#lib/rbs/errors.rb:389
   def members; end
 
-  # pkg:gem/rbs#lib/rbs/errors.rb:384
+  # pkg:gem/rbs#lib/rbs/errors.rb:387
   def method_name; end
 
-  # pkg:gem/rbs#lib/rbs/errors.rb:383
+  # pkg:gem/rbs#lib/rbs/errors.rb:386
   def type_name; end
 end
 
@@ -4843,20 +4848,20 @@ class RBS::InvalidTypeApplicationError < ::RBS::DefinitionError
   end
 end
 
-# pkg:gem/rbs#lib/rbs/errors.rb:434
+# pkg:gem/rbs#lib/rbs/errors.rb:437
 class RBS::InvalidVarianceAnnotationError < ::RBS::DefinitionError
   include ::RBS::DetailedMessageable
 
-  # pkg:gem/rbs#lib/rbs/errors.rb:441
+  # pkg:gem/rbs#lib/rbs/errors.rb:444
   def initialize(type_name:, param:, location:); end
 
-  # pkg:gem/rbs#lib/rbs/errors.rb:439
+  # pkg:gem/rbs#lib/rbs/errors.rb:442
   def location; end
 
-  # pkg:gem/rbs#lib/rbs/errors.rb:438
+  # pkg:gem/rbs#lib/rbs/errors.rb:441
   def param; end
 
-  # pkg:gem/rbs#lib/rbs/errors.rb:437
+  # pkg:gem/rbs#lib/rbs/errors.rb:440
   def type_name; end
 end
 
@@ -5101,32 +5106,32 @@ class RBS::MethodType
   def with_nonreturn_void?; end
 end
 
-# pkg:gem/rbs#lib/rbs/errors.rb:470
+# pkg:gem/rbs#lib/rbs/errors.rb:473
 class RBS::MixinClassError < ::RBS::DefinitionError
   include ::RBS::DetailedMessageable
 
-  # pkg:gem/rbs#lib/rbs/errors.rb:476
+  # pkg:gem/rbs#lib/rbs/errors.rb:479
   def initialize(type_name:, member:); end
 
-  # pkg:gem/rbs#lib/rbs/errors.rb:483
+  # pkg:gem/rbs#lib/rbs/errors.rb:486
   def location; end
 
-  # pkg:gem/rbs#lib/rbs/errors.rb:474
+  # pkg:gem/rbs#lib/rbs/errors.rb:477
   def member; end
 
-  # pkg:gem/rbs#lib/rbs/errors.rb:473
+  # pkg:gem/rbs#lib/rbs/errors.rb:476
   def type_name; end
 
   private
 
-  # pkg:gem/rbs#lib/rbs/errors.rb:504
+  # pkg:gem/rbs#lib/rbs/errors.rb:507
   def member_name(member); end
 
-  # pkg:gem/rbs#lib/rbs/errors.rb:515
+  # pkg:gem/rbs#lib/rbs/errors.rb:518
   def mixin_name; end
 
   class << self
-    # pkg:gem/rbs#lib/rbs/errors.rb:487
+    # pkg:gem/rbs#lib/rbs/errors.rb:490
     def check!(type_name:, env:, member:); end
   end
 end
@@ -5207,43 +5212,43 @@ end
 # pkg:gem/rbs#lib/rbs/namespace.rb:18
 module RBS::Namespace::INTERN_LEAF; end
 
-# pkg:gem/rbs#lib/rbs/errors.rb:231
+# pkg:gem/rbs#lib/rbs/errors.rb:234
 class RBS::NoMixinFoundError < ::RBS::DefinitionError
   include ::RBS::DetailedMessageable
 
-  # pkg:gem/rbs#lib/rbs/errors.rb:237
+  # pkg:gem/rbs#lib/rbs/errors.rb:240
   def initialize(type_name:, member:); end
 
-  # pkg:gem/rbs#lib/rbs/errors.rb:244
+  # pkg:gem/rbs#lib/rbs/errors.rb:247
   def location; end
 
-  # pkg:gem/rbs#lib/rbs/errors.rb:235
+  # pkg:gem/rbs#lib/rbs/errors.rb:238
   def member; end
 
-  # pkg:gem/rbs#lib/rbs/errors.rb:234
+  # pkg:gem/rbs#lib/rbs/errors.rb:237
   def type_name; end
 
   class << self
-    # pkg:gem/rbs#lib/rbs/errors.rb:248
+    # pkg:gem/rbs#lib/rbs/errors.rb:251
     def check!(type_name, env:, member:); end
   end
 end
 
-# pkg:gem/rbs#lib/rbs/errors.rb:205
+# pkg:gem/rbs#lib/rbs/errors.rb:206
 class RBS::NoSelfTypeFoundError < ::RBS::DefinitionError
   include ::RBS::DetailedMessageable
 
-  # pkg:gem/rbs#lib/rbs/errors.rb:211
+  # pkg:gem/rbs#lib/rbs/errors.rb:212
   def initialize(type_name:, location:); end
 
-  # pkg:gem/rbs#lib/rbs/errors.rb:209
+  # pkg:gem/rbs#lib/rbs/errors.rb:210
   def location; end
 
-  # pkg:gem/rbs#lib/rbs/errors.rb:208
+  # pkg:gem/rbs#lib/rbs/errors.rb:209
   def type_name; end
 
   class << self
-    # pkg:gem/rbs#lib/rbs/errors.rb:218
+    # pkg:gem/rbs#lib/rbs/errors.rb:219
     def check!(self_type, env:); end
   end
 end
@@ -5284,17 +5289,17 @@ class RBS::NoTypeFoundError < ::RBS::DefinitionError
   end
 end
 
-# pkg:gem/rbs#lib/rbs/errors.rb:547
+# pkg:gem/rbs#lib/rbs/errors.rb:550
 class RBS::NonregularTypeAliasError < ::RBS::BaseError
   include ::RBS::DetailedMessageable
 
-  # pkg:gem/rbs#lib/rbs/errors.rb:553
+  # pkg:gem/rbs#lib/rbs/errors.rb:556
   def initialize(diagnostic:, location:); end
 
-  # pkg:gem/rbs#lib/rbs/errors.rb:550
+  # pkg:gem/rbs#lib/rbs/errors.rb:553
   def diagnostic; end
 
-  # pkg:gem/rbs#lib/rbs/errors.rb:551
+  # pkg:gem/rbs#lib/rbs/errors.rb:554
   def location; end
 end
 
@@ -5939,20 +5944,20 @@ class RBS::Prototype::Runtime::ValueObjectBase
   def build_s_members; end
 end
 
-# pkg:gem/rbs#lib/rbs/errors.rb:450
+# pkg:gem/rbs#lib/rbs/errors.rb:453
 class RBS::RecursiveAliasDefinitionError < ::RBS::DefinitionError
   include ::RBS::DetailedMessageable
 
-  # pkg:gem/rbs#lib/rbs/errors.rb:456
+  # pkg:gem/rbs#lib/rbs/errors.rb:459
   def initialize(type:, defs:); end
 
-  # pkg:gem/rbs#lib/rbs/errors.rb:454
+  # pkg:gem/rbs#lib/rbs/errors.rb:457
   def defs; end
 
-  # pkg:gem/rbs#lib/rbs/errors.rb:463
+  # pkg:gem/rbs#lib/rbs/errors.rb:466
   def location; end
 
-  # pkg:gem/rbs#lib/rbs/errors.rb:453
+  # pkg:gem/rbs#lib/rbs/errors.rb:456
   def type; end
 end
 
@@ -5973,20 +5978,20 @@ class RBS::RecursiveAncestorError < ::RBS::DefinitionError
   end
 end
 
-# pkg:gem/rbs#lib/rbs/errors.rb:529
+# pkg:gem/rbs#lib/rbs/errors.rb:532
 class RBS::RecursiveTypeAliasError < ::RBS::BaseError
   include ::RBS::DetailedMessageable
 
-  # pkg:gem/rbs#lib/rbs/errors.rb:535
+  # pkg:gem/rbs#lib/rbs/errors.rb:538
   def initialize(alias_names:, location:); end
 
-  # pkg:gem/rbs#lib/rbs/errors.rb:532
+  # pkg:gem/rbs#lib/rbs/errors.rb:535
   def alias_names; end
 
-  # pkg:gem/rbs#lib/rbs/errors.rb:533
+  # pkg:gem/rbs#lib/rbs/errors.rb:536
   def location; end
 
-  # pkg:gem/rbs#lib/rbs/errors.rb:542
+  # pkg:gem/rbs#lib/rbs/errors.rb:545
   def name; end
 end
 
@@ -6422,15 +6427,15 @@ class RBS::Subtractor
   def update_decl(decl, members:); end
 end
 
-# pkg:gem/rbs#lib/rbs/errors.rb:369
+# pkg:gem/rbs#lib/rbs/errors.rb:372
 class RBS::SuperclassMismatchError < ::RBS::DefinitionError
-  # pkg:gem/rbs#lib/rbs/errors.rb:373
+  # pkg:gem/rbs#lib/rbs/errors.rb:376
   def initialize(name:, entry:); end
 
-  # pkg:gem/rbs#lib/rbs/errors.rb:371
+  # pkg:gem/rbs#lib/rbs/errors.rb:374
   def entry; end
 
-  # pkg:gem/rbs#lib/rbs/errors.rb:370
+  # pkg:gem/rbs#lib/rbs/errors.rb:373
   def name; end
 end
 
@@ -6610,21 +6615,21 @@ class RBS::TypeName
   end
 end
 
-# pkg:gem/rbs#lib/rbs/errors.rb:616
+# pkg:gem/rbs#lib/rbs/errors.rb:619
 class RBS::TypeParamDefaultReferenceError < ::RBS::DefinitionError
   include ::RBS::DetailedMessageable
 
-  # pkg:gem/rbs#lib/rbs/errors.rb:622
+  # pkg:gem/rbs#lib/rbs/errors.rb:625
   def initialize(type_param, location:); end
 
-  # pkg:gem/rbs#lib/rbs/errors.rb:620
+  # pkg:gem/rbs#lib/rbs/errors.rb:623
   def location; end
 
-  # pkg:gem/rbs#lib/rbs/errors.rb:619
+  # pkg:gem/rbs#lib/rbs/errors.rb:622
   def type_param; end
 
   class << self
-    # pkg:gem/rbs#lib/rbs/errors.rb:628
+    # pkg:gem/rbs#lib/rbs/errors.rb:631
     def check!(type_params); end
   end
 end
@@ -7578,23 +7583,23 @@ class RBS::Types::Variable
   end
 end
 
-# pkg:gem/rbs#lib/rbs/errors.rb:351
+# pkg:gem/rbs#lib/rbs/errors.rb:354
 class RBS::UnknownMethodAliasError < ::RBS::DefinitionError
   include ::RBS::DetailedMessageable
 
-  # pkg:gem/rbs#lib/rbs/errors.rb:359
+  # pkg:gem/rbs#lib/rbs/errors.rb:362
   def initialize(type_name:, original_name:, aliased_name:, location:); end
 
-  # pkg:gem/rbs#lib/rbs/errors.rb:356
+  # pkg:gem/rbs#lib/rbs/errors.rb:359
   def aliased_name; end
 
-  # pkg:gem/rbs#lib/rbs/errors.rb:357
+  # pkg:gem/rbs#lib/rbs/errors.rb:360
   def location; end
 
-  # pkg:gem/rbs#lib/rbs/errors.rb:355
+  # pkg:gem/rbs#lib/rbs/errors.rb:358
   def original_name; end
 
-  # pkg:gem/rbs#lib/rbs/errors.rb:354
+  # pkg:gem/rbs#lib/rbs/errors.rb:357
   def type_name; end
 end
 
@@ -7618,13 +7623,13 @@ class RBS::Validator
   # pkg:gem/rbs#lib/rbs/validator.rb:6
   def resolver; end
 
-  # pkg:gem/rbs#lib/rbs/validator.rb:185
+  # pkg:gem/rbs#lib/rbs/validator.rb:195
   def type_alias_dependency; end
 
-  # pkg:gem/rbs#lib/rbs/validator.rb:189
+  # pkg:gem/rbs#lib/rbs/validator.rb:199
   def type_alias_regularity; end
 
-  # pkg:gem/rbs#lib/rbs/validator.rb:158
+  # pkg:gem/rbs#lib/rbs/validator.rb:168
   def validate_class_alias(entry:); end
 
   # pkg:gem/rbs#lib/rbs/validator.rb:104
@@ -7638,27 +7643,27 @@ class RBS::Validator
   # pkg:gem/rbs#lib/rbs/validator.rb:63
   def validate_type_alias(entry:); end
 
-  # pkg:gem/rbs#lib/rbs/validator.rb:120
+  # pkg:gem/rbs#lib/rbs/validator.rb:130
   def validate_type_params(params, type_name:, location:, method_name: T.unsafe(nil)); end
 
-  # pkg:gem/rbs#lib/rbs/validator.rb:154
+  # pkg:gem/rbs#lib/rbs/validator.rb:164
   def validate_variable(var); end
 end
 
-# pkg:gem/rbs#lib/rbs/errors.rb:327
+# pkg:gem/rbs#lib/rbs/errors.rb:330
 class RBS::VariableDuplicationError < ::RBS::DefinitionError
   include ::RBS::DetailedMessageable
 
-  # pkg:gem/rbs#lib/rbs/errors.rb:334
+  # pkg:gem/rbs#lib/rbs/errors.rb:337
   def initialize(type_name:, variable_name:, location:); end
 
-  # pkg:gem/rbs#lib/rbs/errors.rb:332
+  # pkg:gem/rbs#lib/rbs/errors.rb:335
   def location; end
 
-  # pkg:gem/rbs#lib/rbs/errors.rb:330
+  # pkg:gem/rbs#lib/rbs/errors.rb:333
   def type_name; end
 
-  # pkg:gem/rbs#lib/rbs/errors.rb:331
+  # pkg:gem/rbs#lib/rbs/errors.rb:334
   def variable_name; end
 end
 

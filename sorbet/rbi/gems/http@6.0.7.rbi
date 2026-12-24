@@ -70,6 +70,11 @@ module HTTP::Base64
   end
 end
 
+# An inflated response body grew past the configured max_size
+#
+# pkg:gem/http#lib/http/errors.rb:57
+class HTTP::BodyTooLargeError < ::HTTP::ResponseError; end
+
 # HTTP verb methods and client configuration DSL
 #
 # pkg:gem/http#lib/http/chainable/helpers.rb:5
@@ -321,11 +326,14 @@ module HTTP::Chainable
   #   # Retry max 3 times with geometrically progressed delay between retries
   #   HTTP.retriable(tries: 3, delay: proc { |i| 1 + i*i }).get(url)
   #
+  #   # Wait up to 5 minutes between retries, including for Retry-After
+  #   HTTP.retriable(retry_statuses: [429], max_delay: 300).get(url)
+  #
   # @param (see Performer#initialize)
   # @return [HTTP::Session]
   # @api public
   #
-  # pkg:gem/http#lib/http/chainable.rb:350
+  # pkg:gem/http#lib/http/chainable.rb:353
   def retriable(tries: T.unsafe(nil), delay: T.unsafe(nil), exceptions: T.unsafe(nil), retry_statuses: T.unsafe(nil), on_retry: T.unsafe(nil), max_delay: T.unsafe(nil), should_retry: T.unsafe(nil)); end
 
   # pkg:gem/http#lib/http/chainable.rb:167
@@ -385,7 +393,7 @@ module HTTP::Chainable
   # @return [HTTP::Session]
   # @api private
   #
-  # pkg:gem/http#lib/http/chainable.rb:364
+  # pkg:gem/http#lib/http/chainable.rb:367
   def branch(options); end
 
   # Build proxy configuration hash from positional arguments
@@ -403,7 +411,7 @@ module HTTP::Chainable
   # @return [HTTP::Client]
   # @api private
   #
-  # pkg:gem/http#lib/http/chainable.rb:373
+  # pkg:gem/http#lib/http/chainable.rb:376
   def make_client(options); end
 
   # Build options for a global-only timeout from a hash
@@ -723,7 +731,7 @@ end
 
 # Timeout when first establishing the connection
 #
-# pkg:gem/http#lib/http/errors.rb:63
+# pkg:gem/http#lib/http/errors.rb:66
 class HTTP::ConnectTimeoutError < ::HTTP::TimeoutError; end
 
 # A connection to the HTTP server
@@ -1458,8 +1466,37 @@ HTTP::Features::AutoDeflate::VALID_METHODS = T.let(T.unsafe(nil), Set)
 
 # Automatically decompresses response bodies
 #
-# pkg:gem/http#lib/http/features/auto_inflate.rb:6
+# @example Limit how large an inflated body may grow
+#   HTTP.use(auto_inflate: { max_size: 10 * 1024 * 1024 }).get(url)
+#
+# pkg:gem/http#lib/http/features/auto_inflate.rb:10
 class HTTP::Features::AutoInflate < ::HTTP::Feature
+  # Initializes the AutoInflate feature
+  #
+  # @example
+  #   AutoInflate.new(max_size: 10 * 1024 * 1024)
+  #
+  # @param max_size [Integer, nil] largest inflated body size in bytes.
+  #   Reading past it raises {HTTP::BodyTooLargeError}. A small
+  #   compressed body can inflate to gigabytes, so set this when the
+  #   server isn't trusted.
+  # @return [AutoInflate]
+  # @api public
+  #
+  # pkg:gem/http#lib/http/features/auto_inflate.rb:34
+  def initialize(max_size: T.unsafe(nil)); end
+
+  # Largest inflated body size in bytes, or nil for no limit
+  #
+  # @example
+  #   feature.max_size # => 10485760
+  #
+  # @return [Integer, nil]
+  # @api public
+  #
+  # pkg:gem/http#lib/http/features/auto_inflate.rb:21
+  def max_size; end
+
   # Returns an inflating body stream for a connection
   #
   # @example
@@ -1470,7 +1507,7 @@ class HTTP::Features::AutoInflate < ::HTTP::Feature
   # @return [HTTP::Response::Body]
   # @api public
   #
-  # pkg:gem/http#lib/http/features/auto_inflate.rb:33
+  # pkg:gem/http#lib/http/features/auto_inflate.rb:61
   def stream_for(connection, encoding: T.unsafe(nil)); end
 
   # Wraps a response with an auto-inflating body
@@ -1482,7 +1519,7 @@ class HTTP::Features::AutoInflate < ::HTTP::Feature
   # @return [HTTP::Response]
   # @api public
   #
-  # pkg:gem/http#lib/http/features/auto_inflate.rb:18
+  # pkg:gem/http#lib/http/features/auto_inflate.rb:46
   def wrap_response(response); end
 
   private
@@ -1491,23 +1528,26 @@ class HTTP::Features::AutoInflate < ::HTTP::Feature
   # @return [Hash]
   # @api private
   #
-  # pkg:gem/http#lib/http/features/auto_inflate.rb:42
+  # pkg:gem/http#lib/http/features/auto_inflate.rb:70
   def inflated_response_options(response); end
 
   # Check if the response encoding is supported
   # @api private
   #
-  # pkg:gem/http#lib/http/features/auto_inflate.rb:56
+  # pkg:gem/http#lib/http/features/auto_inflate.rb:84
   def supported_encoding?(response); end
 end
 
-# pkg:gem/http#lib/http/features/auto_inflate.rb:7
+# pkg:gem/http#lib/http/features/auto_inflate.rb:11
 HTTP::Features::AutoInflate::SUPPORTED_ENCODING = T.let(T.unsafe(nil), Set)
 
 # HTTP caching feature that stores and reuses responses according to
 # RFC 7234. Only GET and HEAD responses are cached. Supports
 # `Cache-Control`, `Expires`, `ETag`, and `Last-Modified` for freshness
-# checks and conditional revalidation.
+# checks and conditional revalidation. A stored response is reused only
+# for requests that send the same `Authorization` header and the same
+# values for the headers its `Vary` header names. A response with
+# `Vary: *`, or with an invalid field name in `Vary`, is never stored.
 #
 # @example Basic usage with in-memory cache
 #   HTTP.use(:caching).get("https://example.com/")
@@ -1517,7 +1557,7 @@ HTTP::Features::AutoInflate::SUPPORTED_ENCODING = T.let(T.unsafe(nil), Set)
 #   client = HTTP.use(caching: { store: store })
 #   client.get("https://example.com/")
 #
-# pkg:gem/http#lib/http/features/caching/entry.rb:7
+# pkg:gem/http#lib/http/features/caching/entry.rb:8
 class HTTP::Features::Caching < ::HTTP::Feature
   # Initializes the Caching feature
   #
@@ -1528,7 +1568,7 @@ class HTTP::Features::Caching < ::HTTP::Feature
   # @return [Caching]
   # @api public
   #
-  # pkg:gem/http#lib/http/features/caching.rb:44
+  # pkg:gem/http#lib/http/features/caching.rb:47
   def initialize(store: T.unsafe(nil)); end
 
   # Wraps the HTTP exchange with caching logic
@@ -1546,7 +1586,7 @@ class HTTP::Features::Caching < ::HTTP::Feature
   # @return [HTTP::Response]
   # @api public
   #
-  # pkg:gem/http#lib/http/features/caching.rb:62
+  # pkg:gem/http#lib/http/features/caching.rb:65
   def around_request(request); end
 
   # The cache store instance
@@ -1557,7 +1597,7 @@ class HTTP::Features::Caching < ::HTTP::Feature
   # @return [#lookup, #store] the cache store
   # @api public
   #
-  # pkg:gem/http#lib/http/features/caching.rb:34
+  # pkg:gem/http#lib/http/features/caching.rb:37
   def store; end
 
   # Stores cacheable responses in the cache
@@ -1569,7 +1609,7 @@ class HTTP::Features::Caching < ::HTTP::Feature
   # @return [HTTP::Response]
   # @api public
   #
-  # pkg:gem/http#lib/http/features/caching.rb:86
+  # pkg:gem/http#lib/http/features/caching.rb:89
   def wrap_response(response); end
 
   private
@@ -1578,79 +1618,108 @@ class HTTP::Features::Caching < ::HTTP::Feature
   # @return [HTTP::Request]
   # @api private
   #
-  # pkg:gem/http#lib/http/features/caching.rb:177
+  # pkg:gem/http#lib/http/features/caching.rb:211
   def add_conditional_headers(request, entry); end
 
   # Build a response from a cached entry
   # @return [HTTP::Response]
   # @api private
   #
-  # pkg:gem/http#lib/http/features/caching.rb:195
+  # pkg:gem/http#lib/http/features/caching.rb:229
   def build_cached_response(entry, request); end
 
   # Build a cache entry from a response
   # @return [Entry]
   # @api private
   #
-  # pkg:gem/http#lib/http/features/caching.rb:124
+  # pkg:gem/http#lib/http/features/caching.rb:127
   def build_entry(response, body_string); end
 
   # Check whether this request method is cacheable
   # @return [Boolean]
   # @api private
   #
-  # pkg:gem/http#lib/http/features/caching.rb:139
+  # pkg:gem/http#lib/http/features/caching.rb:143
   def cacheable_request?(request); end
 
   # Check whether this response is cacheable
   # @return [Boolean]
   # @api private
   #
-  # pkg:gem/http#lib/http/features/caching.rb:146
+  # pkg:gem/http#lib/http/features/caching.rb:150
   def cacheable_response?(response); end
 
   # Whether the response carries enough information to determine freshness
   # @return [Boolean]
   # @api private
   #
-  # pkg:gem/http#lib/http/features/caching.rb:159
+  # pkg:gem/http#lib/http/features/caching.rb:193
   def freshness_info?(response, directives); end
 
   # Current time (extracted for testability)
   # @return [Time]
   # @api private
   #
-  # pkg:gem/http#lib/http/features/caching.rb:209
+  # pkg:gem/http#lib/http/features/caching.rb:243
   def now; end
 
   # Parse Cache-Control header into a list of directives
   # @return [Array<String>]
   # @api private
   #
-  # pkg:gem/http#lib/http/features/caching.rb:170
+  # pkg:gem/http#lib/http/features/caching.rb:204
   def parse_cache_control(headers); end
 
   # Revalidate a cached entry with a 304 response
   # @return [HTTP::Response]
   # @api private
   #
-  # pkg:gem/http#lib/http/features/caching.rb:98
+  # pkg:gem/http#lib/http/features/caching.rb:101
   def revalidate_entry(entry, response, request); end
+
+  # Request headers that select a stored response
+  #
+  # Authorization always selects, so a response stored for one set of
+  # credentials is never served for another.
+  #
+  # @return [Array<String>]
+  # @api private
+  #
+  # pkg:gem/http#lib/http/features/caching.rb:168
+  def selecting_header_names(headers); end
+
+  # Whether a response with these Vary names may be stored
+  #
+  # A response that varies on everything (*) can't be matched, and an
+  # invalid field name couldn't be looked up in a later request.
+  #
+  # @return [Boolean]
+  # @api private
+  #
+  # pkg:gem/http#lib/http/features/caching.rb:179
+  def storable_vary?(names); end
 
   # Store response in cache and return a new response with eagerly-read body
   # @return [HTTP::Response]
   # @api private
   #
-  # pkg:gem/http#lib/http/features/caching.rb:107
+  # pkg:gem/http#lib/http/features/caching.rb:110
   def store_and_freeze_response(response); end
+
+  # Header names listed in the response's Vary header
+  # @return [Array<String>]
+  # @api private
+  #
+  # pkg:gem/http#lib/http/features/caching.rb:186
+  def vary(headers); end
 end
 
-# pkg:gem/http#lib/http/features/caching.rb:24
+# pkg:gem/http#lib/http/features/caching.rb:27
 HTTP::Features::Caching::CACHEABLE_METHODS = T.let(T.unsafe(nil), Set)
 
 # A cached response entry with freshness logic
 #
-# pkg:gem/http#lib/http/features/caching/entry.rb:9
+# pkg:gem/http#lib/http/features/caching/entry.rb:10
 class HTTP::Features::Caching::Entry
   # Create a new cache entry
   #
@@ -1666,11 +1735,12 @@ class HTTP::Features::Caching::Entry
   # @param body [String]
   # @param request_uri [HTTP::URI]
   # @param stored_at [Time]
+  # @param secondary_key [Hash{String => String, nil}] see {.secondary_key}
   # @return [Entry]
   # @api public
   #
-  # pkg:gem/http#lib/http/features/caching/entry.rb:89
-  def initialize(status:, version:, headers:, proxy_headers:, body:, request_uri:, stored_at:); end
+  # pkg:gem/http#lib/http/features/caching/entry.rb:120
+  def initialize(status:, version:, headers:, proxy_headers:, body:, request_uri:, stored_at:, secondary_key: T.unsafe(nil)); end
 
   # The response body as a string
   #
@@ -1680,7 +1750,7 @@ class HTTP::Features::Caching::Entry
   # @return [String] the response body
   # @api public
   #
-  # pkg:gem/http#lib/http/features/caching/entry.rb:53
+  # pkg:gem/http#lib/http/features/caching/entry.rb:54
   def body; end
 
   # Whether the cached response is still fresh
@@ -1691,7 +1761,7 @@ class HTTP::Features::Caching::Entry
   # @return [Boolean]
   # @api public
   #
-  # pkg:gem/http#lib/http/features/caching/entry.rb:106
+  # pkg:gem/http#lib/http/features/caching/entry.rb:154
   def fresh?; end
 
   # The response headers
@@ -1702,8 +1772,23 @@ class HTTP::Features::Caching::Entry
   # @return [HTTP::Headers] the response headers
   # @api public
   #
-  # pkg:gem/http#lib/http/features/caching/entry.rb:35
+  # pkg:gem/http#lib/http/features/caching/entry.rb:36
   def headers; end
+
+  # Whether this entry may be used for the given request
+  #
+  # The request must send the same values for every selecting header
+  # as the request the response was stored for.
+  #
+  # @example
+  #   entry.matches?(request) # => true
+  #
+  # @param request [HTTP::Request]
+  # @return [Boolean]
+  # @api public
+  #
+  # pkg:gem/http#lib/http/features/caching/entry.rb:143
+  def matches?(request); end
 
   # The proxy headers from the original response
   #
@@ -1713,7 +1798,7 @@ class HTTP::Features::Caching::Entry
   # @return [HTTP::Headers] the proxy headers
   # @api public
   #
-  # pkg:gem/http#lib/http/features/caching/entry.rb:44
+  # pkg:gem/http#lib/http/features/caching/entry.rb:45
   def proxy_headers; end
 
   # The URI of the original request
@@ -1724,7 +1809,7 @@ class HTTP::Features::Caching::Entry
   # @return [HTTP::URI] the request URI
   # @api public
   #
-  # pkg:gem/http#lib/http/features/caching/entry.rb:62
+  # pkg:gem/http#lib/http/features/caching/entry.rb:63
   def request_uri; end
 
   # Reset the stored_at time to now (after successful revalidation)
@@ -1735,8 +1820,20 @@ class HTTP::Features::Caching::Entry
   # @return [Time]
   # @api public
   #
-  # pkg:gem/http#lib/http/features/caching/entry.rb:125
+  # pkg:gem/http#lib/http/features/caching/entry.rb:173
   def revalidate!; end
+
+  # Request headers that select this entry, each mapped to a digest
+  # of the value it had when the response was stored
+  #
+  # @example
+  #   entry.secondary_key # => {"Authorization" => "9f86d0..."}
+  #
+  # @return [Hash{String => String, nil}] header names to value digests
+  # @api public
+  #
+  # pkg:gem/http#lib/http/features/caching/entry.rb:82
+  def secondary_key; end
 
   # The HTTP status code
   #
@@ -1746,7 +1843,7 @@ class HTTP::Features::Caching::Entry
   # @return [Integer] the HTTP status code
   # @api public
   #
-  # pkg:gem/http#lib/http/features/caching/entry.rb:17
+  # pkg:gem/http#lib/http/features/caching/entry.rb:18
   def status; end
 
   # When the response was stored
@@ -1757,7 +1854,7 @@ class HTTP::Features::Caching::Entry
   # @return [Time] when the response was stored
   # @api public
   #
-  # pkg:gem/http#lib/http/features/caching/entry.rb:71
+  # pkg:gem/http#lib/http/features/caching/entry.rb:72
   def stored_at; end
 
   # Merge response headers from a 304 revalidation into the stored entry
@@ -1769,7 +1866,7 @@ class HTTP::Features::Caching::Entry
   # @return [void]
   # @api public
   #
-  # pkg:gem/http#lib/http/features/caching/entry.rb:137
+  # pkg:gem/http#lib/http/features/caching/entry.rb:185
   def update_headers!(response_headers); end
 
   # The HTTP version
@@ -1780,7 +1877,7 @@ class HTTP::Features::Caching::Entry
   # @return [String] the HTTP version
   # @api public
   #
-  # pkg:gem/http#lib/http/features/caching/entry.rb:26
+  # pkg:gem/http#lib/http/features/caching/entry.rb:27
   def version; end
 
   private
@@ -1789,29 +1886,47 @@ class HTTP::Features::Caching::Entry
   # @return [Float]
   # @api private
   #
-  # pkg:gem/http#lib/http/features/caching/entry.rb:146
+  # pkg:gem/http#lib/http/features/caching/entry.rb:194
   def age; end
 
   # Expiration time from Expires header
   # @return [Time, nil]
   # @api private
   #
-  # pkg:gem/http#lib/http/features/caching/entry.rb:163
+  # pkg:gem/http#lib/http/features/caching/entry.rb:211
   def expires_at; end
 
   # max-age value from Cache-Control, if present
   # @return [Integer, nil]
   # @api private
   #
-  # pkg:gem/http#lib/http/features/caching/entry.rb:153
+  # pkg:gem/http#lib/http/features/caching/entry.rb:201
   def max_age; end
 
   # Whether the Cache-Control includes no-cache
   # @return [Boolean]
   # @api private
   #
-  # pkg:gem/http#lib/http/features/caching/entry.rb:172
+  # pkg:gem/http#lib/http/features/caching/entry.rb:220
   def no_cache?; end
+
+  class << self
+    # Build the secondary key a request has for the given header names
+    #
+    # A header the request doesn't send maps to nil. Values are digested
+    # so that a store never holds credentials such as Authorization.
+    #
+    # @example
+    #   Entry.secondary_key(request, "Authorization", "Accept")
+    #
+    # @param request [HTTP::Request]
+    # @param names [Array<String>] the selecting header names
+    # @return [Hash{String => String, nil}] header names to value digests
+    # @api public
+    #
+    # pkg:gem/http#lib/http/features/caching/entry.rb:96
+    def secondary_key(request, *names); end
+  end
 end
 
 # Simple in-memory cache store backed by a Hash
@@ -2673,10 +2788,11 @@ class HTTP::FormData::Multipart
   #
   # @api public
   # @param [Enumerable, Hash, #to_h] data form data key-value pairs
-  # @param [String] boundary custom boundary string
+  # @param [String] boundary custom boundary string, without CR or LF
   # @param [String] content_type MIME type for the Content-Type header
+  # @raise [HTTP::FormData::Error] when the boundary contains CR or LF
   #
-  # pkg:gem/http#lib/http/form_data/multipart.rb:39
+  # pkg:gem/http#lib/http/form_data/multipart.rb:40
   def initialize(data, boundary: T.unsafe(nil), content_type: T.unsafe(nil)); end
 
   # Returns the multipart boundary string
@@ -2698,7 +2814,7 @@ class HTTP::FormData::Multipart
   # @api public
   # @return [Integer]
   #
-  # pkg:gem/http#lib/http/form_data/multipart.rb:75
+  # pkg:gem/http#lib/http/form_data/multipart.rb:78
   def content_length; end
 
   # Returns MIME type for the Content-Type header
@@ -2710,7 +2826,7 @@ class HTTP::FormData::Multipart
   # @api public
   # @return [String]
   #
-  # pkg:gem/http#lib/http/form_data/multipart.rb:64
+  # pkg:gem/http#lib/http/form_data/multipart.rb:67
   def content_type; end
 
   private
@@ -2720,7 +2836,7 @@ class HTTP::FormData::Multipart
   # @api private
   # @return [String]
   #
-  # pkg:gem/http#lib/http/form_data/multipart.rb:83
+  # pkg:gem/http#lib/http/form_data/multipart.rb:86
   def glue; end
 
   # Coerces data into an array of Param objects
@@ -2728,7 +2844,7 @@ class HTTP::FormData::Multipart
   # @api private
   # @return [Array<Param>]
   #
-  # pkg:gem/http#lib/http/form_data/multipart.rb:99
+  # pkg:gem/http#lib/http/form_data/multipart.rb:102
   def parts(data); end
 
   # Returns the closing boundary tail
@@ -2736,7 +2852,7 @@ class HTTP::FormData::Multipart
   # @api private
   # @return [String]
   #
-  # pkg:gem/http#lib/http/form_data/multipart.rb:91
+  # pkg:gem/http#lib/http/form_data/multipart.rb:94
   def tail; end
 
   class << self
@@ -2748,7 +2864,7 @@ class HTTP::FormData::Multipart
     # @api public
     # @return [String]
     #
-    # pkg:gem/http#lib/http/form_data/multipart.rb:52
+    # pkg:gem/http#lib/http/form_data/multipart.rb:55
     def generate_boundary; end
   end
 end
@@ -2789,6 +2905,17 @@ class HTTP::FormData::Multipart::Param
 
   private
 
+  # Returns the part's content type, refusing line breaks
+  #
+  # A CR or LF would end the Content-Type header and let the value
+  # add headers of its own to the part.
+  #
+  # @api private
+  # @return [String]
+  #
+  # pkg:gem/http#lib/http/form_data/multipart/param.rb:57
+  def content_type; end
+
   # Builds the MIME header for this part
   #
   # @api private
@@ -2802,7 +2929,7 @@ class HTTP::FormData::Multipart::Param
   # @api private
   # @return [String]
   #
-  # pkg:gem/http#lib/http/form_data/multipart/param.rb:54
+  # pkg:gem/http#lib/http/form_data/multipart/param.rb:68
   def parameters; end
 end
 
@@ -3008,7 +3135,7 @@ HTTP::FormData::VERSION = T.let(T.unsafe(nil), String)
 
 # Header value is of unexpected format (similar to Net::HTTPHeaderSyntaxError)
 #
-# pkg:gem/http#lib/http/errors.rb:66
+# pkg:gem/http#lib/http/errors.rb:69
 class HTTP::HeaderError < ::HTTP::Error; end
 
 # HTTP Headers container.
@@ -3774,7 +3901,7 @@ class HTTP::Options
   # @api public
   # @return [Feature, nil]
   #
-  # pkg:gem/http#lib/http/options.rb:210
+  # pkg:gem/http#lib/http/options.rb:229
   def feature(name); end
 
   # pkg:gem/http#lib/http/options/definitions.rb:14
@@ -3800,6 +3927,23 @@ class HTTP::Options
   #
   # pkg:gem/http#lib/http/options/definitions.rb:68
   def follow=(value); end
+
+  # Options for a redirect hop
+  #
+  # Once a redirect has left the original request's origin, the caller's
+  # credentials are not sent again. {Request#redirect} strips the
+  # Authorization header, and this drops the digest_auth feature so it
+  # doesn't answer a Digest challenge from another host with them.
+  #
+  # @example
+  #   opts.for_redirect(true)
+  #
+  # @param left_origin [Boolean] whether the redirects left the origin
+  # @return [HTTP::Options]
+  # @api private
+  #
+  # pkg:gem/http#lib/http/options.rb:214
+  def for_redirect(left_origin); end
 
   # pkg:gem/http#lib/http/options/definitions.rb:58
   def form; end
@@ -4022,7 +4166,7 @@ class HTTP::Options
   # @api private
   # @return [void]
   #
-  # pkg:gem/http#lib/http/options.rb:233
+  # pkg:gem/http#lib/http/options.rb:252
   def argument_error!(message); end
 
   # Assigns all option values from the initialize binding
@@ -4031,7 +4175,7 @@ class HTTP::Options
   # @api private
   # @return [void]
   #
-  # pkg:gem/http#lib/http/options.rb:221
+  # pkg:gem/http#lib/http/options.rb:240
   def assign_options(env); end
 
   # Parses and validates a base URI value
@@ -4369,6 +4513,10 @@ class HTTP::Redirector
 
   # Follows redirects until non-redirect response found
   #
+  # Yields each redirect request, and whether any hop so far has left the
+  # original request's origin (scheme, host and port). Once one has, it
+  # stays true even when a later hop comes back to the origin.
+  #
   # @example
   #   redirector.perform(request, response) { |req| client.perform(req) }
   #
@@ -4377,7 +4525,7 @@ class HTTP::Redirector
   # @api public
   # @return [HTTP::Response]
   #
-  # pkg:gem/http#lib/http/redirector.rb:71
+  # pkg:gem/http#lib/http/redirector.rb:75
   def perform(request, response, &); end
 
   # Returns redirector policy
@@ -4398,7 +4546,7 @@ class HTTP::Redirector
   # @api private
   # @return [Boolean]
   #
-  # pkg:gem/http#lib/http/redirector.rb:121
+  # pkg:gem/http#lib/http/redirector.rb:128
   def endless_loop?; end
 
   # Perform a single redirect step
@@ -4406,7 +4554,7 @@ class HTTP::Redirector
   # @api private
   # @return [void]
   #
-  # pkg:gem/http#lib/http/redirector.rb:87
+  # pkg:gem/http#lib/http/redirector.rb:93
   def follow_redirects; end
 
   # Redirect policy for follow
@@ -4414,7 +4562,7 @@ class HTTP::Redirector
   # @api private
   # @return [Request]
   #
-  # pkg:gem/http#lib/http/redirector.rb:140
+  # pkg:gem/http#lib/http/redirector.rb:147
   def redirect_to(uri); end
 
   # Extracts the redirect URI from the Location header
@@ -4422,7 +4570,7 @@ class HTTP::Redirector
   # @api private
   # @return [String, nil] URI string or nil if no Location header
   #
-  # pkg:gem/http#lib/http/redirector.rb:104
+  # pkg:gem/http#lib/http/redirector.rb:111
   def redirect_uri; end
 
   # Check if we reached max amount of redirect hops
@@ -4430,7 +4578,7 @@ class HTTP::Redirector
   # @api private
   # @return [Boolean]
   #
-  # pkg:gem/http#lib/http/redirector.rb:113
+  # pkg:gem/http#lib/http/redirector.rb:120
   def too_many_hops?; end
 
   # Build a visit key for the current request
@@ -4441,7 +4589,7 @@ class HTTP::Redirector
   # @api private
   # @return [String]
   #
-  # pkg:gem/http#lib/http/redirector.rb:132
+  # pkg:gem/http#lib/http/redirector.rb:139
   def visit_key; end
 end
 
@@ -4698,7 +4846,7 @@ class HTTP::Request
   # @return [void]
   # @api private
   #
-  # pkg:gem/http#lib/http/request.rb:339
+  # pkg:gem/http#lib/http/request.rb:335
   def parse_uri!(uri); end
 
   # Return the port for the request URI
@@ -4712,14 +4860,14 @@ class HTTP::Request
   # @return [HTTP::Request::Body]
   # @api private
   #
-  # pkg:gem/http#lib/http/request.rb:359
+  # pkg:gem/http#lib/http/request.rb:360
   def prepare_body(body); end
 
   # Build headers with default values
   # @return [HTTP::Headers]
   # @api private
   #
-  # pkg:gem/http#lib/http/request.rb:366
+  # pkg:gem/http#lib/http/request.rb:367
   def prepare_headers(headers); end
 
   # Build headers for a redirect request
@@ -4735,12 +4883,16 @@ class HTTP::Request
   # pkg:gem/http#lib/http/request.rb:296
   def redirect_headers(redirect_uri, verb); end
 
-  # Validate HTTP method and URI scheme
+  # Validate HTTP method, URI scheme and URI host
+  #
+  # The host is written into the request line when connecting through a
+  # proxy, so it is checked even when the caller supplies a Host header.
+  #
   # @return [void]
   # @api private
   #
   # pkg:gem/http#lib/http/request.rb:350
-  def validate_method_and_scheme!; end
+  def validate_method_and_uri!; end
 end
 
 # Represents an HTTP request body with streaming support
@@ -4932,14 +5084,14 @@ class HTTP::Request::Builder
   # @return [HTTP::FormData::Multipart, HTTP::FormData::Urlencoded] form data
   # @api private
   #
-  # pkg:gem/http#lib/http/request/builder.rb:196
+  # pkg:gem/http#lib/http/request/builder.rb:210
   def make_form_data(form); end
 
   # Encode JSON body and set content type header
   # @return [String] the encoded JSON body
   # @api private
   #
-  # pkg:gem/http#lib/http/request/builder.rb:187
+  # pkg:gem/http#lib/http/request/builder.rb:201
   def make_json_body(data, headers); end
 
   # Create the request body object to send
@@ -4947,7 +5099,7 @@ class HTTP::Request::Builder
   # @return [String, HTTP::FormData, nil] the request body
   # @api private
   #
-  # pkg:gem/http#lib/http/request/builder.rb:172
+  # pkg:gem/http#lib/http/request/builder.rb:186
   def make_request_body(headers); end
 
   # Creates request headers
@@ -4955,7 +5107,7 @@ class HTTP::Request::Builder
   # @return [HTTP::Headers] the constructed headers
   # @api private
   #
-  # pkg:gem/http#lib/http/request/builder.rb:159
+  # pkg:gem/http#lib/http/request/builder.rb:173
   def make_request_headers; end
 
   # Merges query params if needed
@@ -4972,7 +5124,7 @@ class HTTP::Request::Builder
   # @return [void]
   # @api private
   #
-  # pkg:gem/http#lib/http/request/builder.rb:148
+  # pkg:gem/http#lib/http/request/builder.rb:162
   def merge_query_params!(uri); end
 
   # Neutralize a leading "//" so it resolves as a relative path under base
@@ -4992,6 +5144,20 @@ class HTTP::Request::Builder
   # pkg:gem/http#lib/http/request/builder.rb:117
   def neutralize_protocol_relative(uri); end
 
+  # Make input appended to the persistent origin start with a path
+  #
+  # The persistent origin has no trailing slash, so input such as
+  # "@evil.com/" or ".evil.com/" would otherwise extend its authority
+  # and send the request to another host. Prepending "/" keeps that
+  # input in the path.
+  #
+  # @param uri [String] the input URI
+  # @return [String] uri unchanged, or "/" + uri when it starts otherwise
+  # @api private
+  #
+  # pkg:gem/http#lib/http/request/builder.rb:134
+  def path_reference(uri); end
+
   # Resolve a relative URI against the configured base URI
   #
   # Ensures the base URI path has a trailing slash so that relative
@@ -5002,7 +5168,7 @@ class HTTP::Request::Builder
   # @return [String] the resolved absolute URI
   # @api private
   #
-  # pkg:gem/http#lib/http/request/builder.rb:133
+  # pkg:gem/http#lib/http/request/builder.rb:147
   def resolve_against_base(uri); end
 end
 
@@ -5675,14 +5841,16 @@ class HTTP::Response::Inflater
   # Create a new Inflater wrapping a connection
   #
   # @example
-  #   Inflater.new(connection)
+  #   Inflater.new(connection, max_size: 10 * 1024 * 1024)
   #
   # @param connection [HTTP::Connection] the connection to inflate
+  # @param max_size [Integer, nil] largest inflated size in bytes, or
+  #   nil for no limit
   # @return [Inflater]
   # @api public
   #
-  # pkg:gem/http#lib/http/response/inflater.rb:26
-  def initialize(connection); end
+  # pkg:gem/http#lib/http/response/inflater.rb:38
+  def initialize(connection, max_size: T.unsafe(nil)); end
 
   # The underlying connection
   #
@@ -5692,30 +5860,84 @@ class HTTP::Response::Inflater
   # @return [HTTP::Connection] the underlying connection
   # @api public
   #
-  # pkg:gem/http#lib/http/response/inflater.rb:16
+  # pkg:gem/http#lib/http/response/inflater.rb:26
   def connection; end
 
   # Read and inflate a chunk of the response body
+  #
+  # Compressed input is inflated one slice at a time, so each call
+  # returns a bounded amount of decompressed data even when the
+  # compression ratio is extreme. Input left over from an earlier
+  # read is consumed before the connection is read again.
   #
   # @example
   #   inflater.readpartial # => "decompressed data"
   #
   # @return [String]
   # @raise [EOFError] when no more data left
+  # @raise [HTTP::BodyTooLargeError] when the inflated body exceeds max_size
   # @api public
   #
-  # pkg:gem/http#lib/http/response/inflater.rb:38
+  # pkg:gem/http#lib/http/response/inflater.rb:60
   def readpartial(*); end
 
   private
+
+  # Flush and close the zlib stream once the connection is exhausted
+  # @return [void]
+  # @api private
+  #
+  # pkg:gem/http#lib/http/response/inflater.rb:88
+  def close_zstream; end
+
+  # Add output to the inflated total, enforcing max_size
+  # @return [String] the output
+  # @api private
+  #
+  # pkg:gem/http#lib/http/response/inflater.rb:76
+  def count(output); end
+
+  # Replace the consumed input with a fresh read from the connection
+  #
+  # A read into a caller-supplied outbuf is copied, because the caller
+  # may reuse the outbuf while part of its input is still pending.
+  # Without one, the connection returns a new string, which is kept
+  # as it is.
+  #
+  # @return [void]
+  # @api private
+  #
+  # pkg:gem/http#lib/http/response/inflater.rb:104
+  def fill_input(*args); end
+
+  # Take the next slice of pending compressed input
+  #
+  # A read that fits in one slice is used whole, without slicing it.
+  #
+  # @return [String]
+  # @api private
+  #
+  # pkg:gem/http#lib/http/response/inflater.rb:116
+  def next_slice; end
 
   # Return the zlib inflate stream
   # @return [Zlib::Inflate]
   # @api private
   #
-  # pkg:gem/http#lib/http/response/inflater.rb:55
+  # pkg:gem/http#lib/http/response/inflater.rb:129
   def zstream; end
 end
+
+# Largest slice of compressed input handed to zlib at once
+#
+# Deflate can expand input by roughly 1032:1 at most, so a 4 KiB
+# slice caps each decompressed chunk at about 4 MiB, however much
+# compressed data a single read from the connection returns. Each
+# slice is a call to zlib, which has a fixed cost, so smaller slices
+# inflate a large body noticeably slower.
+#
+# pkg:gem/http#lib/http/response/inflater.rb:16
+HTTP::Response::Inflater::INPUT_SLICE_SIZE = T.let(T.unsafe(nil), Integer)
 
 # HTTP response parser backed by LLHttp
 # @api private
@@ -6344,11 +6566,11 @@ class HTTP::Retriable::DelayCalculator
   # Initializes the delay calculator
   #
   # @param [#call, Numeric, nil] delay delay value or proc
-  # @param [#to_f] max_delay maximum delay cap
+  # @param [#to_f] max_delay maximum delay cap in seconds
   # @api private
   # @return [HTTP::Retriable::DelayCalculator]
   #
-  # pkg:gem/http#lib/http/retriable/delay_calculator.rb:14
+  # pkg:gem/http#lib/http/retriable/delay_calculator.rb:20
   def initialize(delay: T.unsafe(nil), max_delay: T.unsafe(nil)); end
 
   # Calculates delay based on iteration number
@@ -6357,7 +6579,7 @@ class HTTP::Retriable::DelayCalculator
   # @api private
   # @return [Numeric]
   #
-  # pkg:gem/http#lib/http/retriable/delay_calculator.rb:69
+  # pkg:gem/http#lib/http/retriable/delay_calculator.rb:80
   def calculate_delay_from_iteration(iteration); end
 
   # Calculates delay for the given iteration
@@ -6367,16 +6589,19 @@ class HTTP::Retriable::DelayCalculator
   # @api private
   # @return [Numeric]
   #
-  # pkg:gem/http#lib/http/retriable/delay_calculator.rb:29
+  # pkg:gem/http#lib/http/retriable/delay_calculator.rb:35
   def call(iteration, response); end
 
   # Parses delay from Retry-After header value
+  #
+  # A date that matches the format but isn't a real date (such as day 0)
+  # counts as no delay, like any other value that can't be parsed.
   #
   # @param [String] value
   # @api private
   # @return [Numeric]
   #
-  # pkg:gem/http#lib/http/retriable/delay_calculator.rb:54
+  # pkg:gem/http#lib/http/retriable/delay_calculator.rb:63
   def delay_from_retry_header(value); end
 
   # Clamps delay to configured bounds
@@ -6385,13 +6610,21 @@ class HTTP::Retriable::DelayCalculator
   # @api private
   # @return [Numeric]
   #
-  # pkg:gem/http#lib/http/retriable/delay_calculator.rb:86
+  # pkg:gem/http#lib/http/retriable/delay_calculator.rb:97
   def ensure_delay_in_bounds(delay); end
 end
 
+# Longest wait between retries unless max_delay says otherwise
+#
+# A Retry-After header comes from the server, so without a cap a
+# server could make the client sleep for as long as it liked.
+#
+# pkg:gem/http#lib/http/retriable/delay_calculator.rb:12
+HTTP::Retriable::DelayCalculator::DEFAULT_MAX_DELAY = T.let(T.unsafe(nil), Integer)
+
 # Pattern matching RFC 2822 formatted dates in Retry-After headers
 #
-# pkg:gem/http#lib/http/retriable/delay_calculator.rb:40
+# pkg:gem/http#lib/http/retriable/delay_calculator.rb:46
 HTTP::Retriable::DelayCalculator::RFC2822_DATE_REGEX = T.let(T.unsafe(nil), Regexp)
 
 # Request performing watchdog.
@@ -6406,12 +6639,13 @@ class HTTP::Retriable::Performer
   # @param [Array<Exception>] exceptions exception classes to retry
   # @param [Array<#to_i>, nil] retry_statuses status codes to retry
   # @param [#call] on_retry callback invoked on each retry
-  # @param [#to_f] max_delay maximum delay between retries
+  # @param [#to_f] max_delay maximum delay between retries in seconds,
+  #   60 by default. It also caps the server's Retry-After header.
   # @param [#call, nil] should_retry custom retry predicate
   # @api private
   # @return [HTTP::Retriable::Performer]
   #
-  # pkg:gem/http#lib/http/retriable/performer.rb:38
+  # pkg:gem/http#lib/http/retriable/performer.rb:39
   def initialize(tries: T.unsafe(nil), delay: T.unsafe(nil), exceptions: T.unsafe(nil), retry_statuses: T.unsafe(nil), on_retry: T.unsafe(nil), max_delay: T.unsafe(nil), should_retry: T.unsafe(nil)); end
 
   # Calculates delay between retries
@@ -6421,7 +6655,7 @@ class HTTP::Retriable::Performer
   # @api private
   # @return [Numeric]
   #
-  # pkg:gem/http#lib/http/retriable/performer.rb:73
+  # pkg:gem/http#lib/http/retriable/performer.rb:75
   def calculate_delay(iteration, response); end
 
   # Execute request with retry logic
@@ -6430,7 +6664,7 @@ class HTTP::Retriable::Performer
   # @return [HTTP::Response]
   # @api private
   #
-  # pkg:gem/http#lib/http/retriable/performer.rb:53
+  # pkg:gem/http#lib/http/retriable/performer.rb:55
   def perform(client, req, &block); end
 
   private
@@ -6440,7 +6674,7 @@ class HTTP::Retriable::Performer
   # @api private
   # @return [void]
   #
-  # pkg:gem/http#lib/http/retriable/performer.rb:99
+  # pkg:gem/http#lib/http/retriable/performer.rb:101
   def finish_attempt(client, err); end
 
   # Builds OutOfRetriesError
@@ -6451,7 +6685,7 @@ class HTTP::Retriable::Performer
   # @api private
   # @return [HTTP::OutOfRetriesError]
   #
-  # pkg:gem/http#lib/http/retriable/performer.rb:184
+  # pkg:gem/http#lib/http/retriable/performer.rb:186
   def out_of_retries_error(request, response, exception); end
 
   # Executes a single retry attempt
@@ -6459,7 +6693,7 @@ class HTTP::Retriable::Performer
   # @api private
   # @return [void]
   #
-  # pkg:gem/http#lib/http/retriable/performer.rb:83
+  # pkg:gem/http#lib/http/retriable/performer.rb:85
   def retry_attempt(client, req, err, res, attempt); end
 
   # Checks whether the exception is retriable
@@ -6467,7 +6701,7 @@ class HTTP::Retriable::Performer
   # @api private
   # @return [Boolean]
   #
-  # pkg:gem/http#lib/http/retriable/performer.rb:140
+  # pkg:gem/http#lib/http/retriable/performer.rb:142
   def retry_exception?(err); end
 
   # Checks whether the request should be retried
@@ -6475,7 +6709,7 @@ class HTTP::Retriable::Performer
   # @api private
   # @return [Boolean]
   #
-  # pkg:gem/http#lib/http/retriable/performer.rb:126
+  # pkg:gem/http#lib/http/retriable/performer.rb:128
   def retry_request?(req, err, res, attempt); end
 
   # Checks whether the response status warrants retry
@@ -6483,7 +6717,7 @@ class HTTP::Retriable::Performer
   # @api private
   # @return [Boolean]
   #
-  # pkg:gem/http#lib/http/retriable/performer.rb:148
+  # pkg:gem/http#lib/http/retriable/performer.rb:150
   def retry_response?(res); end
 
   # Attempts to execute the request block
@@ -6491,7 +6725,7 @@ class HTTP::Retriable::Performer
   # @api private
   # @return [Array]
   #
-  # pkg:gem/http#lib/http/retriable/performer.rb:109
+  # pkg:gem/http#lib/http/retriable/performer.rb:111
   def try_request; end
 
   # Waits for retry delay or raises if out of attempts
@@ -6499,7 +6733,7 @@ class HTTP::Retriable::Performer
   # @api private
   # @return [void]
   #
-  # pkg:gem/http#lib/http/retriable/performer.rb:167
+  # pkg:gem/http#lib/http/retriable/performer.rb:169
   def wait_for_retry_or_raise(req, err, res, attempt); end
 end
 
@@ -7217,7 +7451,7 @@ HTTP::Timeout::PerOperation::WAIT_RESULTS = T.let(T.unsafe(nil), Array)
 
 # Generic Timeout error
 #
-# pkg:gem/http#lib/http/errors.rb:60
+# pkg:gem/http#lib/http/errors.rb:63
 class HTTP::TimeoutError < ::HTTP::Error; end
 
 # HTTP URI with scheme, authority, path, query, and fragment components
@@ -7752,7 +7986,7 @@ HTTP::URI::SINGLE_DOT_SEGMENT = T.let(T.unsafe(nil), Regexp)
 
 # Requested MimeType adapter not found.
 #
-# pkg:gem/http#lib/http/errors.rb:57
+# pkg:gem/http#lib/http/errors.rb:60
 class HTTP::UnsupportedMimeTypeError < ::HTTP::Error; end
 
 # Current library version

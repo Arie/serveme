@@ -158,7 +158,7 @@ module Net::WebMockHTTPResponse
   # pkg:gem/webmock#lib/webmock/http_lib_adapters/net_http_response.rb:19
   def body=(body); end
 
-  # pkg:gem/webmock#lib/webmock/http_lib_adapters/net_http_response.rb:24
+  # pkg:gem/webmock#lib/webmock/http_lib_adapters/net_http_response.rb:25
   def read_body(dest = T.unsafe(nil), &block); end
 
   private
@@ -169,61 +169,82 @@ module Net::WebMockHTTPResponse
   # without reading, so apply the encoding the first time the body is read
   # or when the request block returns, and ignore later changes to it.
   #
-  # pkg:gem/webmock#lib/webmock/http_lib_adapters/net_http_response.rb:57
+  # pkg:gem/webmock#lib/webmock/http_lib_adapters/net_http_response.rb:121
   def webmock_apply_body_encoding; end
+
+  # pkg:gem/webmock#lib/webmock/http_lib_adapters/net_http_response.rb:75
+  def webmock_prepare_content_decoding; end
+
+  # pkg:gem/webmock#lib/webmock/http_lib_adapters/net_http_response.rb:46
+  def webmock_read_body(dest = T.unsafe(nil)); end
+
+  # pkg:gem/webmock#lib/webmock/http_lib_adapters/net_http_response.rb:38
+  def webmock_reading_body(&block); end
 end
 
-# pkg:gem/webmock#lib/webmock/http_lib_adapters/net_http.rb:269
+# Feed the encoded entity to Net::BufferedIO without joining all chunks.
+# WebMock stores payload bytes, so restore HTTP chunk framing when requested.
+#
+# pkg:gem/webmock#lib/webmock/http_lib_adapters/net_http_response.rb:92
+class Net::WebMockHTTPResponse::EncodedBodyIO < ::StringIO
+  # pkg:gem/webmock#lib/webmock/http_lib_adapters/net_http_response.rb:93
+  def initialize(chunks, chunked); end
+
+  # pkg:gem/webmock#lib/webmock/http_lib_adapters/net_http_response.rb:106
+  def read_nonblock(length, dest = T.unsafe(nil), exception: T.unsafe(nil)); end
+end
+
+# pkg:gem/webmock#lib/webmock/http_lib_adapters/net_http.rb:275
 class StubSocket
-  # pkg:gem/webmock#lib/webmock/http_lib_adapters/net_http.rb:273
+  # pkg:gem/webmock#lib/webmock/http_lib_adapters/net_http.rb:279
   def initialize(*args); end
 
-  # pkg:gem/webmock#lib/webmock/http_lib_adapters/net_http.rb:281
+  # pkg:gem/webmock#lib/webmock/http_lib_adapters/net_http.rb:287
   def close; end
 
-  # pkg:gem/webmock#lib/webmock/http_lib_adapters/net_http.rb:277
+  # pkg:gem/webmock#lib/webmock/http_lib_adapters/net_http.rb:283
   def closed?; end
 
-  # pkg:gem/webmock#lib/webmock/http_lib_adapters/net_http.rb:271
+  # pkg:gem/webmock#lib/webmock/http_lib_adapters/net_http.rb:277
   def continue_timeout; end
 
-  # pkg:gem/webmock#lib/webmock/http_lib_adapters/net_http.rb:271
+  # pkg:gem/webmock#lib/webmock/http_lib_adapters/net_http.rb:277
   def continue_timeout=(_arg0); end
 
-  # pkg:gem/webmock#lib/webmock/http_lib_adapters/net_http.rb:289
+  # pkg:gem/webmock#lib/webmock/http_lib_adapters/net_http.rb:295
   def io; end
 
-  # pkg:gem/webmock#lib/webmock/http_lib_adapters/net_http.rb:271
+  # pkg:gem/webmock#lib/webmock/http_lib_adapters/net_http.rb:277
   def read_timeout; end
 
-  # pkg:gem/webmock#lib/webmock/http_lib_adapters/net_http.rb:271
+  # pkg:gem/webmock#lib/webmock/http_lib_adapters/net_http.rb:277
   def read_timeout=(_arg0); end
 
-  # pkg:gem/webmock#lib/webmock/http_lib_adapters/net_http.rb:286
+  # pkg:gem/webmock#lib/webmock/http_lib_adapters/net_http.rb:292
   def readuntil(*args); end
 
-  # pkg:gem/webmock#lib/webmock/http_lib_adapters/net_http.rb:271
+  # pkg:gem/webmock#lib/webmock/http_lib_adapters/net_http.rb:277
   def write_timeout; end
 
-  # pkg:gem/webmock#lib/webmock/http_lib_adapters/net_http.rb:271
+  # pkg:gem/webmock#lib/webmock/http_lib_adapters/net_http.rb:277
   def write_timeout=(_arg0); end
 end
 
-# pkg:gem/webmock#lib/webmock/http_lib_adapters/net_http.rb:293
+# pkg:gem/webmock#lib/webmock/http_lib_adapters/net_http.rb:299
 class StubSocket::StubIO
-  # pkg:gem/webmock#lib/webmock/http_lib_adapters/net_http.rb:298
+  # pkg:gem/webmock#lib/webmock/http_lib_adapters/net_http.rb:304
   def cipher; end
 
-  # pkg:gem/webmock#lib/webmock/http_lib_adapters/net_http.rb:295
+  # pkg:gem/webmock#lib/webmock/http_lib_adapters/net_http.rb:301
   def peer_cert; end
 
-  # pkg:gem/webmock#lib/webmock/http_lib_adapters/net_http.rb:296
+  # pkg:gem/webmock#lib/webmock/http_lib_adapters/net_http.rb:302
   def peeraddr; end
 
-  # pkg:gem/webmock#lib/webmock/http_lib_adapters/net_http.rb:294
+  # pkg:gem/webmock#lib/webmock/http_lib_adapters/net_http.rb:300
   def setsockopt(*args); end
 
-  # pkg:gem/webmock#lib/webmock/http_lib_adapters/net_http.rb:297
+  # pkg:gem/webmock#lib/webmock/http_lib_adapters/net_http.rb:303
   def ssl_version; end
 end
 
@@ -1065,16 +1086,16 @@ module WebMock::NetHTTPMultipartForm
   end
 end
 
-# pkg:gem/webmock#lib/webmock/http_lib_adapters/net_http.rb:303
+# pkg:gem/webmock#lib/webmock/http_lib_adapters/net_http.rb:309
 module WebMock::NetHTTPUtility
   class << self
-    # pkg:gem/webmock#lib/webmock/http_lib_adapters/net_http.rb:391
+    # pkg:gem/webmock#lib/webmock/http_lib_adapters/net_http.rb:397
     def check_right_http_connection; end
 
-    # pkg:gem/webmock#lib/webmock/http_lib_adapters/net_http.rb:382
+    # pkg:gem/webmock#lib/webmock/http_lib_adapters/net_http.rb:388
     def get_uri(net_http, path = T.unsafe(nil)); end
 
-    # pkg:gem/webmock#lib/webmock/http_lib_adapters/net_http.rb:395
+    # pkg:gem/webmock#lib/webmock/http_lib_adapters/net_http.rb:401
     def puts_warning_for_right_http_if_needed; end
 
     # Net::HTTP reads a body stream with IO.copy_stream, which always passes
@@ -1082,10 +1103,10 @@ module WebMock::NetHTTPUtility
     # read in chunks. A stream that answers #read only through method_missing
     # is read without a length, as before.
     #
-    # pkg:gem/webmock#lib/webmock/http_lib_adapters/net_http.rb:352
+    # pkg:gem/webmock#lib/webmock/http_lib_adapters/net_http.rb:358
     def read_body_stream(stream); end
 
-    # pkg:gem/webmock#lib/webmock/http_lib_adapters/net_http.rb:305
+    # pkg:gem/webmock#lib/webmock/http_lib_adapters/net_http.rb:311
     def request_signature_from_request(net_http, request, body = T.unsafe(nil)); end
   end
 end

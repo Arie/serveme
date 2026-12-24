@@ -797,6 +797,13 @@ RSpec.describe AiCommandHandler do
       expect(prompt).to include("EXACT COMMANDS")
     end
 
+    it 'sends the personality after the shared prompt, so the prompt stays cacheable' do
+      messages = handler.send(:build_openai_messages, "winlimit 2")
+
+      expect(messages[1]).to eq(role: "system", content: AiPersonality.prompt_for(reservation.id))
+      expect(messages[0][:content]).not_to include("Marvin", "Eddie", "Colin")
+    end
+
     it 'documents the whitelist-id and per-player rename rules' do
       expect(prompt).to include("tftrue_whitelist_id 18740")
       expect(prompt).to include("one sm_rename per userid")

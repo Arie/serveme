@@ -336,9 +336,13 @@ RSpec.describe CloudProvider::RemoteDocker do
   describe "#destroy_server" do
     let(:ssh_session) { instance_double(Net::SSH::Connection::Session) }
 
+    define_method(:ssh_output) do |text, exitstatus|
+      Net::SSH::Connection::Session::StringWithExitstatus.new(text, exitstatus)
+    end
+
     before do
       allow(Net::SSH).to receive(:start).and_yield(ssh_session)
-      allow(ssh_session).to receive(:exec!).and_return("cloud-1\n")
+      allow(ssh_session).to receive(:exec!).and_return(ssh_output("cloud-1\n", 0))
     end
 
     it "runs docker rm -f on the remote host" do
@@ -347,7 +351,7 @@ RSpec.describe CloudProvider::RemoteDocker do
     end
 
     it "succeeds when sudo warns that it cannot resolve the host" do
-      allow(ssh_session).to receive(:exec!).and_return("sudo: unable to resolve host tf2box: Name or service not known\nres-1-cloud-1\n")
+      allow(ssh_session).to receive(:exec!).and_return(ssh_output("sudo: unable to resolve host tf2box: Name or service not known\nres-1-cloud-1\n", 0))
       expect(provider.destroy_server("#{docker_host.id}:res-1-cloud-1")).to be true
     end
 
@@ -357,7 +361,22 @@ RSpec.describe CloudProvider::RemoteDocker do
     end
 
     it "does not report success when the helper is refused" do
-      allow(ssh_session).to receive(:exec!).and_return("sudo: a password is required\n")
+      allow(ssh_session).to receive(:exec!).and_return(ssh_output("sudo: a password is required\n", 1))
+      expect(provider.destroy_server("#{docker_host.id}:res-1-cloud-1")).to be false
+    end
+
+    it "succeeds when the container is already gone" do
+      allow(ssh_session).to receive(:exec!).and_return(ssh_output("", 0))
+      expect(provider.destroy_server("#{docker_host.id}:res-1-cloud-1")).to be true
+    end
+
+    it "fails when docker reports an error" do
+      allow(ssh_session).to receive(:exec!).and_return(ssh_output("Cannot connect to the Docker daemon\n", 1))
+      expect(provider.destroy_server("#{docker_host.id}:res-1-cloud-1")).to be false
+    end
+
+    it "fails when the connection drops before an exit status arrives" do
+      allow(ssh_session).to receive(:exec!).and_return(ssh_output("", nil))
       expect(provider.destroy_server("#{docker_host.id}:res-1-cloud-1")).to be false
     end
   end

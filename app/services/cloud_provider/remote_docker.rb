@@ -98,8 +98,8 @@ module CloudProvider
       output = ssh_to_host(docker_host) do |ssh|
         ssh.exec!(command)
       end
-      reply = HostHelper.without_warnings(output.to_s)
-      result = reply.present? && !HostHelper.refused?(reply)
+      # Removing a container that is already gone exits 0 without output
+      result = !HostHelper.refused?(output) && output.exitstatus == 0
       Rails.logger.info "RemoteDocker: Destroy container #{name} result: #{result}"
       result
     end

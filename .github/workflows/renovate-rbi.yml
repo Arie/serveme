@@ -2,7 +2,7 @@ name: Renovate RBIs
 
 # A gem update fails `tapioca gem --verify` and `tapioca dsl --verify` in CI
 # until its RBIs are regenerated. The Renovate container can't do that: the gems
-# need libmaxminddb and libvips, and the DSL RBIs a database. This regenerates
+# need libvips, and the DSL RBIs a database. This regenerates
 # both on the Renovate branch and commits them as the Renovate App.
 on:
   push:
@@ -62,9 +62,8 @@ jobs:
 
       - name: Install dependencies
         run: |
-          sudo add-apt-repository ppa:maxmind/ppa
           sudo apt update
-          sudo apt install libmaxminddb0 libmaxminddb-dev libvips42t64 redis-server memcached
+          sudo apt install libvips42t64 redis-server memcached
 
       - uses: ./.github/actions/ruby
 

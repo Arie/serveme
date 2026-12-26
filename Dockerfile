@@ -8,7 +8,7 @@
 # For a containerized dev environment, see Dev Containers: https://guides.rubyonrails.org/getting_started_with_devcontainer.html
 
 # Make sure RUBY_VERSION matches the Ruby version in .tool-versions
-ARG RUBY_VERSION=4.0.10
+ARG RUBY_VERSION=4.1.0
 FROM docker.io/library/ruby:$RUBY_VERSION-slim AS base
 
 # Rails app lives here
@@ -34,17 +34,17 @@ FROM base AS build
 
 # Install packages needed to build gems
 RUN apt-get update -qq && \
-    apt-get install --no-install-recommends -y build-essential git pkg-config libmaxminddb0 libmaxminddb-dev libpq-dev libyaml-dev && \
+    apt-get install --no-install-recommends -y build-essential git pkg-config libpq-dev libyaml-dev && \
     rm -rf /var/lib/apt/lists /var/cache/apt/archives
 
 # Install application gems. Cache mount on the gem download cache
 # preserves *.gem archives across layer invalidations, so a Gemfile
 # bump only re-downloads the gems whose versions actually changed.
-# NB: target uses Ruby's API version (4.0.x → 4.0.0). Bump to 4.1.x
+# NB: target uses Ruby's API version (4.1.x → 4.1.0). Bump to 4.2.x
 # means updating the cache path or you'll lose the cache for one build.
 COPY Gemfile Gemfile.lock ./
 # `bundle config set bin 'bin'` is run inside this cached layer so the resulting /usr/local/bundle/config is stable across code-only rebuilds. Doing it later would mutate /usr/local/bundle every build and break the gems-layer cache.
-RUN --mount=type=cache,target=/usr/local/bundle/ruby/4.0.0/cache,sharing=locked \
+RUN --mount=type=cache,target=/usr/local/bundle/ruby/4.1.0/cache,sharing=locked \
     bundle config set bin 'bin' && \
     bundle install && \
     rm -rf ~/.bundle/ "${BUNDLE_PATH}"/ruby/*/bundler/gems/*/.git && \
@@ -81,13 +81,13 @@ FROM base
 LABEL service=serveme
 
 # Runtime libraries + tools the app shells out to:
-#   libpq5, libmaxminddb0    — Rails DB / GeoIP
+#   libpq5                   — Rails DB
 #   openssh-client           — `scp` (cloud_server.rb#scp_command), `ssh`, `sftp`
 #   zip, unzip               — local_zip_file_creator (Open3.capture3 "zip"), DepotDownloader install below
 #   ripgrep                  — log_streaming_service.rb shells out to `rg` for search
 #   zstd                     — streaming_log.rb / cleanup_worker.rb (de)compress old streaming logs
 RUN apt-get update -qq && \
-    apt-get install --no-install-recommends -y libpq5 libmaxminddb0 libyaml-0-2 openssh-client zip unzip ripgrep zstd && \
+    apt-get install --no-install-recommends -y libpq5 libyaml-0-2 openssh-client zip unzip ripgrep zstd && \
     rm -rf /var/lib/apt/lists /var/cache/apt/archives
 
 # DepotDownloader — StockMapSyncWorker (EU only) reads the stock maps straight

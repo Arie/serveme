@@ -24,14 +24,7 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      # libmaxminddb-dev provides the headers to compile hive_geoip2's native
-      # extension. This job warms the bundler cache that every other job reuses.
-      - name: Install dependencies
-        run: |
-          sudo add-apt-repository ppa:maxmind/ppa
-          sudo apt update
-          sudo apt install libmaxminddb0 libmaxminddb-dev
-
+      # This job warms the bundler cache that every other job reuses.
       - uses: ./.github/actions/ruby
 
   linters:
@@ -94,14 +87,11 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      # libmaxminddb0 is the runtime library hive_geoip2 links against; the
-      # compiled gem itself comes from the bundler cache (no -dev headers needed).
       # libvips42t64 is dlopened by ruby-vips at boot.
       - name: Install dependencies
         run: |
-          sudo add-apt-repository ppa:maxmind/ppa
           sudo apt update
-          sudo apt install libmaxminddb0 libvips42t64 redis-server memcached ripgrep
+          sudo apt install libvips42t64 redis-server memcached ripgrep
 
       - uses: ./.github/actions/ruby
 
@@ -177,14 +167,11 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      # libmaxminddb0 is the runtime library hive_geoip2 links against; the
-      # compiled gem itself comes from the bundler cache (no -dev headers needed).
       # libvips42t64 is dlopened by ruby-vips at boot.
       - name: Install dependencies
         run: |
-          sudo add-apt-repository ppa:maxmind/ppa
           sudo apt update
-          sudo apt install libmaxminddb0 libvips42t64 redis-server memcached
+          sudo apt install libvips42t64 redis-server memcached
 
       - uses: ./.github/actions/ruby
 

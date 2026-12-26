@@ -1,16 +1,37 @@
 # typed: false
 # frozen_string_literal: true
 
+require "maxmind/db"
+
 if Rails.env.test?
   Geocoder.configure(
     ip_lookup: :maxmind_local
   )
 else
+  require "geocoder/lookups/geoip2"
+
+  # Geocoder only knows hive_geoip2, which doesn't compile on Ruby 4.1, and maxminddb, which geocodes unknown IPs to 0,0
+  class GeoipCityReader < MaxMind::DB
+    alias_method :lookup, :get
+  end
+
+  module Geocoder
+    module Lookup
+      class Geoip2 < Base
+        private
+
+        def db_class
+          GeoipCityReader
+        end
+      end
+    end
+  end
+
   Geocoder.configure(
     ip_lookup: :geoip2,
     cache: Rails.cache,
     geoip2: {
-      lib: "hive_geoip2",
+      lib: "maxmind/db",
       file: File.join(Rails.root, "doc", "GeoLite2-City.mmdb")
     }
   )

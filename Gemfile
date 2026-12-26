@@ -16,7 +16,6 @@ gem "devise"
 gem "down"
 gem "draper"
 gem "ed25519"
-gem "eventmachine"
 gem "faraday"
 gem "font-awesome-rails"
 gem "geocoder"
@@ -128,7 +127,6 @@ group :test do
 end
 
 group :development, :production do
-  gem "hive_geoip2"
   gem "rack-mini-profiler", "~> 5.0" # 6.0.0 trips a ZJIT miscompile (500s)
   # Companions to rack-mini-profiler — enable ?pp=flamegraph and
   # ?pp=profile-memory respectively. Dormant unless invoked.

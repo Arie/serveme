@@ -9,7 +9,7 @@ Competitive TF2 servers worldwide in 60 seconds or less
 ## Development
 You need Ruby (see `.ruby-version`, install it with [mise](https://mise.jdx.dev/)), Postgres, Redis and a [Steam Web API key](https://steamcommunity.com/dev/apikey).
 
-1. Install the gems: `bundle install`. Native extensions need development headers for postgres, libmaxminddb and libvips.
+1. Install the gems: `bundle install`. Native extensions need development headers for postgres and libvips.
 2. Set `STEAM_API_KEY` in your environment, or add it to Rails credentials with `bin/rails credentials:edit`:
 ```yaml
 steam:

@@ -70,6 +70,28 @@ describe CloudServerCleanupWorker do
       described_class.new.perform
     end
 
+    it "does not destroy servers whose reservation just ended while its logs are still being downloaded" do
+      old_server = create(:cloud_server, cloud_status: "ready", cloud_created_at: 7.hours.ago)
+      reservation = create(:reservation, server: old_server)
+      old_server.update_columns(cloud_reservation_id: reservation.id)
+      reservation.update_columns(starts_at: 7.hours.ago, ends_at: 1.minute.ago, ended: true, provisioned: true)
+
+      expect(CloudServerDestroyWorker).not_to receive(:perform_async)
+
+      described_class.new.perform
+    end
+
+    it "destroys servers whose reservation ended over 15 minutes ago" do
+      old_server = create(:cloud_server, cloud_status: "ready", cloud_created_at: 7.hours.ago)
+      reservation = create(:reservation, server: old_server)
+      old_server.update_columns(cloud_reservation_id: reservation.id)
+      reservation.update_columns(starts_at: 7.hours.ago, ends_at: 16.minutes.ago, ended: true, provisioned: true)
+
+      expect(CloudServerDestroyWorker).to receive(:perform_async).with(old_server.id)
+
+      described_class.new.perform
+    end
+
     it "does not fail when stranded server has no reservation" do
       create(:cloud_server, cloud_status: "ready", cloud_created_at: 7.hours.ago, cloud_reservation_id: nil)
 

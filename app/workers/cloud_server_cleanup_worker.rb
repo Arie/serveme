@@ -16,7 +16,7 @@ class CloudServerCleanupWorker
                .where("cloud_created_at < :cutoff OR (cloud_created_at IS NULL AND created_at < :cutoff)", cutoff: cutoff)
                .find_each do |server|
       reservation = reservation_for(server)
-      next if reservation && !reservation.ended? && reservation.ends_at&.>(15.minutes.ago)
+      next if reservation&.ends_at&.>(15.minutes.ago)
 
       Rails.logger.info "CloudServerCleanupWorker: Destroying stranded cloud server #{server.id} (created #{server.cloud_created_at})"
       end_stranded_reservation(server)

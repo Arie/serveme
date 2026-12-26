@@ -8,7 +8,7 @@
   z-index: 10;
   overflow: hidden;
   pointer-events: none;
-  background: image-url("festive_lights/cord.webp") 0 0 / 480px 86px repeat-x;
+  background: image-url("festive_lights/cord.webp") var(--festive-x, 0) 0 / 480px 86px repeat-x;
 
   span {
     position: absolute;
@@ -20,12 +20,12 @@
 
   &.is-blinking span { animation: festive-blink 6s step-end infinite; }
 
-  span:nth-child(1) { background: image-url("festive_lights/lit-green.webp") 0 0 / 480px 86px repeat-x; }
-  span:nth-child(2) { background: image-url("festive_lights/lit-red.webp") 0 0 / 480px 86px repeat-x; }
+  span:nth-child(1) { background: image-url("festive_lights/lit-green.webp") var(--festive-x, 0) 0 / 480px 86px repeat-x; }
+  span:nth-child(2) { background: image-url("festive_lights/lit-red.webp") var(--festive-x, 0) 0 / 480px 86px repeat-x; }
   &.is-blinking span:nth-child(2) { animation-delay: -1.5s; }
-  span:nth-child(3) { background: image-url("festive_lights/lit-blue.webp") 0 0 / 480px 86px repeat-x; }
+  span:nth-child(3) { background: image-url("festive_lights/lit-blue.webp") var(--festive-x, 0) 0 / 480px 86px repeat-x; }
   &.is-blinking span:nth-child(3) { animation-delay: -3s; }
-  span:nth-child(4) { background: image-url("festive_lights/lit-yellow.webp") 0 0 / 480px 86px repeat-x; }
+  span:nth-child(4) { background: image-url("festive_lights/lit-yellow.webp") var(--festive-x, 0) 0 / 480px 86px repeat-x; }
   &.is-blinking span:nth-child(4) { animation-delay: -4.5s; }
 }
 

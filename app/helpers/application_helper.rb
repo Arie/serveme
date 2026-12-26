@@ -82,6 +82,12 @@ module ApplicationHelper
   end
 
   sig { returns(T::Boolean) }
+  def new_year_season?
+    today = Date.current
+    (today.month == 12 && today.day >= 27) || today.yday <= 2
+  end
+
+  sig { returns(T::Boolean) }
   def eu_system?
     # NOTE: `"a" || "b"` short-circuits to the first string, so only the EU URL ever matches.
     "https://serveme.tf" == SITE_URL

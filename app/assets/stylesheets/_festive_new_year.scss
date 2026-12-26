@@ -1,0 +1,81 @@
+// The controller sets --festive-x to the middle of the free space in the navbar.
+.festive-new-year {
+  position: absolute;
+  top: 100%;
+  left: var(--festive-x);
+  height: 110px;
+  margin-top: -58px;
+  z-index: 9;
+  pointer-events: none;
+  visibility: hidden;
+
+  &.is-placed { visibility: visible; }
+
+  > div { position: absolute; }
+
+  .festive-rocket {
+    top: 0;
+    left: -65px;
+    width: 130px;
+    height: 110px;
+    background: 0 0 / 130px 110px no-repeat;
+  }
+
+  .is-red-left { margin-left: -160px; background-image: image-url("festive_new_year/rocket-red-left.webp"); --fly: translate(-234px, -114px); }
+  .is-blu-left { margin-left: -160px; background-image: image-url("festive_new_year/rocket-blu-left.webp"); --fly: translate(-106px, -238px); }
+  .is-red-right { margin-left: 160px; background-image: image-url("festive_new_year/rocket-red-right.webp"); --fly: translate(106px, -238px); }
+  .is-blu-right { margin-left: 160px; background-image: image-url("festive_new_year/rocket-blu-right.webp"); --fly: translate(234px, -114px); }
+
+  // One tape for everything when the menu leaves little room.
+  &.is-compact .festive-rocket { margin-left: 0; }
+  &.is-compact .festive-aftermath { clip-path: inset(0 165px); }
+
+  .festive-aftermath {
+    display: none;
+    top: 0;
+    left: -225px;
+    width: 450px;
+    height: 110px;
+    background: image-url("festive_new_year/aftermath.webp") 0 0 / 450px 110px no-repeat;
+  }
+
+  &.is-aftermath .festive-aftermath { display: block; }
+  &.is-aftermath .festive-rocket { display: none; }
+
+  .festive-burst {
+    display: none;
+    top: -34px;
+    width: 210px;
+    height: 210px;
+    opacity: 0;
+    background: 0 0 / 630px 210px no-repeat;
+
+    &.is-red { left: -415px; background-image: image-url("festive_new_year/burst-red.webp"); }
+    &.is-blu { left: 205px; background-image: image-url("festive_new_year/burst-blu.webp"); }
+  }
+
+  // Shown but transparent in the last minute, so the images are loaded by midnight.
+  &.is-last-minute .festive-burst, &.is-launching .festive-burst { display: block; }
+  &.is-launching .festive-rocket { animation: festive-launch 0.7s ease-in forwards; }
+  &.is-launching .festive-burst { animation: festive-burst 1.3s 0.6s step-end forwards; }
+  &.is-launching .festive-burst.is-blu { animation-delay: 0.85s; }
+}
+
+nav:has(.festive-new-year.is-launching) { overflow-x: clip; }
+nav:has(.v2-navmenu.is-open) .festive-new-year { display: none; }
+
+@keyframes festive-launch {
+  99% { opacity: 1; }
+  100% { transform: var(--fly); opacity: 0; }
+}
+
+@keyframes festive-burst {
+  0% { opacity: 1; background-position: 0 0; }
+  14% { opacity: 1; background-position: -210px 0; }
+  52% { opacity: 1; background-position: -420px 0; }
+  100% { opacity: 0; }
+}
+
+@media (max-width: 767px), print {
+  .festive-new-year { display: none; }
+}

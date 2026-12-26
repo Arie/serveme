@@ -13,4 +13,12 @@ describe ApplicationHelper do
       end
     end
   end
+
+  describe "#new_year_season?" do
+    it "runs from December 27th through January 2nd" do
+      { [ 2026, 12, 26 ] => false, [ 2026, 12, 27 ] => true, [ 2027, 1, 2 ] => true, [ 2027, 1, 3 ] => false, [ 2027, 1, 27 ] => false }.each do |date, new_year|
+        travel_to(Time.zone.local(*date, 12)) { expect(helper.new_year_season?).to be(new_year), date.join("-") }
+      end
+    end
+  end
 end

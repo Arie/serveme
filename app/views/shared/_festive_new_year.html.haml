@@ -1,0 +1,7 @@
+- if new_year_season?
+  .festive-new-year{"aria-hidden": "true", data: { controller: "festive-new-year", action: "resize@window->festive-new-year#place" }}
+    - %w[red-left blu-left red-right blu-right].each do |rocket|
+      .festive-rocket{class: "is-#{rocket}"}
+    .festive-burst.is-red
+    .festive-burst.is-blu
+    .festive-aftermath

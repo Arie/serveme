@@ -51,7 +51,7 @@ RSpec.describe CloudProvider::Vultr do
             .with { |req|
               body = JSON.parse(req.body)
               body["label"] == provider.cloud_server_name(cloud_server) &&
-                body["plan"] == "vc2-2c-2gb" &&
+                body["plan"] == "vhp-2c-2gb-amd" &&
                 body["region"] == "ewr" &&
                 body["image_id"] == "docker" &&
                 !body.key?("snapshot_id")
@@ -76,7 +76,7 @@ RSpec.describe CloudProvider::Vultr do
             .with { |req|
               body = JSON.parse(req.body)
               body["label"] == provider.cloud_server_name(cloud_server) &&
-                body["plan"] == "vc2-2c-2gb" &&
+                body["plan"] == "vhp-2c-2gb-amd" &&
                 body["region"] == "ewr" &&
                 body["snapshot_id"] == "snap-abc-123" &&
                 !body.key?("image_id")
@@ -118,10 +118,23 @@ RSpec.describe CloudProvider::Vultr do
         VCR.turned_off do
           expect(provider.create_server(cloud_server)).to eq("cb676a46-66fd-4dfb-b839-443f2e6c0b60")
           expect(WebMock).to have_requested(:post, "https://api.vultr.com/v2/instances")
-            .with { |req| JSON.parse(req.body)["plan"] == "vc2-2c-2gb" }.once
+            .with { |req| JSON.parse(req.body)["plan"] == "vhp-2c-2gb-amd" }.once
           expect(WebMock).to have_requested(:post, "https://api.vultr.com/v2/instances")
-            .with { |req| JSON.parse(req.body)["plan"] == "vc2-2c-4gb" }.once
+            .with { |req| JSON.parse(req.body)["plan"] == "vhf-2c-2gb" }.once
         end
+      end
+
+      it "raises when the fallback plan is not available either" do
+        plans = []
+        stub_request(:post, "https://api.vultr.com/v2/instances").to_return do |req|
+          plans << JSON.parse(req.body)["plan"]
+          { status: 400, body: { error: "Cannot add instance plan is not available in the selected region" }.to_json }
+        end
+
+        VCR.turned_off do
+          expect { provider.create_server(cloud_server) }.to raise_error(/plan is not available/)
+        end
+        expect(plans).to eq(%w[vhp-2c-2gb-amd vhf-2c-2gb])
       end
     end
 
@@ -435,10 +448,27 @@ RSpec.describe CloudProvider::Vultr do
           .with { |req|
             body = JSON.parse(req.body)
             body["label"] == "bare" && body["region"] == "ams" && body["image_id"] == "docker" &&
-              body["plan"] == "vc2-2c-2gb" && body["sshkey_id"] == [ "ssh-key-id-123" ] &&
+              body["plan"] == "vhp-2c-2gb-amd" && body["sshkey_id"] == [ "ssh-key-id-123" ] &&
               Base64.strict_decode64(body["user_data"]) == "#!/bin/bash"
           }
       end
+    end
+
+    it "uses the fallback plan when the plan is not available in the region" do
+      plans = []
+      stub_request(:post, "https://api.vultr.com/v2/instances").to_return do |req|
+        plans << JSON.parse(req.body)["plan"]
+        next { status: 400, body: { error: "Cannot add instance plan is not available in the selected region" }.to_json } if plans.one?
+
+        { status: 202, body: { instance: { id: "bare-1" } }.to_json }
+      end
+      stub_request(:get, "https://api.vultr.com/v2/instances/bare-1")
+        .to_return(status: 200, body: { instance: { status: "active", power_status: "running", main_ip: "45.76.1.2" } }.to_json)
+
+      VCR.turned_off do
+        expect(provider.create_bare_server(name: "bare", location: "atl")).to eq([ "bare-1", "45.76.1.2" ])
+      end
+      expect(plans).to eq(%w[vhp-2c-2gb-amd vhf-2c-2gb])
     end
 
     it "omits user_data and honours a custom image" do

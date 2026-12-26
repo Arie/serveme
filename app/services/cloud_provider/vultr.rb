@@ -59,18 +59,7 @@ module CloudProvider
         body[:image_id] = marketplace_image_id
       end
 
-      response = connection.post("instances") do |req|
-        req.body = body.to_json
-      end
-
-      if !response.success? && response.body.to_s.include?("plan is not available") && body[:plan] != fallback_plan
-        Rails.logger.warn "Vultr: Plan #{body[:plan]} not available in #{body[:region]}, retrying with #{fallback_plan}"
-        body[:plan] = fallback_plan
-        response = connection.post("instances") do |req|
-          req.body = body.to_json
-        end
-      end
-
+      response = post_instance(body)
       data = parse_response(response, "Vultr API error")
       provider_id = data.dig("instance", "id")
       # A 2xx with no instance ID still leaves a VM behind; say so plainly
@@ -183,10 +172,7 @@ module CloudProvider
       }
       body[:user_data] = Base64.strict_encode64(user_data) if user_data
 
-      response = connection.post("instances") do |req|
-        req.body = body.to_json
-      end
-      data = parse_response(response, "Vultr API error")
+      data = parse_response(post_instance(body), "Vultr API error")
       instance_id = data.dig("instance", "id")
 
       ip = T.let(nil, T.nilable(String))
@@ -261,6 +247,15 @@ module CloudProvider
 
     private
 
+    sig { params(body: T::Hash[Symbol, T.untyped]).returns(Faraday::Response) }
+    def post_instance(body)
+      response = connection.post("instances", body.to_json)
+      return response if response.success? || response.body.to_s.exclude?("plan is not available")
+
+      Rails.logger.warn "Vultr: Plan #{body[:plan]} not available in #{body[:region]}, retrying with #{fallback_plan}"
+      connection.post("instances", body.merge(plan: fallback_plan).to_json)
+    end
+
     sig { returns(Faraday::Connection) }
     def connection
       @connection ||= Faraday.new(url: API_URL) do |f|
@@ -290,12 +285,12 @@ module CloudProvider
 
     sig { returns(String) }
     def plan
-      "vc2-2c-2gb"
+      "vhp-2c-2gb-amd"
     end
 
     sig { returns(String) }
     def fallback_plan
-      "vc2-2c-4gb"
+      "vhf-2c-2gb"
     end
 
     sig { returns(String) }

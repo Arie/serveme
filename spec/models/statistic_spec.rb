@@ -73,8 +73,8 @@ describe Statistic do
   end
 
   describe '.reservations_per_day' do
-    let(:today) { Date.today }
-    let(:tomorrow) { Date.today + 1.day }
+    # The query groups by UTC date
+    let(:tomorrow) { Time.now.utc.tomorrow.beginning_of_day }
 
     it 'returns an array with reservations per date' do
       user_1 = create :user

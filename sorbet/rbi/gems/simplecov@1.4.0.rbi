@@ -70,7 +70,7 @@ module SimpleCov
     # pkg:gem/simplecov#lib/simplecov.rb:41
     def coverage_statistics_key(criterion); end
 
-    # pkg:gem/simplecov#lib/simplecov/parallel_coordination.rb:78
+    # pkg:gem/simplecov#lib/simplecov/parallel_coordination.rb:81
     def current_parallel_worker_count; end
 
     # @api private
@@ -147,7 +147,7 @@ module SimpleCov
     # pkg:gem/simplecov#lib/simplecov/result_processing.rb:38
     def merge_own_slice; end
 
-    # pkg:gem/simplecov#lib/simplecov/parallel_coordination.rb:97
+    # pkg:gem/simplecov#lib/simplecov/parallel_coordination.rb:100
     def monotonic_time; end
 
     # pkg:gem/simplecov#lib/simplecov.rb:22
@@ -156,13 +156,13 @@ module SimpleCov
     # @api private -- true when every sibling reported its resultset before the
     # wait deadline. Defaults to true outside a parallel run.
     #
-    # pkg:gem/simplecov#lib/simplecov/parallel_coordination.rb:44
+    # pkg:gem/simplecov#lib/simplecov/parallel_coordination.rb:47
     def parallel_results_complete?; end
 
     # @api private -- warns on the first timeout so the user knows the merged
     # total is partial.
     #
-    # pkg:gem/simplecov#lib/simplecov/parallel_coordination.rb:103
+    # pkg:gem/simplecov#lib/simplecov/parallel_coordination.rb:106
     def parallel_wait_timed_out?(deadline, expected, seen); end
 
     # pkg:gem/simplecov#lib/simplecov.rb:22
@@ -226,7 +226,7 @@ module SimpleCov
     # because falling through after a climb would read the clock a second time
     # and answer the same `false` anyway.
     #
-    # pkg:gem/simplecov#lib/simplecov/parallel_coordination.rb:87
+    # pkg:gem/simplecov#lib/simplecov/parallel_coordination.rb:90
     def resultset_count_settled?(tracker, count); end
 
     # @api private -- floored, to be extra strict.
@@ -272,7 +272,7 @@ module SimpleCov
 
     # @api private
     #
-    # pkg:gem/simplecov#lib/simplecov/parallel_coordination.rb:25
+    # pkg:gem/simplecov#lib/simplecov/parallel_coordination.rb:28
     def wait_for_other_processes; end
 
     # @api private -- true when the reporting worker has every resultset it's
@@ -286,7 +286,7 @@ module SimpleCov
     # final. Without a native wait we can't tell an idle worker from a slow
     # one, so we keep waiting the full timeout.
     #
-    # pkg:gem/simplecov#lib/simplecov/parallel_coordination.rb:63
+    # pkg:gem/simplecov#lib/simplecov/parallel_coordination.rb:66
     def wait_for_parallel_results(expected, native_wait: T.unsafe(nil)); end
 
     # pkg:gem/simplecov#lib/simplecov/report_deferral.rb:33
@@ -294,7 +294,7 @@ module SimpleCov
 
     # @api private
     #
-    # pkg:gem/simplecov#lib/simplecov/parallel_coordination.rb:111
+    # pkg:gem/simplecov#lib/simplecov/parallel_coordination.rb:114
     def warn_about_incomplete_parallel_results(expected, seen); end
 
     # pkg:gem/simplecov#lib/simplecov.rb:68
@@ -319,10 +319,10 @@ module SimpleCov
     # pkg:gem/simplecov#lib/simplecov/exit_handling.rb:160
     def build_coverage_limits; end
 
-    # pkg:gem/simplecov#lib/simplecov/result_processing.rb:181
-    def build_result(raw, coverage, not_loaded:, tracked:, report:); end
+    # pkg:gem/simplecov#lib/simplecov/result_processing.rb:182
+    def build_result(coverage, contexts:, not_loaded:, tracked:, report:); end
 
-    # pkg:gem/simplecov#lib/simplecov.rb:136
+    # pkg:gem/simplecov#lib/simplecov.rb:135
     def defer_to_minitest_after_run; end
 
     # pkg:gem/simplecov#lib/simplecov/result_processing.rb:124
@@ -337,7 +337,7 @@ module SimpleCov
     # Routing through `Minitest.after_run` instead fires after the suite
     # completes (#1099, #1112).
     #
-    # pkg:gem/simplecov#lib/simplecov.rb:129
+    # pkg:gem/simplecov#lib/simplecov.rb:128
     def minitest_autorun_pending?; end
 
     # `report:` and `inject_unloaded:` are false when a merge step follows.
@@ -349,7 +349,7 @@ module SimpleCov
     # pkg:gem/simplecov#lib/simplecov/result_processing.rb:164
     def process_coverage_result(report:, inject_unloaded: T.unsafe(nil)); end
 
-    # pkg:gem/simplecov#lib/simplecov.rb:113
+    # pkg:gem/simplecov#lib/simplecov.rb:112
     def start_coverage_measurement; end
 
     # Every path this process was told to track, whether or not it loaded them.
@@ -366,16 +366,6 @@ module SimpleCov
     #
     # pkg:gem/simplecov#lib/simplecov/result_processing.rb:155
     def unloaded_file_discovery_globs; end
-
-    # JRuby coverage data is unreliable unless full-trace mode is enabled.
-    # @see https://github.com/jruby/jruby/issues/1196
-    # @see https://github.com/simplecov-ruby/simplecov/issues/420
-    # @see https://github.com/simplecov-ruby/simplecov/issues/86
-    # mutant:disable — every line below the guard is JRuby-only, and no
-    # example running on the engine this suite runs on can reach one.
-    #
-    # pkg:gem/simplecov#lib/simplecov.rb:147
-    def warn_if_jruby_full_trace_disabled; end
 
     # Simulating a template means classifying its lines as Ruby and parsing it
     # for branches, both of which produce a wrong shape, whereas `cover_views`
@@ -727,37 +717,48 @@ end
 #
 # pkg:gem/simplecov#lib/simplecov/combine/coverage_accumulator.rb:15
 class SimpleCov::Combine::CoverageAccumulator
-  # pkg:gem/simplecov#lib/simplecov/combine/coverage_accumulator.rb:39
+  # pkg:gem/simplecov#lib/simplecov/combine/coverage_accumulator.rb:52
   def initialize; end
 
-  # pkg:gem/simplecov#lib/simplecov/combine/coverage_accumulator.rb:48
+  # pkg:gem/simplecov#lib/simplecov/combine/coverage_accumulator.rb:61
   def absorb(coverage); end
 
   # `nil` until the first absorb, so callers can tell "no results" apart
   # from "results that cover nothing": only the former means there is no
   # report to build.
   #
-  # pkg:gem/simplecov#lib/simplecov/combine/coverage_accumulator.rb:62
+  # pkg:gem/simplecov#lib/simplecov/combine/coverage_accumulator.rb:75
   def result; end
 
   private
 
-  # pkg:gem/simplecov#lib/simplecov/combine/coverage_accumulator.rb:73
+  # pkg:gem/simplecov#lib/simplecov/combine/coverage_accumulator.rb:86
   def merge_file(existing, file_coverage); end
 
   class << self
-    # A file some process actually loaded has at least one executed line; a
-    # simulated (never-loaded) file's lines are all `nil` or `0`.
-    #
+    # pkg:gem/simplecov#lib/simplecov/combine/coverage_accumulator.rb:36
+    def arm_hit?(branches); end
+
     # `Array()` plus the `Numeric` test rather than `any?(&:positive?)`
     # because this reads straight off a parsed resultset, which is external
     # input and can carry anything under "lines".
     #
-    # pkg:gem/simplecov#lib/simplecov/combine/coverage_accumulator.rb:22
+    # pkg:gem/simplecov#lib/simplecov/combine/coverage_accumulator.rb:19
     def executed?(lines); end
 
-    # pkg:gem/simplecov#lib/simplecov/combine/coverage_accumulator.rb:27
+    # A simulated (never-loaded) file hits nothing. A real one usually has an
+    # executed line, but not always: a fork inherits a file its parent
+    # loaded with the counters cleared, and calling a method whose body
+    # shares the `def` line then records a method hit and no line hit.
+    #
+    # pkg:gem/simplecov#lib/simplecov/combine/coverage_accumulator.rb:28
+    def file_executed?(coverage); end
+
+    # pkg:gem/simplecov#lib/simplecov/combine/coverage_accumulator.rb:40
     def fold(pairs); end
+
+    # pkg:gem/simplecov#lib/simplecov/combine/coverage_accumulator.rb:32
+    def hit?(counts); end
   end
 end
 
@@ -770,38 +771,35 @@ end
 # measured that criterion, an empty one means it was measured and the
 # file has none.
 #
-# pkg:gem/simplecov#lib/simplecov/combine/coverage_accumulator.rb:91
+# pkg:gem/simplecov#lib/simplecov/combine/coverage_accumulator.rb:104
 class SimpleCov::Combine::CoverageAccumulator::MergedFile
-  # pkg:gem/simplecov#lib/simplecov/combine/coverage_accumulator.rb:92
+  # pkg:gem/simplecov#lib/simplecov/combine/coverage_accumulator.rb:105
   def initialize(coverage, branches:, methods:); end
 
-  # pkg:gem/simplecov#lib/simplecov/combine/coverage_accumulator.rb:101
+  # pkg:gem/simplecov#lib/simplecov/combine/coverage_accumulator.rb:115
   def absorb(coverage); end
 
-  # pkg:gem/simplecov#lib/simplecov/combine/coverage_accumulator.rb:107
+  # pkg:gem/simplecov#lib/simplecov/combine/coverage_accumulator.rb:121
   def to_h; end
 
   private
 
-  # pkg:gem/simplecov#lib/simplecov/combine/coverage_accumulator.rb:142
+  # pkg:gem/simplecov#lib/simplecov/combine/coverage_accumulator.rb:156
   def absorb_tuples(coverage); end
 
-  # pkg:gem/simplecov#lib/simplecov/combine/coverage_accumulator.rb:157
+  # pkg:gem/simplecov#lib/simplecov/combine/coverage_accumulator.rb:171
   def authoritative_table(combiner, table, keep_empty); end
 
-  # pkg:gem/simplecov#lib/simplecov/combine/coverage_accumulator.rb:148
+  # pkg:gem/simplecov#lib/simplecov/combine/coverage_accumulator.rb:162
   def drop_incoming_tuples(coverage); end
-
-  # pkg:gem/simplecov#lib/simplecov/combine/coverage_accumulator.rb:169
-  def executed?(lines); end
 
   # Absent lines do not mean the side never ran: a branch-only or
   # method-only run omits them even for the files it loaded.
   #
-  # pkg:gem/simplecov#lib/simplecov/combine/coverage_accumulator.rb:165
+  # pkg:gem/simplecov#lib/simplecov/combine/coverage_accumulator.rb:179
   def lines_measured?(lines); end
 
-  # pkg:gem/simplecov#lib/simplecov/combine/coverage_accumulator.rb:116
+  # pkg:gem/simplecov#lib/simplecov/combine/coverage_accumulator.rb:130
   def new_table; end
 
   # When exactly one side of the merge was actually executed, its branch
@@ -812,10 +810,10 @@ class SimpleCov::Combine::CoverageAccumulator::MergedFile
   # Lines are never dropped: a simulated file's line shape is correct and
   # carries the unloaded-file denominator (#1059).
   #
-  # pkg:gem/simplecov#lib/simplecov/combine/coverage_accumulator.rb:127
+  # pkg:gem/simplecov#lib/simplecov/combine/coverage_accumulator.rb:141
   def reconcile_synthesized(coverage); end
 
-  # pkg:gem/simplecov#lib/simplecov/combine/coverage_accumulator.rb:152
+  # pkg:gem/simplecov#lib/simplecov/combine/coverage_accumulator.rb:166
   def replace_tuples(coverage); end
 end
 
@@ -973,7 +971,7 @@ module SimpleCov::CommandGuesser
     # pkg:gem/simplecov#lib/simplecov/command_guesser.rb:74
     def from_command_line_options; end
 
-    # pkg:gem/simplecov#lib/simplecov/command_guesser.rb:110
+    # pkg:gem/simplecov#lib/simplecov/command_guesser.rb:109
     def from_defined_constants; end
 
     # pkg:gem/simplecov#lib/simplecov/command_guesser.rb:91
@@ -1106,11 +1104,7 @@ module SimpleCov::Configuration
   # pkg:gem/simplecov#lib/simplecov/configuration/coverage_criteria.rb:45
   def coverage_criterion_enabled?(criterion); end
 
-  # Older Rubies don't expose `Coverage.supported?`, so fall back to the
-  # historical engine check that line/branch/method were unavailable on JRuby.
-  # `:eval` was added later, so its fallback is "always unsupported".
-  #
-  # pkg:gem/simplecov#lib/simplecov/configuration/coverage_criteria.rb:90
+  # pkg:gem/simplecov#lib/simplecov/configuration/coverage_criteria.rb:87
   def coverage_criterion_supported?(criterion); end
 
   # pkg:gem/simplecov#lib/simplecov/configuration.rb:20
@@ -1268,6 +1262,20 @@ module SimpleCov::Configuration
   # pkg:gem/simplecov#lib/simplecov/configuration/formatting.rb:46
   def formatters=(formatters); end
 
+  # Globs, relative to the project root, naming files whose change
+  # `simplecov affected` and `simplecov watch` answer with the full suite:
+  # configuration or data every test reads, however few recorded tests
+  # touch it. Each call adds to the patterns declared before, a profile's
+  # included. With no patterns, answers the list.
+  #
+  # pkg:gem/simplecov#lib/simplecov/configuration/test_tracking.rb:37
+  def global_files(*patterns); end
+
+  # Replaces every pattern declared before, a profile's included.
+  #
+  # pkg:gem/simplecov#lib/simplecov/configuration/test_tracking.rb:43
+  def global_files=(patterns); end
+
   # Same matcher grammar as `skip`, but instead of dropping the matching files
   # it bins them under `group_name` for the formatter. Files matched by no
   # group fall into the implicit "Ungrouped" bucket.
@@ -1324,7 +1332,7 @@ module SimpleCov::Configuration
   # Loading `simplecov/configuration` on its own leaves Coverage undefined, and
   # this question is asked at configuration time.
   #
-  # pkg:gem/simplecov#lib/simplecov/configuration/coverage_criteria.rb:99
+  # pkg:gem/simplecov#lib/simplecov/configuration/coverage_criteria.rb:94
   def load_coverage; end
 
   # The maximum overall coverage allowed for the testsuite to pass. Useful
@@ -1550,7 +1558,7 @@ module SimpleCov::Configuration
   # pkg:gem/simplecov#lib/simplecov/configuration/test_tracking.rb:28
   def track_tests?; end
 
-  # pkg:gem/simplecov#lib/simplecov/configuration/test_tracking.rb:32
+  # pkg:gem/simplecov#lib/simplecov/configuration/test_tracking.rb:47
   def track_tests_granularity; end
 
   # Nil until `cover` names a glob: an unset ivar reads as nil, so the absence
@@ -1569,7 +1577,7 @@ module SimpleCov::Configuration
   # `:oneshot_line` does not produce: a line reports only its first hit ever,
   # so every test after the first would show no delta.
   #
-  # pkg:gem/simplecov#lib/simplecov/configuration/test_tracking.rb:39
+  # pkg:gem/simplecov#lib/simplecov/configuration/test_tracking.rb:54
   def validate_test_tracking!; end
 
   # False when eval coverage couldn't be enabled, where `cover_views` has
@@ -1587,7 +1595,7 @@ module SimpleCov::Configuration
 
   private
 
-  # pkg:gem/simplecov#lib/simplecov/configuration/coverage_criteria.rb:105
+  # pkg:gem/simplecov#lib/simplecov/configuration/coverage_criteria.rb:100
   def add_coverage_criterion(criterion); end
 
   # pkg:gem/simplecov#lib/simplecov/configuration/coverage.rb:22
@@ -1613,7 +1621,7 @@ module SimpleCov::Configuration
   # into `minimum_coverage 90`, so fall back to whichever criterion the user
   # actually enabled, in insertion order.
   #
-  # pkg:gem/simplecov#lib/simplecov/configuration/coverage_criteria.rb:115
+  # pkg:gem/simplecov#lib/simplecov/configuration/coverage_criteria.rb:110
   def default_primary_coverage; end
 
   # No support check needed: off is a safe state on every Ruby.
@@ -1680,10 +1688,10 @@ module SimpleCov::Configuration
   # pkg:gem/simplecov#lib/simplecov/configuration/ignored_entries.rb:56
   def raise_if_branch_type_unsupported(type); end
 
-  # pkg:gem/simplecov#lib/simplecov/configuration/coverage_criteria.rb:121
+  # pkg:gem/simplecov#lib/simplecov/configuration/coverage_criteria.rb:116
   def raise_if_criterion_disabled(criterion); end
 
-  # pkg:gem/simplecov#lib/simplecov/configuration/coverage_criteria.rb:136
+  # pkg:gem/simplecov#lib/simplecov/configuration/coverage_criteria.rb:131
   def raise_if_criterion_unsupported(criterion); end
 
   # pkg:gem/simplecov#lib/simplecov/configuration/ignored_entries.rb:64
@@ -1872,16 +1880,16 @@ class SimpleCov::ConfigurationError < ::StandardError; end
 #
 # pkg:gem/simplecov#lib/simplecov/context_map.rb:24
 class SimpleCov::ContextMap
-  # pkg:gem/simplecov#lib/simplecov/context_map.rb:29
+  # pkg:gem/simplecov#lib/simplecov/context_map.rb:32
   def initialize; end
 
   # Other's contexts are re-interned, so maps recorded by different processes
   # merge by id, and a context both sides saw contributes one entry.
   #
-  # pkg:gem/simplecov#lib/simplecov/context_map.rb:74
+  # pkg:gem/simplecov#lib/simplecov/context_map.rb:94
   def absorb(other); end
 
-  # pkg:gem/simplecov#lib/simplecov/context_map.rb:64
+  # pkg:gem/simplecov#lib/simplecov/context_map.rb:67
   def contexts; end
 
   # Sorted for stable output, since recording order varies between runs and
@@ -1891,30 +1899,47 @@ class SimpleCov::ContextMap
   # A line number below 1 needs no guard of its own: it shifts the probe bit
   # right off the end of the bitmap, leaving a mask no line can match.
   #
-  # pkg:gem/simplecov#lib/simplecov/context_map.rb:56
+  # pkg:gem/simplecov#lib/simplecov/context_map.rb:59
   def covering(path, line); end
 
-  # pkg:gem/simplecov#lib/simplecov/context_map.rb:68
+  # pkg:gem/simplecov#lib/simplecov/context_map.rb:71
   def empty?; end
+
+  # pkg:gem/simplecov#lib/simplecov/context_map.rb:75
+  def include?(context_id); end
 
   # @api private
   #
-  # pkg:gem/simplecov#lib/simplecov/context_map.rb:107
+  # pkg:gem/simplecov#lib/simplecov/context_map.rb:154
   def intern(context_id); end
+
+  # Marks a context this recording ran only part of, as a rerun of one of
+  # the tests that share it does. A merge adds such a context's lines to the
+  # earlier recording's instead of replacing them. The mark describes this
+  # recording alone, so no merged map carries it.
+  #
+  # pkg:gem/simplecov#lib/simplecov/context_map.rb:83
+  def mark_partial(context_id); end
+
+  # pkg:gem/simplecov#lib/simplecov/context_map.rb:88
+  def partial?(context_id); end
+
+  # pkg:gem/simplecov#lib/simplecov/context_map.rb:126
+  def paths; end
 
   # `lines_by_file` maps a source path to the bitmap of lines the context
   # executed there. The id is interned even when the delta is empty: the
   # context ran, and keeping it distinguishes "covered nothing of its own"
   # from "never recorded".
   #
-  # pkg:gem/simplecov#lib/simplecov/context_map.rb:39
+  # pkg:gem/simplecov#lib/simplecov/context_map.rb:42
   def record(context_id, lines_by_file); end
 
   # Index string => hex bitmap, the wire encoding `to_h` writes.
   # coverage.json shares the resultset's encoding through this, so the format
   # has one owner.
   #
-  # pkg:gem/simplecov#lib/simplecov/context_map.rb:102
+  # pkg:gem/simplecov#lib/simplecov/context_map.rb:149
   def serialized_bitmaps_for(path); end
 
   # `only:` restricts the files to a given set of paths, so the map follows
@@ -1922,18 +1947,29 @@ class SimpleCov::ContextMap
   # never restricted: which contexts ran is true regardless of which files
   # survived filtering.
   #
-  # pkg:gem/simplecov#lib/simplecov/context_map.rb:90
+  # pkg:gem/simplecov#lib/simplecov/context_map.rb:134
   def to_h(only: T.unsafe(nil)); end
+
+  # Adds the lines in `bitmap` to every context that touched `path`.
+  #
+  # pkg:gem/simplecov#lib/simplecov/context_map.rb:121
+  def widen(path, bitmap); end
+
+  # A copy without the contexts the block rejects. A kept context that
+  # covered nothing stays, as it would through a serialization round trip.
+  #
+  # pkg:gem/simplecov#lib/simplecov/context_map.rb:108
+  def without(&reject); end
 
   protected
 
-  # pkg:gem/simplecov#lib/simplecov/context_map.rb:183
+  # pkg:gem/simplecov#lib/simplecov/context_map.rb:232
   def file_tables; end
 
   # Live state, not copies, which is why these are protected rather than
   # public.
   #
-  # pkg:gem/simplecov#lib/simplecov/context_map.rb:179
+  # pkg:gem/simplecov#lib/simplecov/context_map.rb:228
   def interned_contexts; end
 
   private
@@ -1941,7 +1977,7 @@ class SimpleCov::ContextMap
   # Sorted by index: recording and merge order vary run to run, and a
   # deterministic serialization keeps stored resultsets diffable.
   #
-  # pkg:gem/simplecov#lib/simplecov/context_map.rb:171
+  # pkg:gem/simplecov#lib/simplecov/context_map.rb:220
   def serialize_table(table); end
 
   class << self
@@ -1950,27 +1986,30 @@ class SimpleCov::ContextMap
     # `covering` queries with silent gaps, and the merge already drops an
     # absent map consistently.
     #
-    # pkg:gem/simplecov#lib/simplecov/context_map.rb:119
+    # pkg:gem/simplecov#lib/simplecov/context_map.rb:166
     def from_hash(data); end
 
     private
 
-    # pkg:gem/simplecov#lib/simplecov/context_map.rb:143
+    # pkg:gem/simplecov#lib/simplecov/context_map.rb:192
     def absorb_table(map, contexts, path, table); end
 
-    # pkg:gem/simplecov#lib/simplecov/context_map.rb:133
+    # pkg:gem/simplecov#lib/simplecov/context_map.rb:182
     def build(contexts, files); end
 
-    # pkg:gem/simplecov#lib/simplecov/context_map.rb:160
+    # pkg:gem/simplecov#lib/simplecov/context_map.rb:209
     def parse_bitmap(encoded); end
 
     # A serialized context index is a decimal string pointing into the entry's
     # own context list. An out-of-range one makes the whole map malformed.
     #
-    # pkg:gem/simplecov#lib/simplecov/context_map.rb:153
+    # pkg:gem/simplecov#lib/simplecov/context_map.rb:202
     def parse_index(index, size); end
   end
 end
+
+# pkg:gem/simplecov#lib/simplecov/context_map.rb:29
+SimpleCov::ContextMap::EMPTY_PARTIAL = T.let(T.unsafe(nil), Array)
 
 # Accumulates the context maps of every result a merge absorbs, under the
 # all-or-nothing rule the resultset format needs: the merged result carries
@@ -2002,8 +2041,15 @@ class SimpleCov::ContextMap::Union
   # pkg:gem/simplecov#lib/simplecov/context_map/union.rb:21
   def collector; end
 
-  # pkg:gem/simplecov#lib/simplecov/context_map/union.rb:48
+  # pkg:gem/simplecov#lib/simplecov/context_map/union.rb:49
   def complete?; end
+
+  # Why the merged result carries no map, for the report to say: the
+  # first reason a merged result gave, or the merge's own when only some
+  # merged results recorded one. nil when nothing was dropped.
+  #
+  # pkg:gem/simplecov#lib/simplecov/context_map/union.rb:66
+  def dropped; end
 
   # pkg:gem/simplecov#lib/simplecov/context_map/union.rb:12
   def entries; end
@@ -2013,19 +2059,28 @@ class SimpleCov::ContextMap::Union
   # usually means `track_tests` is on in some workers and not others; a merge
   # where nothing recorded stays quiet.
   #
-  # pkg:gem/simplecov#lib/simplecov/context_map/union.rb:56
+  # pkg:gem/simplecov#lib/simplecov/context_map/union.rb:57
   def map; end
 
   protected
 
-  # Protected: only another union folding this one in may read it.
+  # Protected: only another union folding this one in may read these.
   #
-  # pkg:gem/simplecov#lib/simplecov/context_map/union.rb:65
+  # pkg:gem/simplecov#lib/simplecov/context_map/union.rb:75
   def partial_map; end
+
+  # pkg:gem/simplecov#lib/simplecov/context_map/union.rb:79
+  def reason; end
 
   private
 
-  # pkg:gem/simplecov#lib/simplecov/context_map/union.rb:71
+  # pkg:gem/simplecov#lib/simplecov/context_map/union.rb:83
+  def drop_entry(reason); end
+
+  # pkg:gem/simplecov#lib/simplecov/context_map/union.rb:88
+  def partial_reason; end
+
+  # pkg:gem/simplecov#lib/simplecov/context_map/union.rb:93
   def warn_about_partial_maps; end
 end
 
@@ -2358,40 +2413,41 @@ SimpleCov::Deprecation::MODES = T.let(T.unsafe(nil), Array)
 # deliberate over-disable, so the typo is visible in the report rather than
 # silently disabling nothing.
 #
-# Comment extraction goes through `Ripper.lex` so directive markers inside
-# string literals or heredocs are correctly ignored.
+# Comment extraction goes through Prism so directive markers inside string
+# literals or heredocs are correctly ignored, or through `RipperFallback`
+# where Prism cannot load.
 #
 # pkg:gem/simplecov#lib/simplecov/directive/erb.rb:4
 class SimpleCov::Directive
-  # pkg:gem/simplecov#lib/simplecov/directive.rb:123
+  # pkg:gem/simplecov#lib/simplecov/directive.rb:129
   def initialize(line_number:, mode:, categories:, inline:); end
 
   # Inline directives mark just their line; block disables open a region;
   # block enables close one. Re-opening an already-open block is a no-op.
   #
-  # pkg:gem/simplecov#lib/simplecov/directive.rb:140
+  # pkg:gem/simplecov#lib/simplecov/directive.rb:146
   def apply(ranges, open_starts); end
 
-  # pkg:gem/simplecov#lib/simplecov/directive.rb:34
+  # pkg:gem/simplecov#lib/simplecov/directive.rb:35
   def categories; end
 
-  # pkg:gem/simplecov#lib/simplecov/directive.rb:130
+  # pkg:gem/simplecov#lib/simplecov/directive.rb:136
   def disabled?; end
 
-  # pkg:gem/simplecov#lib/simplecov/directive.rb:134
+  # pkg:gem/simplecov#lib/simplecov/directive.rb:140
   def inline?; end
 
-  # pkg:gem/simplecov#lib/simplecov/directive.rb:34
+  # pkg:gem/simplecov#lib/simplecov/directive.rb:35
   def line_number; end
 
-  # pkg:gem/simplecov#lib/simplecov/directive.rb:34
+  # pkg:gem/simplecov#lib/simplecov/directive.rb:35
   def mode; end
 
   class << self
     # The disabled line ranges per category. An unclosed `disable` block
     # extends to the end of the file.
     #
-    # pkg:gem/simplecov#lib/simplecov/directive.rb:38
+    # pkg:gem/simplecov#lib/simplecov/directive.rb:39
     def disabled_ranges(lines); end
 
     private
@@ -2400,8 +2456,7 @@ class SimpleCov::Directive
     def comments_in(lines); end
 
     # Every directive in the file, in source order. Comments inside string
-    # literals or heredocs are skipped because Ripper.lex doesn't tag them as
-    # :on_comment tokens.
+    # literals or heredocs are skipped because the parser knows them for text.
     #
     # pkg:gem/simplecov#lib/simplecov/directive.rb:54
     def directives_in(lines); end
@@ -2421,21 +2476,26 @@ class SimpleCov::Directive
     # pkg:gem/simplecov#lib/simplecov/directive.rb:72
     def parse_comment(lines, line_number, column, text); end
 
+    # An `=begin` block is a comment to Prism too, but never holds a directive.
+    #
+    # pkg:gem/simplecov#lib/simplecov/directive.rb:119
+    def prism_comments(source); end
+
     # Cheap pre-check, so files that obviously can't contain a directive are
-    # never tokenized.
+    # never parsed.
     #
     # pkg:gem/simplecov#lib/simplecov/directive.rb:64
     def source_might_contain_directive?(lines); end
   end
 end
 
-# pkg:gem/simplecov#lib/simplecov/directive.rb:22
+# pkg:gem/simplecov#lib/simplecov/directive.rb:23
 SimpleCov::Directive::CATEGORIES = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/simplecov#lib/simplecov/directive.rb:25
+# pkg:gem/simplecov#lib/simplecov/directive.rb:26
 SimpleCov::Directive::CATEGORIES_PATTERN = T.let(T.unsafe(nil), String)
 
-# pkg:gem/simplecov#lib/simplecov/directive.rb:24
+# pkg:gem/simplecov#lib/simplecov/directive.rb:25
 SimpleCov::Directive::CATEGORY_PATTERN = T.let(T.unsafe(nil), String)
 
 # The Ruby an ERB template holds, at the template's own line numbers, so
@@ -2512,7 +2572,7 @@ SimpleCov::Directive::IndentedTemplate::RUBY = T.let(T.unsafe(nil), Proc)
 # pkg:gem/simplecov#lib/simplecov/directive/indented_template.rb:15
 SimpleCov::Directive::IndentedTemplate::TEXT = T.let(T.unsafe(nil), Proc)
 
-# pkg:gem/simplecov#lib/simplecov/directive.rb:26
+# pkg:gem/simplecov#lib/simplecov/directive.rb:27
 SimpleCov::Directive::PATTERN = T.let(T.unsafe(nil), Regexp)
 
 # The Ruby a Slim template holds. Control and output lines (`-`, `=`, `==`,
@@ -3431,28 +3491,28 @@ class SimpleCov::Formatter::JSONFormatter::ResultHashFormatter
     # pkg:gem/simplecov#lib/simplecov/formatter/json_formatter/result_hash_formatter.rb:41
     def add_optional_sections(document, result); end
 
-    # pkg:gem/simplecov#lib/simplecov/formatter/json_formatter/result_hash_formatter.rb:87
+    # pkg:gem/simplecov#lib/simplecov/formatter/json_formatter/result_hash_formatter.rb:88
     def coverage_flags; end
 
     # A criterion the run did not measure is absent from `statistics` entirely,
     # and gets no section.
     #
-    # pkg:gem/simplecov#lib/simplecov/formatter/json_formatter/result_hash_formatter.rb:97
+    # pkg:gem/simplecov#lib/simplecov/formatter/json_formatter/result_hash_formatter.rb:98
     def format_coverage_statistics(statistics); end
 
-    # pkg:gem/simplecov#lib/simplecov/formatter/json_formatter/result_hash_formatter.rb:49
+    # pkg:gem/simplecov#lib/simplecov/formatter/json_formatter/result_hash_formatter.rb:50
     def format_files(result, include_source:); end
 
-    # pkg:gem/simplecov#lib/simplecov/formatter/json_formatter/result_hash_formatter.rb:56
+    # pkg:gem/simplecov#lib/simplecov/formatter/json_formatter/result_hash_formatter.rb:57
     def format_groups(result); end
 
-    # pkg:gem/simplecov#lib/simplecov/formatter/json_formatter/result_hash_formatter.rb:108
+    # pkg:gem/simplecov#lib/simplecov/formatter/json_formatter/result_hash_formatter.rb:109
     def format_line_statistic(stat); end
 
-    # pkg:gem/simplecov#lib/simplecov/formatter/json_formatter/result_hash_formatter.rb:63
+    # pkg:gem/simplecov#lib/simplecov/formatter/json_formatter/result_hash_formatter.rb:64
     def format_meta(result); end
 
-    # pkg:gem/simplecov#lib/simplecov/formatter/json_formatter/result_hash_formatter.rb:119
+    # pkg:gem/simplecov#lib/simplecov/formatter/json_formatter/result_hash_formatter.rb:120
     def format_single_statistic(stat); end
 
     # Recorded so tools can recover the exact source a report was generated
@@ -3460,7 +3520,7 @@ class SimpleCov::Formatter::JSONFormatter::ResultHashFormatter
     # text. stderr is captured rather than forwarded so a non-git project doesn't
     # print git's diagnostics to the build.
     #
-    # pkg:gem/simplecov#lib/simplecov/formatter/json_formatter/result_hash_formatter.rb:80
+    # pkg:gem/simplecov#lib/simplecov/formatter/json_formatter/result_hash_formatter.rb:81
     def git_commit; end
   end
 end
@@ -3923,7 +3983,7 @@ end
 module SimpleCov::ParallelResultMerger
   extend ::SimpleCov::ParallelResultMerger
 
-  # pkg:gem/simplecov#lib/simplecov/parallel_result_merger.rb:86
+  # pkg:gem/simplecov#lib/simplecov/parallel_result_merger.rb:87
   def abandon(workers); end
 
   # Answers nil when the work could not be fanned out and the caller should
@@ -3932,16 +3992,16 @@ module SimpleCov::ParallelResultMerger
   # collector block, since that block would be mutating state in the wrong
   # process.
   #
-  # pkg:gem/simplecov#lib/simplecov/parallel_result_merger.rb:42
+  # pkg:gem/simplecov#lib/simplecov/parallel_result_merger.rb:43
   def absorb_results(file_paths, processes:, ignore_timeout: T.unsafe(nil), tracked_files: T.unsafe(nil), context_maps: T.unsafe(nil)); end
 
-  # pkg:gem/simplecov#lib/simplecov/parallel_result_merger.rb:54
+  # pkg:gem/simplecov#lib/simplecov/parallel_result_merger.rb:55
   def chunk(file_paths, processes); end
 
   # Answers nil if any worker failed, so the caller redoes the fold serially
   # rather than report a subset of the resultsets as the whole.
   #
-  # pkg:gem/simplecov#lib/simplecov/parallel_result_merger.rb:128
+  # pkg:gem/simplecov#lib/simplecov/parallel_result_merger.rb:129
   def collect_payloads(workers); end
 
   # A thread per worker, so every pipe is drained while the workers are still
@@ -3949,7 +4009,7 @@ module SimpleCov::ParallelResultMerger
   # worker mid-write, and the parent would block reaping a worker that can
   # never finish.
   #
-  # pkg:gem/simplecov#lib/simplecov/parallel_result_merger.rb:142
+  # pkg:gem/simplecov#lib/simplecov/parallel_result_merger.rb:143
   def drain(workers); end
 
   # A `fork` that fails here raises, and is left to: the runtimes that never
@@ -3957,7 +4017,7 @@ module SimpleCov::ParallelResultMerger
   # we expected to get, which says something is wrong with the machine rather
   # than with the merge.
   #
-  # pkg:gem/simplecov#lib/simplecov/parallel_result_merger.rb:66
+  # pkg:gem/simplecov#lib/simplecov/parallel_result_merger.rb:67
   def fan_out(chunks, ignore_timeout:, tracked_files:, context_maps:); end
 
   # pkg:gem/simplecov#lib/simplecov/parallel_result_merger.rb:18
@@ -3966,35 +4026,35 @@ module SimpleCov::ParallelResultMerger
   # pkg:gem/simplecov#lib/simplecov/parallel_result_merger.rb:26
   def merge_results(*file_paths, processes:, ignore_timeout: T.unsafe(nil)); end
 
-  # pkg:gem/simplecov#lib/simplecov/parallel_result_merger.rb:146
+  # pkg:gem/simplecov#lib/simplecov/parallel_result_merger.rb:147
   def read_payload(reader); end
 
   # `exit!` rather than `exit` because the child must never fall through to
   # the collating process's inherited `at_exit` handlers, SimpleCov's own
   # report generation included.
   #
-  # pkg:gem/simplecov#lib/simplecov/parallel_result_merger.rb:111
+  # pkg:gem/simplecov#lib/simplecov/parallel_result_merger.rb:112
   def run_in_child(reader, writer, chunk, ignore_timeout); end
 
   # Kept free of the exit itself so it can be exercised in-process.
   #
-  # pkg:gem/simplecov#lib/simplecov/parallel_result_merger.rb:117
+  # pkg:gem/simplecov#lib/simplecov/parallel_result_merger.rb:118
   def run_worker(chunk, writer, ignore_timeout:); end
 
   # The caller cleans up the workers it knows about, but this pipe is ours.
   # The safe navigation keeps the cleanup well-defined when `IO.pipe` itself
   # raised, and Steep cannot type body locals inside an ensure.
   #
-  # pkg:gem/simplecov#lib/simplecov/parallel_result_merger.rb:96
+  # pkg:gem/simplecov#lib/simplecov/parallel_result_merger.rb:97
   def spawn_worker(chunk, ignore_timeout:); end
 
-  # pkg:gem/simplecov#lib/simplecov/parallel_result_merger.rb:75
+  # pkg:gem/simplecov#lib/simplecov/parallel_result_merger.rb:76
   def spawn_workers(chunks, ignore_timeout:); end
 
-  # pkg:gem/simplecov#lib/simplecov/parallel_result_merger.rb:155
+  # pkg:gem/simplecov#lib/simplecov/parallel_result_merger.rb:156
   def succeeded?(pid); end
 
-  # pkg:gem/simplecov#lib/simplecov/parallel_result_merger.rb:164
+  # pkg:gem/simplecov#lib/simplecov/parallel_result_merger.rb:165
   def warn_about_failed_workers(failed, total); end
 end
 
@@ -4192,15 +4252,15 @@ class SimpleCov::Result
   # `tracked_files` accepts any collection that answers `to_a` (the merge
   # passes a Set), and nil for a run that tracked nothing.
   #
-  # pkg:gem/simplecov#lib/simplecov/result.rb:52
-  def initialize(original_result, command_name: T.unsafe(nil), created_at: T.unsafe(nil), not_loaded_files: T.unsafe(nil), tracked_files: T.unsafe(nil), run_id: T.unsafe(nil), worker_id: T.unsafe(nil), contexts: T.unsafe(nil), report: T.unsafe(nil), filter_config: T.unsafe(nil)); end
+  # pkg:gem/simplecov#lib/simplecov/result.rb:54
+  def initialize(original_result, command_name: T.unsafe(nil), created_at: T.unsafe(nil), not_loaded_files: T.unsafe(nil), tracked_files: T.unsafe(nil), run_id: T.unsafe(nil), worker_id: T.unsafe(nil), contexts: T.unsafe(nil), contexts_dropped: T.unsafe(nil), report: T.unsafe(nil), filter_config: T.unsafe(nil)); end
 
   # The distinct run names behind this result, set by a merge so presentation
   # can say "A and N other runs" instead of reading the joined
   # `command_name` aloud in full. Splitting that string back apart would
   # misread a run name that itself contains a comma.
   #
-  # pkg:gem/simplecov#lib/simplecov/result.rb:113
+  # pkg:gem/simplecov#lib/simplecov/result.rb:116
   def command_name; end
 
   # The distinct run names behind this result, set by a merge so presentation
@@ -4208,7 +4268,7 @@ class SimpleCov::Result
   # `command_name` aloud in full. Splitting that string back apart would
   # misread a run name that itself contains a comma.
   #
-  # pkg:gem/simplecov#lib/simplecov/result.rb:37
+  # pkg:gem/simplecov#lib/simplecov/result.rb:39
   def command_name=(_arg0); end
 
   # The distinct run names behind this result, set by a merge so presentation
@@ -4216,7 +4276,7 @@ class SimpleCov::Result
   # `command_name` aloud in full. Splitting that string back apart would
   # misread a run name that itself contains a comma.
   #
-  # pkg:gem/simplecov#lib/simplecov/result.rb:117
+  # pkg:gem/simplecov#lib/simplecov/result.rb:120
   def command_names; end
 
   # The distinct run names behind this result, set by a merge so presentation
@@ -4224,13 +4284,13 @@ class SimpleCov::Result
   # `command_name` aloud in full. Splitting that string back apart would
   # misread a run name that itself contains a comma.
   #
-  # pkg:gem/simplecov#lib/simplecov/result.rb:37
+  # pkg:gem/simplecov#lib/simplecov/result.rb:39
   def command_names=(_arg0); end
 
   # True for a group the configuration defines, whether or not any file
   # matched it; `groups` omits the ones that matched nothing.
   #
-  # pkg:gem/simplecov#lib/simplecov/result.rb:89
+  # pkg:gem/simplecov#lib/simplecov/result.rb:92
   def configured_group?(group_name); end
 
   # The `ContextMap` recorded under `track_tests`, or nil when this result
@@ -4240,33 +4300,38 @@ class SimpleCov::Result
   # pkg:gem/simplecov#lib/simplecov/result.rb:31
   def contexts; end
 
+  # Why no map was recorded although `track_tests` was on, or nil.
+  #
+  # pkg:gem/simplecov#lib/simplecov/result.rb:33
+  def contexts_dropped; end
+
   # Path resolution as in `source_file_for`.
   #
-  # pkg:gem/simplecov#lib/simplecov/result.rb:79
+  # pkg:gem/simplecov#lib/simplecov/result.rb:82
   def coverage_for(path); end
 
-  # pkg:gem/simplecov#lib/simplecov/result.rb:39
+  # pkg:gem/simplecov#lib/simplecov/result.rb:41
   def coverage_statistics(*, **, &); end
 
-  # pkg:gem/simplecov#lib/simplecov/result.rb:39
+  # pkg:gem/simplecov#lib/simplecov/result.rb:41
   def coverage_statistics_by_file(*, **, &); end
 
-  # pkg:gem/simplecov#lib/simplecov/result.rb:39
+  # pkg:gem/simplecov#lib/simplecov/result.rb:41
   def covered_branches(*, **, &); end
 
-  # pkg:gem/simplecov#lib/simplecov/result.rb:39
+  # pkg:gem/simplecov#lib/simplecov/result.rb:41
   def covered_lines(*, **, &); end
 
-  # pkg:gem/simplecov#lib/simplecov/result.rb:39
+  # pkg:gem/simplecov#lib/simplecov/result.rb:41
   def covered_methods(*, **, &); end
 
-  # pkg:gem/simplecov#lib/simplecov/result.rb:39
+  # pkg:gem/simplecov#lib/simplecov/result.rb:41
   def covered_percent(*, **, &); end
 
-  # pkg:gem/simplecov#lib/simplecov/result.rb:39
+  # pkg:gem/simplecov#lib/simplecov/result.rb:41
   def covered_percentages(*, **, &); end
 
-  # pkg:gem/simplecov#lib/simplecov/result.rb:39
+  # pkg:gem/simplecov#lib/simplecov/result.rb:41
   def covered_strength(*, **, &); end
 
   # The distinct run names behind this result, set by a merge so presentation
@@ -4274,7 +4339,7 @@ class SimpleCov::Result
   # `command_name` aloud in full. Splitting that string back apart would
   # misread a run name that itself contains a comma.
   #
-  # pkg:gem/simplecov#lib/simplecov/result.rb:109
+  # pkg:gem/simplecov#lib/simplecov/result.rb:112
   def created_at; end
 
   # The distinct run names behind this result, set by a merge so presentation
@@ -4282,10 +4347,10 @@ class SimpleCov::Result
   # `command_name` aloud in full. Splitting that string back apart would
   # misread a run name that itself contains a comma.
   #
-  # pkg:gem/simplecov#lib/simplecov/result.rb:37
+  # pkg:gem/simplecov#lib/simplecov/result.rb:39
   def created_at=(_arg0); end
 
-  # pkg:gem/simplecov#lib/simplecov/result.rb:67
+  # pkg:gem/simplecov#lib/simplecov/result.rb:70
   def filenames; end
 
   # pkg:gem/simplecov#lib/simplecov/result.rb:19
@@ -4296,22 +4361,22 @@ class SimpleCov::Result
   # processes in a parallel CI run, which only need their `.resultset.json`
   # on disk (#964).
   #
-  # pkg:gem/simplecov#lib/simplecov/result.rb:97
+  # pkg:gem/simplecov#lib/simplecov/result.rb:100
   def format!; end
 
-  # pkg:gem/simplecov#lib/simplecov/result.rb:83
+  # pkg:gem/simplecov#lib/simplecov/result.rb:86
   def groups; end
 
-  # pkg:gem/simplecov#lib/simplecov/result.rb:39
+  # pkg:gem/simplecov#lib/simplecov/result.rb:41
   def least_covered_file(*, **, &); end
 
-  # pkg:gem/simplecov#lib/simplecov/result.rb:39
+  # pkg:gem/simplecov#lib/simplecov/result.rb:41
   def missed_branches(*, **, &); end
 
-  # pkg:gem/simplecov#lib/simplecov/result.rb:39
+  # pkg:gem/simplecov#lib/simplecov/result.rb:41
   def missed_lines(*, **, &); end
 
-  # pkg:gem/simplecov#lib/simplecov/result.rb:39
+  # pkg:gem/simplecov#lib/simplecov/result.rb:41
   def missed_methods(*, **, &); end
 
   # pkg:gem/simplecov#lib/simplecov/result.rb:19
@@ -4326,19 +4391,19 @@ class SimpleCov::Result
   # The path is resolved against SimpleCov.root, so callers can pass either
   # an absolute path or a project-relative one.
   #
-  # pkg:gem/simplecov#lib/simplecov/result.rb:73
+  # pkg:gem/simplecov#lib/simplecov/result.rb:76
   def source_file_for(path); end
 
   # pkg:gem/simplecov#lib/simplecov/result.rb:27
   def source_files; end
 
-  # pkg:gem/simplecov#lib/simplecov/result.rb:39
+  # pkg:gem/simplecov#lib/simplecov/result.rb:41
   def total_branches(*, **, &); end
 
-  # pkg:gem/simplecov#lib/simplecov/result.rb:44
+  # pkg:gem/simplecov#lib/simplecov/result.rb:46
   def total_lines(*, **, &); end
 
-  # pkg:gem/simplecov#lib/simplecov/result.rb:39
+  # pkg:gem/simplecov#lib/simplecov/result.rb:41
   def total_methods(*, **, &); end
 
   # Every path the producing process was told to track, loaded or not.
@@ -4359,20 +4424,20 @@ class SimpleCov::Result
   # With no cover matchers configured this is a no-op, preserving the
   # historical "everything required, then filtered" universe.
   #
-  # pkg:gem/simplecov#lib/simplecov/result.rb:162
+  # pkg:gem/simplecov#lib/simplecov/result.rb:166
   def apply_cover_filters!(cover_filters); end
 
-  # pkg:gem/simplecov#lib/simplecov/result.rb:154
+  # pkg:gem/simplecov#lib/simplecov/result.rb:158
   def apply_filters!(filters); end
 
-  # pkg:gem/simplecov#lib/simplecov/result.rb:131
+  # pkg:gem/simplecov#lib/simplecov/result.rb:135
   def initialize_resultset_metadata(tracked_files, run_id, worker_id, contexts); end
 
-  # pkg:gem/simplecov#lib/simplecov/result.rb:138
+  # pkg:gem/simplecov#lib/simplecov/result.rb:142
   def warn_about_missing_source_files(missing); end
 
   class << self
-    # pkg:gem/simplecov#lib/simplecov/result.rb:121
+    # pkg:gem/simplecov#lib/simplecov/result.rb:124
     def from_hash(hash); end
   end
 end
@@ -4439,10 +4504,10 @@ module SimpleCov::Result::Serialization
   # what lets it tell "tracked and covered nothing" from "never tracked". The
   # map's files are restricted to this result's post-filter universe.
   #
-  # pkg:gem/simplecov#lib/simplecov/result/serialization.rb:21
+  # pkg:gem/simplecov#lib/simplecov/result/serialization.rb:22
   def append_contexts(data); end
 
-  # pkg:gem/simplecov#lib/simplecov/result/serialization.rb:28
+  # pkg:gem/simplecov#lib/simplecov/result/serialization.rb:29
   def context_filenames; end
 
   # A live result's criterion keys are Symbols while entries parsed back from
@@ -4450,7 +4515,7 @@ module SimpleCov::Result::Serialization
   # Serializing with String keys is what lets a live result merged against a
   # stored entry contribute its counts instead of being dropped.
   #
-  # pkg:gem/simplecov#lib/simplecov/result/serialization.rb:36
+  # pkg:gem/simplecov#lib/simplecov/result/serialization.rb:37
   def coverage; end
 end
 
@@ -4608,7 +4673,7 @@ module SimpleCov::ResultMerger
     # the merge as it goes can hand in any Enumerable. `benchmarks/collate`
     # passes an Enumerator that reports progress.
     #
-    # pkg:gem/simplecov#lib/simplecov/result_merger.rb:65
+    # pkg:gem/simplecov#lib/simplecov/result_merger.rb:66
     def absorb_results(file_paths, ignore_timeout: T.unsafe(nil), &on_parse); end
 
     # `tracked_files:` has no default: only the caller knows what the
@@ -4616,23 +4681,23 @@ module SimpleCov::ResultMerger
     # omission as "nothing was tracked" would drop every never-loaded
     # file from the merged report.
     #
-    # pkg:gem/simplecov#lib/simplecov/result_merger.rb:117
-    def create_result(command_names, coverage, tracked_files:, contexts: T.unsafe(nil)); end
+    # pkg:gem/simplecov#lib/simplecov/result_merger.rb:118
+    def create_result(command_names, coverage, tracked_files:, contexts: T.unsafe(nil), contexts_dropped: T.unsafe(nil)); end
 
-    # pkg:gem/simplecov#lib/simplecov/result_merger.rb:90
+    # pkg:gem/simplecov#lib/simplecov/result_merger.rb:91
     def drop_expired_results(results); end
 
     # One block over the entries each resultset contributes to the merge,
     # feeding every merge-side accumulator in a single pass: the tracked
     # paths and the per-test map union (#1250).
     #
-    # pkg:gem/simplecov#lib/simplecov/result_merger.rb:42
+    # pkg:gem/simplecov#lib/simplecov/result_merger.rb:43
     def entry_collector(tracked_files, context_maps); end
 
     # pkg:gem/simplecov#lib/simplecov/result_merger.rb:23
     def merge_and_store(*file_paths, ignore_timeout: T.unsafe(nil)); end
 
-    # pkg:gem/simplecov#lib/simplecov/result_merger.rb:137
+    # pkg:gem/simplecov#lib/simplecov/result_merger.rb:138
     def merge_coverage(*results); end
 
     # pkg:gem/simplecov#lib/simplecov/result_merger.rb:29
@@ -4642,41 +4707,42 @@ module SimpleCov::ResultMerger
     # wants to observe what a resultset carried sees only what is being
     # merged. An expired entry contributes nothing, tracked paths included.
     #
-    # pkg:gem/simplecov#lib/simplecov/result_merger.rb:79
+    # pkg:gem/simplecov#lib/simplecov/result_merger.rb:80
     def merge_valid_results(results, ignore_timeout: T.unsafe(nil)); end
 
     # If an entry with the same command_name was written AFTER our process
     # started, a sibling test runner wrote it. Combine coverage data rather
     # than overwriting, so an empty parent-process result doesn't clobber the
-    # subprocess's real data (#581).
+    # subprocess's real data (#581). An earlier run's entry is replaced, all
+    # but its test map.
     #
-    # pkg:gem/simplecov#lib/simplecov/result_merger.rb:175
+    # pkg:gem/simplecov#lib/simplecov/result_merger.rb:178
     def merged_entry(existing, incoming); end
 
-    # pkg:gem/simplecov#lib/simplecov/result_merger.rb:146
+    # pkg:gem/simplecov#lib/simplecov/result_merger.rb:147
     def merged_result; end
 
-    # pkg:gem/simplecov#lib/simplecov/result_merger.rb:153
+    # pkg:gem/simplecov#lib/simplecov/result_merger.rb:155
     def read_resultset; end
 
     # pkg:gem/simplecov#lib/simplecov/result_merger.rb:19
     def resultset_path; end
 
-    # pkg:gem/simplecov#lib/simplecov/result_merger.rb:158
+    # pkg:gem/simplecov#lib/simplecov/result_merger.rb:160
     def store_result(result); end
 
-    # pkg:gem/simplecov#lib/simplecov/result_merger.rb:185
+    # pkg:gem/simplecov#lib/simplecov/result_merger.rb:188
     def synchronize_resultset(&); end
 
     # Yields the surviving entries before they are reduced.
     #
-    # pkg:gem/simplecov#lib/simplecov/result_merger.rb:72
+    # pkg:gem/simplecov#lib/simplecov/result_merger.rb:73
     def valid_results(file_path, ignore_timeout: T.unsafe(nil), &on_parse); end
 
-    # pkg:gem/simplecov#lib/simplecov/result_merger.rb:102
+    # pkg:gem/simplecov#lib/simplecov/result_merger.rb:103
     def warn_about_expired_results(expired_command_names); end
 
-    # pkg:gem/simplecov#lib/simplecov/result_merger.rb:98
+    # pkg:gem/simplecov#lib/simplecov/result_merger.rb:99
     def within_merge_timeout?(data); end
   end
 end
@@ -4693,6 +4759,45 @@ module SimpleCov::ResultMerger::Contexts
   #
   # pkg:gem/simplecov#lib/simplecov/result_merger/contexts.rb:13
   def carry(entry, existing, incoming); end
+
+  # A later run under the same command name keeps what the earlier run
+  # recorded for the tests it did not run itself. Otherwise rerunning one
+  # test file leaves a map that knows only that file, and `affected` then
+  # selects nothing for a change only the other tests cover.
+  #
+  # pkg:gem/simplecov#lib/simplecov/result_merger/contexts.rb:25
+  def carry_forward(incoming, existing); end
+
+  private
+
+  # pkg:gem/simplecov#lib/simplecov/result_merger/contexts.rb:74
+  def changed_lines(path, recorded_at); end
+
+  # pkg:gem/simplecov#lib/simplecov/result_merger/contexts.rb:68
+  def deleted_test?(context_id); end
+
+  # Without the map, but with the reason either side gave for dropping its
+  # own, the incoming side's first.
+  #
+  # pkg:gem/simplecov#lib/simplecov/result_merger/contexts.rb:40
+  def dropped(entry, existing); end
+
+  # A test whose file is gone can never run again. A source file changed
+  # since the earlier run has moved lines under its recorded bitmaps, so its
+  # tests are credited with every line instead: selecting them too often is
+  # safe, missing them is not.
+  #
+  # pkg:gem/simplecov#lib/simplecov/result_merger/contexts.rb:59
+  def still_valid(map, recorded_at); end
+
+  # A test recorded again replaces its earlier lines rather than adding to
+  # them. Replaced by test, not by file, since rerunning one example or only
+  # the failures leaves the file's other tests as they were. A context the
+  # later run ran only part of adds to its earlier lines instead, since the
+  # tests sharing it that did not run would otherwise lose theirs.
+  #
+  # pkg:gem/simplecov#lib/simplecov/result_merger/contexts.rb:51
+  def superseded(ours, theirs); end
 end
 
 # pkg:gem/simplecov#lib/simplecov/result_merger/legacy_format_adapter.rb:5
@@ -4835,7 +4940,7 @@ module SimpleCov::ResultMerger::ResultsetStore
 end
 
 # pkg:gem/simplecov#lib/simplecov/result_merger/resultset_store.rb:11
-SimpleCov::ResultMerger::ResultsetStore::LOCK_MONITOR = T.let(T.unsafe(nil), Monitor)
+SimpleCov::ResultMerger::ResultsetStore::LOCK_MONITOR = T.let(T.unsafe(nil), Thread::Monitor)
 
 # The merge step's half of unloaded-file handling: the policy of when to
 # inject and which criteria simulated files carry. The mechanism, expanding
@@ -4907,6 +5012,43 @@ end
 
 # pkg:gem/simplecov#lib/simplecov/result_merger/unloaded_files.rb:65
 SimpleCov::ResultMerger::UnloadedFiles::CRITERION_PREDICATES = T.let(T.unsafe(nil), Hash)
+
+# Reads with Ripper what SimpleCov otherwise reads with Prism, for a Ruby whose
+# Prism cannot load (JRuby on Windows). `Directive` and `RubyDataParser` have to
+# answer there too: ignoring a directive would quietly change the coverage a
+# project reports, and a stored branch or method key has no other reading.
+#
+# Nothing loads this file where Prism loads.
+#
+# pkg:gem/simplecov#lib/simplecov/ripper_fallback.rb:12
+module SimpleCov::RipperFallback
+  extend ::SimpleCov::RipperFallback
+
+  # The values in an array literal, or nil when `str` isn't one array literal
+  # and nothing else.
+  #
+  # pkg:gem/simplecov#lib/simplecov/ripper_fallback.rb:24
+  def array_values(str); end
+
+  # The line, byte column, and text of each `#` comment.
+  #
+  # pkg:gem/simplecov#lib/simplecov/ripper_fallback.rb:16
+  def comments(source); end
+
+  private
+
+  # Ripper may emit zero, one, or many fragments under a literal depending on
+  # its form. A symbol's text sits where a string's does, one node deeper.
+  #
+  # pkg:gem/simplecov#lib/simplecov/ripper_fallback.rb:54
+  def literal_text(node); end
+
+  # Each `when` already knows the node's shape, so the values read straight out
+  # of it rather than through a second dispatch.
+  #
+  # pkg:gem/simplecov#lib/simplecov/ripper_fallback.rb:39
+  def value(node); end
+end
 
 # Identifies one test invocation and each top-level parallel worker within it.
 # Forked subprocesses inherit both values from their parent worker.
@@ -5199,7 +5341,7 @@ class SimpleCov::SourceFile::BranchBuilder
   # The coverage data hands in `[:then, 4, 6, 6, 6, 10]`, which is
   # [type, id, start_line, start_col, end_line, end_col].
   #
-  # pkg:gem/simplecov#lib/simplecov/source_file/branch_builder.rb:55
+  # pkg:gem/simplecov#lib/simplecov/source_file/branch_builder.rb:68
   def build_branch(branch_data, hit_count, condition_range); end
 
   # pkg:gem/simplecov#lib/simplecov/source_file/branch_builder.rb:45
@@ -5214,6 +5356,15 @@ class SimpleCov::SourceFile::BranchBuilder
   # pkg:gem/simplecov#lib/simplecov/source_file/branch_builder.rb:32
   def eval_generated_condition_to_ignore?(condition); end
 
+  # A `case`/`in` with no `else` raises NoMatchingPatternError when nothing
+  # matches, so its implicit else is not a path through the code that a test
+  # could miss, unlike that of a `case`/`when` or an `if`, which carry on in
+  # silence. Ruby reports none for `value => pattern`, which raises the same
+  # way (#1033, #1365).
+  #
+  # pkg:gem/simplecov#lib/simplecov/source_file/branch_builder.rb:61
+  def ignore_implicit_else?(branches); end
+
   # Ruby's Coverage reports a synthetic `:else` for constructs with no literal
   # `else` keyword. The signal is structural: a synthetic else reuses its
   # parent condition's full source range, while an explicit `else` arm carries
@@ -5221,15 +5372,15 @@ class SimpleCov::SourceFile::BranchBuilder
   # what distinguishes a ternary's explicit else on the condition's own line
   # from a postfix `return if cond` (#1033).
   #
-  # pkg:gem/simplecov#lib/simplecov/source_file/branch_builder.rb:74
-  def implicit_else_to_ignore?(type, branch_range, condition_range); end
+  # pkg:gem/simplecov#lib/simplecov/source_file/branch_builder.rb:86
+  def implicit_else?(branch_data, condition_range); end
 
   # A non-inline branch's source range starts on its arm body, but
   # `report_line` is the condition line above it, which is where the user sees
   # the branch and would naturally place an inline disable directive. Honour
   # both.
   #
-  # pkg:gem/simplecov#lib/simplecov/source_file/branch_builder.rb:85
+  # pkg:gem/simplecov#lib/simplecov/source_file/branch_builder.rb:95
   def process_skipped(branches); end
 end
 
@@ -5421,10 +5572,16 @@ end
 module SimpleCov::SourceFile::RubyDataParser
   extend ::SimpleCov::SourceFile::RubyDataParser
 
+  # The values in an array literal, or nil when `str` isn't one array literal
+  # and nothing else.
+  #
+  # pkg:gem/simplecov#lib/simplecov/source_file/ruby_data_parser.rb:49
+  def array_values(str); end
+
   # String parses are memoized: `Combine::BranchesCombiner` and
   # `Combine::MethodsCombiner` derive a merge identity from every key of
   # both sides on every pairwise merge, so collating N resultsets parses
-  # each key string N-1 times, and Ripper dominates the wall time of a
+  # each key string N-1 times, and parsing dominates the wall time of a
   # large collate. The set of unique keys is bounded by the project's
   # branch and method count, so a permanent cache stays small.
   #
@@ -5439,14 +5596,8 @@ module SimpleCov::SourceFile::RubyDataParser
   # A constant path's namespace is an element in its own right, so
   # `Foo::Bar::Baz` comes back together one segment at a time.
   #
-  # pkg:gem/simplecov#lib/simplecov/source_file/ruby_data_parser.rb:76
+  # pkg:gem/simplecov#lib/simplecov/source_file/ruby_data_parser.rb:75
   def const_path(node); end
-
-  # Ripper may emit zero, one, or many fragments under a literal depending
-  # on its form, and the escapes it leaves in the source text come back out.
-  #
-  # pkg:gem/simplecov#lib/simplecov/source_file/ruby_data_parser.rb:82
-  def literal_text(node); end
 
   # Parses a string like '[:if, 0, 3, 4, 3, 21]' or
   # '["ClassName", :method1, 2, 2, 5, 5]' back into a Ruby array.
@@ -5457,27 +5608,23 @@ module SimpleCov::SourceFile::RubyDataParser
   # pkg:gem/simplecov#lib/simplecov/source_file/ruby_data_parser.rb:33
   def parse_cache; end
 
-  # Each `when` already knows the node's shape, so the elements read straight
-  # out of it rather than through a second dispatch. A symbol's text sits
-  # where a string's does, one node deeper.
-  #
   # pkg:gem/simplecov#lib/simplecov/source_file/ruby_data_parser.rb:61
   def parse_element(node); end
 
   # Method coverage keys can contain inspect-format class references like
   # `#<Class:Foo>`, which aren't valid Ruby syntax. Wrapping them in quotes
-  # lets Ripper parse the surrounding array literal. The pattern recurses
+  # lets Prism parse the surrounding array literal. The pattern recurses
   # because singleton methods on instances nest one inspect segment inside
   # another (`#<Class:#<Object:0x...>>`), and stopping at the first `>`
-  # leaves a dangling `>` that fails both Ripper passes.
+  # leaves a dangling `>` that fails both passes.
   #
-  # pkg:gem/simplecov#lib/simplecov/source_file/ruby_data_parser.rb:98
+  # pkg:gem/simplecov#lib/simplecov/source_file/ruby_data_parser.rb:91
   def quote_inspected_class_segments(str); end
 
   # Undoes the same backslash-prefix escapes the previous hand-rolled parser
   # undid: `\X` -> `X` for any X.
   #
-  # pkg:gem/simplecov#lib/simplecov/source_file/ruby_data_parser.rb:88
+  # pkg:gem/simplecov#lib/simplecov/source_file/ruby_data_parser.rb:81
   def unescape_ruby(raw); end
 end
 
@@ -5658,33 +5805,22 @@ end
 # Windows, whose FFI backend fails to open libprism), extraction answers nil
 # like any other failure.
 #
-# pkg:gem/simplecov#lib/simplecov/static_coverage_extractor.rb:20
+# pkg:gem/simplecov#lib/simplecov/static_coverage_extractor.rb:23
 module SimpleCov::StaticCoverageExtractor
   extend ::SimpleCov::StaticCoverageExtractor
-
-  # Both keys carry their start line third, after the parts that vary between
-  # recordings. Read through a parameter list rather than an index, because
-  # every spelling of an index answers the same for a tuple of this fixed
-  # shape. Binding an argument has only the one spelling.
-  #
-  # pkg:gem/simplecov#lib/simplecov/static_coverage_extractor.rb:81
-  def branch_start_line(_type, _id, start_line, *); end
 
   # Parse `source` and return `{"branches" => {...}, "methods" => {...}}`
   # matching the shape `Coverage.result[path]` produces. Returns nil when
   # Prism cannot load or parsing fails, which callers treat as "couldn't
   # extract, fall back to empty hashes".
   #
-  # pkg:gem/simplecov#lib/simplecov/static_coverage_extractor.rb:27
+  # pkg:gem/simplecov#lib/simplecov/static_coverage_extractor.rb:30
   def call(source); end
-
-  # pkg:gem/simplecov#lib/simplecov/static_coverage_extractor.rb:85
-  def method_identity(_class_name, name, start_line, *); end
 
   # Memoized, because a failed load leaves nothing in $LOADED_FEATURES and
   # would otherwise be retried for every file.
   #
-  # pkg:gem/simplecov#lib/simplecov/static_coverage_extractor.rb:71
+  # pkg:gem/simplecov#lib/simplecov/static_coverage_extractor.rb:74
   def prism_loaded?; end
 
   # Summarize a source file's real branch and method positions, for the
@@ -5704,13 +5840,24 @@ module SimpleCov::StaticCoverageExtractor
   # Returns nil when Prism cannot load or parsing fails, signaling callers to
   # keep every Coverage entry.
   #
-  # pkg:gem/simplecov#lib/simplecov/static_coverage_extractor.rb:59
+  # pkg:gem/simplecov#lib/simplecov/static_coverage_extractor.rb:62
   def real_source_positions(source); end
 
   private
 
-  # pkg:gem/simplecov#lib/simplecov/static_coverage_extractor.rb:91
+  # Both keys carry their start line third, after the parts that vary between
+  # recordings. Read through a parameter list rather than an index, because
+  # every spelling of an index answers the same for a tuple of this fixed
+  # shape. Binding an argument has only the one spelling.
+  #
+  # pkg:gem/simplecov#lib/simplecov/static_coverage_extractor.rb:86
+  def branch_start_line(_type, _id, start_line, *); end
+
+  # pkg:gem/simplecov#lib/simplecov/static_coverage_extractor.rb:94
   def load_prism; end
+
+  # pkg:gem/simplecov#lib/simplecov/static_coverage_extractor.rb:90
+  def method_identity(_class_name, name, start_line, *); end
 end
 
 # pkg:gem/simplecov#lib/simplecov/filter.rb:57
@@ -5734,19 +5881,35 @@ class SimpleCov::StringFilter < ::SimpleCov::Filter
   def segment_pattern; end
 end
 
+# The files a runner loads to define its tests, by the naming conventions of
+# RSpec and Minitest. `test_helper.rb` matches Minitest's prefix but defines
+# no tests, so a selection of it alone would run nothing.
+#
+# pkg:gem/simplecov#lib/simplecov/test_file_name.rb:7
+SimpleCov::TEST_FILE_NAME = T.let(T.unsafe(nil), Regexp)
+
+# Where in its file a test id points: a line (`spec/a_spec.rb:12`), a line
+# and the Minitest test's name where tests share the line
+# (`test/a_test.rb:12[ATest#test_b]`), or RSpec's own id for an example
+# whose line it shares or a shared example (`spec/a_spec.rb[1:2:1]`). An id
+# without it is a whole file.
+#
+# pkg:gem/simplecov#lib/simplecov/test_file_name.rb:14
+SimpleCov::TEST_ID_TAIL = T.let(T.unsafe(nil), Regexp)
+
 # Records each test as a context in a `ContextMap`. Enabled by the
 # `track_tests` configuration; installed into RSpec by
 # `SimpleCov.start_tracking` and into Minitest by the minitest plugin.
 # Any other runner can wrap its own units of work with
 # `SimpleCov.track_test`.
 #
-# The contract is `track(id) { }`: attribute the lines the block executed to
-# `id`, or abstain (`recorded_map` nil), never guess. How the lines are
-# obtained is this class's private business, and today's engine is a
-# peek-diff: sample `Coverage.peek_result` around the block and take the
-# lines whose execution count grew. If Ruby's Coverage ever grows native
-# contexts the engine is what gets replaced; the contract, the `ContextMap`,
-# and everything downstream stay.
+# The contract is `track(id) { }`: attribute the source lines the block
+# executed to `id`, or abstain (`recorded_map` nil), never guess. How the
+# lines are obtained is this class's private business. Today's engine diffs
+# `Coverage.peek_result` snapshots, with OneLiners' note of the one-line
+# method calls that line coverage misses, and attributes lines whose count
+# grew. If Ruby's Coverage grows native contexts, the engine is what gets
+# replaced, and the contract and everything downstream stay.
 #
 # Two limits are the peek-diff engine's, not the contract's. It needs
 # per-line execution counts, which is why `track_tests` refuses to run under
@@ -5760,13 +5923,22 @@ end
 #
 # pkg:gem/simplecov#lib/simplecov/test_tracker/constant_watch.rb:4
 class SimpleCov::TestTracker
-  # pkg:gem/simplecov#lib/simplecov/test_tracker.rb:33
-  def initialize(root_regex: T.unsafe(nil), granularity: T.unsafe(nil)); end
+  # `defined_tests` answers every test the process defined, as pairs of its
+  # id and a name telling it apart from other tests under that id.
+  #
+  # pkg:gem/simplecov#lib/simplecov/test_tracker.rb:40
+  def initialize(root_regex: T.unsafe(nil), granularity: T.unsafe(nil), defined_tests: T.unsafe(nil)); end
+
+  # Why this process recorded no map, for the report to say in place of
+  # suggesting `track_tests`, which is already on.
+  #
+  # pkg:gem/simplecov#lib/simplecov/test_tracker.rb:113
+  def dropped_reason; end
 
   # pkg:gem/simplecov#lib/simplecov/test_tracker.rb:26
   def map; end
 
-  # pkg:gem/simplecov#lib/simplecov/test_tracker.rb:64
+  # pkg:gem/simplecov#lib/simplecov/test_tracker.rb:107
   def poisoned?; end
 
   # nil once poisoned: a poisoned recording must vanish like one that never
@@ -5776,15 +5948,50 @@ class SimpleCov::TestTracker
   # stopped measurement, so result-building passes the final coverage it just
   # took as the closing snapshot instead of peeking again.
   #
-  # pkg:gem/simplecov#lib/simplecov/test_tracker.rb:74
+  # pkg:gem/simplecov#lib/simplecov/test_tracker.rb:123
   def recorded_map(closing: T.unsafe(nil)); end
+
+  # Marks the end of loading, so suite-level setup (RSpec's `before(:suite)`)
+  # is left to no test instead of the last test file loaded.
+  #
+  # pkg:gem/simplecov#lib/simplecov/test_tracker.rb:91
+  def suite_starting; end
+
+  # Credits the test file that starts loading at `path` with what its
+  # loading runs (`describe` bodies, shared examples, helpers called at
+  # definition time) until the next boundary. Loading is not a test, so it is
+  # ignored while one runs, and files it loads for the first time are left to
+  # no test: when a spec file's `require "rails_helper"` boots the app, that
+  # boot belongs to every test, not to the spec file that happened to come
+  # first.
+  #
+  # pkg:gem/simplecov#lib/simplecov/test_tracker.rb:82
+  def test_file_loading(path); end
+
+  # Credits the test file at `path` with its `before(:all)` hooks, which RSpec
+  # runs outside any test, instead of the test that ran before them.
+  #
+  # pkg:gem/simplecov#lib/simplecov/test_tracker.rb:97
+  def test_file_starting(path); end
+
+  # Notes a test starting, skipped ones included, under `name`, which tells
+  # it apart from other tests sharing its id.
+  #
+  # pkg:gem/simplecov#lib/simplecov/test_tracker.rb:103
+  def test_started(test_id, name); end
 
   # Records the lines the block executed as covered by `test_id`'s context
   # (the test itself at :test granularity, its file at :file). A failing
   # test's lines are still attributed when its segment closes.
   #
-  # pkg:gem/simplecov#lib/simplecov/test_tracker.rb:54
+  # pkg:gem/simplecov#lib/simplecov/test_tracker.rb:65
   def track(test_id); end
+
+  # Starts noting calls to the one-line methods of the files compiled from
+  # now on, which line coverage misses.
+  #
+  # pkg:gem/simplecov#lib/simplecov/test_tracker.rb:133
+  def watch_one_liners; end
 
   private
 
@@ -5794,52 +6001,106 @@ class SimpleCov::TestTracker
   # deltas cannot be told apart, so recording shuts off rather than
   # misattribute.
   #
-  # pkg:gem/simplecov#lib/simplecov/test_tracker.rb:88
+  # pkg:gem/simplecov#lib/simplecov/test_tracker.rb:157
   def begin_track(id); end
 
-  # pkg:gem/simplecov#lib/simplecov/test_tracker.rb:132
+  # pkg:gem/simplecov#lib/simplecov/test_tracker.rb:216
   def close_segment(closing); end
 
-  # An id with no `:line` tail (an exotic runner's fallback) stays whole.
+  # An id with no tail (an exotic runner's fallback) stays whole.
   #
-  # pkg:gem/simplecov#lib/simplecov/test_tracker.rb:145
+  # pkg:gem/simplecov#lib/simplecov/test_tracker.rb:251
   def context_id(test_id); end
 
-  # pkg:gem/simplecov#lib/simplecov/test_tracker.rb:137
+  # pkg:gem/simplecov#lib/simplecov/test_tracker.rb:224
   def flush_segment(closing); end
 
-  # pkg:gem/simplecov#lib/simplecov/test_tracker.rb:97
+  # The lines that ran between two snapshots, the closing one just taken. A
+  # test file `loading` keeps nothing of a file it loaded, which its opening
+  # snapshot does not have.
+  #
+  # pkg:gem/simplecov#lib/simplecov/test_tracker.rb:146
+  def grown(opening, closing, loading:); end
+
+  # The test's own id and its file's, which holds the file's loading and
+  # setup, and at file granularity the test too.
+  #
+  # pkg:gem/simplecov#lib/simplecov/test_tracker.rb:246
+  def ids_of(test_id); end
+
+  # A context some of whose tests never started, in a run filtered down to
+  # some of the tests sharing one id or one test file, holds only what the
+  # started ones ran.
+  #
+  # pkg:gem/simplecov#lib/simplecov/test_tracker.rb:234
+  def mark_partial_contexts; end
+
+  # pkg:gem/simplecov#lib/simplecov/test_tracker.rb:166
   def note_entry; end
+
+  # A nil id is code no test owns, whose segment records nothing, so only a
+  # named one's `loading` matters.
+  #
+  # pkg:gem/simplecov#lib/simplecov/test_tracker.rb:212
+  def open_outside_tests(id, loading: T.unsafe(nil)); end
 
   # Peeking is the dominant cost of tracking (the copy covers every file the
   # process loaded, branch and method tables included), so recording settles
   # at segment boundaries: consecutive tracks with one context id share one
   # open segment and pay nothing in between. In-root code that runs between
-  # two segments is attributed to the later one, the documented price.
+  # two tracks goes to the earlier one, unless a framework hook marks a
+  # boundary first.
   #
-  # pkg:gem/simplecov#lib/simplecov/test_tracker.rb:124
-  def open_segment(id); end
+  # pkg:gem/simplecov#lib/simplecov/test_tracker.rb:194
+  def open_segment(id, loading: T.unsafe(nil)); end
 
-  # pkg:gem/simplecov#lib/simplecov/test_tracker.rb:152
+  # pkg:gem/simplecov#lib/simplecov/test_tracker.rb:139
+  def peek(coverage = T.unsafe(nil)); end
+
+  # pkg:gem/simplecov#lib/simplecov/test_tracker.rb:255
   def poison; end
+
+  # With no segment open, everything so far already belongs to no test.
+  #
+  # pkg:gem/simplecov#lib/simplecov/test_tracker.rb:203
+  def same_segment?(id, loading); end
 
   # A nested track records immediately against its own opening peek; an
   # outermost one leaves its segment open for the next boundary. The owner
   # needs no clearing: the next track to find the depth back at zero takes
   # ownership itself.
   #
-  # pkg:gem/simplecov#lib/simplecov/test_tracker.rb:113
+  # pkg:gem/simplecov#lib/simplecov/test_tracker.rb:182
   def settle(id, nested_opening); end
 
   class << self
+    # Every test this process defined, run or not, with its id and a name
+    # telling it apart from other tests under that id.
+    #
+    # pkg:gem/simplecov#lib/simplecov/test_tracker/framework_hooks.rb:79
+    def defined_tests; end
+
     # A method defined in C or through an eval without a filename has no site,
     # and a runner exotic enough to name a method it never defined deserves
     # an id over an exception out of the middle of its run.
     #
-    # pkg:gem/simplecov#lib/simplecov/test_tracker/framework_hooks.rb:114
-    def definition_site(test); end
+    # pkg:gem/simplecov#lib/simplecov/test_tracker/framework_hooks.rb:239
+    def definition_site(test_case, name); end
 
-    # pkg:gem/simplecov#lib/simplecov/test_tracker/framework_hooks.rb:9
+    # Called by RSpec's reporter as each group starts, nested ones too, so
+    # their before(:all) hooks go to their spec file rather than to the test
+    # before them.
+    #
+    # pkg:gem/simplecov#lib/simplecov/test_tracker/framework_hooks.rb:65
+    def example_group_started(notification); end
+
+    # Called by RSpec's reporter as each example starts, skipped ones too,
+    # which never reach the around hook.
+    #
+    # pkg:gem/simplecov#lib/simplecov/test_tracker/framework_hooks.rb:72
+    def example_started(notification); end
+
+    # pkg:gem/simplecov#lib/simplecov/test_tracker/framework_hooks.rb:14
     def install_framework_hooks; end
 
     # Called by the minitest plugin under minitest 5, and by the constant
@@ -5847,8 +6108,8 @@ class SimpleCov::TestTracker
     # plugins. Prepending a module already in the chain is a no-op, which is
     # the whole of the idempotence.
     #
-    # pkg:gem/simplecov#lib/simplecov/test_tracker/framework_hooks.rb:52
-    def install_minitest_hook(test_case = T.unsafe(nil)); end
+    # pkg:gem/simplecov#lib/simplecov/test_tracker/framework_hooks.rb:145
+    def install_minitest_hook(test_case = T.unsafe(nil), minitest = T.unsafe(nil)); end
 
     # Installs the Minitest wrapper now when Minitest is already loaded, and
     # otherwise the moment `Minitest::Test` is defined. The deferred half is
@@ -5856,7 +6117,7 @@ class SimpleCov::TestTracker
     # first, so coverage sees the app load; minitest after), where no plugin
     # ever fires. `root` is Object outside of tests.
     #
-    # pkg:gem/simplecov#lib/simplecov/test_tracker/framework_hooks.rb:63
+    # pkg:gem/simplecov#lib/simplecov/test_tracker/framework_hooks.rb:157
     def install_minitest_hook_when_loaded(root = T.unsafe(nil)); end
 
     # Wraps every RSpec example in a `track_test` call. Called from
@@ -5864,33 +6125,77 @@ class SimpleCov::TestTracker
     # is an RSpec suite. Installs once per process no matter how often
     # tracking is restarted.
     #
-    # pkg:gem/simplecov#lib/simplecov/test_tracker/framework_hooks.rb:18
+    # pkg:gem/simplecov#lib/simplecov/test_tracker/framework_hooks.rb:39
     def install_rspec_hook(rspec = T.unsafe(nil)); end
 
     # The constant when it is genuinely loaded, nil when absent or merely
     # declared for autoload: const_get would force such a load, and installing
     # a coverage hook must never be what requires a test framework.
     #
-    # pkg:gem/simplecov#lib/simplecov/test_tracker/framework_hooks.rb:94
+    # pkg:gem/simplecov#lib/simplecov/test_tracker/framework_hooks.rb:204
     def loaded_const(mod, name); end
 
+    # pkg:gem/simplecov#lib/simplecov/test_tracker/framework_hooks.rb:89
+    def minitest_defined_tests(root = T.unsafe(nil)); end
+
+    # pkg:gem/simplecov#lib/simplecov/test_tracker/framework_hooks.rb:219
+    def minitest_id(test_case, name); end
+
+    # pkg:gem/simplecov#lib/simplecov/test_tracker/framework_hooks.rb:232
+    def minitest_name(test_case, name); end
+
+    # pkg:gem/simplecov#lib/simplecov/test_tracker/framework_hooks.rb:227
+    def minitest_site(test_case, name); end
+
     # A Minitest test's identity: the `path:line` where the test method is
-    # defined, relative to `SimpleCov.root`. Falls back to
-    # `ClassName#method_name` when the method has no source location.
+    # defined, relative to `SimpleCov.root`, with its name after it
+    # (`test/a_test.rb:12[ATest#test_b]`) where tests share the site. Falls
+    # back to `ClassName#method_name` when the method has no source location.
     #
-    # pkg:gem/simplecov#lib/simplecov/test_tracker/framework_hooks.rb:104
+    # pkg:gem/simplecov#lib/simplecov/test_tracker/framework_hooks.rb:215
     def minitest_test_id(test); end
+
+    # Each test method of each test case: its public `test_` methods, its
+    # ancestors' included, as `Minitest::Test.runnable_methods` finds them.
+    # That method itself shuffles them by `Minitest.seed`, which before the
+    # suite starts is not set yet.
+    #
+    # pkg:gem/simplecov#lib/simplecov/test_tracker/framework_hooks.rb:115
+    def minitest_tests(root); end
+
+    # Tests defined at one site, in a loop or in a module two test cases
+    # include, are told apart by their names. Called as the suite starts, once
+    # every test file has loaded, ahead of any worker a parallel executor forks.
+    #
+    # pkg:gem/simplecov#lib/simplecov/test_tracker/framework_hooks.rb:103
+    def note_minitest_tests(root = T.unsafe(nil)); end
+
+    # Examples defined at one location, in a loop say, are told apart by
+    # RSpec's id for each. Called as the suite starts, once every spec file
+    # has loaded: a rerun loads whole files too, so it finds the same ones.
+    #
+    # pkg:gem/simplecov#lib/simplecov/test_tracker/framework_hooks.rb:96
+    def note_rspec_examples(examples); end
+
+    # pkg:gem/simplecov#lib/simplecov/test_tracker/framework_hooks.rb:107
+    def repeated(values); end
 
     # @api private -- test seam, so specs can exercise installation repeatedly
     # without touching the process-wide guard for real.
     #
-    # pkg:gem/simplecov#lib/simplecov/test_tracker/framework_hooks.rb:44
+    # pkg:gem/simplecov#lib/simplecov/test_tracker/framework_hooks.rb:137
     def reset_rspec_hook!; end
 
+    # pkg:gem/simplecov#lib/simplecov/test_tracker/framework_hooks.rb:83
+    def rspec_defined_tests(rspec = T.unsafe(nil)); end
+
     # Relative the way RSpec prints it (`./spec/a_spec.rb:12` becomes
-    # `spec/a_spec.rb:12`).
+    # `spec/a_spec.rb:12`). A shared example's location is in the shared
+    # group's file, and an example another example shares its location with
+    # cannot be told apart by it, so either takes RSpec's id in its spec file
+    # (`spec/a_spec.rb[1:2:1]`), which is its own and reruns it.
     #
-    # pkg:gem/simplecov#lib/simplecov/test_tracker/framework_hooks.rb:78
+    # pkg:gem/simplecov#lib/simplecov/test_tracker/framework_hooks.rb:175
     def rspec_example_id(example); end
 
     # The RSpec this process has, if it has one. A Minitest-only suite has
@@ -5899,15 +6204,32 @@ class SimpleCov::TestTracker
     # simplecov:disable branch — the RSpec-less arm is unreachable from an RSpec-driven suite
     # mutant:disable
     #
-    # pkg:gem/simplecov#lib/simplecov/test_tracker/framework_hooks.rb:37
+    # pkg:gem/simplecov#lib/simplecov/test_tracker/framework_hooks.rb:130
     def rspec_module; end
+
+    # RSpec writes a path relative to the directory it runs from
+    # (`./spec/a_spec.rb`), or absolute for a file outside it. The same
+    # metadata's absolute path for its own file says which directory that
+    # is, so the path can be made relative to `SimpleCov.root` like every
+    # other test id, whichever directory `rspec` ran from.
+    #
+    # pkg:gem/simplecov#lib/simplecov/test_tracker/framework_hooks.rb:187
+    def rspec_path(path, metadata); end
 
     # An autoload declaration fires `const_added` without the module existing
     # yet; that arrangement is left to the plugin, so nil means nothing to
     # watch.
     #
-    # pkg:gem/simplecov#lib/simplecov/test_tracker/framework_hooks.rb:85
+    # pkg:gem/simplecov#lib/simplecov/test_tracker/framework_hooks.rb:195
     def watch_for_minitest_test(minitest); end
+
+    # Reports every file the process loads from here on to the live tracker's
+    # `test_file_loading`, which is how a spec file's loading is told apart
+    # from the suite's. nil on a Ruby that cannot report a file's compilation
+    # (JRuby), where loading stays with no test.
+    #
+    # pkg:gem/simplecov#lib/simplecov/test_tracker/framework_hooks.rb:24
+    def watch_test_file_loads; end
   end
 end
 
@@ -5971,87 +6293,297 @@ end
 #
 # pkg:gem/simplecov#lib/simplecov/test_tracker/delta.rb:8
 class SimpleCov::TestTracker::Delta
-  # pkg:gem/simplecov#lib/simplecov/test_tracker/delta.rb:9
+  # pkg:gem/simplecov#lib/simplecov/test_tracker/delta.rb:11
   def initialize(root_regex:); end
 
-  # Files outside the root are skipped; a file absent from `before` was loaded
-  # by the test itself, so everything it executed is the test's. The root match
-  # is memoized, so the regex runs once per file the process ever loads rather
+  # Files outside the root are skipped. A file absent from `before` was loaded
+  # by the test itself, which keeps only the method bodies it ran: the rest
+  # ran as the file loaded and serves every later test as much as this one.
+  # A test file `loading` keeps nothing of such a file. The root match is
+  # memoized, so the regex runs once per file the process ever loads rather
   # than once per file per test.
   #
-  # pkg:gem/simplecov#lib/simplecov/test_tracker/delta.rb:18
-  def call(before, after); end
+  # pkg:gem/simplecov#lib/simplecov/test_tracker/delta.rb:23
+  def call(before, after, loading: T.unsafe(nil)); end
 
   private
 
-  # `previous` is nil both for a non-executable line, whose count is nil too,
-  # and for a file the test itself loaded, where every executed line is the
-  # test's.
+  # Every line in `mask` grew, so its count is an Integer.
   #
-  # pkg:gem/simplecov#lib/simplecov/test_tracker/delta.rb:64
-  def grew?(count, previous); end
+  # pkg:gem/simplecov#lib/simplecov/test_tracker/delta.rb:55
+  def called(mask, lines); end
+
+  # mutant:disable -- every index the loop reads from `after_lines` is in
+  # bounds, and `before_lines` past its end reads nil through `[]` and
+  # `at` alike, so `at` and `fetch` read the same counts. `[]` is kept
+  # because it compiles to a specialized instruction.
+  #
+  # Tuned, since it runs per line of every file a test touched. The bitmap
+  # is a binary string preallocated as zeros and filled from its far end,
+  # because the number reads highest line first, so the arbitrary-precision
+  # math happens once per file, with no per-line append, method call, or
+  # final reverse. A `before_lines` shorter than `after_lines`, empty for a
+  # file the test itself loaded, reads nil past its end, as never executed.
+  #
+  # pkg:gem/simplecov#lib/simplecov/test_tracker/delta.rb:97
+  def grown_bitmap(before_lines, after_lines); end
 
   # The equality check is the overwhelmingly common case, the test never
   # entering this file: an Array compare is fast C, the per-line loop is not.
   #
-  # The bitmap is built as a binary string in one pass, so the
-  # arbitrary-precision math happens once per file rather than one bignum OR
-  # per executed line. The string reads lowest line first and the number wants
-  # it the other way round; the leading zero keeps the parse valid for an
-  # all-zero delta without changing any value.
-  #
-  # pkg:gem/simplecov#lib/simplecov/test_tracker/delta.rb:50
+  # pkg:gem/simplecov#lib/simplecov/test_tracker/delta.rb:74
   def line_delta(before_lines, after_lines); end
 
   # A peek's per-file data is a criteria Hash when Coverage was started with a
   # criteria hash, and a bare Array under the older lines-only form. No lines
   # at all, from a branch-only or method-only start, means nothing to diff.
   #
-  # pkg:gem/simplecov#lib/simplecov/test_tracker/delta.rb:35
+  # pkg:gem/simplecov#lib/simplecov/test_tracker/delta.rb:65
   def lines_in(file_coverage); end
+
+  # pkg:gem/simplecov#lib/simplecov/test_tracker/delta.rb:50
+  def method_masks(path); end
+
+  # The lines of a file the test itself loaded that are the test's own: the
+  # method bodies it ran, and the one-line methods it called, whose line
+  # ran once more than loading the file accounts for.
+  #
+  # pkg:gem/simplecov#lib/simplecov/test_tracker/delta.rb:45
+  def own_lines(path, bitmap, lines); end
+
+  # mutant:disable -- coverage counts are Integers or nil, which answer ==
+  # and eql? alike. `==` is kept because it is the faster of the two.
+  #
+  # pkg:gem/simplecov#lib/simplecov/test_tracker/delta.rb:82
+  def same_lines?(before_lines, after_lines); end
 end
+
+# pkg:gem/simplecov#lib/simplecov/test_tracker/delta.rb:9
+SimpleCov::TestTracker::Delta::ONE_BIT = T.let(T.unsafe(nil), Integer)
+
+# The lines of a Ruby file that sit inside method bodies, as bitmaps in the
+# `ContextMap` encoding. A test that first loads a file runs its class
+# bodies and `def` lines on behalf of every later test, so only what ran
+# inside a method body is the test's own.
+#
+# A one-line method's body shares its `def` line, so its line is masked
+# apart: it ran once as the file loaded, and any count beyond that is the
+# method running. Not every body counts the line again (Ruby skips the
+# line event of a body that starts with a plain call), and a line no test
+# can claim falls back to the full suite. When the file cannot be read as
+# Ruby (a template, a path that only names an eval, a Ruby without Prism)
+# every line counts, as it did before this distinction existed.
+#
+# pkg:gem/simplecov#lib/simplecov/test_tracker/method_bodies.rb:17
+module SimpleCov::TestTracker::MethodBodies
+  extend ::SimpleCov::TestTracker::MethodBodies
+
+  # The body lines, and the lines of one-line methods.
+  #
+  # pkg:gem/simplecov#lib/simplecov/test_tracker/method_bodies.rb:23
+  def masks(path); end
+
+  private
+
+  # pkg:gem/simplecov#lib/simplecov/test_tracker/method_bodies.rb:38
+  def add_method(node, masks); end
+
+  # pkg:gem/simplecov#lib/simplecov/test_tracker/method_bodies.rb:33
+  def collect(node, masks); end
+
+  # A body on the `def` line ends one line before `first`, an empty span.
+  #
+  # pkg:gem/simplecov#lib/simplecov/test_tracker/method_bodies.rb:47
+  def span(first, last); end
+end
+
+# pkg:gem/simplecov#lib/simplecov/test_tracker/method_bodies.rb:18
+SimpleCov::TestTracker::MethodBodies::EVERY_LINE = T.let(T.unsafe(nil), Integer)
 
 # Prepended to `Minitest::Test` by `install_minitest_hook`, wrapping each
 # test method run, setup and teardown included: a line only a setup block
 # reaches is still this test's line.
 #
-# pkg:gem/simplecov#lib/simplecov/test_tracker/framework_hooks.rb:124
+# pkg:gem/simplecov#lib/simplecov/test_tracker/framework_hooks.rb:262
 module SimpleCov::TestTracker::MinitestRun
-  # pkg:gem/simplecov#lib/simplecov/test_tracker/framework_hooks.rb:125
+  # pkg:gem/simplecov#lib/simplecov/test_tracker/framework_hooks.rb:263
   def run; end
 end
 
-# The context id everything since the last boundary belongs to, and the
-# peek that boundary took.
+# Prepended to Minitest's singleton class by `install_minitest_hook`. The
+# suite starts running once every test file has loaded, so what runs
+# before the first test (a parallel executor setting up its workers, as
+# Rails' `parallelize_setup` does) belongs to no test, like RSpec's
+# `before(:suite)` hooks, rather than to the last test file loaded.
 #
-# pkg:gem/simplecov#lib/simplecov/test_tracker.rb:30
+# pkg:gem/simplecov#lib/simplecov/test_tracker/framework_hooks.rb:251
+module SimpleCov::TestTracker::MinitestSuite
+  # pkg:gem/simplecov#lib/simplecov/test_tracker/framework_hooks.rb:252
+  def run(*); end
+end
+
+# Notes calls to the in-root one-line methods that line coverage misses.
+# A body such as `def label = name.to_s` fires no line event, so its line's
+# count stands still when it is called. Each such method is watched by a
+# TracePoint targeted at it alone, which costs nothing anywhere else, where
+# method coverage would make every peek copy every method of every file.
+#
+# pkg:gem/simplecov#lib/simplecov/test_tracker/one_liners.rb:10
+class SimpleCov::TestTracker::OneLiners
+  # pkg:gem/simplecov#lib/simplecov/test_tracker/one_liners.rb:17
+  def initialize(root_regex:); end
+
+  # Sets the lines of the methods called since the mark `span` in `changed`,
+  # a bitmap of lines by path, for the files that `files` has.
+  #
+  # pkg:gem/simplecov#lib/simplecov/test_tracker/one_liners.rb:47
+  def add_called(changed, span, files); end
+
+  # A moment that `add_called` can measure from: the span that begins here.
+  # While nothing was called since the last mark, it is that one.
+  #
+  # pkg:gem/simplecov#lib/simplecov/test_tracker/one_liners.rb:40
+  def mark; end
+
+  # Watches the files compiled from now on. JRuby has no instruction
+  # sequences to target, so it watches nothing.
+  #
+  # pkg:gem/simplecov#lib/simplecov/test_tracker/one_liners.rb:25
+  def start; end
+
+  # pkg:gem/simplecov#lib/simplecov/test_tracker/one_liners.rb:33
+  def stop; end
+
+  private
+
+  # A method's events start with `:call`, where a block's start with
+  # `:b_call`. One that starts and returns on its first line and has no
+  # `:line` event of its own is one whose calls line coverage does not
+  # count.
+  #
+  # pkg:gem/simplecov#lib/simplecov/test_tracker/one_liners.rb:86
+  def each_unseen_one_liner(iseq, &); end
+
+  # pkg:gem/simplecov#lib/simplecov/test_tracker/one_liners.rb:59
+  def new_span; end
+
+  # pkg:gem/simplecov#lib/simplecov/test_tracker/one_liners.rb:77
+  def note_call(path, line); end
+
+  # simplecov:disable — Coverage does not count code run inside a TracePoint callback
+  #
+  # pkg:gem/simplecov#lib/simplecov/test_tracker/one_liners.rb:64
+  def watch(iseq); end
+end
+
+# The lines of the methods called from one mark to the next, a bitmap by
+# path, and the span after it. A span refers only to later ones, so those
+# no snapshot can ask about any more are garbage.
+#
+# pkg:gem/simplecov#lib/simplecov/test_tracker/one_liners.rb:14
+class SimpleCov::TestTracker::OneLiners::Span < ::Struct
+  # pkg:gem/simplecov#lib/simplecov/test_tracker/one_liners.rb:14
+  def called; end
+
+  # pkg:gem/simplecov#lib/simplecov/test_tracker/one_liners.rb:14
+  def called=(_); end
+
+  # pkg:gem/simplecov#lib/simplecov/test_tracker/one_liners.rb:14
+  def following; end
+
+  # pkg:gem/simplecov#lib/simplecov/test_tracker/one_liners.rb:14
+  def following=(_); end
+
+  class << self
+    # pkg:gem/simplecov#lib/simplecov/test_tracker/one_liners.rb:14
+    def [](*_arg0); end
+
+    # pkg:gem/simplecov#lib/simplecov/test_tracker/one_liners.rb:14
+    def inspect; end
+
+    # pkg:gem/simplecov#lib/simplecov/test_tracker/one_liners.rb:14
+    def keyword_init?; end
+
+    # pkg:gem/simplecov#lib/simplecov/test_tracker/one_liners.rb:14
+    def members; end
+
+    # pkg:gem/simplecov#lib/simplecov/test_tracker/one_liners.rb:14
+    def new(*_arg0); end
+  end
+end
+
+# The context id everything since the last boundary belongs to (nil for
+# code no test owns), the peek that boundary took, and whether it records
+# a test file loading rather than a test running.
+#
+# pkg:gem/simplecov#lib/simplecov/test_tracker.rb:31
 class SimpleCov::TestTracker::Segment < ::Struct
-  # pkg:gem/simplecov#lib/simplecov/test_tracker.rb:30
+  # pkg:gem/simplecov#lib/simplecov/test_tracker.rb:31
   def id; end
 
-  # pkg:gem/simplecov#lib/simplecov/test_tracker.rb:30
+  # pkg:gem/simplecov#lib/simplecov/test_tracker.rb:31
   def id=(_); end
 
-  # pkg:gem/simplecov#lib/simplecov/test_tracker.rb:30
+  # pkg:gem/simplecov#lib/simplecov/test_tracker.rb:31
+  def loading; end
+
+  # pkg:gem/simplecov#lib/simplecov/test_tracker.rb:31
+  def loading=(_); end
+
+  # pkg:gem/simplecov#lib/simplecov/test_tracker.rb:31
   def opening; end
 
-  # pkg:gem/simplecov#lib/simplecov/test_tracker.rb:30
+  # pkg:gem/simplecov#lib/simplecov/test_tracker.rb:31
   def opening=(_); end
 
   class << self
-    # pkg:gem/simplecov#lib/simplecov/test_tracker.rb:30
+    # pkg:gem/simplecov#lib/simplecov/test_tracker.rb:31
     def [](*_arg0); end
 
-    # pkg:gem/simplecov#lib/simplecov/test_tracker.rb:30
+    # pkg:gem/simplecov#lib/simplecov/test_tracker.rb:31
     def inspect; end
 
-    # pkg:gem/simplecov#lib/simplecov/test_tracker.rb:30
+    # pkg:gem/simplecov#lib/simplecov/test_tracker.rb:31
     def keyword_init?; end
 
-    # pkg:gem/simplecov#lib/simplecov/test_tracker.rb:30
+    # pkg:gem/simplecov#lib/simplecov/test_tracker.rb:31
     def members; end
 
-    # pkg:gem/simplecov#lib/simplecov/test_tracker.rb:30
+    # pkg:gem/simplecov#lib/simplecov/test_tracker.rb:31
+    def new(*_arg0); end
+  end
+end
+
+# Coverage's peek at a moment, and OneLiners' mark of the same one.
+#
+# pkg:gem/simplecov#lib/simplecov/test_tracker.rb:35
+class SimpleCov::TestTracker::Snapshot < ::Struct
+  # pkg:gem/simplecov#lib/simplecov/test_tracker.rb:35
+  def coverage; end
+
+  # pkg:gem/simplecov#lib/simplecov/test_tracker.rb:35
+  def coverage=(_); end
+
+  # pkg:gem/simplecov#lib/simplecov/test_tracker.rb:35
+  def mark; end
+
+  # pkg:gem/simplecov#lib/simplecov/test_tracker.rb:35
+  def mark=(_); end
+
+  class << self
+    # pkg:gem/simplecov#lib/simplecov/test_tracker.rb:35
+    def [](*_arg0); end
+
+    # pkg:gem/simplecov#lib/simplecov/test_tracker.rb:35
+    def inspect; end
+
+    # pkg:gem/simplecov#lib/simplecov/test_tracker.rb:35
+    def keyword_init?; end
+
+    # pkg:gem/simplecov#lib/simplecov/test_tracker.rb:35
+    def members; end
+
+    # pkg:gem/simplecov#lib/simplecov/test_tracker.rb:35
     def new(*_arg0); end
   end
 end
@@ -6109,10 +6641,14 @@ module SimpleCov::UselessResultsRemover
     # The `/i` flag covers case-insensitive matches on Windows and macOS-HFS+,
     # where the on-disk path's case can differ from `SimpleCov.root`'s.
     #
-    # pkg:gem/simplecov#lib/simplecov/useless_results_remover.rb:14
+    # The root and its pattern are cached as one pair, set in one assignment,
+    # so a thread that calls in while another builds the pattern never sees
+    # the new root beside the old pattern.
+    #
+    # pkg:gem/simplecov#lib/simplecov/useless_results_remover.rb:18
     def root_regex; end
 
-    # pkg:gem/simplecov#lib/simplecov/useless_results_remover.rb:22
+    # pkg:gem/simplecov#lib/simplecov/useless_results_remover.rb:28
     def root_regx; end
   end
 end

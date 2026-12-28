@@ -21,55 +21,62 @@ class Pagy
   include ::Pagy::HelperLoader
   extend ::Pagy::Configurable
 
-  # pkg:gem/pagy#lib/pagy.rb:42
+  # pkg:gem/pagy#lib/pagy.rb:44
   def in; end
 
-  # pkg:gem/pagy#lib/pagy.rb:42
+  # pkg:gem/pagy#lib/pagy.rb:44
   def limit; end
 
-  # pkg:gem/pagy#lib/pagy.rb:42
+  # pkg:gem/pagy#lib/pagy.rb:44
   def next; end
 
-  # pkg:gem/pagy#lib/pagy.rb:42
+  # pkg:gem/pagy#lib/pagy.rb:44
   def options; end
 
-  # pkg:gem/pagy#lib/pagy.rb:42
+  # pkg:gem/pagy#lib/pagy.rb:44
   def page; end
 
   protected
 
   # Validate presence and min value of options
   #
-  # pkg:gem/pagy#lib/pagy.rb:55
+  # pkg:gem/pagy#lib/pagy.rb:67
   def assign_and_check(name_min); end
 
   # Merge all the DEFAULT constants of the class hierarchy with the options
   #
-  # pkg:gem/pagy#lib/pagy.rb:75
+  # pkg:gem/pagy#lib/pagy.rb:87
   def assign_options(**options); end
 
-  # pkg:gem/pagy#lib/pagy.rb:49
+  # pkg:gem/pagy#lib/pagy.rb:61
   def calendar?; end
 
-  # pkg:gem/pagy#lib/pagy.rb:48
+  # pkg:gem/pagy#lib/pagy.rb:60
   def countless?; end
 
-  # pkg:gem/pagy#lib/pagy.rb:52
+  # pkg:gem/pagy#lib/pagy.rb:64
   def keynav?; end
 
-  # pkg:gem/pagy#lib/pagy.rb:51
+  # pkg:gem/pagy#lib/pagy.rb:63
   def keyset?; end
 
   # Instance identity methods, overridden by the respective classes
   #
-  # pkg:gem/pagy#lib/pagy.rb:47
+  # pkg:gem/pagy#lib/pagy.rb:59
   def offset?; end
 
-  # pkg:gem/pagy#lib/pagy.rb:50
+  # pkg:gem/pagy#lib/pagy.rb:62
   def search?; end
 
-  # pkg:gem/pagy#lib/pagy.rb:67
+  # pkg:gem/pagy#lib/pagy.rb:79
   def validate_string_values(options); end
+
+  class << self
+    # Cache the merged DEFAULT of the class hierarchy (thread-safe: always the same frozen hash)
+    #
+    # pkg:gem/pagy#lib/pagy.rb:47
+    def default_options; end
+  end
 end
 
 # pkg:gem/pagy#lib/pagy.rb:19
@@ -655,10 +662,10 @@ module Pagy::I18n
   # Flatten a nested hash by "dotifying" its keys
   # e.g. { 'a' => { 'b' => {'c' => 3, 'd' => 4 }}} -> { 'a.b.c' => 3, 'a.b.d' => 4 }
   #
-  # pkg:gem/pagy#lib/pagy/modules/i18n/i18n.rb:63
+  # pkg:gem/pagy#lib/pagy/modules/i18n/i18n.rb:64
   def dotify_keys(initial, prefix = T.unsafe(nil)); end
 
-  # pkg:gem/pagy#lib/pagy/modules/i18n/i18n.rb:45
+  # pkg:gem/pagy#lib/pagy/modules/i18n/i18n.rb:46
   def load(locale: T.unsafe(nil)); end
 end
 
@@ -819,18 +826,13 @@ class Pagy::Keyset < ::Pagy
 
   # The prefixed arguments from a cutoff
   #
-  # pkg:gem/pagy#lib/pagy/classes/keyset/keyset.rb:155
+  # pkg:gem/pagy#lib/pagy/classes/keyset/keyset.rb:159
   def arguments_from(cutoff, prefix = T.unsafe(nil)); end
 
   # Decode the page, restarting from the first page if it is missing or malformed
   #
   # pkg:gem/pagy#lib/pagy/classes/keyset/keyset.rb:95
   def assign_page; end
-
-  # Check that no decimal of the cutoff has an exponent that would expand the SQL beyond MAX_DECIMAL_DIGITS
-  #
-  # pkg:gem/pagy#lib/pagy/classes/keyset/keyset.rb:150
-  def bounded?(cutoff); end
 
   # Compose the parameterized predicate used to extract the page records.
   #
@@ -849,7 +851,7 @@ class Pagy::Keyset < ::Pagy
   # pkg:gem/pagy#lib/pagy/classes/keyset/keyset.rb:122
   def compose_predicate(prefix = T.unsafe(nil)); end
 
-  # pkg:gem/pagy#lib/pagy/classes/keyset/keyset.rb:160
+  # pkg:gem/pagy#lib/pagy/classes/keyset/keyset.rb:164
   def extract_cutoff; end
 
   # pkg:gem/pagy#lib/pagy/classes/keyset/keyset.rb:101
@@ -857,6 +859,11 @@ class Pagy::Keyset < ::Pagy
 
   # pkg:gem/pagy#lib/pagy/classes/keyset/keyset.rb:92
   def keyset?; end
+
+  # Check that the cutoff has values that typecast without expanding decimals beyond MAX_DECIMAL_DIGITS
+  #
+  # pkg:gem/pagy#lib/pagy/classes/keyset/keyset.rb:150
+  def valid_cutoff?(cutoff); end
 
   class << self
     # Decode the page option (Keyset.decode function)
@@ -890,10 +897,10 @@ module Pagy::Keyset::Adapters; end
 #
 # pkg:gem/pagy#lib/pagy/classes/keyset/adapters/active_record.rb:7
 module Pagy::Keyset::Adapters::ActiveRecord
-  # pkg:gem/pagy#lib/pagy/classes/keyset/adapters/active_record.rb:39
+  # pkg:gem/pagy#lib/pagy/classes/keyset/adapters/active_record.rb:42
   def apply_where(predicate, arguments); end
 
-  # pkg:gem/pagy#lib/pagy/classes/keyset/adapters/active_record.rb:33
+  # pkg:gem/pagy#lib/pagy/classes/keyset/adapters/active_record.rb:36
   def ensure_select; end
 
   # pkg:gem/pagy#lib/pagy/classes/keyset/adapters/active_record.rb:8
@@ -909,7 +916,7 @@ module Pagy::Keyset::Adapters::ActiveRecord
   def typecast(attributes); end
 
   class << self
-    # pkg:gem/pagy#lib/pagy/classes/keyset/adapters/active_record.rb:43
+    # pkg:gem/pagy#lib/pagy/classes/keyset/adapters/active_record.rb:46
     def included(including); end
   end
 end
@@ -918,10 +925,10 @@ end
 #
 # pkg:gem/pagy#lib/pagy/classes/keyset/adapters/sequel.rb:7
 module Pagy::Keyset::Adapters::Sequel
-  # pkg:gem/pagy#lib/pagy/classes/keyset/adapters/sequel.rb:50
+  # pkg:gem/pagy#lib/pagy/classes/keyset/adapters/sequel.rb:52
   def apply_where(predicate, arguments); end
 
-  # pkg:gem/pagy#lib/pagy/classes/keyset/adapters/sequel.rb:43
+  # pkg:gem/pagy#lib/pagy/classes/keyset/adapters/sequel.rb:45
   def ensure_select; end
 
   # pkg:gem/pagy#lib/pagy/classes/keyset/adapters/sequel.rb:8
@@ -937,7 +944,7 @@ module Pagy::Keyset::Adapters::Sequel
   def typecast(attributes); end
 
   class << self
-    # pkg:gem/pagy#lib/pagy/classes/keyset/adapters/sequel.rb:54
+    # pkg:gem/pagy#lib/pagy/classes/keyset/adapters/sequel.rb:56
     def included(including); end
   end
 end
@@ -1075,17 +1082,17 @@ module Pagy::Linkable
 
   # Overriding support for classes with composite page param
   #
-  # pkg:gem/pagy#lib/pagy/modules/abilities/linkable.rb:48
+  # pkg:gem/pagy#lib/pagy/modules/abilities/linkable.rb:61
   def compose_page_param(page); end
 
   # Return the URL for the page, relying on the Pagy::Request
   #
-  # pkg:gem/pagy#lib/pagy/modules/abilities/linkable.rb:51
+  # pkg:gem/pagy#lib/pagy/modules/abilities/linkable.rb:64
   def compose_page_url(page, **options); end
 
   # Overriding support
   #
-  # pkg:gem/pagy#lib/pagy/modules/abilities/linkable.rb:73
+  # pkg:gem/pagy#lib/pagy/modules/abilities/linkable.rb:89
   def compose_url(absolute, path, params, fragment); end
 end
 
@@ -1102,7 +1109,7 @@ module Pagy::Linkable::QueryUtils
   # CGI.escape is several times faster than URI.encode_www_form_component and returns the same bytes,
   # except for '*' and '~', which are left to URI. URI returns US-ASCII, CGI the input encoding.
   #
-  # pkg:gem/pagy#lib/pagy/modules/abilities/linkable.rb:37
+  # pkg:gem/pagy#lib/pagy/modules/abilities/linkable.rb:49
   def escape(str); end
 
   class << self
@@ -1115,7 +1122,7 @@ module Pagy::Linkable::QueryUtils
     # CGI.escape is several times faster than URI.encode_www_form_component and returns the same bytes,
     # except for '*' and '~', which are left to URI. URI returns US-ASCII, CGI the input encoding.
     #
-    # pkg:gem/pagy#lib/pagy/modules/abilities/linkable.rb:37
+    # pkg:gem/pagy#lib/pagy/modules/abilities/linkable.rb:49
     def escape(str); end
   end
 end
@@ -1228,7 +1235,7 @@ end
 
 # Hook module for numeric UI helpers
 #
-# pkg:gem/pagy#lib/pagy.rb:93
+# pkg:gem/pagy#lib/pagy.rb:97
 module Pagy::NumericHelpers
   include ::Pagy::NumericHelperLoader
 end
@@ -1249,50 +1256,50 @@ class Pagy::Offset < ::Pagy
   # pkg:gem/pagy#lib/pagy/classes/offset/offset.rb:19
   def initialize(**); end
 
-  # pkg:gem/pagy#lib/pagy/classes/offset/offset.rb:37
+  # pkg:gem/pagy#lib/pagy/classes/offset/offset.rb:40
   def count; end
 
-  # pkg:gem/pagy#lib/pagy/classes/offset/offset.rb:37
+  # pkg:gem/pagy#lib/pagy/classes/offset/offset.rb:40
   def from; end
 
-  # pkg:gem/pagy#lib/pagy/classes/offset/offset.rb:37
+  # pkg:gem/pagy#lib/pagy/classes/offset/offset.rb:40
   def in; end
 
-  # pkg:gem/pagy#lib/pagy/classes/offset/offset.rb:37
+  # pkg:gem/pagy#lib/pagy/classes/offset/offset.rb:40
   def last; end
 
-  # pkg:gem/pagy#lib/pagy/classes/offset/offset.rb:37
+  # pkg:gem/pagy#lib/pagy/classes/offset/offset.rb:40
   def next; end
 
-  # pkg:gem/pagy#lib/pagy/classes/offset/offset.rb:37
+  # pkg:gem/pagy#lib/pagy/classes/offset/offset.rb:40
   def offset; end
 
-  # pkg:gem/pagy#lib/pagy/classes/offset/offset.rb:38
+  # pkg:gem/pagy#lib/pagy/classes/offset/offset.rb:41
   def pages; end
 
-  # pkg:gem/pagy#lib/pagy/classes/offset/offset.rb:37
+  # pkg:gem/pagy#lib/pagy/classes/offset/offset.rb:40
   def previous; end
 
-  # pkg:gem/pagy#lib/pagy/classes/offset/offset.rb:40
+  # pkg:gem/pagy#lib/pagy/classes/offset/offset.rb:43
   def records(collection); end
 
-  # pkg:gem/pagy#lib/pagy/classes/offset/offset.rb:37
+  # pkg:gem/pagy#lib/pagy/classes/offset/offset.rb:40
   def to; end
 
   protected
 
   # Called by false in_range?
   #
-  # pkg:gem/pagy#lib/pagy/classes/offset/offset.rb:57
+  # pkg:gem/pagy#lib/pagy/classes/offset/offset.rb:62
   def assign_empty_page_variables; end
 
-  # pkg:gem/pagy#lib/pagy/classes/offset/offset.rb:48
+  # pkg:gem/pagy#lib/pagy/classes/offset/offset.rb:51
   def assign_last; end
 
-  # pkg:gem/pagy#lib/pagy/classes/offset/offset.rb:52
+  # pkg:gem/pagy#lib/pagy/classes/offset/offset.rb:56
   def assign_offset; end
 
-  # pkg:gem/pagy#lib/pagy/classes/offset/offset.rb:46
+  # pkg:gem/pagy#lib/pagy/classes/offset/offset.rb:49
   def offset?; end
 end
 
@@ -1469,6 +1476,9 @@ end
 
 # pkg:gem/pagy#lib/pagy/classes/request.rb:7
 Pagy::Request::MAX_INTEGER_LENGTH = T.let(T.unsafe(nil), Integer)
+
+# pkg:gem/pagy#lib/pagy.rb:37
+Pagy::STRING_KEYS = T.let(T.unsafe(nil), Array)
 
 # pkg:gem/pagy#lib/pagy/classes/offset/search.rb:4
 module Pagy::Search

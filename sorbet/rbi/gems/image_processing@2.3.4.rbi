@@ -219,7 +219,7 @@ ImageProcessing::Pipeline::DEFAULT_FORMAT = T.let(T.unsafe(nil), String)
 #
 # pkg:gem/image_processing#lib/image_processing/processor.rb:3
 class ImageProcessing::Processor
-  # pkg:gem/image_processing#lib/image_processing/processor.rb:49
+  # pkg:gem/image_processing#lib/image_processing/processor.rb:50
   def initialize(accumulator = T.unsafe(nil)); end
 
   # Calls the operation to perform the processing. If the operation is
@@ -227,25 +227,25 @@ class ImageProcessing::Processor
   # operation directly on the accumulator object. This provides a common
   # umbrella above defined macros and direct operations.
   #
-  # pkg:gem/image_processing#lib/image_processing/processor.rb:57
+  # pkg:gem/image_processing#lib/image_processing/processor.rb:58
   def apply_operation(name, *args, &block); end
 
   # Calls the given block with the accumulator object. Useful for when you
   # want to access the accumulator object directly.
   #
-  # pkg:gem/image_processing#lib/image_processing/processor.rb:88
+  # pkg:gem/image_processing#lib/image_processing/processor.rb:89
   def custom(&block); end
 
   class << self
     # Use for processor subclasses to specify the name and the class of their
     # accumulator object (e.g. MiniMagick::Tool or Vips::Image).
     #
-    # pkg:gem/image_processing#lib/image_processing/processor.rb:33
+    # pkg:gem/image_processing#lib/image_processing/processor.rb:34
     def accumulator(name, klass); end
 
     # Delegates to #apply_operation.
     #
-    # pkg:gem/image_processing#lib/image_processing/processor.rb:40
+    # pkg:gem/image_processing#lib/image_processing/processor.rb:41
     def apply_operation(accumulator, _arg1); end
 
     # pkg:gem/image_processing#lib/image_processing/processor.rb:4
@@ -253,7 +253,7 @@ class ImageProcessing::Processor
 
     # Whether the processor supports resizing the image upon loading.
     #
-    # pkg:gem/image_processing#lib/image_processing/processor.rb:45
+    # pkg:gem/image_processing#lib/image_processing/processor.rb:46
     def supports_resize_on_load?; end
   end
 end
@@ -281,7 +281,7 @@ class ImageProcessing::Vips::Processor < ::ImageProcessing::Processor
   # pkg:gem/image_processing#lib/image_processing/vips.rb:169
   def composite(overlay, _mode = T.unsafe(nil), mode: T.unsafe(nil), gravity: T.unsafe(nil), offset: T.unsafe(nil), **); end
 
-  # pkg:gem/image_processing#lib/image_processing/vips.rb:199
+  # pkg:gem/image_processing#lib/image_processing/vips.rb:202
   def remove(*args); end
 
   # Resizes the image to fit within the specified dimensions and fills
@@ -319,13 +319,13 @@ class ImageProcessing::Vips::Processor < ::ImageProcessing::Processor
 
   # make metadata setter methods chainable
   #
-  # pkg:gem/image_processing#lib/image_processing/vips.rb:196
+  # pkg:gem/image_processing#lib/image_processing/vips.rb:199
   def set(*args); end
 
-  # pkg:gem/image_processing#lib/image_processing/vips.rb:197
+  # pkg:gem/image_processing#lib/image_processing/vips.rb:200
   def set_type(*args); end
 
-  # pkg:gem/image_processing#lib/image_processing/vips.rb:198
+  # pkg:gem/image_processing#lib/image_processing/vips.rb:201
   def set_value(*args); end
 
   # Removes edges that match the background color, which defaults to the
@@ -343,30 +343,36 @@ class ImageProcessing::Vips::Processor < ::ImageProcessing::Processor
 
   # Converts the image on disk in various forms into a Vips::Image object.
   #
-  # pkg:gem/image_processing#lib/image_processing/vips.rb:260
+  # pkg:gem/image_processing#lib/image_processing/vips.rb:273
   def convert_to_image(object, name); end
 
   # Hack to allow omitting one dimension.
   #
-  # pkg:gem/image_processing#lib/image_processing/vips.rb:253
+  # pkg:gem/image_processing#lib/image_processing/vips.rb:266
   def default_dimensions(width, height); end
+
+  # Returns where the overlay starts on one side of the image. The center is
+  # rounded like in Vips::Image#gravity.
+  #
+  # pkg:gem/image_processing#lib/image_processing/vips.rb:257
+  def overlay_position(image_length, overlay_length, offset, edge); end
 
   # Resizes the image according to the specified parameters, and sharpens
   # the resulting thumbnail.
   #
-  # pkg:gem/image_processing#lib/image_processing/vips.rb:205
+  # pkg:gem/image_processing#lib/image_processing/vips.rb:208
   def thumbnail(width, height, sharpen: T.unsafe(nil), **options); end
 
   # Returns the background color and alpha for #trim. Defaults to the
   # top-left pixel, and takes the alpha from it when the given background
   # doesn't include it.
   #
-  # pkg:gem/image_processing#lib/image_processing/vips.rb:228
+  # pkg:gem/image_processing#lib/image_processing/vips.rb:231
   def trim_background(background); end
 
   # Returns the smallest box containing both boxes, ignoring empty ones.
   #
-  # pkg:gem/image_processing#lib/image_processing/vips.rb:240
+  # pkg:gem/image_processing#lib/image_processing/vips.rb:243
   def union_box(_arg0, _arg1); end
 
   class << self
@@ -392,7 +398,7 @@ class ImageProcessing::Vips::Processor < ::ImageProcessing::Processor
   end
 end
 
-# pkg:gem/image_processing#lib/image_processing/processor.rb:36
+# pkg:gem/image_processing#lib/image_processing/processor.rb:37
 ImageProcessing::Vips::Processor::ACCUMULATOR_CLASS = Vips::Image
 
 # Default sharpening mask that provides a fast and mild sharpen.
@@ -400,13 +406,13 @@ ImageProcessing::Vips::Processor::ACCUMULATOR_CLASS = Vips::Image
 # pkg:gem/image_processing#lib/image_processing/vips.rb:29
 ImageProcessing::Vips::Processor::SHARPEN_MASK = T.let(T.unsafe(nil), Vips::Image)
 
-# pkg:gem/image_processing#lib/image_processing/vips.rb:276
+# pkg:gem/image_processing#lib/image_processing/vips.rb:289
 module ImageProcessing::Vips::Processor::Utils
   private
 
   # libvips uses various loaders depending on the input format.
   #
-  # pkg:gem/image_processing#lib/image_processing/vips.rb:280
+  # pkg:gem/image_processing#lib/image_processing/vips.rb:293
   def select_valid_loader_options(source_path, options); end
 
   # libvips uses various loaders and savers depending on the input and
@@ -416,18 +422,18 @@ module ImageProcessing::Vips::Processor::Utils
   # loaders/savers, we do some introspection and filter out options that
   # don't exist for a particular loader or saver.
   #
-  # pkg:gem/image_processing#lib/image_processing/vips.rb:297
+  # pkg:gem/image_processing#lib/image_processing/vips.rb:310
   def select_valid_options(operation_name, options); end
 
   # Filters out unknown options for saving images.
   #
-  # pkg:gem/image_processing#lib/image_processing/vips.rb:286
+  # pkg:gem/image_processing#lib/image_processing/vips.rb:299
   def select_valid_saver_options(destination_path, options); end
 
   class << self
     # libvips uses various loaders depending on the input format.
     #
-    # pkg:gem/image_processing#lib/image_processing/vips.rb:280
+    # pkg:gem/image_processing#lib/image_processing/vips.rb:293
     def select_valid_loader_options(source_path, options); end
 
     # libvips uses various loaders and savers depending on the input and
@@ -437,12 +443,12 @@ module ImageProcessing::Vips::Processor::Utils
     # loaders/savers, we do some introspection and filter out options that
     # don't exist for a particular loader or saver.
     #
-    # pkg:gem/image_processing#lib/image_processing/vips.rb:297
+    # pkg:gem/image_processing#lib/image_processing/vips.rb:310
     def select_valid_options(operation_name, options); end
 
     # Filters out unknown options for saving images.
     #
-    # pkg:gem/image_processing#lib/image_processing/vips.rb:286
+    # pkg:gem/image_processing#lib/image_processing/vips.rb:299
     def select_valid_saver_options(destination_path, options); end
   end
 end

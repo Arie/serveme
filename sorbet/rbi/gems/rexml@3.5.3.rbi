@@ -4195,10 +4195,10 @@ class REXML::Parsers::BaseParser
   # pkg:gem/rexml#lib/rexml/parsers/baseparser.rb:672
   def normalize_xml_declaration_encoding(xml_declaration_encoding); end
 
-  # pkg:gem/rexml#lib/rexml/parsers/baseparser.rb:842
+  # pkg:gem/rexml#lib/rexml/parsers/baseparser.rb:846
   def parse_attribute_value_with_equal(name); end
 
-  # pkg:gem/rexml#lib/rexml/parsers/baseparser.rb:861
+  # pkg:gem/rexml#lib/rexml/parsers/baseparser.rb:865
   def parse_attributes(prefixes); end
 
   # pkg:gem/rexml#lib/rexml/parsers/baseparser.rb:689
@@ -4225,7 +4225,7 @@ class REXML::Parsers::BaseParser
   # pkg:gem/rexml#lib/rexml/parsers/baseparser.rb:659
   def record_entity_expansion(delta = T.unsafe(nil)); end
 
-  # pkg:gem/rexml#lib/rexml/parsers/baseparser.rb:828
+  # pkg:gem/rexml#lib/rexml/parsers/baseparser.rb:832
   def scan_quote; end
 
   # pkg:gem/rexml#lib/rexml/parsers/baseparser.rb:762

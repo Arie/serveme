@@ -2749,7 +2749,7 @@ class Regexp::Syntax::Base
 end
 
 # pkg:gem/regexp_parser#lib/regexp_parser/syntax/versions.rb:10
-Regexp::Syntax::CURRENT = Regexp::Syntax::V4_0_0
+Regexp::Syntax::CURRENT = Regexp::Syntax::V4_1_0
 
 # pkg:gem/regexp_parser#lib/regexp_parser/syntax/version_lookup.rb:8
 class Regexp::Syntax::InvalidVersionNameError < ::Regexp::Syntax::SyntaxError
@@ -3047,7 +3047,7 @@ Regexp::Syntax::Token::PosixClass::Type = T.let(T.unsafe(nil), Symbol)
 
 # alias for symmetry between token symbol and Token module name
 #
-# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:809
+# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:828
 Regexp::Syntax::Token::Property = Regexp::Syntax::Token::UnicodeProperty
 
 # pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/quantifier.rb:5
@@ -3115,7 +3115,7 @@ module Regexp::Syntax::Token::UnicodeProperty
   end
 end
 
-# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:73
+# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:75
 Regexp::Syntax::Token::UnicodeProperty::Age = T.let(T.unsafe(nil), Array)
 
 # pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:45
@@ -3157,7 +3157,10 @@ Regexp::Syntax::Token::UnicodeProperty::Age_V3_5_0 = T.let(T.unsafe(nil), Array)
 # pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:71
 Regexp::Syntax::Token::UnicodeProperty::Age_V4_0_0 = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:799
+# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:73
+Regexp::Syntax::Token::UnicodeProperty::Age_V4_1_0 = T.let(T.unsafe(nil), Array)
+
+# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:818
 Regexp::Syntax::Token::UnicodeProperty::All = T.let(T.unsafe(nil), Array)
 
 # pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:18
@@ -3193,170 +3196,179 @@ Regexp::Syntax::Token::UnicodeProperty::CharType_V1_9_0 = T.let(T.unsafe(nil), A
 # pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:14
 Regexp::Syntax::Token::UnicodeProperty::CharType_V2_5_0 = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:152
+# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:154
 Regexp::Syntax::Token::UnicodeProperty::Derived = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:75
+# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:77
 Regexp::Syntax::Token::UnicodeProperty::Derived_V1_9_0 = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:129
+# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:131
 Regexp::Syntax::Token::UnicodeProperty::Derived_V2_0_0 = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:134
+# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:136
 Regexp::Syntax::Token::UnicodeProperty::Derived_V2_4_0 = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:138
+# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:140
 Regexp::Syntax::Token::UnicodeProperty::Derived_V2_5_0 = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:142
+# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:144
 Regexp::Syntax::Token::UnicodeProperty::Derived_V3_5_0 = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:148
+# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:150
 Regexp::Syntax::Token::UnicodeProperty::Derived_V4_0_0 = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:782
+# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:800
 Regexp::Syntax::Token::UnicodeProperty::Emoji = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:752
+# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:770
 Regexp::Syntax::Token::UnicodeProperty::Emoji_V2_5_0 = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:760
+# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:778
 Regexp::Syntax::Token::UnicodeProperty::Emoji_V2_6_0 = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:780
+# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:798
 Regexp::Syntax::Token::UnicodeProperty::Enumerated = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:764
+# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:782
 Regexp::Syntax::Token::UnicodeProperty::Enumerated_V2_4_0 = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:802
+# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:821
 Regexp::Syntax::Token::UnicodeProperty::NonType = T.let(T.unsafe(nil), Symbol)
 
 # pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:16
 Regexp::Syntax::Token::UnicodeProperty::POSIX = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:365
+# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:373
 Regexp::Syntax::Token::UnicodeProperty::Script = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:154
+# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:156
 Regexp::Syntax::Token::UnicodeProperty::Script_V1_9_0 = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:250
+# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:252
 Regexp::Syntax::Token::UnicodeProperty::Script_V1_9_3 = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:256
+# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:258
 Regexp::Syntax::Token::UnicodeProperty::Script_V2_0_0 = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:266
+# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:268
 Regexp::Syntax::Token::UnicodeProperty::Script_V2_2_0 = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:292
+# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:294
 Regexp::Syntax::Token::UnicodeProperty::Script_V2_3_0 = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:301
+# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:303
 Regexp::Syntax::Token::UnicodeProperty::Script_V2_4_0 = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:310
+# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:312
 Regexp::Syntax::Token::UnicodeProperty::Script_V2_5_0 = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:317
+# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:319
 Regexp::Syntax::Token::UnicodeProperty::Script_V2_6_0 = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:327
+# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:329
 Regexp::Syntax::Token::UnicodeProperty::Script_V2_6_2 = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:334
+# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:336
 Regexp::Syntax::Token::UnicodeProperty::Script_V3_1_0 = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:341
+# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:343
 Regexp::Syntax::Token::UnicodeProperty::Script_V3_2_0 = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:351
+# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:353
 Regexp::Syntax::Token::UnicodeProperty::Script_V4_0_0 = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:801
+# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:367
+Regexp::Syntax::Token::UnicodeProperty::Script_V4_1_0 = T.let(T.unsafe(nil), Array)
+
+# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:820
 Regexp::Syntax::Token::UnicodeProperty::Type = T.let(T.unsafe(nil), Symbol)
 
-# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:750
+# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:768
 Regexp::Syntax::Token::UnicodeProperty::UnicodeBlock = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:367
+# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:375
 Regexp::Syntax::Token::UnicodeProperty::UnicodeBlock_V1_9_0 = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:466
+# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:474
 Regexp::Syntax::Token::UnicodeProperty::UnicodeBlock_V2_0_0 = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:594
+# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:602
 Regexp::Syntax::Token::UnicodeProperty::UnicodeBlock_V2_2_0 = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:629
+# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:637
 Regexp::Syntax::Token::UnicodeProperty::UnicodeBlock_V2_3_0 = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:642
+# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:650
 Regexp::Syntax::Token::UnicodeProperty::UnicodeBlock_V2_4_0 = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:656
+# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:664
 Regexp::Syntax::Token::UnicodeProperty::UnicodeBlock_V2_5_0 = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:666
+# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:674
 Regexp::Syntax::Token::UnicodeProperty::UnicodeBlock_V2_6_0 = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:680
+# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:688
 Regexp::Syntax::Token::UnicodeProperty::UnicodeBlock_V2_6_2 = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:692
+# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:700
 Regexp::Syntax::Token::UnicodeProperty::UnicodeBlock_V3_1_0 = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:703
+# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:711
 Regexp::Syntax::Token::UnicodeProperty::UnicodeBlock_V3_2_0 = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:725
+# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:733
 Regexp::Syntax::Token::UnicodeProperty::UnicodeBlock_V3_5_0 = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:729
+# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:737
 Regexp::Syntax::Token::UnicodeProperty::UnicodeBlock_V4_0_0 = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:784
+# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:758
+Regexp::Syntax::Token::UnicodeProperty::UnicodeBlock_V4_1_0 = T.let(T.unsafe(nil), Array)
+
+# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:802
 Regexp::Syntax::Token::UnicodeProperty::V1_9_0 = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:785
+# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:803
 Regexp::Syntax::Token::UnicodeProperty::V1_9_3 = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:786
+# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:804
 Regexp::Syntax::Token::UnicodeProperty::V2_0_0 = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:787
+# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:805
 Regexp::Syntax::Token::UnicodeProperty::V2_2_0 = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:788
+# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:806
 Regexp::Syntax::Token::UnicodeProperty::V2_3_0 = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:789
+# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:807
 Regexp::Syntax::Token::UnicodeProperty::V2_4_0 = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:790
+# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:808
 Regexp::Syntax::Token::UnicodeProperty::V2_5_0 = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:791
+# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:809
 Regexp::Syntax::Token::UnicodeProperty::V2_6_0 = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:792
+# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:810
 Regexp::Syntax::Token::UnicodeProperty::V2_6_2 = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:793
+# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:811
 Regexp::Syntax::Token::UnicodeProperty::V2_6_3 = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:794
+# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:812
 Regexp::Syntax::Token::UnicodeProperty::V3_1_0 = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:795
+# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:813
 Regexp::Syntax::Token::UnicodeProperty::V3_2_0 = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:796
+# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:814
 Regexp::Syntax::Token::UnicodeProperty::V3_5_0 = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:797
+# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:815
 Regexp::Syntax::Token::UnicodeProperty::V4_0_0 = T.let(T.unsafe(nil), Array)
+
+# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:816
+Regexp::Syntax::Token::UnicodeProperty::V4_1_0 = T.let(T.unsafe(nil), Array)
 
 # pkg:gem/regexp_parser#lib/regexp_parser/syntax/version_lookup.rb:14
 class Regexp::Syntax::UnknownSyntaxNameError < ::Regexp::Syntax::SyntaxError
@@ -3412,8 +3424,8 @@ class Regexp::Syntax::V3_5_0 < ::Regexp::Syntax::V3_2_0; end
 # pkg:gem/regexp_parser#lib/regexp_parser/syntax/versions/4.0.0.rb:1
 class Regexp::Syntax::V4_0_0 < ::Regexp::Syntax::V3_5_0; end
 
-# pkg:gem/regexp_parser#lib/regexp_parser/syntax/version_lookup.rb:64
-Regexp::Syntax::V4_0_9 = Regexp::Syntax::V4_0_0
+# pkg:gem/regexp_parser#lib/regexp_parser/syntax/versions/4.1.0.rb:1
+class Regexp::Syntax::V4_1_0 < ::Regexp::Syntax::V4_0_0; end
 
 # pkg:gem/regexp_parser#lib/regexp_parser/syntax/version_lookup.rb:6
 Regexp::Syntax::VERSION_CONST_REGEXP = T.let(T.unsafe(nil), Regexp)

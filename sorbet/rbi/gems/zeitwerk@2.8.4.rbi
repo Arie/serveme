@@ -349,7 +349,7 @@ class Zeitwerk::Loader
 
   private
 
-  # pkg:gem/zeitwerk#lib/zeitwerk/loader.rb:616
+  # pkg:gem/zeitwerk#lib/zeitwerk/loader.rb:620
   def autoload_path_set_by_me_for?(cref); end
 
   # We keep track of autoloaded directories to remove them from the registry
@@ -371,7 +371,7 @@ class Zeitwerk::Loader
   # pkg:gem/zeitwerk#lib/zeitwerk/loader.rb:31
   def autoloads; end
 
-  # pkg:gem/zeitwerk#lib/zeitwerk/loader.rb:598
+  # pkg:gem/zeitwerk#lib/zeitwerk/loader.rb:602
   def define_autoload(cref, abspath); end
 
   # Scans `dir` and sets autoloads in `mod` for the constants its contents are
@@ -426,19 +426,19 @@ class Zeitwerk::Loader
   # `dir` is the directory that would have autovivified a namespace. `file` is
   # the file where we've found the namespace is explicitly defined.
   #
-  # pkg:gem/zeitwerk#lib/zeitwerk/loader.rb:585
+  # pkg:gem/zeitwerk#lib/zeitwerk/loader.rb:589
   def promote_namespace_from_implicit_to_explicit(dir:, file:, cref:); end
 
-  # pkg:gem/zeitwerk#lib/zeitwerk/loader.rb:649
+  # pkg:gem/zeitwerk#lib/zeitwerk/loader.rb:653
   def raise_if_conflicting_root_dir(root_dir); end
 
-  # pkg:gem/zeitwerk#lib/zeitwerk/loader.rb:625
+  # pkg:gem/zeitwerk#lib/zeitwerk/loader.rb:629
   def register_explicit_namespace(cref); end
 
-  # pkg:gem/zeitwerk#lib/zeitwerk/loader.rb:635
+  # pkg:gem/zeitwerk#lib/zeitwerk/loader.rb:639
   def register_inception(cref, abspath); end
 
-  # pkg:gem/zeitwerk#lib/zeitwerk/loader.rb:659
+  # pkg:gem/zeitwerk#lib/zeitwerk/loader.rb:663
   def run_on_unload_callbacks(cref, value, abspath); end
 
   # pkg:gem/zeitwerk#lib/zeitwerk/loader.rb:377
@@ -463,16 +463,16 @@ class Zeitwerk::Loader
   # pkg:gem/zeitwerk#lib/zeitwerk/loader.rb:75
   def to_unload; end
 
-  # pkg:gem/zeitwerk#lib/zeitwerk/loader.rb:666
+  # pkg:gem/zeitwerk#lib/zeitwerk/loader.rb:670
   def unload_autoload(cref); end
 
-  # pkg:gem/zeitwerk#lib/zeitwerk/loader.rb:672
+  # pkg:gem/zeitwerk#lib/zeitwerk/loader.rb:676
   def unload_cref(cref); end
 
-  # pkg:gem/zeitwerk#lib/zeitwerk/loader.rb:630
+  # pkg:gem/zeitwerk#lib/zeitwerk/loader.rb:634
   def unregister_explicit_namespaces; end
 
-  # pkg:gem/zeitwerk#lib/zeitwerk/loader.rb:641
+  # pkg:gem/zeitwerk#lib/zeitwerk/loader.rb:645
   def unregister_inceptions; end
 
   # pkg:gem/zeitwerk#lib/zeitwerk/loader.rb:521
@@ -832,21 +832,21 @@ Zeitwerk::Loader::Config::UNDEFINED = T.let(T.unsafe(nil), Object)
 
 # @private
 #
-# pkg:gem/zeitwerk#lib/zeitwerk/loader/constant_path_validator.rb:2
+# pkg:gem/zeitwerk#lib/zeitwerk/loader/constant_path_validator.rb:4
 class Zeitwerk::Loader::ConstantPathValidator
   # Technically, this validation works with symbols, but API boundary restricts
   # input to strings, so we assume strings, and we test strings.
   #
-  # pkg:gem/zeitwerk#lib/zeitwerk/loader/constant_path_validator.rb:10
+  # pkg:gem/zeitwerk#lib/zeitwerk/loader/constant_path_validator.rb:12
   def validate!(possible_cpath); end
 end
 
 # :nodoc
 #
-# pkg:gem/zeitwerk#lib/zeitwerk/loader/constant_path_validator.rb:3
+# pkg:gem/zeitwerk#lib/zeitwerk/loader/constant_path_validator.rb:5
 module Zeitwerk::Loader::ConstantPathValidator::CNAME_VALIDATOR; end
 
-# pkg:gem/zeitwerk#lib/zeitwerk/loader/eager_load.rb:1
+# pkg:gem/zeitwerk#lib/zeitwerk/loader/eager_load.rb:3
 module Zeitwerk::Loader::EagerLoad
   # Eager loads all files in the root directories, recursively. Files do not
   # need to be in `$LOAD_PATH`, absolute file names are used.
@@ -855,13 +855,13 @@ module Zeitwerk::Loader::EagerLoad
   # files and directories with `do_not_eager_load`, and that can be overridden
   # passing `force: true`.
   #
-  # pkg:gem/zeitwerk#lib/zeitwerk/loader/eager_load.rb:10
+  # pkg:gem/zeitwerk#lib/zeitwerk/loader/eager_load.rb:12
   def eager_load(force: T.unsafe(nil)); end
 
-  # pkg:gem/zeitwerk#lib/zeitwerk/loader/eager_load.rb:33
+  # pkg:gem/zeitwerk#lib/zeitwerk/loader/eager_load.rb:35
   def eager_load_dir(path); end
 
-  # pkg:gem/zeitwerk#lib/zeitwerk/loader/eager_load.rb:74
+  # pkg:gem/zeitwerk#lib/zeitwerk/loader/eager_load.rb:76
   def eager_load_namespace(mod); end
 
   # Loads the given Ruby file.
@@ -871,7 +871,7 @@ module Zeitwerk::Loader::EagerLoad
   # The method is implemented as `constantize` for files, in a sense, to be able
   # to descend orderly and make sure the file is loadable.
   #
-  # pkg:gem/zeitwerk#lib/zeitwerk/loader/eager_load.rb:116
+  # pkg:gem/zeitwerk#lib/zeitwerk/loader/eager_load.rb:118
   def load_file(path); end
 
   private
@@ -879,13 +879,13 @@ module Zeitwerk::Loader::EagerLoad
   # The caller is responsible for making sure `namespace` is the namespace that
   # corresponds to `dir`.
   #
-  # pkg:gem/zeitwerk#lib/zeitwerk/loader/eager_load.rb:162
+  # pkg:gem/zeitwerk#lib/zeitwerk/loader/eager_load.rb:164
   def actual_eager_load_dir(dir, namespace, force: T.unsafe(nil)); end
 
   # In order to invoke this method, the caller has to ensure `child` is a
   # strict namespace descendant of `root_namespace`.
   #
-  # pkg:gem/zeitwerk#lib/zeitwerk/loader/eager_load.rb:193
+  # pkg:gem/zeitwerk#lib/zeitwerk/loader/eager_load.rb:195
   def eager_load_child_namespace(child, child_name, root_dir, root_namespace); end
 end
 
@@ -948,7 +948,7 @@ class Zeitwerk::Loader::FileSystem
 
   # Available in Ruby 4.1.
   #
-  # pkg:gem/zeitwerk#lib/zeitwerk/loader/file_system.rb:198
+  # pkg:gem/zeitwerk#lib/zeitwerk/loader/file_system.rb:180
   def each_ruby_file_or_directory(dir); end
 
   # Looks for a Ruby file using breadth-first search. This type of search is
@@ -973,9 +973,9 @@ end
 # pkg:gem/zeitwerk#lib/zeitwerk/error.rb:14
 class Zeitwerk::NameError < ::NameError; end
 
-# pkg:gem/zeitwerk#lib/zeitwerk/null_inflector.rb:1
+# pkg:gem/zeitwerk#lib/zeitwerk/null_inflector.rb:3
 class Zeitwerk::NullInflector
-  # pkg:gem/zeitwerk#lib/zeitwerk/null_inflector.rb:3
+  # pkg:gem/zeitwerk#lib/zeitwerk/null_inflector.rb:5
   def camelize(basename, _abspath); end
 end
 
@@ -1051,27 +1051,27 @@ module Zeitwerk::Registry
   end
 end
 
-# pkg:gem/zeitwerk#lib/zeitwerk/registry/autoloads.rb:2
+# pkg:gem/zeitwerk#lib/zeitwerk/registry/autoloads.rb:4
 class Zeitwerk::Registry::Autoloads
-  # pkg:gem/zeitwerk#lib/zeitwerk/registry/autoloads.rb:4
+  # pkg:gem/zeitwerk#lib/zeitwerk/registry/autoloads.rb:6
   def initialize; end
 
-  # pkg:gem/zeitwerk#lib/zeitwerk/registry/autoloads.rb:34
+  # pkg:gem/zeitwerk#lib/zeitwerk/registry/autoloads.rb:36
   def clear; end
 
-  # pkg:gem/zeitwerk#lib/zeitwerk/registry/autoloads.rb:29
+  # pkg:gem/zeitwerk#lib/zeitwerk/registry/autoloads.rb:31
   def empty?; end
 
-  # pkg:gem/zeitwerk#lib/zeitwerk/registry/autoloads.rb:9
+  # pkg:gem/zeitwerk#lib/zeitwerk/registry/autoloads.rb:11
   def register(abspath, loader); end
 
-  # pkg:gem/zeitwerk#lib/zeitwerk/registry/autoloads.rb:14
+  # pkg:gem/zeitwerk#lib/zeitwerk/registry/autoloads.rb:16
   def registered?(path); end
 
-  # pkg:gem/zeitwerk#lib/zeitwerk/registry/autoloads.rb:19
+  # pkg:gem/zeitwerk#lib/zeitwerk/registry/autoloads.rb:21
   def unregister(abspath); end
 
-  # pkg:gem/zeitwerk#lib/zeitwerk/registry/autoloads.rb:24
+  # pkg:gem/zeitwerk#lib/zeitwerk/registry/autoloads.rb:26
   def unregister_loader(loader); end
 end
 
@@ -1123,42 +1123,42 @@ end
 # to know if a given cpath is an inception globally. This is what this
 # registry is for.
 #
-# pkg:gem/zeitwerk#lib/zeitwerk/registry/inceptions.rb:5
+# pkg:gem/zeitwerk#lib/zeitwerk/registry/inceptions.rb:7
 class Zeitwerk::Registry::Inceptions
-  # pkg:gem/zeitwerk#lib/zeitwerk/registry/inceptions.rb:7
+  # pkg:gem/zeitwerk#lib/zeitwerk/registry/inceptions.rb:9
   def initialize; end
 
-  # pkg:gem/zeitwerk#lib/zeitwerk/registry/inceptions.rb:27
+  # pkg:gem/zeitwerk#lib/zeitwerk/registry/inceptions.rb:29
   def clear; end
 
-  # pkg:gem/zeitwerk#lib/zeitwerk/registry/inceptions.rb:12
+  # pkg:gem/zeitwerk#lib/zeitwerk/registry/inceptions.rb:14
   def register(cref, abspath); end
 
-  # pkg:gem/zeitwerk#lib/zeitwerk/registry/inceptions.rb:17
+  # pkg:gem/zeitwerk#lib/zeitwerk/registry/inceptions.rb:19
   def registered?(cref); end
 
-  # pkg:gem/zeitwerk#lib/zeitwerk/registry/inceptions.rb:22
+  # pkg:gem/zeitwerk#lib/zeitwerk/registry/inceptions.rb:24
   def unregister(cref); end
 end
 
-# pkg:gem/zeitwerk#lib/zeitwerk/registry/loaders.rb:2
+# pkg:gem/zeitwerk#lib/zeitwerk/registry/loaders.rb:4
 class Zeitwerk::Registry::Loaders
-  # pkg:gem/zeitwerk#lib/zeitwerk/registry/loaders.rb:4
+  # pkg:gem/zeitwerk#lib/zeitwerk/registry/loaders.rb:6
   def initialize; end
 
-  # pkg:gem/zeitwerk#lib/zeitwerk/registry/loaders.rb:29
+  # pkg:gem/zeitwerk#lib/zeitwerk/registry/loaders.rb:31
   def clear; end
 
-  # pkg:gem/zeitwerk#lib/zeitwerk/registry/loaders.rb:9
+  # pkg:gem/zeitwerk#lib/zeitwerk/registry/loaders.rb:11
   def each(&block); end
 
-  # pkg:gem/zeitwerk#lib/zeitwerk/registry/loaders.rb:14
+  # pkg:gem/zeitwerk#lib/zeitwerk/registry/loaders.rb:16
   def register(loader); end
 
-  # pkg:gem/zeitwerk#lib/zeitwerk/registry/loaders.rb:24
+  # pkg:gem/zeitwerk#lib/zeitwerk/registry/loaders.rb:26
   def registered?(loader); end
 
-  # pkg:gem/zeitwerk#lib/zeitwerk/registry/loaders.rb:19
+  # pkg:gem/zeitwerk#lib/zeitwerk/registry/loaders.rb:21
   def unregister(loader); end
 end
 

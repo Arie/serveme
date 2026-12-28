@@ -5060,25 +5060,25 @@ class RBS::MethodType
   # pkg:gem/rbs#lib/rbs/method_type.rb:7
   def block; end
 
-  # pkg:gem/rbs#lib/rbs/method_type.rb:86
+  # pkg:gem/rbs#lib/rbs/method_type.rb:84
   def each_type(&block); end
 
-  # pkg:gem/rbs#lib/rbs/method_type.rb:59
+  # pkg:gem/rbs#lib/rbs/method_type.rb:57
   def free_variables(set = T.unsafe(nil)); end
 
-  # pkg:gem/rbs#lib/rbs/method_type.rb:127
+  # pkg:gem/rbs#lib/rbs/method_type.rb:125
   def has_classish_type?; end
 
-  # pkg:gem/rbs#lib/rbs/method_type.rb:123
+  # pkg:gem/rbs#lib/rbs/method_type.rb:121
   def has_self_type?; end
 
   # pkg:gem/rbs#lib/rbs/method_type.rb:8
   def location; end
 
-  # pkg:gem/rbs#lib/rbs/method_type.rb:65
+  # pkg:gem/rbs#lib/rbs/method_type.rb:63
   def map_type(&block); end
 
-  # pkg:gem/rbs#lib/rbs/method_type.rb:74
+  # pkg:gem/rbs#lib/rbs/method_type.rb:72
   def map_type_bound(&block); end
 
   # pkg:gem/rbs#lib/rbs/method_type.rb:33
@@ -5087,22 +5087,22 @@ class RBS::MethodType
   # pkg:gem/rbs#lib/rbs/method_type.rb:24
   def to_json(state = T.unsafe(nil)); end
 
-  # pkg:gem/rbs#lib/rbs/method_type.rb:100
+  # pkg:gem/rbs#lib/rbs/method_type.rb:98
   def to_s; end
 
   # pkg:gem/rbs#lib/rbs/method_type.rb:6
   def type; end
 
-  # pkg:gem/rbs#lib/rbs/method_type.rb:119
+  # pkg:gem/rbs#lib/rbs/method_type.rb:117
   def type_param_names; end
 
   # pkg:gem/rbs#lib/rbs/method_type.rb:5
   def type_params; end
 
-  # pkg:gem/rbs#lib/rbs/method_type.rb:50
+  # pkg:gem/rbs#lib/rbs/method_type.rb:48
   def update(type_params: T.unsafe(nil), type: T.unsafe(nil), block: T.unsafe(nil), location: T.unsafe(nil)); end
 
-  # pkg:gem/rbs#lib/rbs/method_type.rb:131
+  # pkg:gem/rbs#lib/rbs/method_type.rb:129
   def with_nonreturn_void?; end
 end
 

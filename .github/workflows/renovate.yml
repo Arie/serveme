@@ -63,7 +63,7 @@ jobs:
         env:
           LOG_LEVEL: ${{ inputs.log-level || 'debug' }}
         with:
-          renovate-version: 44.175.0
+          renovate-version: 45.43.5
           configurationFile: .github/renovate-global.json5
           token: ${{ steps.app-token.outputs.token }}
 

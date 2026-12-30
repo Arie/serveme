@@ -13,7 +13,7 @@ class SdrResolver
 
   sig { params(input: T.untyped).void }
   def initialize(input)
-    @original = T.let(input.to_s, String)
+    @original = T.let(input.to_s.strip, String)
   end
 
   sig { returns(T.nilable(Result)) }

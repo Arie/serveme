@@ -24,6 +24,12 @@ describe SdrResolver do
       expect(result.connect_string).to eq('connect 169.254.1.2:12345; password "foo"')
     end
 
+    it 'ignores whitespace around a pasted connect string' do
+      result = SdrResolver.resolve(' connect 176.9.138.143:27015; password foo ')
+
+      expect(result.connect_string).to eq('connect 169.254.1.2:12345; password foo')
+    end
+
     it 'prefers the current reservation SDR details over the server defaults' do
       create :reservation, server: server, sdr_ip: '10.0.0.1', sdr_port: '54321',
                            starts_at: 1.minute.ago, ends_at: 1.hour.from_now

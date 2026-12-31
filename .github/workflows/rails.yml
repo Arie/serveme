@@ -143,6 +143,10 @@ jobs:
           version: 2026.12.9
           install_args: rust
 
+      # The runner's rustup installs the minimal profile.
+      - name: Add rustfmt and clippy
+        run: rustup component add rustfmt clippy
+
       - name: Check formatting
         run: cargo fmt --check
 

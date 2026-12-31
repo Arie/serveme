@@ -24,7 +24,7 @@
               - if user.groups.any?
                 - user.groups.each do |group|
                   - group_user = user.group_users.find_by(group: group)
-                  - badge_class = case group.name; when "Donator"; "v2-badge-success"; when "Admin"; "v2-badge-danger"; when "League admin"; "v2-badge-gold"; when "Streamer"; "v2-badge-info"; when "Trusted API"; "v2-badge-info"; else; ""; end
+                  - badge_class = { "Donator" => "v2-badge-success", "Admin" => "v2-badge-danger", "League admin" => "v2-badge-gold", "Streamer" => "v2-badge-info", "Trusted API" => "v2-badge-info" }.fetch(group.name, "")
                   %span{class: "v2-badge #{badge_class} mr-1 mb-1", title: group_user&.expires_at ? "Expires: #{l(group_user.expires_at, format: :long)}" : "Permanent"}
                     = group.name
               - else
@@ -42,13 +42,13 @@
             %td.text-center.font-mono
               - if params[:group_id].to_i == Group.donator_group.id
                 - if @last_donation_dates[user.id]
-                  %span{title: l(@last_donation_dates[user.id], format: :long), data: {toggle: "tooltip"}}
+                  %span{title: l(@last_donation_dates[user.id], format: :long), data: { toggle: "tooltip" }}
                     = time_ago_in_words(@last_donation_dates[user.id]) + " ago"
                 - else
                   %span.text-faint Never
               - else
                 - if @last_sign_in_dates[user.id]
-                  %span{title: l(@last_sign_in_dates[user.id], format: :long), data: {toggle: "tooltip"}}
+                  %span{title: l(@last_sign_in_dates[user.id], format: :long), data: { toggle: "tooltip" }}
                     = time_ago_in_words(@last_sign_in_dates[user.id]) + " ago"
                 - else
                   %span.text-faint Never

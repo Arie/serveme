@@ -29,22 +29,7 @@
 
     - if au_system?
       .v2-card.v2-prose.max-w-2xl
-        %p
-          What do you get with premium?
-
-        = render "shared/perks"
-
-        %p#perks
-          We use the money for the following things:
-          %ul
-            %li
-              Pay
-              = link_to("for the servers", server_providers_path)
-            %li Pay for the hosting of the site
-            %li Fund additional gameservers
-
-        %p
-          Premium status is site-specific, so you either pay for serveme.tf, na.serveme.tf, sea.serveme.tf or au.serveme.tf, make sure you're on the right site before paying.
+        = render "premium_info"
 
         %p
           Get
@@ -60,22 +45,7 @@
           = render 'form'
 
         .v2-card.v2-prose
-          %p
-            What do you get with premium?
-
-          = render "shared/perks"
-
-          %p#perks
-            We use the money for the following things:
-            %ul
-              %li
-                Pay
-                = link_to("for the servers", server_providers_path)
-              %li Pay for the hosting of the site
-              %li Fund additional gameservers
-
-          %p
-            Premium status is site-specific, so you either pay for serveme.tf, na.serveme.tf, sea.serveme.tf or au.serveme.tf, make sure you're on the right site before paying.
+          = render "premium_info"
 
           %p
             You can also

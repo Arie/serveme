@@ -736,3 +736,18 @@ tr.table-danger, .table-danger > td { background-color: color-mix(in oklab, var(
     clip-path: inset(0 -100vmax);
   }
 }
+
+/* Layout rules that used to be inline styles. */
+.scroll-600 { max-height: 600px; overflow: auto; }
+.scroll-400 { max-height: 400px; overflow: auto; }
+.clickable-row { cursor: pointer; }
+.icon-cell { width: 30px; }
+.cloud-countdown { height: 46.5px; }
+.cloud-countdown-bar { height: 24px; border-radius: 4px; overflow: hidden; }
+.progress.zip-download-progress { height: 20px; }
+.zip-download-track { position: relative; width: 100%; height: 100%; }
+.progress-bar.zip-download-fill { position: absolute; top: 0; left: 0; height: 100%; }
+.zip-download-label { position: absolute; top: 0; left: 0; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; }
+.server-monitor #loading-indicator { padding: 2rem; }
+.server-monitor #main-content { display: none; }
+.server-monitor .chart-container { position: relative; height: 300px; }

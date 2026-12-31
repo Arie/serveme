@@ -39,6 +39,7 @@
       .log-status-bar
         - if @total_lines > 0
           .log-progress-container{data: { virtual_log_target: "progressContainer" }}
+            -# haml-lint:disable InlineStyles
             .log-progress-bar{data: { virtual_log_target: "progressBar" }, style: "width: 100%"}
             .log-progress-position{data: { virtual_log_target: "progressPosition" }, style: "left: 0%"}
             .log-progress-tooltip{data: { virtual_log_target: "progressTooltip" }}

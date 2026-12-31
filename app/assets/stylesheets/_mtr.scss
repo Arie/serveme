@@ -14,6 +14,11 @@
   .mtr-faint { color: var(--mtr-faint); }
   .mtr-small { font-size: 0.75rem; }
   .mtr-mono { font-family: var(--font-mono, ui-monospace, monospace); font-size: 0.8rem; }
+  .mtr-target { font-size: inherit; }
+  .mtr-bad { color: var(--mtr-bad); }
+  .mtr-head { gap: 1rem; }
+  .mtr-actions { gap: 0.5rem; }
+  .mtr-section-title { margin-top: 1.25rem; }
 
   .sev-none { --sev: var(--mtr-ok); }
   .sev-warn { --sev: var(--mtr-warn); }

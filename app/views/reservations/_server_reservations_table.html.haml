@@ -36,8 +36,9 @@
                     next_start_formatted = I18n.l(next_start, format: :datepicker)
                     next_end_formatted = I18n.l(next_end, format: :datepicker)
                     text = "#{r}"
+                  -# haml-lint:disable InlineStyles
                   .progress.gantt{style: "left: #{minutes_from_starts_at}px; width: #{duration}px", data: { container: "body", toggle: "tooltip", placement: "top", next_start: next_start_formatted, next_end: next_end_formatted, server_id: r.server_id }, title: text}
-                    .progress-bar{role: "progressbar", style: "width: 100%"}
+                    .progress-bar.w-100{role: "progressbar"}
                       = time
 
 .row.mb-3

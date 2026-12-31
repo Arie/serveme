@@ -92,14 +92,18 @@
       %h3 Current Players
       %table.table.table-hover.table-bordered.table-striped
         %colgroup
-          %col{style: "width: 25%; max-width: 200px;"}
-          %col{style: "width: 20%;"}
-          %col{style: "width: 15%;"}
-          %col{style: "width: 15%;"}
-          %col{style: "width: 12.5%;"}
-          %col{style: "width: 12.5%;"}
+          %col.col-player
+          %col.col-country
+          %col.col-stat
+          %col.col-stat
+          %col.col-small
+          %col.col-small
         %style
           :css
+            .col-player { width: 25%; max-width: 200px; }
+            .col-country { width: 20%; }
+            .col-stat { width: 15%; }
+            .col-small { width: 12.5%; }
             .table td:first-child {
               max-width: 200px;
               overflow: hidden;

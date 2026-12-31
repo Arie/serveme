@@ -16,6 +16,7 @@
 
     .col-lg-7
       .progress.progress-striped
+        -# haml-lint:disable InlineStyles
         .progress-bar{class: "progress-bar progress-bar-striped bg-#{bar_class}", role: "progressbar", style: "width: #{[ goal_percentage, 100 ].min}%"}
           %strong #{goal_percentage} %
 

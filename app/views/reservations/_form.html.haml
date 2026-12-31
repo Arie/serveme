@@ -141,4 +141,5 @@
                       %td= docker_host.hostname
                       %td.ping Checking...
           .mt-3
+            -# haml-lint:disable InlineStyles
             %canvas{data: { ping_target: "chart" }, style: "width: 100%; height: 200px;"}

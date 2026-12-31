@@ -1,11 +1,11 @@
 - content_for(:title) { "Server Monitoring" }
 %h1.v2-page-title.my-6 Server Real-time Monitoring
 
-%div{data: { controller: "server-monitor", server_monitor_servers_value: @servers_json, server_monitor_preselected_server_id_value: @preselected_server_id }}
-  .text-center.text-muted#loading-indicator{style: "padding: 2rem;"}
+.server-monitor{data: { controller: "server-monitor", server_monitor_servers_value: @servers_json, server_monitor_preselected_server_id_value: @preselected_server_id }}
+  .text-center.text-muted#loading-indicator
     Loading server monitoring interface...
 
-  #main-content{style: "display: none;"}
+  #main-content
     .v2-card.mb-4
       = form_with url: "#" do |f|
         .form-group
@@ -30,19 +30,19 @@
     %div{class: "grid md:grid-cols-2 gap-4"}
       .v2-card
         %h4.mb-2 Server FPS
-        .chart-container{style: "position: relative; height: 300px;"}
+        .chart-container
           %canvas{data: { "server-monitor-target": "fpsChart" }}
       .v2-card
         %h4.mb-2 Player Pings (ms)
-        .chart-container{style: "position: relative; height: 300px;"}
+        .chart-container
           %canvas{data: { "server-monitor-target": "pingChart" }}
       .v2-card
         %h4.mb-2 Network Traffic (KB/s)
-        .chart-container{style: "position: relative; height: 300px;"}
+        .chart-container
           %canvas{data: { "server-monitor-target": "networkChart" }}
       .v2-card
         %h4.mb-2 Player Loss (%)
-        .chart-container{style: "position: relative; height: 300px;"}
+        .chart-container
           %canvas{data: { "server-monitor-target": "lossChart" }}
 
 :javascript

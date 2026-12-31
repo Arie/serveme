@@ -29,13 +29,14 @@
           - if run.status == "running"
             .mtr-muted.mtr-small cycle #{[ run.cycles_seen, trace.cycles ].min} / #{trace.cycles}
             .mtr-progress
+              -# haml-lint:disable InlineStyles
               %span{style: "width: #{[ run.cycles_seen * 100 / trace.cycles, 100 ].min}%"}
           - elsif run.error.present? && final
-            .mtr-small{style: "color: var(--mtr-bad)"}= run.status
+            .mtr-small.mtr-bad= run.status
 
     - with_hops = trace.runs.select { |r| r.hops.any? }
     - if with_hops.any?
-      %h5{class: mtr_ui(:title), style: "margin-top: 1.25rem"}
+      %h5.mtr-section-title{class: mtr_ui(:title)}
         %i.fa.fa-random
         Paths compared
       - with_hops.each do |run|

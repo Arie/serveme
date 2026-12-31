@@ -75,6 +75,7 @@
                     - if hop.avg
                       - style = mtr_range_style(hop, scale)
                       .mtr-range{title: "best #{mtr_ms(hop.best)} · avg #{mtr_ms(hop.avg)} · worst #{mtr_ms(hop.worst)} ms"}
+                        -# haml-lint:disable InlineStyles
                         .span{style: style[:span]}
                         .avg{style: style[:avg]}
       - if run.finished?

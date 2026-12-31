@@ -1,2 +1,3 @@
 .chart{data: { controller: "barchart", barchart_chart_data_value: (@chart_data || Statistic.reserved_hours_per_month_chart_data).to_json }}
+  -# haml-lint:disable InlineStyles
   %canvas{data: { barchart_target: "myChart" }, style: "height: 250px; width: 100%"}

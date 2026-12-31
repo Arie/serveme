@@ -41,6 +41,7 @@
       than the canvas behind it, so at 0% the meter vanished into the page
       instead of reading as an empty control. See DESIGN.md, The Visible Track Rule.
     %div{class: "relative h-2.5 grow rounded-pill bg-elevated overflow-hidden border border-line shadow-[inset_0_1px_2px_var(--color-shadow-surface)]", role: "progressbar", "aria-valuenow": pct, "aria-valuemin": 0, "aria-valuemax": 100, "aria-label": "Monthly funding"}
+      -# haml-lint:disable InlineStyles
       %div{class: "h-full rounded-pill #{fill_class}", style: "width: #{width}%"}
     %p.font-mono.whitespace-nowrap
       %span.text-ink.font-semibold #{unit}#{raised}

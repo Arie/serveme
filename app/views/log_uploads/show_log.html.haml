@@ -24,12 +24,14 @@
           -# Lines container - pre-rendered with initial lines for non-JS fallback
           .virtual-log-lines{data: { virtual_log_target: "linesContainer" }}
             - @initial_lines&.each_with_index do |line, idx|
+              -# haml-lint:disable InlineStyles
               .virtual-line{style: "position: absolute; top: #{(@initial_start_index + idx) * 24}px; left: 0; right: 0;"}
                 = render partial: "reservations/log_line", locals: { log_line: line, skip_sanitization: @skip_sanitization }
 
       .log-status-bar
         - if @total_lines > 0
           .log-progress-container{data: { virtual_log_target: "progressContainer" }}
+            -# haml-lint:disable InlineStyles
             .log-progress-bar{data: { virtual_log_target: "progressBar" }, style: "width: 100%"}
             .log-progress-position{data: { virtual_log_target: "progressPosition" }, style: "left: 0%"}
             .log-progress-tooltip{data: { virtual_log_target: "progressTooltip" }}

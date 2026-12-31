@@ -18,5 +18,5 @@
             = log.created_at.to_fs(:short)
             - if log.exit_status
               = " · exit #{log.exit_status}"
-        %pre{class: "v2-inset mt-2 mb-0 p-2 text-[0.9375rem] font-mono", style: "max-height: 400px; overflow: auto;"}
+        %pre.scroll-400{class: "v2-inset mt-2 mb-0 p-2 text-[0.9375rem] font-mono"}
           = log.output.presence || "(no output)"

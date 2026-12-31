@@ -42,6 +42,7 @@
       - state = available.positive? ? "success" : "danger"
       %div{class: "flex items-center justify-between gap-4 px-4 py-3.5 #{'border-t border-line-soft' if index.positive?}"}
         %dt.flex.items-center.gap-2.text-muted
+          -# haml-lint:disable InlineStyles
           %span{class: "inline-block w-1.5 h-1.5 rounded-pill shrink-0", style: "background: var(--color-#{state})", "aria-hidden": "true"}
           = row[:label]
           - if row[:premium]

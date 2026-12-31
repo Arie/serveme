@@ -57,7 +57,7 @@
               - if league[:removed_maps].any?
                 %br
                 %small{class: "text-danger font-mono"}
-                  - # {league[:removed_maps].join(', ')}
+                  \- #{league[:removed_maps].join(', ')}
 
       - if @diff[:added_leagues].empty? && @diff[:removed_leagues].empty? && @diff[:modified_leagues].empty?
         %p{class: "text-muted"} No changes detected

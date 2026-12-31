@@ -3,7 +3,7 @@
 
 .card.text-white.bg-primary
   .card-body
-    = simple_form_for(order, data: { turbo: false }) do |f|
+    = simple_form_for(order, data: { turbo: false, stripe_key: STRIPE_PUBLISHABLE_KEY, stripe_return_url: stripe_return_orders_url }) do |f|
       .row
         .col-md-12
           %h5 Product

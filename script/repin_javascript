@@ -1,0 +1,64 @@
+#!/usr/bin/env ruby
+# typed: false
+# frozen_string_literal: true
+
+# Downloads the packages in vendor/javascript again at the versions in
+# config/importmap.rb. Unlike `bin/importmap pin` it never changes a version,
+# and it brings along the chunks a package imports.
+require "net/http"
+require "pathname"
+
+ROOT = Pathname.new(__dir__).parent
+IMPORTMAP = ROOT.join("config/importmap.rb")
+VENDOR = ROOT.join("vendor/javascript")
+CHUNK_IMPORT = /(?:from|import)\s*["']([^"'\n]+)["']/
+
+def download(url)
+  response = Net::HTTP.get_response(URI(url))
+  raise "#{url}: HTTP #{response.code}" unless response.is_a?(Net::HTTPOK)
+
+  response.body.force_encoding("UTF-8").gsub(%r{^//# sourceMappingURL=.*\n?}, "")
+end
+
+def relative_imports(source)
+  source.scan(CHUNK_IMPORT).flatten.grep(%r{\A(\.\.?)?/})
+end
+
+importmap = IMPORTMAP.read
+files = {}
+
+importmap.scan(/^pin "([^"]+)".*# @(\S+)$/).each do |package, version|
+  filename = "#{package.gsub('/', '--')}.js"
+  # The first line of a vendored file says where it came from.
+  current_url = VENDOR.join(filename).readlines.first[/downloaded from (\S+)/, 1]
+  url = current_url.sub(/#{Regexp.escape(package)}@[^\/]+/) { "#{package}@#{version}" }
+
+  package_root = url[/\A.*#{Regexp.escape(package)}@[^\/]+/]
+  chunk_pins = []
+  queue = [ [ url, filename ] ]
+  until queue.empty?
+    file_url, file = queue.shift
+    source = download(file_url)
+    files[file] = "// #{package}@#{version} downloaded from #{file_url}\n\n#{source}"
+
+    relative_imports(source).each do |import|
+      chunk_url = URI.join(file_url, import).to_s
+      chunk = chunk_url.delete_prefix("#{package_root}/_/")
+      raise "#{file_url} imports #{import}, which can't be pinned" if chunk == chunk_url || chunk.include?("/")
+
+      chunk_file = "#{filename.delete_suffix('.js')}--#{chunk}"
+      next if files.key?(chunk_file) || queue.any? { |_, queued| queued == chunk_file }
+
+      chunk_pins << %(pin "/_/#{chunk}", to: "#{chunk_file}"\n)
+      queue << [ chunk_url, chunk_file ]
+    end
+  end
+
+  importmap = importmap.gsub(%r{^pin "/_/[^"]+", to: "#{Regexp.escape(filename.delete_suffix('.js'))}--.*\n}, "")
+  importmap = importmap.sub(/^pin "#{Regexp.escape(package)}".*\n/) { |pin| pin + chunk_pins.join }
+  puts "#{package}@#{version}"
+end
+
+VENDOR.glob("*.js").each(&:delete)
+files.each { |file, source| VENDOR.join(file).write(source) }
+IMPORTMAP.write(importmap)

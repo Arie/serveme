@@ -1,3 +1,4 @@
+var stripe;
 var elements;
 var expressCheckoutElement;
 var cardElement;
@@ -14,7 +15,7 @@ jQuery(document).on('turbo:load', function() {
   if (orderForm().length === 0) return;
 
   if (!stripeInitialized) {
-    initializeStripeElements();
+    whenStripeLoaded(initializeStripeElements);
     stripeInitialized = true;
   }
 
@@ -72,9 +73,20 @@ jQuery(document).on('turbo:load', function() {
     }
   });
 
+  // Turbo doesn't wait for scripts in the head, so turbo:load can come first.
+  function whenStripeLoaded(callback) {
+    if (window.Stripe) {
+      callback();
+    } else {
+      document.querySelector('script[src^="https://js.stripe.com"]').addEventListener('load', callback);
+    }
+  }
+
   function initializeStripeElements() {
     var product = getSelectedProduct();
     if (!product) return;
+
+    stripe = Stripe(orderForm().data('stripe-key'));
 
     elements = stripe.elements({
       mode: 'payment',
@@ -157,7 +169,7 @@ jQuery(document).on('turbo:load', function() {
           elements: elements,
           clientSecret: response.client_secret,
           confirmParams: {
-            return_url: stripeReturnUrl
+            return_url: orderForm().data('stripe-return-url')
           }
         });
 

@@ -19,7 +19,7 @@
             %th Digest
         %tbody
           - builds.each do |build|
-            %tr.clickable{onclick: "window.location='#{admin_cloud_image_build_path(build)}'"}
+            %tr.clickable{data: { controller: "row-link", row_link_url_value: admin_cloud_image_build_path(build), action: "click->row-link#visit" }}
               %td.font-mono= build.created_at.to_fs(:short)
               %td.font-mono= build.version
               %td= build.triggered_by_label

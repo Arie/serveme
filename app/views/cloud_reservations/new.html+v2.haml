@@ -19,7 +19,7 @@
       .form-group.row
         %label.col-sm-3.col-form-label{for: "cloud_location"} Location
         .col-sm-9
-          = select_tag :cloud_location, grouped_options_for_select(@cloud_locations), class: "form-control", required: true, onchange: "updateEstimate(this)"
+          = select_tag :cloud_location, grouped_options_for_select(@cloud_locations), class: "form-control", required: true
           %small.form-text#cloud-estimate
 
       = f.input :starts_at, as: :string, input_html: { value: I18n.l(@reservation.starts_at || Time.current, format: :datepicker), data: { "datepicker-format": "dd-mm-yyyy hh:ii", "datepicker-nodefault": "false" } }, label: "Starts at"
@@ -68,7 +68,10 @@
 
       // Set initial estimate
       var locationSelect = document.getElementById('cloud_location');
-      if (locationSelect) { updateEstimate(locationSelect); }
+      if (locationSelect) {
+        updateEstimate(locationSelect);
+        locationSelect.addEventListener('change', function() { updateEstimate(this); });
+      }
 
       function refreshCloudLocations() {
         var startsAt = document.getElementById('reservation_starts_at').value;

@@ -12,7 +12,12 @@ pin "trix"
 pin "@rails/actiontext", to: "actiontext.js"
 pin "popper", to: "popper.js", preload: true
 
-pin "chart.js", to: "https://ga.jspm.io/npm:chart.js@4.6.4/dist/chart.js", preload: true
-pin "@kurkle/color", to: "https://ga.jspm.io/npm:@kurkle/color@0.3.4/dist/color.esm.js", preload: true
+# The /_/ pins resolve the relative imports of the package above them.
+# script/repin_javascript downloads the vendored files and writes those pins.
+pin "chart.js" # @4.6.4
+pin "/_/lnv3G1Je.js", to: "chart.js--lnv3G1Je.js"
+pin "@kurkle/color", to: "@kurkle--color.js" # @0.3.4
+# Only imported on the player globe.
+pin "globe.gl", preload: false # @2.46.2
 
 pin "bootstrap", to: "bootstrap.min.js", preload: true

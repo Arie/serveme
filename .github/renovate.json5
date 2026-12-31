@@ -32,14 +32,14 @@
     dependencyDashboardApproval: true,
   },
   osvVulnerabilityAlerts: true,
-  // renovate-rbi.yml commits the regenerated RBIs on top of Renovate's branch
-  // as the same App.
+  // renovate-rbi.yml and renovate-javascript.yml commit the regenerated RBIs and
+  // the vendored JavaScript on top of Renovate's branch as the same App.
   gitIgnoredAuthors: ["*+serveme-renovate[bot]@users.noreply.github.com"],
   customManagers: [
     {
       customType: "regex",
       managerFilePatterns: ["/^config/importmap\\.rb$/"],
-      matchStrings: ["https://ga\\.jspm\\.io/npm:(?<depName>@?[^@\"]+)@(?<currentValue>[^/\"]+)/"],
+      matchStrings: ["pin \"(?<depName>[^\"]+)\".*# @(?<currentValue>\\S+)"],
       datasourceTemplate: "npm",
     },
   ],

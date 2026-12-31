@@ -18,7 +18,7 @@
           %tbody
             - traces.each do |trace|
               - verdict = trace.analysis.verdict
-              %tr.clickable{onclick: "window.location='#{admin_mtr_trace_path(trace)}'"}
+              %tr.clickable{data: { controller: "row-link", row_link_url_value: admin_mtr_trace_path(trace), action: "click->row-link#visit" }}
                 %td.mtr-mono= trace.created_at.to_fs(:short)
                 %td.mtr-mono= trace.target
                 %td= trace.requested_by

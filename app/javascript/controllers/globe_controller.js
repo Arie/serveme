@@ -1,9 +1,9 @@
 import { Controller } from "@hotwired/stimulus"
 
 export default class extends Controller {
-  static values = { region: String }
+  static values = { region: String, texture: String }
 
-  connect() {
+  async connect() {
     this.currentArcs = new Map()
     this.pendingArcUpdates = new Map()
     this.updateTimer = null
@@ -16,6 +16,9 @@ export default class extends Controller {
     ]
 
     this.currentRegion = this.regionValue || 'eu'
+
+    await import("globe.gl")
+    if (!this.element.isConnected) return
 
     this.initializeGlobe()
     this.loadPlayerData()
@@ -36,15 +39,9 @@ export default class extends Controller {
   initializeGlobe() {
     const container = document.getElementById('globe-container')
 
-    if (typeof Globe === 'undefined') {
-      console.error('Globe.gl not loaded yet, retrying...')
-      setTimeout(() => this.initializeGlobe(), 100)
-      return
-    }
-
     this.globe = Globe()
       .backgroundColor('rgba(0,0,0,0)')
-      .globeImageUrl('//unpkg.com/three-globe/example/img/earth-dark.jpg')
+      .globeImageUrl(this.textureValue)
       .showAtmosphere(true)
       .atmosphereColor('rgba(63, 63, 150, 0.1)')
       .atmosphereAltitude(0.15)

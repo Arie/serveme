@@ -1,0 +1,6 @@
+# Accepted findings of bin/scan-image. Every entry says why.
+secrets:
+  - id: private-key
+    paths:
+      - "/usr/local/bundle/ruby/*/gems/paypal-sdk-rest-*/spec/config/cert_key.pem"
+    statement: Test key the gem ships with its own specs

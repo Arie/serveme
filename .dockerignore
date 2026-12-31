@@ -50,6 +50,8 @@
 /.dockerignore
 /Dockerfile*
 /docker-compose*.yml
+/.hadolint.yaml
+/.trivyignore.yaml
 
 # Ignore Kamal files.
 /.kamal/secrets*

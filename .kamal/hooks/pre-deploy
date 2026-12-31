@@ -1,7 +1,31 @@
 #!/bin/bash
 
-# Runs migrations once per destination on the primary web host before the rolling restart so a long migration can't be killed by web-role health-checks.
+# Scans the image, then runs migrations once per destination on the primary web host before the rolling restart so a long migration can't be killed by web-role health-checks.
 
 set -euo pipefail
+
+scan_image() {
+  # A rollback must not wait for a CVE fix. Staging has its own registry.
+  if [ "$KAMAL_SERVICE" != serveme ] || [ "$KAMAL_COMMAND" = rollback ] || [ "${KAMAL_DESTINATION:-}" = staging ]; then
+    return
+  fi
+
+  if [ "${SKIP_IMAGE_SCAN:-}" = "$KAMAL_VERSION" ]; then
+    echo "Skipping the image scan of $KAMAL_VERSION" >&2
+    return
+  fi
+
+  bin/scan-image "ghcr.io/arie/serveme:$KAMAL_VERSION" && return
+
+  cat >&2 <<MESSAGE
+Not deploying: the scan of $KAMAL_VERSION failed or has findings.
+  Debian fix released today:  UPGRADE_DATE=\$(date -u +%FT%T) bin/kamal deploy -d $KAMAL_DESTINATION
+  Accept a finding:           add it to .trivyignore.yaml with a reason
+  Deploy this version anyway: SKIP_IMAGE_SCAN=$KAMAL_VERSION bin/kamal deploy --skip-push --version $KAMAL_VERSION -d $KAMAL_DESTINATION
+MESSAGE
+  exit 1
+}
+
+scan_image
 
 exec kamal app exec --roles web ${KAMAL_DESTINATION:+-d "$KAMAL_DESTINATION"} --version="$KAMAL_VERSION" 'bin/rails db:prepare'

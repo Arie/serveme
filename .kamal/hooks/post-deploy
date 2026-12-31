@@ -1,0 +1,12 @@
+#!/bin/bash
+
+# Tags the image a region runs, for the daily scan in .github/workflows/image-scan.yml.
+
+set -euo pipefail
+
+if [ "$KAMAL_SERVICE" != serveme ] || [ "${KAMAL_DESTINATION:-staging}" = staging ]; then
+  exit 0
+fi
+
+image=ghcr.io/arie/serveme
+exec docker buildx imagetools create --tag "$image:deployed-$KAMAL_DESTINATION" "$image:$KAMAL_VERSION"

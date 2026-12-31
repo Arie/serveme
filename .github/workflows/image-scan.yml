@@ -1,0 +1,81 @@
+name: Image scan
+
+# bin/scan-image runs at deploy time. The daily run finds CVEs published since,
+# in the images the regions run (.kamal/hooks/post-deploy tags them).
+on:
+  schedule:
+    - cron: "23 5 * * *"
+  workflow_dispatch:
+  push:
+    branches: [master]
+    paths: &dockerfiles
+      - "**/Dockerfile"
+      - .hadolint.yaml
+      - .github/workflows/image-scan.yml
+  pull_request:
+    paths: *dockerfiles
+
+permissions: {}
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}-${{ github.event_name }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  scan:
+    name: Scan deployed images
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install the tool from mise.toml
+        uses: jdx/mise-action@c722c743dbd892aaee8cd40b27c07c71f159aa28 # v5.7.0
+        with:
+          version: 2026.12.9
+          install_args: trivy
+
+      - name: Scan the image of every region
+        env:
+          # mise x would also install Ruby and the other linters.
+          MISE_EXEC_AUTO_INSTALL: "false"
+        run: |
+          failed=0
+          for region in eu na au sea; do
+            echo "== $region"
+            bin/scan-image "ghcr.io/arie/serveme:deployed-$region" || failed=1
+          done
+          exit "$failed"
+
+  hadolint:
+    name: Lint Dockerfiles
+    if: github.event_name != 'schedule'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install the tool from mise.toml
+        uses: jdx/mise-action@c722c743dbd892aaee8cd40b27c07c71f159aa28 # v5.7.0
+        with:
+          version: 2026.12.9
+          install_args: hadolint
+
+      # Not docker/tf2-cloud-server: its long wget and unzip chains break DL3003 and DL4006 throughout.
+      - name: Lint Dockerfiles
+        run: >-
+          hadolint Dockerfile
+          docker/caddy-cloudflare/Dockerfile docker/test-host/Dockerfile docker/websocket-echo/Dockerfile

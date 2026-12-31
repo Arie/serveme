@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+# Scan an image for HIGH and CRITICAL findings that have a fix.
+# Exits 2 on findings, 1 when the scan itself failed.
+# TRIVY_IMAGE_SRC=docker scans a local image instead of one in a registry.
+#
+# Usage: bin/scan-image ghcr.io/arie/serveme:<tag>
+set -euo pipefail
+cd "$(dirname "$0")/.."
+image=${1:?Usage: bin/scan-image IMAGE}
+export TRIVY_IMAGE_SRC=${TRIVY_IMAGE_SRC:-remote}
+
+# trivy locks its cache, and regions deploy in parallel.
+exec 9>"${XDG_RUNTIME_DIR:-/tmp}/serveme-scan-image.lock"
+flock 9
+
+mise x -- trivy image --disable-telemetry --quiet \
+  --table-mode detailed --severity HIGH,CRITICAL --ignore-unfixed --exit-code 2 \
+  --ignorefile .trivyignore.yaml "$image"

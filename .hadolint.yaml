@@ -1,0 +1,4 @@
+ignored:
+  # Pinned apt versions disappear from Debian's mirrors with the next update.
+  - DL3008
+failure-threshold: warning

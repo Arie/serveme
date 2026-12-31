@@ -11,6 +11,8 @@
 ARG RUBY_VERSION=4.1.0
 FROM docker.io/library/ruby:$RUBY_VERSION-slim AS base
 
+SHELL ["/bin/bash", "-o", "pipefail", "-c"]
+
 # Rails app lives here
 WORKDIR /rails
 
@@ -69,7 +71,7 @@ RUN --mount=type=cache,target=/rails/tmp/cache,sharing=locked \
     --mount=type=cache,target=/var/cache/bootsnap,sharing=locked \
     SECRET_KEY_BASE_DUMMY=1 ./bin/rails assets:precompile && \
     sed -i 's/"mtime":"[^"]*"/"mtime":"1970-01-01T00:00:00+00:00"/g' public/assets/.sprockets-manifest.json && \
-    find public/assets -name '*.gz' | while read gz; do src="${gz%.gz}"; [ -f "$src" ] && gzip -9 -n < "$src" > "$gz"; done && \
+    find public/assets -name '*.gz' | while read -r gz; do src="${gz%.gz}"; [ -f "$src" ] && gzip -9 -n < "$src" > "$gz"; done && \
     find public/assets -exec touch -d '@0' {} +
 
 
@@ -100,7 +102,13 @@ RUN curl -fsSL -o /tmp/depotdownloader.zip "https://github.com/SteamRE/DepotDown
     unzip -j /tmp/depotdownloader.zip DepotDownloader -d /usr/local/bin && \
     chmod +x /usr/local/bin/DepotDownloader && \
     rm /tmp/depotdownloader.zip && \
-    /usr/local/bin/DepotDownloader | grep -q "^DepotDownloader v${DEPOT_DOWNLOADER_VERSION}"
+    /usr/local/bin/DepotDownloader | grep "^DepotDownloader v${DEPOT_DOWNLOADER_VERSION}"
+
+# Kamal and bin/build pass today's date, so the first build of a day gets Debian's fixes. Not in the base stage: that would reinstall the gems every day.
+ARG UPGRADE_DATE
+RUN apt-get update -qq && \
+    apt-get upgrade -y && \
+    rm -rf /var/lib/apt/lists /var/cache/apt/archives
 
 # Final-stage COPYs ordered by churn frequency. --link makes each layer's digest content-addressable so identical sources cache-hit on the registry.
 COPY --from=build --link /rails/public/assets /rails/public/assets

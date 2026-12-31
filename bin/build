@@ -8,5 +8,6 @@ cd "$(dirname "$0")/.."
 SHA=$(git rev-parse HEAD)
 TAG="ghcr.io/arie/serveme:$SHA"
 echo "==> Building $TAG"
-docker buildx build --push --platform linux/amd64 -t "$TAG" .
+docker buildx build --push --platform linux/amd64 \
+  --build-arg "UPGRADE_DATE=${UPGRADE_DATE:-$(date -u +%F)}" -t "$TAG" .
 echo "==> Pushed $TAG"

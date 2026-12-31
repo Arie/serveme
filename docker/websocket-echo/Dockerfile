@@ -10,7 +10,10 @@ FROM node:26-alpine
 WORKDIR /opt/websocket-echo
 
 COPY package.json ./
-RUN npm install --omit=dev && rm -rf ~/.npm /tmp/*
+# The server only needs node; npm and its dependencies are most of the CVEs in the image.
+RUN apk upgrade --no-cache && \
+    npm install --omit=dev && \
+    rm -rf ~/.npm /tmp/* /usr/local/lib/node_modules /usr/local/bin/npm /usr/local/bin/npx
 
 COPY index.js ./
 

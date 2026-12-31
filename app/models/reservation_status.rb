@@ -9,7 +9,7 @@ class ReservationStatus < ActiveRecord::Base
 
   after_create_commit -> {
     T.bind(self, ReservationStatus)
-    BetaBroadcast.prepend reservation, target: "reservation_statuses", partial: "reservation_statuses/reservation_status", locals: { reservation_status: self }
+    BetaBroadcast.prepend reservation, target: "reservation-statuses", partial: "reservation_statuses/reservation_status", locals: { reservation_status: self }
   }
   after_create_commit -> {
     T.bind(self, ReservationStatus)

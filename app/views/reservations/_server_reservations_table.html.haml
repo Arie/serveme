@@ -1,6 +1,6 @@
 - servers = Server.includes(:location).active.reservable_by_user(current_user).order('servers.name')
 - if servers.any?
-  #server_reservations_table
+  #server-reservations-table
     .row
       .col-md-12
         %h3
@@ -43,9 +43,9 @@
 .row.mb-3
   .col-12.col-lg-8.offset-lg-2
     - if servers.any?
-      %button#toggle_reservations_list{class: 'btn btn-sm btn-success'}
+      %button#toggle-reservations-list{class: 'btn btn-sm btn-success'}
         %i.fa.fa-align-right
         Reservation chart
-    %button.btn.btn-sm.btn-info{"data-bs-toggle" => "modal", "data-bs-target" => "#pingsModal", type: "button"}
+    %button.btn.btn-sm.btn-info{"data-bs-toggle" => "modal", "data-bs-target" => "#pings-modal", type: "button"}
       %i.fa.fa-chart-line
       Server Pings

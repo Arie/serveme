@@ -1,6 +1,6 @@
 - servers = Server.includes(:location).active.reservable_by_user(current_user).order('servers.name')
 - if servers.any?
-  #server_reservations_table
+  #server-reservations-table
     .v2-card.mb-4
       %h3.font-display.text-xl.font-bold.text-ink.mb-1
         Reservation chart for
@@ -39,9 +39,9 @@
 
 .flex.flex-wrap.gap-2.mb-4
   - if servers.any?
-    %button.v2-btn.v2-btn-outline.v2-btn-sm#toggle_reservations_list
+    %button.v2-btn.v2-btn-outline.v2-btn-sm#toggle-reservations-list
       %i.fa.fa-align-right
       Reservation chart
-  %button.v2-btn.v2-btn-info.v2-btn-sm{"data-bs-toggle" => "modal", "data-bs-target" => "#pingsModal", type: "button"}
+  %button.v2-btn.v2-btn-info.v2-btn-sm{"data-bs-toggle" => "modal", "data-bs-target" => "#pings-modal", type: "button"}
     %i.fa.fa-signal
     Server Pings

@@ -41,10 +41,10 @@
                 = link_to("Buy premium and get instant access!", donate_path, data: { turbo: false })
 
       .form-group.row.string.readonly.reservation_ping.form-group-valid#refresh-ping{data: { controller: "ping" }}
-        %label.col-sm-3.col-md-3.col-form-label.string{for: 'reservation_ping'}
+        %label.col-sm-3.col-md-3.col-form-label.string{for: 'reservation-ping'}
           Ping
         .col-sm-3.col-md-3
-          %input.string.optional.readonly.disabled.form-control#reservation_ping{disabled: "disabled", type: "text", data: { ping_target: "selected" }}
+          %input.string.optional.readonly.disabled.form-control#reservation-ping{disabled: "disabled", type: "text", data: { ping_target: "selected" }}
 
       .password-refresh-wrapper{data: { controller: "password-refresh" }}
         = f.input :password,            as: :string, placeholder: "The server password to join the game", input_html: { data: { password_refresh_target: "input" } }
@@ -109,7 +109,7 @@
       var canEnablePlugins = #{@reservation.schedulable?};
       var reservationSchedulable = #{@reservation.schedulable?}
 
-.modal.fade#pingsModal{tabindex: "-1"}
+.modal.fade#pings-modal{tabindex: "-1"}
   .modal-dialog.modal-lg
     .modal-content.bg-dark.text-light
       .modal-header.border-secondary

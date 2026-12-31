@@ -31,7 +31,7 @@ class ServerMonitoringController < ApplicationController
       respond_to do |format|
         format.turbo_stream do
           render turbo_stream: turbo_stream.replace(
-            "server_metrics",
+            "server-metrics",
             partial: "server_monitoring/metrics",
             locals: {
               stats: stats,
@@ -77,7 +77,7 @@ class ServerMonitoringController < ApplicationController
     respond_to do |format|
       format.turbo_stream do
         render turbo_stream: turbo_stream.replace(
-          "server_metrics",
+          "server-metrics",
           partial: "server_monitoring/error",
           locals: { error: message }
         )

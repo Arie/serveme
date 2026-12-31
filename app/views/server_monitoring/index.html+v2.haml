@@ -9,8 +9,8 @@
     .v2-card.mb-4
       = form_with url: "#" do |f|
         .form-group
-          = label_tag :server_id, "Select Server", class: "v2-label"
-          %select.form-control.select2#server_id{name: "server_id", data: { "server-monitor-target": "serverSelect" }}
+          = label_tag "server-id", "Select Server", class: "v2-label"
+          %select.form-control.select2#server-id{name: "server_id", data: { "server-monitor-target": "serverSelect" }}
             %option{value: ""} Choose a server...
             - @servers.each do |server|
               %option{value: server.id, data: { flag: server.location&.flag || 'unknown' }}= server.name
@@ -25,7 +25,7 @@
           disabled: true,
           data: { action: "click->server-monitor#stop", "server-monitor-target": "stopButton" }
 
-    .mb-4#server_metrics
+    .mb-4#server-metrics
 
     %div{class: "grid md:grid-cols-2 gap-4"}
       .v2-card
@@ -78,14 +78,14 @@
 
   $(document).on('turbo:load', function() {
     if (typeof $.fn.select2 !== 'undefined') {
-      $("#server_id").select2({
+      $("#server-id").select2({
         formatResult: formatServerMonitoring,
         formatSelection: formatServerMonitoring,
         escapeMarkup: function(m) { return m; }
       });
 
       // Handle select2 change by populating fields directly
-      $("#server_id").on('change', function() {
+      $("#server-id").on('change', function() {
         var serverId = $(this).val();
         if (serverId) {
           populateServerFields(serverId);
@@ -95,7 +95,7 @@
       // Check for preselected server and handle it immediately
       var preselectedServerId = document.querySelector('[data-server-monitor-preselected-server-id-value]')?.dataset?.serverMonitorPreselectedServerIdValue;
       if (preselectedServerId) {
-        $("#server_id").val(preselectedServerId).trigger('change');
+        $("#server-id").val(preselectedServerId).trigger('change');
         // autoStartMonitoring() is called automatically by the change event via populateServerFields()
       }
 

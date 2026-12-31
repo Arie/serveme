@@ -690,7 +690,7 @@ tr.table-danger, .table-danger > td { background-color: color-mix(in oklab, var(
 .v2-res-future td:first-child { box-shadow: inset 3px 0 0 var(--color-info); }
 
 /* Reservation chart is hidden until the "Reservation chart" button reveals it. */
-#server_reservations_table { display: none; }
+#server-reservations-table { display: none; }
 
 /* Copy button "copied!" confirmation state. */
 .v2-btn.v2-copied { color: var(--color-success-text); border-color: color-mix(in oklab, var(--color-success) 45%, transparent); background-color: color-mix(in oklab, var(--color-success) 10%, transparent); }

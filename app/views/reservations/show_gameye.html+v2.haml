@@ -20,10 +20,10 @@
         %tr
           %td Status
           %td
-            #reservation_status
-              #reservation_status_spinner
+            #reservation-status
+              #reservation-status-spinner
                 %i.fa.fa-spinner.fa-spin.reservation_status_spinner
-              #reservation_status_message= reservation.status.titleize
+              #reservation-status-message= reservation.status.titleize
 
         - if reservation.server
           %tr

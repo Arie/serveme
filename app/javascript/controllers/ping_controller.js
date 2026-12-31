@@ -276,7 +276,7 @@ export default class extends Controller {
       );
       if (selectedServer && selectedServer.ip) {
         const modalElement = document.querySelector(
-          "#pingsModal #server-pings[data-controller='ping']"
+          "#pings-modal #server-pings[data-controller='ping']"
         );
         if (modalElement) {
           const row = modalElement.querySelector(

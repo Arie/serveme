@@ -1,0 +1,25 @@
+[package]
+name = "websocket-echo"
+version = "2.0.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+axum = { version = "0.8.9", default-features = false, features = ["http1", "tokio", "ws"] }
+tokio = { version = "1.55", features = ["macros", "net", "rt", "signal"] }
+
+[dev-dependencies]
+futures-util = { version = "0.3", default-features = false, features = ["sink"] }
+tokio = { version = "1.55", features = ["io-util", "time"] }
+tokio-tungstenite = "0.29"
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = "debuginfo"
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[lints.clippy]
+pedantic = { level = "warn", priority = -1 }

@@ -15,6 +15,7 @@ capybara-*.html
 /public/uploads/*
 /coverage/
 /server_logs/*
+/docker/websocket-echo/target/
 /spec/tmp/*
 **.orig
 rerun.txt

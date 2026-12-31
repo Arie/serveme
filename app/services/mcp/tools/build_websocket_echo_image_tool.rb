@@ -14,8 +14,8 @@ module Mcp
       sig { override.returns(String) }
       def self.description
         "Build and push the serveme/websocket-echo Docker image used by every docker host's compose stack. " \
-        "Triggers a background build on the EU server that pulls the latest node:20-alpine base, " \
-        "clones the upstream websocket-echo-server source, and pushes :latest to Docker Hub. " \
+        "Triggers a background build on the EU server that compiles the Rust server in docker/websocket-echo, " \
+        "as deployed on EU, and pushes :latest to Docker Hub. " \
         "Hosts pick up the new image the next time `provision` is run on them. " \
         "Only runs on the EU region (serveme.tf)."
       end

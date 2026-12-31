@@ -34,6 +34,10 @@ tasks:
   zizmor:
     command: "zizmor --offline .github"
 
+  echo_server:
+    command: "cd docker/websocket-echo && cargo fmt --check && cargo clippy --quiet --locked --all-targets -- -D warnings && cargo test --quiet --locked"
+    autocorrect: "cd docker/websocket-echo && cargo fmt && cargo clippy --quiet --locked --all-targets -- -D warnings && cargo test --quiet --locked"
+
   schema_sync:
     command: "script/check_schema_sync"
 
@@ -90,6 +94,7 @@ sections:
       - shellcheck
       - actionlint
       - zizmor
+      - echo_server
       - schema_sync
       - tapioca_gem
       - tapioca_dsl

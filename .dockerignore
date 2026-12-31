@@ -24,6 +24,8 @@
 /tmp/pids/*
 !/tmp/pids/.keep
 
+/docker/websocket-echo/target/
+
 # Ignore storage (uploaded files in development and any SQLite databases).
 /storage/*
 !/storage/.keep

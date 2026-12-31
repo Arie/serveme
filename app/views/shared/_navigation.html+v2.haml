@@ -1,5 +1,6 @@
--# Its own plane above the page: a token surface, a rule, and a shallow drop so
--# the content scrolls under something rather than against nothing.
+-#
+  Its own plane above the page: a token surface, a rule, and a shallow drop so
+  the content scrolls under something rather than against nothing.
 %nav{class: "relative bg-panel border-b border-line shadow-[0_1px_2px_var(--color-shadow-surface),inset_0_1px_0_var(--color-highlight)]", data: { controller: "navbar" }}
   = render 'shared/festive_new_year'
   = render 'shared/festive_lights'
@@ -127,7 +128,8 @@
           = link_to users_logout_path, data: { turbo_method: :delete }, title: "Logout", "aria-label": "Logout", class: "text-muted hover:text-ink" do
             %i.fa.fa-sign-out
         - else
-          -# Secondary, not amber: the masthead's "Get server" is the one primary
-          -# action in view, and two ambers in one viewport spends the accent.
+          -#
+            Secondary, not amber: the masthead's "Get server" is the one primary
+            action in view, and two ambers in one viewport spends the accent.
           = link_to "/users/auth/steam", method: :post, class: "v2-btn v2-btn-outline v2-btn-sm" do
             Sign in through Steam

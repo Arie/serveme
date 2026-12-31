@@ -48,12 +48,12 @@
             - maps_url = "https://www.google.com/maps/dir//#{player_info[:player_latitude]},#{player_info[:player_longitude]}/#{server_data[:server].latitude},#{server_data[:server].longitude}"
             = link_to("#{player_info[:distance]} #{distance_unit}", maps_url, target: "_blank", title: "View route on Google Maps")
           - elsif player_info[:distance].present?
-            = "#{player_info[:distance]} #{distance_unit}"
+            #{player_info[:distance]} #{distance_unit}
           - else
             %span.text-muted Unknown
         %td
           - if player_info[:player_statistic]&.minutes_connected.present?
-            = "#{player_info[:player_statistic].minutes_connected} min"
+            #{player_info[:player_statistic].minutes_connected} min
           - else
             %span.text-muted Unknown
         %td

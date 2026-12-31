@@ -29,7 +29,7 @@
                 %span.badge{class: status_badge_class(build.status)}= build.status
               %td
                 - if build.duration
-                  = "#{build.duration.round}s"
+                  #{build.duration.round}s
               %td
                 - if build.digest
                   %code= build.digest.sub(/\Asha256:/, "").first(8)

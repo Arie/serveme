@@ -35,12 +35,12 @@
           - if player_info[:sdr]
             %span.text-muted SDR
           - elsif player_info[:distance].present?
-            = "#{player_info[:distance]} #{distance_unit}"
+            #{player_info[:distance]} #{distance_unit}
           - else
             %span.text-muted Unknown
         %td
           - if player_info[:player_statistic]&.minutes_connected.present?
-            = "#{player_info[:player_statistic].minutes_connected} min"
+            #{player_info[:player_statistic].minutes_connected} min
           - else
             %span.text-muted Unknown
         %td

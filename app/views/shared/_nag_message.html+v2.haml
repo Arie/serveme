@@ -1,5 +1,6 @@
--# v2 variant. The classic partial renders Bootstrap alert markup, which has no
--# styling on redesigned pages — without this the nag rendered unstyled.
+-#
+  v2 variant. The classic partial renders Bootstrap alert markup, which has no
+  styling on redesigned pages — without this the nag rendered unstyled.
 - if !donator? && current_user.reservations.count > 10
   - hours = (current_user.total_reservation_seconds / 3600.0).round
   %aside{class: "v2-card flex items-start justify-between gap-4 flex-wrap my-6", role: "note"}

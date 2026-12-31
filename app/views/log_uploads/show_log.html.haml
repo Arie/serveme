@@ -10,7 +10,7 @@
         %button.log-search-clear{type: "button", data: { action: "click->virtual-log#clearSearch" }, title: "Clear search"} ×
         %span.log-search-count{data: { virtual_log_target: "searchCount" }}
           - if @initial_total_matches.present?
-            = "#{@initial_total_matches} / #{@total_lines}"
+            #{@initial_total_matches} / #{@total_lines}
 
     .log-lines-wrapper
       .log-loading-overlay{data: { virtual_log_target: "loadingOverlay" }}
@@ -41,8 +41,8 @@
           - elsif @total_lines == 0
             %span.log-status-text{data: { virtual_log_target: "statusText" }} No log lines
           - elsif @initial_total_matches.present?
-            %span.log-status-text{data: { virtual_log_target: "statusText" }}= "Match 1 of #{@initial_total_matches}"
+            %span.log-status-text{data: { virtual_log_target: "statusText" }} Match 1 of #{@initial_total_matches}
           - else
-            %span.log-status-text{data: { virtual_log_target: "statusText" }}= "Line 1 of #{@total_lines}"
+            %span.log-status-text{data: { virtual_log_target: "statusText" }} Line 1 of #{@total_lines}
           - if @total_lines > 0
             %button.log-nav-btn{type: "button", data: { action: "click->virtual-log#scrollToBottom", virtual_log_target: "bottomBtn" }, title: "Scroll to bottom (End)"} ↓

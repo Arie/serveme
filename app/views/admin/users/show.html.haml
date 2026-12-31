@@ -40,7 +40,7 @@
             - if @user.last_sign_in_at
               = l(@user.last_sign_in_at, format: :long)
               %br
-              %small.text-muted= "#{time_ago_in_words(@user.last_sign_in_at)} ago"
+              %small.text-muted #{time_ago_in_words(@user.last_sign_in_at)} ago
             - else
               %span.text-muted Never
 
@@ -82,7 +82,7 @@
             = link_to @total_reservations, user_reservations_path(@user), class: "text-decoration-none"
 
           %dt.col-sm-7 Total Hours:
-          %dd.col-sm-5.text-end= "#{@total_reservation_hours}h"
+          %dd.col-sm-5.text-end #{@total_reservation_hours}h
 
           %dt.col-sm-7 Sign In Count:
           %dd.col-sm-5.text-end= @user.sign_in_count || 0
@@ -96,7 +96,7 @@
         .d-flex.justify-content-between.align-items-center
           %h5.mb-0.text-white Group Membership History
           .d-flex.align-items-center.gap-3
-            %span.badge.bg-primary= "#{@group_memberships.count} total"
+            %span.badge.bg-primary #{@group_memberships.count} total
             - if @total_donator_time
               %span.badge.bg-info.text-white
                 Total: #{@total_donator_time} as donator
@@ -142,7 +142,7 @@
       .card-header
         .d-flex.justify-content-between.align-items-center
           %h5.mb-0.text-white Donation History
-          %span.badge.bg-primary= "#{@orders.count} total"
+          %span.badge.bg-primary #{@orders.count} total
       .card-body
         - if @orders.any?
           .table-responsive
@@ -184,7 +184,7 @@
       .card-header
         .d-flex.justify-content-between.align-items-center
           %h5.mb-0.text-white Gift Redemption History
-          %span.badge.bg-primary= "#{@vouchers.count} total"
+          %span.badge.bg-primary #{@vouchers.count} total
       .card-body
         - if @vouchers.any?
           .table-responsive
@@ -223,7 +223,7 @@
       .card-header
         .d-flex.justify-content-between.align-items-center
           %h5.mb-0.text-white Map Uploads
-          %span.badge.bg-primary= "#{@map_uploads.count} total"
+          %span.badge.bg-primary #{@map_uploads.count} total
       .card-body
         - if @map_uploads.any?
           .table-responsive

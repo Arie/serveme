@@ -36,12 +36,12 @@
             - if player_info[:sdr]
               %span{class: "text-faint"} SDR
             - elsif player_info[:distance].present?
-              = "#{player_info[:distance]} #{distance_unit}"
+              #{player_info[:distance]} #{distance_unit}
             - else
               %span{class: "text-faint font-sans"} Unknown
           %td{class: "font-mono"}
             - if player_info[:player_statistic]&.minutes_connected.present?
-              = "#{player_info[:player_statistic].minutes_connected} min"
+              #{player_info[:player_statistic].minutes_connected} min
             - else
               %span{class: "text-faint font-sans"} Unknown
           %td{class: "font-mono"}

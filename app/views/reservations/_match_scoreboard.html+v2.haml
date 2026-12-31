@@ -89,13 +89,13 @@
                     - if conn && conn[:sdr]
                       %span{class: "text-muted"} SDR
                     - elsif conn && conn[:distance]
-                      = "#{conn[:distance]} #{conn[:distance_unit]}"
+                      #{conn[:distance]} #{conn[:distance_unit]}
                   %td{class: "text-right font-mono"}
                     - if conn && conn[:ping]
-                      = "#{conn[:ping]} ms"
+                      #{conn[:ping]} ms
                   %td{class: "text-right font-mono"}
                     - if conn && conn[:loss]
-                      = "#{conn[:loss]}%"
+                      #{conn[:loss]}%
                   - if show_isp
                     %td{class: "text-truncate isp-cell", title: conn && conn[:asn_organization]}
                       - if conn && conn[:asn_organization]

@@ -24,7 +24,7 @@
                 - when 2
                   %span.medal-bronze 3rd
                 - else
-                  = "#{index + 1}th"
+                  #{index + 1}th
               %td
                 = link_to(user.nickname, user.steam_profile_url, target: "_blank", class: "player-name")
               %td

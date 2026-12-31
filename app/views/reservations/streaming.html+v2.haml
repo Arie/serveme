@@ -48,6 +48,6 @@
           - if @total_lines == 0
             %span.log-status-text{data: { virtual_log_target: "statusText" }} No log lines
           - else
-            %span.log-status-text{data: { virtual_log_target: "statusText" }}= "Line 1 of #{@total_lines}"
+            %span.log-status-text{data: { virtual_log_target: "statusText" }} Line 1 of #{@total_lines}
           - if @total_lines > 0
             %button.log-nav-btn{type: "button", data: { action: "click->virtual-log#scrollToBottom", virtual_log_target: "bottomBtn" }, title: "Scroll to bottom (End)"} ↓

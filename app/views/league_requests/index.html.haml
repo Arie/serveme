@@ -1,4 +1,4 @@
-%h2= "#{@results.size} search results"
+%h2 #{@results.size} search results
 
 = turbo_frame_tag "stac_detections", src: league_request_stac_detections_path(steam_uids: @stac_steam_uids), loading: :lazy do
   .row

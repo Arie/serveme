@@ -1,13 +1,14 @@
--# All-time totals, shown to signed-out visitors only. These are the strongest
--# honest proof serveme has and they were previously buried on /statistics.
--# total_playtime_seconds is a SUM over the whole reservations table, so it is
--# cached well beyond the 30s action cache rather than run per request.
 -#
--# Deliberately not a row of equal tiles: four same-sized figures say nothing is
--# more important than anything else. The lifetime count leads, the rest support
--# it. "Servers online" is gone — it reported capacity a second time, an order of
--# magnitude away from the readout in the masthead, and the two disagreed on
--# screen. Capacity is the readout's job.
+  All-time totals, shown to signed-out visitors only. These are the strongest
+  honest proof serveme has and they were previously buried on /statistics.
+  total_playtime_seconds is a SUM over the whole reservations table, so it is
+  cached well beyond the 30s action cache rather than run per request.
+
+  Deliberately not a row of equal tiles: four same-sized figures say nothing is
+  more important than anything else. The lifetime count leads, the rest support
+  it. "Servers online" is gone — it reported capacity a second time, an order of
+  magnitude away from the readout in the masthead, and the two disagreed on
+  screen. Capacity is the readout's job.
 - totals = Rails.cache.fetch("v2_home_totals", expires_in: 6.hours) do
   - { reservations: Statistic.total_reservations, hours: (Statistic.total_playtime_seconds / 3600.0).round }
 - flags = Rails.cache.fetch("v2_home_flags", expires_in: 6.hours) do

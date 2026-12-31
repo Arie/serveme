@@ -3,10 +3,11 @@
   %head
     - subtitle = content_for(:title) || "free TF2 server reservations"
     %title #{SITE_HOST} - #{subtitle}
-    -# turbo-track forces a full document load (not a Turbo snapshot) whenever we
-    -# cross between the v2 layout and the classic Bootstrap layout, so the right
-    -# stylesheet is always applied. Without it, switching to/from beta keeps the
-    -# previous layout's CSS until a hard refresh.
+    -#
+      turbo-track forces a full document load (not a Turbo snapshot) whenever we
+      cross between the v2 layout and the classic Bootstrap layout, so the right
+      stylesheet is always applied. Without it, switching to/from beta keeps the
+      previous layout's CSS until a hard refresh.
     = stylesheet_link_tag v2_stylesheet_href, skip_pipeline: true, media: "all", data: { turbo_track: "reload" }
     = stylesheet_link_tag "v2_extras", media: "all", data: { turbo_track: "reload" }
     = content_for(:stripe)

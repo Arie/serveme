@@ -10,17 +10,17 @@
       .card
         .card-body.text-center.py-2
           %h6.card-title.mb-1.text-nowrap CPU
-          %h4.text-warning.mb-0.text-nowrap= "#{stats[:cpu]}%"
+          %h4.text-warning.mb-0.text-nowrap #{stats[:cpu]}%
     .col
       .card
         .card-body.text-center.py-2
           %h6.card-title.mb-1.text-nowrap Traffic In
-          %h4.text-info.mb-0.text-nowrap= "#{stats[:traffic_in]} KB/s"
+          %h4.text-info.mb-0.text-nowrap #{stats[:traffic_in]} KB/s
     .col
       .card
         .card-body.text-center.py-2
           %h6.card-title.mb-1.text-nowrap Traffic Out
-          %h4.text-warning.mb-0.text-nowrap= "#{stats[:traffic_out]} KB/s"
+          %h4.text-warning.mb-0.text-nowrap #{stats[:traffic_out]} KB/s
     .col
       .card
         .card-body.text-center.py-2

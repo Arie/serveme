@@ -18,7 +18,7 @@
     %td{class: "font-mono"}= statistic.number_of_players
     %td{class: "font-mono"}= statistic.fps
     %td{class: "actions font-mono"}
-      = "#{server.inactive_minutes} minutes"
+      #{server.inactive_minutes} minutes
       %br
       - if reservation
         = render "reservations/actions", reservation: reservation

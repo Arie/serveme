@@ -36,7 +36,7 @@
           - if @user.last_sign_in_at
             = l(@user.last_sign_in_at, format: :long)
             %br
-            %small{class: "text-muted"}= "#{time_ago_in_words(@user.last_sign_in_at)} ago"
+            %small{class: "text-muted"} #{time_ago_in_words(@user.last_sign_in_at)} ago
           - else
             %span{class: "text-faint"} Never
 
@@ -76,7 +76,7 @@
           = link_to @total_reservations, user_reservations_path(@user), class: "text-accent-light hover:underline"
 
         %dt{class: "col-span-7 text-muted"} Total Hours:
-        %dd{class: "col-span-5 text-right font-mono"}= "#{@total_reservation_hours}h"
+        %dd{class: "col-span-5 text-right font-mono"} #{@total_reservation_hours}h
 
         %dt{class: "col-span-7 text-muted"} Sign In Count:
         %dd{class: "col-span-5 text-right font-mono"}= @user.sign_in_count || 0
@@ -89,7 +89,7 @@
       %div{class: "flex items-center justify-between gap-4 flex-wrap mb-3"}
         %h5{class: "text-ink font-display mb-0"} Group Membership History
         %div{class: "flex items-center gap-2"}
-          %span{class: "v2-badge v2-badge-info"}= "#{@group_memberships.count} total"
+          %span{class: "v2-badge v2-badge-info"} #{@group_memberships.count} total
           - if @total_donator_time
             %span{class: "v2-badge v2-badge-info"}
               Total: #{@total_donator_time} as donator
@@ -133,7 +133,7 @@
     %div{class: "v2-card"}
       %div{class: "flex items-center justify-between gap-4 flex-wrap mb-3"}
         %h5{class: "text-ink font-display mb-0"} Donation History
-        %span{class: "v2-badge v2-badge-info"}= "#{@orders.count} total"
+        %span{class: "v2-badge v2-badge-info"} #{@orders.count} total
       - if @orders.any?
         %div{class: "v2-table-wrap"}
           %table{class: "v2-table"}
@@ -173,7 +173,7 @@
     %div{class: "v2-card"}
       %div{class: "flex items-center justify-between gap-4 flex-wrap mb-3"}
         %h5{class: "text-ink font-display mb-0"} Gift Redemption History
-        %span{class: "v2-badge v2-badge-info"}= "#{@vouchers.count} total"
+        %span{class: "v2-badge v2-badge-info"} #{@vouchers.count} total
       - if @vouchers.any?
         %div{class: "v2-table-wrap"}
           %table{class: "v2-table"}
@@ -210,7 +210,7 @@
     %div{class: "v2-card"}
       %div{class: "flex items-center justify-between gap-4 flex-wrap mb-3"}
         %h5{class: "text-ink font-display mb-0"} Map Uploads
-        %span{class: "v2-badge v2-badge-info"}= "#{@map_uploads.count} total"
+        %span{class: "v2-badge v2-badge-info"} #{@map_uploads.count} total
       - if @map_uploads.any?
         %div{class: "v2-table-wrap"}
           %table{class: "v2-table"}

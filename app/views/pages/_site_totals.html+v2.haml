@@ -10,4 +10,4 @@
         %td{class: "font-mono"}= Statistic.total_reservations.to_i
       %tr
         %td Total reservation time
-        %td{class: "font-mono"}= "#{(Statistic.total_playtime_seconds / 3600.0).round} hours"
+        %td{class: "font-mono"} #{(Statistic.total_playtime_seconds / 3600.0).round} hours

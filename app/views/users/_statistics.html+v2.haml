@@ -18,7 +18,7 @@
         %tr
           %td Total reservation time
           - duration = (user.total_reservation_seconds / 3600.0).round
-          %td{class: "font-mono"}= "#{duration} hours"
+          %td{class: "font-mono"} #{duration} hours
         %tr
           %td Logs uploaded
           %td{class: "font-mono"}= user.log_uploads.where(status: "success").count

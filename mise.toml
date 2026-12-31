@@ -1,0 +1,165 @@
+# The oldest mise that runs this repo: [daemons] and [doctor.checks] need it.
+# bin/setup updates an older one.
+min_version = "2026.10.0"
+
+[settings]
+# Pin resolved versions and checksums in mise.lock.
+lockfile = true
+
+# The website and its jobs run locally as [daemons], which mise ignores
+# without this. SITE_URL reads the port the web daemon exports.
+experimental = true
+
+# Pinned because mise otherwise locks whatever platforms the lockfile already
+# holds, so the set drifts. Development is on macOS, CI and the hosts are Linux.
+lockfile_platforms = ["linux-arm64", "linux-x64", "macos-arm64", "macos-x64"]
+
+# Prefer precompiled ruby binaries over building from source. mise folds the
+# resolved install options into mise.lock, so without this the lockfile would
+# change with each developer's own ruby.compile.
+[settings.ruby]
+compile = false
+
+[tools]
+# The one place the Ruby version is set: CI reads it from here
+# (.github/actions/ruby), and the Dockerfile's RUBY_VERSION has to match.
+# Renovate moves the two together.
+ruby = "4.1.0"
+# rubydex, which tapioca depends on, has no precompiled gem for Ruby 4.1 yet
+# and builds from source with rustc 1.99.1 or newer.
+rust = "1.100.0"
+# Searches the reservation logs (LogStreamingService and the MCP log search).
+ripgrep = "16.0.0"
+# Supervises the processes declared under [daemons]. No build for Intel Macs.
+pitchfork = { version = "2.42.0", os = ["linux", "macos/arm64"] }
+
+[env]
+# The address the app builds its links and the Steam sign-in return URL from,
+# see config/initializers/01_site_url.rb. WEB_PORT comes from the web daemon
+# below, so a second checkout gets its own port and a matching URL. The default
+# covers `bin/rails server` started by hand.
+SITE_URL = "http://localhost:{{ env.WEB_PORT | default(value='3000') }}"
+
+# `mise daemons start [group]`. The website does nothing useful without its
+# jobs: sidekiq starts and ends the reservations.
+[daemon_groups]
+default = ["web", "sidekiq"]
+all = ["default", "logdaemon"]
+
+# A daemon has no terminal, so a `debugger` breakpoint would read an empty stdin
+# and quit. With RUBY_DEBUG_OPEN it waits on a socket for `rdbg -A` instead.
+[daemons.web]
+init = "bin/rails db:prepare"
+run = "exec bin/rails server"
+port = { auto = true, base = 3000, stride = 50 }
+stop_signal = "SIGINT"
+ready_cmd = "curl -fs http://localhost:$PORT/up"
+retry = 3
+env = { RUBY_DEBUG_OPEN = "true" }
+
+# Waits for web, whose init prepares the database.
+[daemons.sidekiq]
+run = "exec bundle exec sidekiq"
+depends = ["web"]
+retry = 3
+
+# Receives the game servers' log lines on UDP 40001. Only needed with a real
+# TF2 server that logs to this machine.
+[daemons.logdaemon]
+run = "exec script/logdaemon"
+retry = 3
+
+# What the app needs from the machine that mise does not install, checked by
+# `mise doctor project` and by `mise run setup`. The Brewfile installs all of
+# it on macOS.
+[doctor.checks.postgres]
+description = "PostgreSQL accepts connections"
+run = "pg_isready --quiet"
+hint = "Install and start it: `brew bundle && brew services start postgresql@18` (macOS) or `sudo apt-get install -y postgresql && sudo systemctl start postgresql` (Debian, Ubuntu). If `pg_isready` is not found, put PostgreSQL's bin directory on your PATH."
+timeout = "5s"
+
+# config/database.yml logs in as serveme, and script/test creates a database
+# per parallel worker.
+[doctor.checks.postgres-role]
+description = "The serveme role exists in PostgreSQL and may create databases"
+run = "psql -X -U serveme -d postgres -tAc 'SELECT rolcreatedb OR rolsuper FROM pg_roles WHERE rolname = current_user' | grep -qx t"
+hint = "Fix the postgres check first if it fails too. Then create the role with `createuser --createdb serveme`, or let an existing one create databases with `psql postgres -c 'ALTER ROLE serveme CREATEDB'`."
+timeout = "5s"
+
+[doctor.checks.redis]
+description = "Redis answers on localhost:6379"
+run = "redis-cli ping | grep -qx PONG"
+hint = "Install and start it: `brew bundle && brew services start redis` (macOS) or `sudo apt-get install -y redis-server` (Debian, Ubuntu). Sidekiq, the caches and Action Cable all need it."
+timeout = "5s"
+
+# Building the gems needs the first three, and ruby-vips opens libvips when the
+# app boots. dpkg-query reports a package that is missing or unknown on a line
+# of its own, so any line but "installed" fails the check.
+[doctor.checks.native-libs]
+description = "The native libraries the gems build and run against are installed"
+run = '''
+if command -v dpkg-query > /dev/null; then ! dpkg-query -W -f='${db:Status-Status}\n' build-essential pkg-config libpq-dev libyaml-dev libvips-dev 2>&1 | grep -vqx installed
+elif command -v brew > /dev/null; then HOMEBREW_NO_AUTO_UPDATE=1 brew list --versions libpq libyaml vips > /dev/null
+fi
+'''
+hint = "Install them with `brew bundle` (macOS) or `sudo apt-get install -y build-essential pkg-config libpq-dev libyaml-dev libvips-dev` (Debian, Ubuntu)."
+timeout = "10s"
+
+# The host scripts are written for Debian's bash and GNU tools, and their specs
+# run them for real, see spec/support/host_helper_runner.rb. Linux has them.
+[doctor.checks.host-script-tools]
+description = "bash 5 and the GNU tools the host script specs run with are installed (macOS)"
+run = '''
+[ "$(uname)" != Darwin ] && exit 0
+prefix="${HOMEBREW_PREFIX:-/opt/homebrew}"
+[ -x "$prefix/bin/bash" ] || exit 1
+for formula in coreutils findutils gnu-sed; do [ -d "$prefix/opt/$formula/libexec/gnubin" ] || exit 1; done
+'''
+hint = "Install them with `brew bundle`, or `brew install bash coreutils findutils gnu-sed`. Without them the specs of serveme-builder and the two install scripts fail."
+
+[doctor.checks.credentials]
+description = "The key of the development credentials is present"
+run = "test -s config/credentials/development.key || test -n \"${RAILS_MASTER_KEY:-}\""
+hint = "Put the key in config/credentials/development.key. Without access to it, the app still runs with STEAM_API_KEY set in mise.local.toml, see the README, but the specs that read the credentials fail."
+
+[doctor.checks.geoip]
+description = "The GeoLite2 City database is in doc/"
+run = "test -s doc/GeoLite2-City.mmdb"
+hint = "Download GeoLite2 City from https://dev.maxmind.com/geoip/geolite2-free-geolocation-data and put it at doc/GeoLite2-City.mmdb. Without it the app does not know where players and servers are."
+
+# Install the gems again when the lockfile changes (pull, branch switch).
+[[watch_files]]
+patterns = ["Gemfile.lock"]
+run = "bundle check > /dev/null 2>&1 || bundle install"
+
+# `setup` is the file task mise-tasks/setup.
+
+[tasks.serve]
+description = "Start the website and sidekiq as daemons, and say where the website is"
+run = ["mise daemons start", "mise daemons urls"]
+
+[tasks.stop]
+description = "Stop the daemons"
+run = "mise daemons stop"
+
+# The sections of config/test_suite.yml. script/test selects the test
+# environment itself.
+[tasks.test]
+description = "Run the checks, RSpec and Cucumber"
+run = "script/test"
+
+[tasks.fix]
+description = "Run everything and let the checks correct what they can"
+run = "script/test --autocorrect"
+
+[tasks.checks]
+description = "Run the linters, Brakeman, the audits, Sorbet and Tapioca, and check swagger.yaml"
+run = "script/test --section=checks"
+
+[tasks.rspec]
+description = "Run RSpec on all workers"
+run = "script/test --task=rspec"
+
+[tasks.cucumber]
+description = "Run Cucumber"
+run = "script/test --task=cucumber"

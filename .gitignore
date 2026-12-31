@@ -36,6 +36,10 @@ discord_bot/config.yml
 /config/credentials/*.key
 
 
+# Personal mise overrides
+mise.local.toml
+.mise.local.toml
+
 # Kamal local secrets
 .kamal/secrets*.local
 .env.kamal*

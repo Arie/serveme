@@ -75,7 +75,7 @@
       allowedVersions: "/^\\d+\\.\\d+$/",
     },
     {
-      // .tool-versions and the Dockerfile move together, and a person merges it.
+      // mise.toml and the Dockerfile move together, and a person merges it.
       matchDepNames: ["ruby", "docker.io/library/ruby"],
       groupName: "Ruby",
       automerge: false,

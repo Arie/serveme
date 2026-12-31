@@ -1,5 +1,5 @@
 name: Setup Ruby
-description: Install Ruby from .tool-versions and install gems with bundler caching
+description: Install the Ruby pinned in mise.toml and install gems with bundler caching
 
 runs:
   using: composite
@@ -7,5 +7,5 @@ runs:
     - name: Setup Ruby
       uses: ruby/setup-ruby@34b365e1e32b15356c6b9ac5c747c8bcfc9ffd5b # v1.353.0
       with:
-        ruby-version: .tool-versions
+        ruby-version: mise.toml
         bundler-cache: true

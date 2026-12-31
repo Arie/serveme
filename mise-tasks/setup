@@ -1,0 +1,81 @@
+#!/usr/bin/env bash
+#MISE description="Set up or update this checkout for local development"
+#
+# Safe to run again at any time: after a pull, after switching branches, or
+# when something seems off. It installs no system packages, the doctor checks
+# say which ones are missing.
+# Runs from the repo root (mise sets cwd to MISE_PROJECT_ROOT).
+set -euo pipefail
+
+info() { printf '\033[0;32m==> %s\033[0m\n' "$1"; }
+error() { printf '\033[0;31m==> %s\033[0m\n' "$1" >&2; }
+
+# What is left to fix, shown at the end.
+problems=()
+
+summarize() {
+  if [ "${#problems[@]}" -eq 0 ]; then
+    info "Setup is done. Start the website with: mise run serve"
+    exit 0
+  fi
+  error "Setup is not done. Fix these, then run mise run setup again:"
+  local number=1
+  for problem in "${problems[@]}"; do
+    echo "  $number. $problem" >&2
+    number=$((number + 1))
+  done
+  exit 1
+}
+
+info "Installing the tools in mise.toml..."
+if ! mise install; then
+  problems+=("tools: mise install failed, see its output above")
+  summarize
+fi
+
+# The [doctor.checks] in mise.toml, one "name: hint" line per failure.
+failed_doctor_checks() {
+  # shellcheck disable=SC2016 # The backticks belong to the message, not to the shell.
+  { mise doctor project --json || true; } | ruby -rjson -e '
+    begin
+      checks = JSON.parse($stdin.read).fetch("checks")
+    rescue StandardError
+      puts "doctor: run `mise doctor project` to see what went wrong"
+      exit
+    end
+    checks.each do |check|
+      puts "#{check["name"]}: #{check["hint"] || check["description"]}" if check["status"] != "pass"
+    end
+  '
+}
+
+# The gems and the database need the first four. The others only cost a few
+# specs or a feature, so setup carries on without them.
+blocked=false
+info "Checking the machine..."
+while IFS= read -r failure; do
+  problems+=("$failure")
+  case "$failure" in
+    host-script-tools:* | credentials:* | geoip:*) ;;
+    *) blocked=true ;;
+  esac
+done < <(failed_doctor_checks)
+
+if [ "$blocked" = true ]; then
+  summarize
+fi
+
+info "Installing the gems..."
+if ! { bundle check > /dev/null 2>&1 || bundle install; }; then
+  problems+=("gems: bundle install failed, see its output above")
+  summarize
+fi
+
+# Creates and seeds the development database when it is new, migrates it
+# otherwise. script/test prepares the test databases itself.
+info "Preparing the development database..."
+if ! bin/rails db:prepare; then
+  problems+=("database: bin/rails db:prepare failed, see its output above")
+fi
+
+summarize

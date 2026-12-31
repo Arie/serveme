@@ -7,19 +7,22 @@ Competitive TF2 servers worldwide in 60 seconds or less
 `script/lan-quickstart` runs the website and the TF2 servers on one Linux machine with Docker. It's meant for LAN parties, but it's also the easiest way to try serveme out. See [docs/lan-party.md](docs/lan-party.md).
 
 ## Development
-You need Ruby (see `.ruby-version`, install it with [mise](https://mise.jdx.dev/)), Postgres, Redis and a [Steam Web API key](https://steamcommunity.com/dev/apikey).
+You need [mise](https://mise.jdx.dev/), Postgres, Redis and a [Steam Web API key](https://steamcommunity.com/dev/apikey). On a Mac, `brew bundle` installs everything but the key.
 
-1. Install the gems: `bundle install`. Native extensions need development headers for postgres and libvips.
-2. Set `STEAM_API_KEY` in your environment, or add it to Rails credentials with `bin/rails credentials:edit`:
+1. Run `bin/setup`. It installs Ruby and the other tools pinned in `mise.toml`, checks the machine, installs the gems and prepares the database. It ends with a numbered list of what is left to do: fix those and run it again. Run it after a pull too.
+2. Set `STEAM_API_KEY` in `mise.local.toml`, which git ignores, or add it to Rails credentials with `bin/rails credentials:edit`:
+```toml
+[env]
+STEAM_API_KEY = "<your_api_key_here>"
+```
 ```yaml
 steam:
   api_key: <your_api_key_here>
 ```
 3. For geolocation, download the GeoLite2 City database from [MaxMind](https://dev.maxmind.com/geoip/geolite2-free-geolocation-data) and put it at `doc/GeoLite2-City.mmdb`.
-4. Set up the database: `bin/rails db:setup`.
-5. Start the website with `bin/rails s` and the background jobs with `bundle exec sidekiq`.
+4. Start the website and the background jobs with `mise run serve`, and stop them with `mise run stop`. `mise daemons logs` shows their output. `bin/rails s` and `bundle exec sidekiq` in two terminals work too.
 
-`script/test -a` runs the full check: RuboCop, Brakeman, RSpec, import-map verification, Tapioca, and Swagger regeneration.
+`mise doctor project` checks the machine again at any time, and `mise tasks` lists the rest: `mise run test` is `script/test`, `mise run fix` is `script/test -a`, and `checks`, `rspec` and `cucumber` run one part.
 
 ## Servers
 Game servers need a Source dedicated server installation (only tested with TF2 on Linux), started with `-port PORTNUMBER -autoupdate`, with `exec reservation.cfg` in its `server.cfg`. The machine running the website needs [ripgrep](https://github.com/BurntSushi/ripgrep).

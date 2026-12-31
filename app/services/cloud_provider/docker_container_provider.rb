@@ -10,6 +10,17 @@ module CloudProvider
   class DockerContainerProvider < Base
     POOL_CONTAINER_PREFIX = "res-0-cloud-"
 
+    # The tf2 user of the image, as serveme-container passes it.
+    CONTAINER_USER = "52000:52000"
+    # One argv slot each, none needs shell escaping.
+    RUN_FLAGS = T.let([
+      "-d", "--net=host",
+      "--cap-drop=ALL", "--security-opt", "no-new-privileges",
+      "--cgroup-parent=#{GameContainerEgressFilter::SLICE}",
+      "--security-opt", "seccomp=/etc/docker/seccomp-tf2.json",
+      "--user", CONTAINER_USER
+    ].freeze, T::Array[String])
+
     sig { override.returns(T::Boolean) }
     def self.vm?
       false
@@ -29,10 +40,7 @@ module CloudProvider
     sig { params(cloud_server: CloudServer).returns(T::Array[String]) }
     def docker_run_argv(cloud_server)
       [
-        "docker", "run", "-d", "--net=host",
-        "--cap-drop=ALL", "--security-opt", "no-new-privileges",
-        "--cgroup-parent=#{GameContainerEgressFilter::SLICE}",
-        "--security-opt", "seccomp=/etc/docker/seccomp-tf2.json",
+        "docker", "run", *RUN_FLAGS,
         "--name", container_name(cloud_server),
         *ContainerEnv.to_argv_pairs(env_hash(cloud_server)),
         docker_image
@@ -44,10 +52,7 @@ module CloudProvider
     sig { params(cloud_server: CloudServer).returns(String) }
     def docker_run_command(cloud_server)
       parts = [
-        "docker run -d --net=host",
-        "--cap-drop=ALL --security-opt no-new-privileges",
-        "--cgroup-parent=#{GameContainerEgressFilter::SLICE}",
-        "--security-opt seccomp=/etc/docker/seccomp-tf2.json",
+        "docker run", *RUN_FLAGS,
         "--name #{Shellwords.shellescape(container_name(cloud_server))}",
         *ContainerEnv.to_shell_args(env_hash(cloud_server)),
         docker_image

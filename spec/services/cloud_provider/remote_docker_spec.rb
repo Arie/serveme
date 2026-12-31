@@ -202,6 +202,11 @@ RSpec.describe CloudProvider::RemoteDocker do
       ))
     end
 
+    it "runs the container as the tf2 user when the host has no helper" do
+      provider.create_server(cloud_server)
+      expect(ssh_session).to have_received(:exec!).with(a_string_matching(/else docker run .*--user 52000:52000 --name/m))
+    end
+
     it "passes callback URL using SITE_HOST" do
       provider.create_server(cloud_server)
       expect(ssh_session).to have_received(:exec!).with(a_string_matching(

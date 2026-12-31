@@ -12,6 +12,6 @@
   = link_to "New reservation", new_reservation_path, class: "v2-btn v2-btn-primary"
 
 .text-center.my-4
-  != @pagy.series_nav(:bootstrap)
+  = pagination_nav(@pagy)
 
 = render 'users_reservations'

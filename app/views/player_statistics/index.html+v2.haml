@@ -5,7 +5,7 @@
     %h1.v2-page-title= link_to "Player statistics", player_statistics_path
 
   .mb-4
-    != @pagy.series_nav(:bootstrap)
+    = pagination_nav(@pagy)
 
   .v2-table-wrap
     %table.v2-table

@@ -27,4 +27,4 @@
                   %span{class: mtr_badge(verdict[:provisional] ? nil : verdict[:level])}= verdict[:provisional] ? "running" : { "ok" => "clean", "warn" => "minor loss", "bad" => "problem" }.fetch(verdict[:level], verdict[:level])
       - if pagy.pages > 1
         .d-flex.justify-content-center.mt-3
-          != pagy.series_nav(:bootstrap)
+          = pagination_nav(pagy)

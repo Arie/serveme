@@ -5,4 +5,4 @@
 = render "users_games"
 
 .text-center.my-4
-  != @pagy.series_nav(:bootstrap)
+  = pagination_nav(@pagy)

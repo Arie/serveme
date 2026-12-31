@@ -145,6 +145,11 @@ module ApplicationHelper
     current_user.reservations.current.exists?
   end
 
+  sig { params(pagy: T.untyped).returns(ActiveSupport::SafeBuffer) }
+  def pagination_nav(pagy)
+    T.unsafe(self).raw(pagy.series_nav(:bootstrap))
+  end
+
   sig { params(status: T.nilable(String)).returns(String) }
   def status_badge_class(status)
     case status

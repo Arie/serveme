@@ -4,9 +4,12 @@
 
 set -euo pipefail
 
+# The ws-echo apps use these hooks too, and have no database.
+[ "$KAMAL_SERVICE" = serveme ] || exit 0
+
 scan_image() {
   # A rollback must not wait for a CVE fix. Staging has its own registry.
-  if [ "$KAMAL_SERVICE" != serveme ] || [ "$KAMAL_COMMAND" = rollback ] || [ "${KAMAL_DESTINATION:-}" = staging ]; then
+  if [ "$KAMAL_COMMAND" = rollback ] || [ "${KAMAL_DESTINATION:-}" = staging ]; then
     return
   fi
 

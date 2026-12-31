@@ -10,17 +10,17 @@
   .col-md-12
     .card
       .card-body
-        = form_tag admin_users_path, method: :get, class: "row g-3", 
-                   data: { controller: "user-search", 
+        = form_tag admin_users_path, method: :get, class: "row g-3",
+                   data: { controller: "user-search",
                            turbo_frame: "users_list",
                            "user-search-url-value": admin_users_path } do
           .col-md-6
-            = text_field_tag :search, params[:search], 
-              placeholder: "Search by name, nickname or Steam ID", 
+            = text_field_tag :search, params[:search],
+              placeholder: "Search by name, nickname or Steam ID",
               class: "form-control",
               data: { action: "input->user-search#debounceSearch" }
           .col-md-4
-            = select_tag :group_id, 
+            = select_tag :group_id,
               options_for_select([["All Groups", ""]] + @filtered_groups.map { |g| [g.name, g.id] }, params[:group_id]),
               class: "form-control",
               data: { action: "change->user-search#submitNow" }

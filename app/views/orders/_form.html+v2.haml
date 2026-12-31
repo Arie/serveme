@@ -1,5 +1,5 @@
 - @products.each do |product|
-  .hidden{id: "product-#{product.id}", data: { product_id: product.id, currency: product.currency.downcase, price: (product.price * 100).round, name: "#{SITE_HOST} - #{product.list_name}" } }
+  .hidden{id: "product-#{product.id}", data: { product_id: product.id, currency: product.currency.downcase, price: (product.price * 100).round, name: "#{SITE_HOST} - #{product.list_name}" }}
 
 %div{class: "v2-card"}
   = simple_form_for(@order, data: { turbo: false }) do |f|

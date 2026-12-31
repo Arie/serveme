@@ -18,7 +18,7 @@
           %tbody
             - traces.each do |trace|
               - verdict = trace.analysis.verdict
-              %tr{ onclick: "window.location='#{admin_mtr_trace_path(trace)}'", style: "cursor: pointer;" }
+              %tr{onclick: "window.location='#{admin_mtr_trace_path(trace)}'", style: "cursor: pointer;"}
                 %td.mtr-mono= trace.created_at.to_fs(:short)
                 %td.mtr-mono= trace.target
                 %td= trace.requested_by

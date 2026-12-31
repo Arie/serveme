@@ -1,19 +1,19 @@
 - content_for(:title) { "Server Monitoring" }
 %h1{class: "v2-page-title my-6"} Server Real-time Monitoring
 
-%div{ data: { controller: "server-monitor", server_monitor_servers_value: @servers_json, server_monitor_preselected_server_id_value: @preselected_server_id } }
-  #loading-indicator.text-center{ style: "padding: 2rem;", class: "text-muted" }
+%div{data: { controller: "server-monitor", server_monitor_servers_value: @servers_json, server_monitor_preselected_server_id_value: @preselected_server_id }}
+  #loading-indicator.text-center{style: "padding: 2rem;", class: "text-muted"}
     Loading server monitoring interface...
 
-  #main-content{ style: "display: none;" }
+  #main-content{style: "display: none;"}
     %div{class: "v2-card mb-4"}
       = form_with url: "#" do |f|
         %div{class: "form-group"}
           = label_tag :server_id, "Select Server", class: "v2-label"
-          %select#server_id.form-control.select2{ name: "server_id", data: { "server-monitor-target": "serverSelect" } }
-            %option{ value: "" } Choose a server...
+          %select#server_id.form-control.select2{name: "server_id", data: { "server-monitor-target": "serverSelect" }}
+            %option{value: ""} Choose a server...
             - @servers.each do |server|
-              %option{ value: server.id, data: { flag: server.location&.flag || 'unknown' } }= server.name
+              %option{value: server.id, data: { flag: server.location&.flag || 'unknown' }}= server.name
       %div{class: "flex flex-wrap gap-2 mt-3"}
         = button_tag "Start Monitoring",
           type: "button",
@@ -30,20 +30,20 @@
     %div{class: "grid md:grid-cols-2 gap-4"}
       %div{class: "v2-card"}
         %h4{class: "mb-2"} Server FPS
-        .chart-container{ style: "position: relative; height: 300px;" }
-          %canvas{ data: { "server-monitor-target": "fpsChart" } }
+        .chart-container{style: "position: relative; height: 300px;"}
+          %canvas{data: { "server-monitor-target": "fpsChart" }}
       %div{class: "v2-card"}
         %h4{class: "mb-2"} Player Pings (ms)
-        .chart-container{ style: "position: relative; height: 300px;" }
-          %canvas{ data: { "server-monitor-target": "pingChart" } }
+        .chart-container{style: "position: relative; height: 300px;"}
+          %canvas{data: { "server-monitor-target": "pingChart" }}
       %div{class: "v2-card"}
         %h4{class: "mb-2"} Network Traffic (KB/s)
-        .chart-container{ style: "position: relative; height: 300px;" }
-          %canvas{ data: { "server-monitor-target": "networkChart" } }
+        .chart-container{style: "position: relative; height: 300px;"}
+          %canvas{data: { "server-monitor-target": "networkChart" }}
       %div{class: "v2-card"}
         %h4{class: "mb-2"} Player Loss (%)
-        .chart-container{ style: "position: relative; height: 300px;" }
-          %canvas{ data: { "server-monitor-target": "lossChart" } }
+        .chart-container{style: "position: relative; height: 300px;"}
+          %canvas{data: { "server-monitor-target": "lossChart" }}
 
 :javascript
   var servers_for_monitoring = #{ERB::Util.json_escape(@servers.map { |s| {id: s.id, name: s.name, ip: s.ip, port: s.port, flag: s.location&.flag || 'unknown'} }.to_json)};

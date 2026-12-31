@@ -2,23 +2,23 @@
 
 %h2 Server Real-time Monitoring
 
-%div{ data: { controller: "server-monitor", server_monitor_servers_value: @servers_json, server_monitor_preselected_server_id_value: @preselected_server_id }, class: "container-fluid" }
+%div{data: { controller: "server-monitor", server_monitor_servers_value: @servers_json, server_monitor_preselected_server_id_value: @preselected_server_id }, class: "container-fluid"}
   .row
     .col-md-12
-      #loading-indicator.text-center{ style: "padding: 2rem;" }
+      #loading-indicator.text-center{style: "padding: 2rem;"}
         %i.fa.fa-spinner.fa-spin
         %span.ms-2 Loading server monitoring interface...
 
-      #main-content{ style: "display: none;" }
+      #main-content{style: "display: none;"}
         = form_with url: "#" do |f|
           .row
             .col-md-12
               .form-group
                 = label_tag :server_id, "Select Server"
-                %select#server_id.form-control.select2{ name: "server_id", data: { "server-monitor-target": "serverSelect" } }
-                  %option{ value: "" } Choose a server...
+                %select#server_id.form-control.select2{name: "server_id", data: { "server-monitor-target": "serverSelect" }}
+                  %option{value: ""} Choose a server...
                   - @servers.each do |server|
-                    %option{ value: server.id, data: { flag: server.location&.flag || 'unknown' } }= server.name
+                    %option{value: server.id, data: { flag: server.location&.flag || 'unknown' }}= server.name
 
 
         .form-group
@@ -39,22 +39,22 @@
         .row.mt-4
           .col-md-6
             %h4 Server FPS
-            .chart-container{ style: "position: relative; height: 300px;" }
-              %canvas{ data: { "server-monitor-target": "fpsChart" } }
+            .chart-container{style: "position: relative; height: 300px;"}
+              %canvas{data: { "server-monitor-target": "fpsChart" }}
           .col-md-6
             %h4 Player Pings (ms)
-            .chart-container{ style: "position: relative; height: 300px;" }
-              %canvas{ data: { "server-monitor-target": "pingChart" } }
+            .chart-container{style: "position: relative; height: 300px;"}
+              %canvas{data: { "server-monitor-target": "pingChart" }}
 
         .row.mt-4
           .col-md-6
             %h4 Network Traffic (KB/s)
-            .chart-container{ style: "position: relative; height: 300px;" }
-              %canvas{ data: { "server-monitor-target": "networkChart" } }
+            .chart-container{style: "position: relative; height: 300px;"}
+              %canvas{data: { "server-monitor-target": "networkChart" }}
           .col-md-6
             %h4 Player Loss (%)
-            .chart-container{ style: "position: relative; height: 300px;" }
-              %canvas{ data: { "server-monitor-target": "lossChart" } }
+            .chart-container{style: "position: relative; height: 300px;"}
+              %canvas{data: { "server-monitor-target": "lossChart" }}
 
 :javascript
   var servers_for_monitoring = #{ERB::Util.json_escape(@servers.map { |s| {id: s.id, name: s.name, ip: s.ip, port: s.port, flag: s.location&.flag || 'unknown'} }.to_json)};

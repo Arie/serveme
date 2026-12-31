@@ -27,7 +27,7 @@
                   %td.pl-3
                     %code= voucher.hyphenate
                     - unless voucher.claimed?
-                      = render 'shared/copy_button', copy_button_id: "voucher_#{voucher.id}", 
+                      = render 'shared/copy_button', copy_button_id: "voucher_#{voucher.id}",
                         copy_text: new_voucher_url(code: voucher.hyphenate)
                   %td.text-center
                     - if voucher.product
@@ -36,7 +36,7 @@
                       %span.text-muted No product
                   %td.text-center
                     - if voucher.claimed_by
-                      = link_to(voucher.claimed_by.nickname, admin_user_path(voucher.claimed_by), 
+                      = link_to(voucher.claimed_by.nickname, admin_user_path(voucher.claimed_by),
                         class: "text-decoration-none text-decoration-underline-hover")
                     - else
                       %span.text-muted -
@@ -48,7 +48,7 @@
                       %span.text-muted -
                   %td.text-center
                     - if voucher.created_by
-                      = link_to(voucher.created_by.nickname, admin_user_path(voucher.created_by), 
+                      = link_to(voucher.created_by.nickname, admin_user_path(voucher.created_by),
                         class: "text-decoration-none text-decoration-underline-hover")
                     - else
                       %span.text-muted System

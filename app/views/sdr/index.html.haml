@@ -10,7 +10,7 @@
   .row
     .col-md-6
       .card.mb-4
-        .card-header.d-flex.justify-content-between.align-items-center{ role: "button", style: "cursor: pointer", data: { bs_toggle: "collapse", bs_target: "#sdr-details" }, aria: { expanded: "false", controls: "sdr-details" } }
+        .card-header.d-flex.justify-content-between.align-items-center{role: "button", style: "cursor: pointer", data: { bs_toggle: "collapse", bs_target: "#sdr-details" }, aria: { expanded: "false", controls: "sdr-details" }}
           %div
             %strong SDR Access:
             - if @sdr_eligible
@@ -48,7 +48,7 @@
                     %small.text-muted Connected to a server with a non-VPN IP in the past week
 
                 %tr
-                  %td.align-top{ style: "width: 30px" }
+                  %td.align-top{style: "width: 30px"}
                     - if @longtime_player
                       %span.text-success ✓
                     - else

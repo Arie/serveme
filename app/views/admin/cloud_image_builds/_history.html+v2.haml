@@ -19,7 +19,7 @@
             %th Digest
         %tbody
           - builds.each do |build|
-            %tr{ onclick: "window.location='#{admin_cloud_image_build_path(build)}'", style: "cursor: pointer;" }
+            %tr{onclick: "window.location='#{admin_cloud_image_build_path(build)}'", style: "cursor: pointer;"}
               %td{class: "font-mono"}= build.created_at.to_fs(:short)
               %td{class: "font-mono"}= build.version
               %td= build.triggered_by_label

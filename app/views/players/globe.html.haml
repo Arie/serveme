@@ -3,9 +3,9 @@
 .globe-page
   = turbo_stream_from "player_globe_updates"
 
-  %script{ src: "//unpkg.com/globe.gl" }
+  %script{src: "//unpkg.com/globe.gl"}
 
-  %div.globe-wrapper{ data: { controller: "globe", globe_region_value: current_region } }
+  %div.globe-wrapper{data: { controller: "globe", globe_region_value: current_region }}
     #globe-stats.position-fixed
       .container-fluid.py-2
         .row.align-items-center
@@ -24,7 +24,7 @@
               %div.px-3.border-start.border-secondary
                 %small.text-muted.d-block Countries
                 %span.h5.mb-0#total-countries 0
-    
+
     #globe-container
       #globe-loading.text-center.py-5.text-white
         %i.fa.fa-spinner.fa-spin.fa-3x

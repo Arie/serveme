@@ -10,7 +10,7 @@
       = f.error_notification
 
       .form-inputs
-        = f.association :product, collection: @products, prompt: "Select a product", 
+        = f.association :product, collection: @products, prompt: "Select a product",
           label_method: :name, value_method: :id, include_blank: false
         = f.input :quantity, as: :integer, input_html: { value: 1, min: 1, max: 100 },
           hint: "Number of vouchers to create (1-100)"

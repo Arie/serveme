@@ -25,7 +25,7 @@
               %th Distance to server
           %tbody
             - @player_statistics.each do |player_statistic|
-              %tr[player_statistic]
+              %tr{class: dom_class(player_statistic), id: dom_id(player_statistic)}
                 :ruby
                   player_statistic = player_statistic.decorate(context: { geocoded: @geocoded })
                   user = player_statistic.user && player_statistic.user.decorate

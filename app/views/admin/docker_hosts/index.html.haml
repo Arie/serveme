@@ -25,7 +25,7 @@
                 %th.text-center Actions
             %tbody
               - @docker_hosts.each do |docker_host|
-                %tr[docker_host]
+                %tr{class: dom_class(docker_host), id: dom_id(docker_host)}
                   %td.pl-3
                     = docker_host.city
                   %td

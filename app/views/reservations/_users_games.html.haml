@@ -9,7 +9,7 @@
         %th Logs/demos
     %tbody
       - @users_games.each do |reservation|
-        %tr[reservation]
+        %tr{class: dom_class(reservation), id: dom_id(reservation)}
           - server = reservation.server.decorate
           %td= server.name
           %td= I18n.l(reservation.starts_at,  format: :short)

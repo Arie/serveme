@@ -8,7 +8,7 @@
         %th Actions
     %tbody
       - @users_reservations.each do |reservation|
-        %tr[reservation]
+        %tr{class: dom_class(reservation), id: dom_id(reservation)}
           - reservation = reservation.decorate
           - server_name = reservation.server_name
           - if reservation.active?

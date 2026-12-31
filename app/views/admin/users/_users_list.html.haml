@@ -19,7 +19,7 @@
                   %th.text-center Actions
               %tbody
                 - @users.each do |user|
-                  %tr[user]
+                  %tr{class: dom_class(user), id: dom_id(user)}
                     %td.pl-3
                       = link_to(user.nickname, user.steam_profile_url, target: "_blank", rel: "noopener", class: "player-name", data: { turbo: false })
                       %br

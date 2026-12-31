@@ -15,7 +15,7 @@
           %th.text-center Actions
       %tbody
         - @users.each do |user|
-          %tr[user]
+          %tr{class: dom_class(user), id: dom_id(user)}
             %td
               = link_to(user.nickname, user.steam_profile_url, target: "_blank", rel: "noopener", class: "player-name text-accent-light hover:underline", data: { turbo: false })
               %br

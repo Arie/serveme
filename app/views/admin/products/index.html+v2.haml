@@ -16,7 +16,7 @@
         %th.text-center Actions
     %tbody
       - @products.each do |product|
-        %tr[product]
+        %tr{class: dom_class(product), id: dom_id(product)}
           %td= product.name
           %td.text-center.font-mono
             = number_to_currency(product.price, unit: "")

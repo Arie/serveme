@@ -18,6 +18,6 @@
           %th Hidden
       %tbody
         - @whitelists.each do |whitelist|
-          %tr[whitelist]
+          %tr{class: dom_class(whitelist), id: dom_id(whitelist)}
             %td= link_to(whitelist.file, edit_whitelist_path(whitelist))
             %td= whitelist.hidden

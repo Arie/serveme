@@ -20,7 +20,7 @@
       - @recent_reservations.each do |reservation|
         - klass = 'table-success' if reservation.active?
         - klass = 'table-info'    if reservation.future?
-        %tr[reservation]{class: klass}
+        %tr{class: [ dom_class(reservation), klass ], id: dom_id(reservation)}
           - user = reservation.user.decorate
           - reservation = reservation.decorate
           %td= reservation.server_name

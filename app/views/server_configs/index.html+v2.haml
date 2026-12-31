@@ -11,7 +11,7 @@
         %th Hidden
     %tbody
       - @server_configs.each do |server_config|
-        %tr[server_config]
+        %tr{class: dom_class(server_config), id: dom_id(server_config)}
           %td= link_to(server_config.file, edit_server_config_path(server_config))
           %td= server_config.hidden
 

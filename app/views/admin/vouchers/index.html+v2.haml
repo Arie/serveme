@@ -17,7 +17,7 @@
         %th.text-center Actions
     %tbody
       - @vouchers.each do |voucher|
-        %tr[voucher]
+        %tr{class: dom_class(voucher), id: dom_id(voucher)}
           %td
             %code.font-mono= voucher.hyphenate
             - unless voucher.claimed?

@@ -22,7 +22,7 @@
                 %th.text-center Actions
             %tbody
               - @products.each do |product|
-                %tr[product]
+                %tr{class: dom_class(product), id: dom_id(product)}
                   %td.pl-3
                     = product.name
                   %td.text-center

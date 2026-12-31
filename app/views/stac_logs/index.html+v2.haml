@@ -11,7 +11,7 @@
         %th Size
     %tbody
       - @stac_logs.each do |log|
-        %tr[log]
+        %tr{class: dom_class(log), id: dom_id(log)}
           %td= link_to(log.reservation)
           %td.font-mono
             = link_to(stac_log_reservation_path(log.reservation)) do

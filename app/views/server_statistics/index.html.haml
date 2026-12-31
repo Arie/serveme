@@ -22,7 +22,7 @@
             %th Traffic out
         %tbody
           - @server_statistics.each do |server_statistic|
-            %tr[server_statistic]
+            %tr{class: dom_class(server_statistic), id: dom_id(server_statistic)}
               - server = server_statistic.server && server_statistic.server.decorate
               %td= link_to server.name, show_server_statistic_path(server_id: server_statistic.server)
               %td

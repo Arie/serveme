@@ -70,20 +70,16 @@ module TestRunner
         @output = ""
         Open3.popen3(command) do |stdin, stdout, stderr, wait_thr|
           stdin.close
-          threads = [
+          threads = [ stdout, stderr ].map do |stream|
+            stream.set_encoding(Encoding::UTF_8)
             Thread.new do
-              stdout.each_line do |line|
-                @output += line
-                block&.call(line)
-              end
-            end,
-            Thread.new do
-              stderr.each_line do |line|
+              stream.each_line do |line|
+                line = line.scrub
                 @output += line
                 block&.call(line)
               end
             end
-          ]
+          end
           threads.each(&:join)
           @status = wait_thr.value
         end
@@ -102,6 +98,11 @@ module TestRunner
       @status = T.unsafe(fake_status)
       @output = reason
       @duration = 0.0
+    end
+
+    sig { params(error: StandardError).void }
+    def mark_crashed(error:)
+      @output = error.full_message(highlight: false)
     end
 
     sig { returns(T::Boolean) }

@@ -13,11 +13,14 @@ tasks:
     command: "bin/importmap audit"
 
   bundler_audit:
-    command: "bundle exec bundler-audit check --update --quiet"
+    command: "script/bundler_audit --quiet"
 
   rubocop:
     command: "bin/rubocop -f github"
     autocorrect: "bin/rubocop --autocorrect-all"
+
+  schema_sync:
+    command: "script/check_schema_sync"
 
   tapioca_gem:
     command: "bin/tapioca gem --verify"
@@ -38,7 +41,8 @@ tasks:
   swagger_sync:
     command: "script/check_swagger_sync"
     autocorrect: "bundle exec rake rswag:specs:swaggerize"
-    depends_on: db_test_prepare
+    # createdb --template fails while a session is connected to serveme_test.
+    depends_on: [db_copy_rspec, db_copy_cucumber]
 
   db_copy_rspec:
     command: "for i in $(seq 2 %{rspec_worker_count}); do (dropdb serveme_test$i 2>/dev/null || true) && createdb --template serveme_test serveme_test$i || exit 1; done"
@@ -66,6 +70,7 @@ sections:
       - importmap
       - bundler_audit
       - rubocop
+      - schema_sync
       - tapioca_gem
       - tapioca_dsl
       - sorbet

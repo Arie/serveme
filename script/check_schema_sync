@@ -1,0 +1,32 @@
+#!/usr/bin/env bash
+# Loads a copy of db/schema.rb into a throwaway database, runs the pending
+# migrations and compares the dump with db/schema.rb. Not a from-zero migration:
+# the migration history no longer reproduces the schema.
+set -e
+
+TEMP_DB="serveme_schema_check_$$"
+WORK_DIR="$(mktemp -d)"
+
+cleanup() {
+  rm -rf "$WORK_DIR"
+  dropdb --if-exists "$TEMP_DB" >/dev/null 2>&1 || true
+}
+trap cleanup EXIT
+
+cp db/schema.rb "$WORK_DIR/schema.rb"
+
+if ! RAILS_ENV=test TEST_ENV_NUMBER="" TEST_DATABASE="$TEMP_DB" SCHEMA="$WORK_DIR/schema.rb" \
+  bin/rails db:create db:migrate >"$WORK_DIR/migrate.log" 2>&1; then
+  cat "$WORK_DIR/migrate.log"
+  echo "❌ the pending migrations do not run on top of db/schema.rb."
+  exit 1
+fi
+
+if ! diff -u --label "db/schema.rb (committed)" --label "db/schema.rb (after the migrations)" \
+  db/schema.rb "$WORK_DIR/schema.rb"; then
+  echo "❌ db/schema.rb is out of sync with the migrations."
+  echo "Run 'bin/rails db:migrate' and commit the result."
+  exit 1
+fi
+
+echo "✅ db/schema.rb is in sync with the migrations"

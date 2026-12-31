@@ -5,7 +5,7 @@ require "sorbet-runtime"
 
 module TestRunner
   module Formatters
-    # Fancy formatter with animated progress display and tree view
+    # Fancy formatter with animated progress display
     class Fancy < Base
       extend T::Sig
 
@@ -72,27 +72,27 @@ module TestRunner
         end
       end
 
+      sig { override.params(name: Symbol, dependencies: T::Array[Symbol], is_autocorrect: T::Boolean).void }
+      def register_task(name:, dependencies:, is_autocorrect:)
+        return if @verbose
+
+        @mutex.synchronize do
+          @tasks[name] ||= new_task_entry(name, dependencies, is_autocorrect)
+          add_to_current_section(name)
+          start_display if !@running
+        end
+      end
+
       sig { override.params(task: Task).void }
       def start_task(task)
         return if @verbose
 
         @mutex.synchronize do
-          display_name = task.name.to_s.tr("_", " ")
-          display_name += " (autocorrect)" if task.is_autocorrect
-          @tasks[task.name] = {
-            display_name: display_name,
-            status: :running,
-            start_time: Time.now,
-            duration: nil,
-            dependencies: task.dependencies
-          }
+          entry = (@tasks[task.name] ||= new_task_entry(task.name, task.dependencies, task.is_autocorrect))
+          entry[:status] = :running
+          entry[:start_time] = Time.now
 
-          # Add task to current section
-          current_section = @sections.last
-          if current_section
-            current_section[:tasks] << task.name
-          end
-
+          add_to_current_section(task.name)
           start_display if !@running
         end
       end
@@ -149,14 +149,15 @@ module TestRunner
       sig { override.params(section_results: T::Hash[String, Result], total_duration: Float, all_passed: T::Boolean).void }
       def print_final_summary(section_results, total_duration:, all_passed:)
         puts
-        puts "━" * 80
 
-        section_results.each do |section_name, result|
-          status_icon = result.failed? ? CROSS : OK
-          puts "#{status_icon} Section: #{section_name} - #{result.tasks.length} tasks in #{result.total_duration}s"
+        if section_results.length > 1
+          puts "━" * 80
+          section_results.each do |section_name, result|
+            status_icon = result.failed? ? CROSS : OK
+            puts "#{status_icon} Section: #{section_name} - #{result.tasks.length} tasks in #{result.total_duration}s"
+          end
+          puts "━" * 80
         end
-
-        puts "━" * 80
 
         total_tasks = section_results.values.sum { |r| r.tasks.length }
         if all_passed
@@ -184,7 +185,23 @@ module TestRunner
             end
           end
         end
+
+        print_slowest_tasks(section_results)
         puts
+      end
+
+      sig { params(section_results: T::Hash[String, Result]).void }
+      def print_slowest_tasks(section_results)
+        ran = section_results.values.flat_map(&:tasks).reject(&:skipped)
+        return if ran.length < 2
+
+        puts
+        puts "Slowest tasks:"
+        ran.sort_by { |task| -task.duration }.first(5).each do |task|
+          name = task.name.to_s.tr("_", " ")
+          name += " (autocorrect)" if task.is_autocorrect
+          puts "  #{name} — #{task.duration}s"
+        end
       end
 
       sig { override.params(result: Result, verbose: T::Boolean).void }
@@ -208,7 +225,6 @@ module TestRunner
                 print "\e[#{@last_display_lines}A\e[J"
               end
 
-              # Build dependency tree and display it
               lines_displayed = display_dependency_tree(frame_index)
               @last_display_lines = lines_displayed
             end
@@ -225,88 +241,116 @@ module TestRunner
       def display_dependency_tree(frame_index)
         lines = 0
 
-        # Display all sections
+        # A flat list: the task graph is a DAG, so a tree would repeat shared nodes.
+        show_headers = @sections.length > 1
+
         @sections.each do |section|
-          section_name = section[:name]
-          section_status = section[:status]
-          section_task_names = section[:tasks]
+          indent = ""
 
-          # Display section header
-          case section_status
-          when :running
-            elapsed = (Time.now - section[:start_time]).round(1)
-            spinner = "\e[96m#{FRAMES[frame_index % FRAMES.size]}\e[0m"
-            puts "#{spinner} Section: #{section_name} (#{elapsed}s)"
-          when :success
-            puts "#{OK} Section: #{section_name} (#{section[:duration]}s)"
-          when :failed
-            puts "#{CROSS} Section: #{section_name} (#{section[:duration]}s)"
-          end
-          lines += 1
-
-          # Build dependency graph for this section
-          # A task is a root if it has no dependencies, or all its dependencies
-          # are outside this section (e.g. pre-completed from a previous section)
-          roots = section_task_names.select do |name|
-            task_data = @tasks[name]
-            task_data && task_data[:dependencies].all? { |dep| !section_task_names.include?(dep) }
+          if show_headers
+            lines += display_section_header(section, frame_index)
+            indent = "  "
           end
 
-          # Display root tasks and their dependents
-          roots.each_with_index do |root_name, root_index|
-            is_last_root = root_index == roots.length - 1
-            lines += display_task_tree(root_name, "  ", is_last_root, frame_index, section_task_names)
-          end
+          lines += display_task_list(section[:tasks], frame_index, indent)
         end
 
         lines
       end
 
-      sig { params(task_name: Symbol, prefix: String, is_last: T::Boolean, frame_index: Integer, all_tasks: T::Array[Symbol]).returns(Integer) }
-      def display_task_tree(task_name, prefix, is_last, frame_index, all_tasks)
-        lines = 0
-        task_data = @tasks[task_name]
-        return lines if task_data.nil?
+      sig { params(section: T::Hash[Symbol, T.untyped], frame_index: Integer).returns(Integer) }
+      def display_section_header(section, frame_index)
+        case section[:status]
+        when :running
+          elapsed = (Time.now - section[:start_time]).round(1)
+          spinner = "\e[96m#{FRAMES[frame_index % FRAMES.size]}\e[0m"
+          puts "#{spinner} Section: #{section[:name]} (#{elapsed}s)"
+        when :success
+          puts "#{OK} Section: #{section[:name]} (#{section[:duration]}s)"
+        when :failed
+          puts "#{CROSS} Section: #{section[:name]} (#{section[:duration]}s)"
+        end
+        1
+      end
 
-        # Display current task
-        branch = is_last ? "└─ " : "├─ "
-        full_prefix = prefix.empty? ? "" : prefix + branch
+      sig { params(task_names: T::Array[Symbol], frame_index: Integer, indent: String).returns(Integer) }
+      def display_task_list(task_names, frame_index, indent)
+        finished = %i[success failed skipped].freeze
+        finished_names = task_names.select { |name| finished.include?(@tasks[name]&.[](:status)) }.to_set
+
+        # Topological order, so every task keeps its row for the whole run.
+        depth_cache = T.let({}, T::Hash[Symbol, Integer])
+        ordered = task_names.each_with_index
+                            .sort_by { |name, index| [ task_depth(name, depth_cache), index ] }
+                            .map(&:first)
+
+        lines = 0
+        ordered.each do |name|
+          task_data = @tasks[name]
+          next unless task_data
+
+          line = format_task_line(task_data, frame_index, finished_names)
+          next if line.nil?
+
+          puts "#{indent}#{line}"
+          lines += 1
+        end
+        lines
+      end
+
+      # Longest dependency chain ending at this task.
+      sig { params(name: Symbol, cache: T::Hash[Symbol, Integer]).returns(Integer) }
+      def task_depth(name, cache)
+        cached = cache[name]
+        return cached if cached
+
+        deps = @tasks[name]&.[](:dependencies) || []
+        cache[name] = 0
+        cache[name] = deps.empty? ? 0 : 1 + (deps.map { |dep| task_depth(dep, cache) }.max || 0)
+      end
+
+      sig { params(task_data: T::Hash[Symbol, T.untyped], frame_index: Integer, finished_names: T::Set[Symbol]).returns(T.nilable(String)) }
+      def format_task_line(task_data, frame_index, finished_names)
+        name = task_data[:display_name]
 
         case task_data[:status]
         when :running
           elapsed = Time.now - task_data[:start_time]
           spinner = "\e[96m#{FRAMES[frame_index % FRAMES.size]}\e[0m"
-          puts "#{full_prefix}#{spinner} #{task_data[:display_name]} (#{elapsed.round(1)}s)"
+          "#{spinner} #{name} (#{elapsed.round(1)}s)"
+        when :pending
+          blocked = task_data[:dependencies].any? { |dep| !finished_names.include?(dep) }
+          suffix = blocked ? " (waiting)" : ""
+          "\e[90m○ #{name}#{suffix}\e[0m"
         when :success
-          puts "#{full_prefix}#{OK} #{task_data[:display_name]} passed in #{task_data[:duration]} seconds"
+          "#{OK} #{name} passed in #{task_data[:duration]} seconds"
         when :failed
-          puts "#{full_prefix}#{CROSS} #{task_data[:display_name]} failed in #{task_data[:duration]} seconds"
+          "#{CROSS} #{name} failed in #{task_data[:duration]} seconds"
         when :skipped
           skip = "\e[93m⊘\e[0m"
-          puts "#{full_prefix}#{skip} #{task_data[:display_name]} skipped: #{task_data[:skip_reason]}"
+          "#{skip} #{name} skipped: #{task_data[:skip_reason]}"
         end
-        lines += 1
+      end
 
-        # Find and display dependent tasks
-        dependents = all_tasks.select do |name|
-          task = @tasks[name]
-          if task
-            deps = task[:dependencies]
-            deps.include?(task_name)
-          else
-            false
-          end
-        end
+      sig { params(name: Symbol, dependencies: T::Array[Symbol], is_autocorrect: T::Boolean).returns(T::Hash[Symbol, T.untyped]) }
+      def new_task_entry(name, dependencies, is_autocorrect)
+        display_name = name.to_s.tr("_", " ")
+        display_name += " (autocorrect)" if is_autocorrect
+        {
+          display_name: display_name,
+          status: :pending,
+          start_time: nil,
+          duration: nil,
+          dependencies: dependencies
+        }
+      end
 
-        if dependents.any?
-          child_prefix = prefix + (is_last ? "   " : "│  ")
-          dependents.each_with_index do |dependent_name, dep_index|
-            is_last_dependent = dep_index == dependents.length - 1
-            lines += display_task_tree(dependent_name, child_prefix, is_last_dependent, frame_index, all_tasks)
-          end
-        end
+      sig { params(name: Symbol).void }
+      def add_to_current_section(name)
+        current_section = @sections.last
+        return unless current_section
 
-        lines
+        current_section[:tasks] << name unless current_section[:tasks].include?(name)
       end
     end
   end

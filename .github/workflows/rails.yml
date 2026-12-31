@@ -56,7 +56,7 @@ jobs:
         run: bin/importmap audit
 
       - name: Scan for security vulnerabilities in Ruby dependencies
-        run: bundle exec bundler-audit check --update
+        run: script/bundler_audit
 
       - name: Lint code for consistent style
         run: bin/rubocop -f github

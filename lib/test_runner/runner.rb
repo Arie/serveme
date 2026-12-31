@@ -75,20 +75,16 @@ module TestRunner
       start_time = Time.now
       threads_mutex = Mutex.new
 
+      @task_definitions.each_value do |td|
+        @formatter.register_task(name: td.name, dependencies: td.depends_on, is_autocorrect: td.is_autocorrect)
+      end
+
       # Find tasks that can start immediately (no dependencies)
       independent_tasks = @task_definitions.values.select { |td| td.depends_on.empty? && !td.run_after_parent }
 
       # Run independent tasks in parallel
       threads = independent_tasks.map do |task_def|
-        Thread.new do
-          task = execute_task(task_def)
-          Thread.current[:task] = task
-          @mutex.synchronize { @completed_tasks[task.name] = task }
-
-          # Check if any tasks should run after this one
-          trigger_dependent_tasks(task, all_tasks, all_threads, threads_mutex)
-          task
-        end
+        start_task_thread(task_def, all_tasks, all_threads, threads_mutex)
       end
 
       threads_mutex.synchronize { all_threads.concat(threads) }
@@ -100,13 +96,17 @@ module TestRunner
       end
 
       # Wait until all defined tasks have been completed
-      # (checking threads doesn't work because new threads are created dynamically)
       loop do
+        threads_ended = threads_mutex.synchronize { all_threads.none?(&:alive?) }
         remaining = @mutex.synchronize do
           @task_definitions.keys - @completed_tasks.keys
         end
 
         break if remaining.empty?
+        if threads_ended
+          record_lost_tasks(remaining)
+          break
+        end
         sleep 0.05
       end
 
@@ -124,15 +124,42 @@ module TestRunner
 
     private
 
+    sig { params(task_def: TaskDefinition, all_tasks: T::Array[Task], all_threads: T::Array[Thread], threads_mutex: Mutex).returns(Thread) }
+    def start_task_thread(task_def, all_tasks, all_threads, threads_mutex)
+      Thread.new do
+        task = begin
+          execute_task(task_def)
+        rescue StandardError => e
+          crashed_task(task_def, e)
+        end
+        @mutex.synchronize { @completed_tasks[task.name] = task }
+        trigger_dependent_tasks(task, all_tasks, all_threads, threads_mutex)
+        task
+      rescue StandardError => e
+        warn "Starting the dependents of #{task_def.name} crashed in the test runner:\n#{e.full_message(highlight: false)}"
+      end
+    end
+
+    sig { params(names: T::Array[Symbol]).void }
+    def record_lost_tasks(names)
+      @mutex.synchronize do
+        names.each do |name|
+          @completed_tasks[name] = build_skipped_task(T.must(@task_definitions[name]), "the test runner crashed")
+        end
+      end
+    end
+
+    sig { params(task_def: TaskDefinition, error: StandardError).returns(Task) }
+    def crashed_task(task_def, error)
+      warn "#{task_def.name} crashed in the test runner:\n#{error.full_message(highlight: false)}"
+      task = build_task(task_def)
+      task.mark_crashed(error: error)
+      task
+    end
+
     sig { params(task_def: TaskDefinition).returns(Task) }
     def execute_task(task_def)
-      task = Task.new(
-        name: task_def.name,
-        command: task_def.command,
-        parent: task_def.parent,
-        dependencies: task_def.depends_on,
-        is_autocorrect: task_def.is_autocorrect
-      )
+      task = build_task(task_def)
 
       # Check if we should skip due to parent failure
       parent = task_def.parent
@@ -162,59 +189,46 @@ module TestRunner
       end
 
       dependent_tasks.each do |task_def|
-        # Check if all dependencies are met
         next if task_def.depends_on.any? { |dep| !@completed_tasks.key?(dep) }
 
-        # Check if all dependencies succeeded (if required)
-        if task_def.skip_if_parent_failed
-          dependencies_failed = task_def.depends_on.any? { |dep| @completed_tasks[dep]&.failed? }
-          if dependencies_failed
-            # Create a skipped task
-            skipped_task = Task.new(
-              name: task_def.name,
-              command: task_def.command,
-              parent: task_def.parent,
-              dependencies: task_def.depends_on,
-              is_autocorrect: task_def.is_autocorrect
-            )
-            parent_name = task_def.parent || task_def.depends_on.first
-            skipped_task.mark_skipped(reason: "Skipped due to #{parent_name} failure")
-            @formatter.complete_task(skipped_task)
-            @mutex.synchronize { @completed_tasks[skipped_task.name] = skipped_task }
-            next
-          end
+        # A dependency that failed or was skipped leaves a half-prepared
+        # world (rspec against a stale DB), so skip and cascade.
+        blocking_dep = task_def.depends_on.find { |dep| !@completed_tasks[dep]&.success? }
+        skip_reason = if blocking_dep
+          "#{blocking_dep.to_s.tr('_', ' ')} did not pass"
+        elsif @fail_fast && @completed_tasks.values.any?(&:failed?)
+          "fail-fast"
         end
 
-        # Skip if fail-fast is enabled and any task has already failed
-        if @fail_fast && @completed_tasks.values.any?(&:failed?)
-          skipped_task = Task.new(
-            name: task_def.name,
-            command: task_def.command,
-            parent: task_def.parent,
-            dependencies: task_def.depends_on,
-            is_autocorrect: task_def.is_autocorrect
-          )
-          skipped_task.mark_skipped(reason: "Skipped due to fail-fast")
-          @formatter.start_task(skipped_task)
+        if skip_reason
+          skipped_task = build_skipped_task(task_def, skip_reason)
           @formatter.complete_task(skipped_task)
           @mutex.synchronize { @completed_tasks[skipped_task.name] = skipped_task }
           trigger_dependent_tasks(skipped_task, all_tasks, all_threads, threads_mutex)
           next
         end
 
-        # Run the dependent task in a new thread
-        thread = Thread.new do
-          dependent_task = execute_task(task_def)
-          Thread.current[:task] = dependent_task
-          @mutex.synchronize { @completed_tasks[dependent_task.name] = dependent_task }
-
-          # Recursively trigger tasks that depend on this one
-          trigger_dependent_tasks(dependent_task, all_tasks, all_threads, threads_mutex)
-          dependent_task
-        end
-
+        thread = start_task_thread(task_def, all_tasks, all_threads, threads_mutex)
         threads_mutex.synchronize { all_threads << thread }
       end
+    end
+
+    sig { params(task_def: TaskDefinition, reason: String).returns(Task) }
+    def build_skipped_task(task_def, reason)
+      task = build_task(task_def)
+      task.mark_skipped(reason: reason)
+      task
+    end
+
+    sig { params(task_def: TaskDefinition).returns(Task) }
+    def build_task(task_def)
+      Task.new(
+        name: task_def.name,
+        command: task_def.command,
+        parent: task_def.parent,
+        dependencies: task_def.depends_on,
+        is_autocorrect: task_def.is_autocorrect
+      )
     end
   end
 end

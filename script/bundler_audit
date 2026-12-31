@@ -1,0 +1,41 @@
+#!/usr/bin/env bash
+# `bundler-audit check --update` fails when the pull of the advisory database
+# from github.com fails. Retry it, then audit against the copy on disk, unless
+# that copy is older than $BUNDLER_AUDIT_MAX_AGE_DAYS.
+set -euo pipefail
+
+export GIT_TERMINAL_PROMPT=0
+
+db="${BUNDLER_AUDIT_DB:-$HOME/.local/share/ruby-advisory-db}"
+max_age_days="${BUNDLER_AUDIT_MAX_AGE_DAYS:-7}"
+attempts=3
+
+updated=""
+for attempt in $(seq "$attempts"); do
+  if bundle exec bundler-audit update --quiet; then
+    updated=yes
+    break
+  fi
+  echo "bundler-audit update failed (attempt $attempt of $attempts)" >&2
+  if [ "$attempt" -lt "$attempts" ]; then
+    sleep $((attempt * 5))
+  fi
+done
+
+if [ -z "$updated" ]; then
+  if [ ! -d "$db" ]; then
+    echo "No advisory database at $db, and it could not be downloaded." >&2
+    exit 1
+  fi
+
+  updated_at="$(git -C "$db" log -1 --format=%ct 2>/dev/null || echo 0)"
+  age_days=$(( ($(date +%s) - updated_at) / 86400 ))
+
+  if [ "$age_days" -gt "$max_age_days" ]; then
+    echo "Advisory database at $db is $age_days days old and cannot be updated." >&2
+    exit 1
+  fi
+  echo "Warning: could not update the advisory database. Auditing against the copy at $db, $age_days days old." >&2
+fi
+
+exec bundle exec bundler-audit check "$@"

@@ -24,6 +24,10 @@ module TestRunner
       sig { abstract.params(section_name: String).void }
       def complete_section(section_name); end
 
+      # Announces a task before it runs, so it can be shown as pending.
+      sig { abstract.params(name: Symbol, dependencies: T::Array[Symbol], is_autocorrect: T::Boolean).void }
+      def register_task(name:, dependencies:, is_autocorrect:); end
+
       sig { abstract.params(task: Task).void }
       def start_task(task); end
 

@@ -37,6 +37,9 @@ module TestRunner
         # No action needed
       end
 
+      sig { override.params(name: Symbol, dependencies: T::Array[Symbol], is_autocorrect: T::Boolean).void }
+      def register_task(name:, dependencies:, is_autocorrect:); end
+
       sig { override.params(task: Task).void }
       def start_task(task)
         return if @verbose

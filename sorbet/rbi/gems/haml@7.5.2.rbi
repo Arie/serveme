@@ -1496,7 +1496,7 @@ module Haml::Util
   def silence_warnings; end
 
   # pkg:gem/haml#lib/haml/util.rb:203
-  def unescape_interpolation(str); end
+  def unescape_interpolation(str, *args); end
 
   private
 

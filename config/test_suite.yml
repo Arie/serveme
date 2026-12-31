@@ -19,6 +19,9 @@ tasks:
     command: "bin/rubocop -f github"
     autocorrect: "bin/rubocop --autocorrect-all"
 
+  haml_lint:
+    command: "bundle exec haml-lint app"
+
   schema_sync:
     command: "script/check_schema_sync"
 
@@ -70,6 +73,7 @@ sections:
       - importmap
       - bundler_audit
       - rubocop
+      - haml_lint
       - schema_sync
       - tapioca_gem
       - tapioca_dsl

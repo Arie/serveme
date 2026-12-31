@@ -1,7 +1,8 @@
 name: Image scan
 
 # bin/scan-image runs at deploy time. The daily run finds CVEs published since,
-# in the images the regions run (.kamal/hooks/post-deploy tags them).
+# in the images the regions run (.kamal/hooks/post-deploy tags them) and in the
+# websocket-echo image of the docker hosts.
 on:
   schedule:
     - cron: "23 5 * * *"
@@ -42,7 +43,7 @@ jobs:
           version: 2026.12.9
           install_args: trivy
 
-      - name: Scan the image of every region
+      - name: Scan the images
         env:
           # mise x would also install Ruby and the other linters.
           MISE_EXEC_AUTO_INSTALL: "false"
@@ -52,6 +53,8 @@ jobs:
             echo "== $region"
             bin/scan-image "ghcr.io/arie/serveme:deployed-$region" || failed=1
           done
+          echo "== websocket-echo"
+          bin/scan-image serveme/websocket-echo:latest || failed=1
           exit "$failed"
 
   hadolint:

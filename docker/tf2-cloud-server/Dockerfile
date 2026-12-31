@@ -248,6 +248,13 @@ COPY --chown=tf2:tf2 base-configs/ /home/tf2/hlserver/tf2/tf/
 # ============================================================
 FROM tf2-configs
 
+# Runs on every build: CACHEBUST has already invalidated the stages above.
+USER root
+RUN apt-get update \
+    && DEBIAN_FRONTEND=noninteractive apt-get -y upgrade \
+    && apt-get clean && rm -rf /var/lib/apt/lists/*
+USER tf2
+
 # Bake in map list for maplist_override plugin (refreshed at container start)
 RUN curl -sf --max-time 30 "https://direct.serveme.tf/api/maps.txt" -o /home/tf2/hlserver/tf2/tf/cfg/maplist_full.txt
 

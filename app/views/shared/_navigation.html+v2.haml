@@ -5,10 +5,10 @@
   = render 'shared/festive_new_year'
   = render 'shared/festive_lights'
   %div{class: "mx-auto max-w-[1280px] px-[26px] flex items-center gap-4 h-[60px]"}
-    .dropdown{class: "relative"}
+    .dropdown.relative
       %a{href: "#", data: { "bs-toggle" => "dropdown" }, class: "font-display font-bold text-ink tracking-tight inline-flex items-center gap-1.5", title: "Switch region"}
         = SITE_HOST
-        %span{class: "text-faint font-normal"} ▾
+        %span.text-faint.font-normal ▾
       .dropdown-menu
         = link_to "https://serveme.tf", class: "dropdown-item" do
           %span{class: [ "flags", "flags-eu" ]}
@@ -24,15 +24,15 @@
           sea.serveme.tf (Asia)
 
     %button{type: "button", data: { action: "navbar#toggle" }, "aria-label": "Toggle navigation", class: "md:hidden ml-auto text-muted hover:text-ink"}
-      %span{class: "text-xl"} ☰
+      %span.text-xl ☰
 
     #serveme-navbar-v2{class: "v2-navmenu md:items-center md:gap-1 grow", data: { "navbar-target": "menu" }}
       %div{class: "flex flex-col md:flex-row md:items-center gap-1 text-[0.9375rem] text-muted"}
         - if current_user
-          .dropdown{class: "relative"}
+          .dropdown.relative
             %a{href: "#", data: { "bs-toggle" => "dropdown" }, class: "px-3 py-2 rounded-btn text-muted hover:text-ink hover:bg-white/5 cursor-pointer inline-flex items-center gap-1.5"}
               Reservations
-              %span{class: "text-faint"} ▾
+              %span.text-faint ▾
             .dropdown-menu
               = link_to "Make reservation", new_reservation_path, class: "dropdown-item"
               = link_to "1-click reservation", i_am_feeling_lucky_reservations_path, data: { turbo_method: :post }, class: "dropdown-item"
@@ -43,10 +43,10 @@
               = link_to "Reservations you played in", played_in_path, class: "dropdown-item"
               = link_to "Recent reservations", recent_reservations_path, class: "dropdown-item"
 
-        .dropdown{class: "relative"}
+        .dropdown.relative
           %a{href: "#", data: { "bs-toggle" => "dropdown" }, class: "px-3 py-2 rounded-btn text-muted hover:text-ink hover:bg-white/5 cursor-pointer inline-flex items-center gap-1.5"}
             Community
-            %span{class: "text-faint"} ▾
+            %span.text-faint ▾
           .dropdown-menu
             - if current_user
               = link_to "Players", players_path, class: "dropdown-item"
@@ -67,10 +67,10 @@
             = link_to "GitHub", "https://github.com/Arie/serveme", target: "_blank", class: "dropdown-item"
 
         - if current_user&.donator?
-          .dropdown{class: "relative"}
+          .dropdown.relative
             %a{href: "#", data: { "bs-toggle" => "dropdown" }, class: "px-3 py-2 rounded-btn text-muted hover:text-ink hover:bg-white/5 cursor-pointer inline-flex items-center gap-1.5"}
               Maps
-              %span{class: "text-faint"} ▾
+              %span.text-faint ▾
             .dropdown-menu
               = link_to "Upload map", upload_map_path, class: "dropdown-item"
               = link_to "Browse maps", maps_path, class: "dropdown-item"
@@ -81,12 +81,12 @@
           = link_to "Settings", settings_path, class: "px-3 py-2 rounded-btn hover:text-ink hover:bg-white/5"
 
         - if current_user&.config_admin?
-          .dropdown{class: "relative"}
+          .dropdown.relative
             %a{href: "#", data: { "bs-toggle" => "dropdown" }, class: "px-3 py-2 rounded-btn text-muted hover:text-ink hover:bg-white/5 cursor-pointer inline-flex items-center gap-1.5"}
               Admin
-              %span{class: "text-faint"} ▾
+              %span.text-faint ▾
             .dropdown-menu
-              %div{class: "dropdown-header"} Server Management
+              .dropdown-header Server Management
               = link_to "Server Configs", server_configs_path, class: "dropdown-item"
               = link_to "Whitelists", whitelists_path, class: "dropdown-item"
               = link_to "League Maps", admin_league_maps_path, class: "dropdown-item"
@@ -101,7 +101,7 @@
                 = link_to "Server Notifications", admin_server_notifications_path, class: "dropdown-item"
                 = link_to "Site Settings", edit_admin_site_settings_path, class: "dropdown-item"
               .dropdown-divider
-              %div{class: "dropdown-header"} Statistics & Monitoring
+              .dropdown-header Statistics & Monitoring
               - if show_server_monitoring_link?
                 = link_to "Server Monitoring", server_monitoring_path, class: "dropdown-item"
               = link_to "Player Statistics", player_statistics_path, class: "dropdown-item"
@@ -111,7 +111,7 @@
               - if current_user.admin?
                 = link_to "Sidekiq Jobs", "/sidekiq", target: "_blank", class: "dropdown-item"
                 .dropdown-divider
-                %div{class: "dropdown-header"} Order Management
+                .dropdown-header Order Management
                 = link_to "Manage Products", admin_products_path, class: "dropdown-item"
                 = link_to "Manage Vouchers", admin_vouchers_path, class: "dropdown-item"
                 = link_to "Manage Users", admin_users_path, class: "dropdown-item"

@@ -2,7 +2,7 @@
 
 %h2 Server Real-time Monitoring
 
-%div{data: { controller: "server-monitor", server_monitor_servers_value: @servers_json, server_monitor_preselected_server_id_value: @preselected_server_id }, class: "container-fluid"}
+.container-fluid{data: { controller: "server-monitor", server_monitor_servers_value: @servers_json, server_monitor_preselected_server_id_value: @preselected_server_id }}
   .row
     .col-md-12
       .text-center#loading-indicator{style: "padding: 2rem;"}

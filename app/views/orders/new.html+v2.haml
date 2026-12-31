@@ -7,7 +7,7 @@
   = render 'shared/point_to_na', blink: true, confirm: na_user
 
   .stripe-result.hidden
-    %div{class: "v2-card max-w-2xl my-4"}
+    .v2-card.max-w-2xl.my-4
       .mine.hidden
         %p.lead
           Thanks for buying premium, it's been immediately activated, enjoy!
@@ -20,15 +20,15 @@
         to the person you want to give premium to
 
   .premium-page{class: (na_user ? "d-none" : ""), data: na_user ? { "na-confirm-target": "form" } : {}}
-    %div{class: "my-6"}
-      %h1{class: "v2-page-title"} Buy premium
-      %p{class: "text-muted mt-2 max-w-2xl"}
+    .my-6
+      %h1.v2-page-title Buy premium
+      %p.text-muted.mt-2.max-w-2xl
         Thanks for your interest in our premium service! As a premium user you help to keep this site running and get some
         = link_to "cool perks", "#perks"
         in return!
 
     - if au_system?
-      %div{class: "v2-card v2-prose max-w-2xl"}
+      .v2-card.v2-prose.max-w-2xl
         %p
           What do you get with premium?
 
@@ -59,7 +59,7 @@
         .order-form
           = render 'form'
 
-        %div{class: "v2-card v2-prose"}
+        .v2-card.v2-prose
           %p
             What do you get with premium?
 

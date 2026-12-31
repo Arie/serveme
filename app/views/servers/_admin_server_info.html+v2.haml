@@ -15,10 +15,10 @@
 
   - if statistic
     %td
-      %span.map-name-compact{class: "font-mono", data: { bs_toggle: "tooltip", bs_placement: "top" }, title: statistic.map_name}= statistic.map_name
-    %td{class: "font-mono"}= statistic.number_of_players
-    %td{class: "font-mono"}= statistic.fps
-    %td{class: "actions font-mono"}
+      %span.map-name-compact.font-mono{data: { bs_toggle: "tooltip", bs_placement: "top" }, title: statistic.map_name}= statistic.map_name
+    %td.font-mono= statistic.number_of_players
+    %td.font-mono= statistic.fps
+    %td.actions.font-mono
       #{server.inactive_minutes} minutes
       %br
       - if reservation
@@ -34,7 +34,7 @@
   %td
     - if server.team_comtress_server?
       %i.fa.fa-rocket.text-info{title: "Team Comtress 2 server"}
-      %span{class: "font-mono"}= server.last_known_version
+      %span.font-mono= server.last_known_version
       = link_to("Restart", restart_server_path(server), class: 'v2-btn v2-btn-danger v2-btn-sm', method: :post, data: { confirm: "This will force a server restart, regardless if there are players on the servers" })
     - elsif server.last_known_version != latest_server_version
       - if server.update_status == 'Updating'
@@ -42,10 +42,10 @@
       - else
         %i.fa.fa-exclamation-circle.text-danger{title: "Server version #{server.last_known_version} is older than #{latest_server_version}"}
 
-      %span{class: "font-mono"}= server.last_known_version
+      %span.font-mono= server.last_known_version
       = link_to("Update", force_update_server_path(server), class: 'v2-btn v2-btn-danger v2-btn-sm', method: :post, data: { confirm: "This will force a server restart, regardless if there are players on the servers" })
     - else
       %i.fa.fa-check.text-success
-      %span{class: "font-mono"}= server.last_known_version
+      %span.font-mono= server.last_known_version
       = link_to("Restart", restart_server_path(server), class: 'v2-btn v2-btn-danger v2-btn-sm', method: :post, data: { confirm: "This will force a server restart, regardless if there are players on the servers" })
     = link_to("Monitor", server_monitoring_path(server_id: server.id), class: 'v2-btn v2-btn-primary v2-btn-sm', target: '_blank')

@@ -1,6 +1,6 @@
 - content_for(:title) { "servers" }
-%div{class: "flex items-center justify-between gap-4 my-6"}
-  %h1{class: "v2-page-title"} Servers
+.flex.items-center.justify-between.gap-4.my-6
+  %h1.v2-page-title Servers
   %span{class: "text-faint text-[0.9375rem]"} refreshes every minute
 
 = turbo_stream_from_beta 'admin-server-list'

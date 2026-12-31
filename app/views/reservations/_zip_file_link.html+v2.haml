@@ -1,4 +1,4 @@
-%div{class: "inline-flex", id: dom_id(reservation, :zip_download_status)}
+.inline-flex{id: dom_id(reservation, :zip_download_status)}
   - if reservation.younger_than_cleanup_age?
     = link_to "Zip file", reservation.zipfile_url, title: "Download a zip with the logs and demos of the match", class: "v2-action text-info border-info/40 hover:bg-info/10"
   - elsif reservation.zipfile.attached?

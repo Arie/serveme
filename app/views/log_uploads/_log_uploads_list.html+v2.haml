@@ -1,5 +1,5 @@
-%div{class: "v2-table-wrap"}
-  %table{class: "v2-table logs"}
+.v2-table-wrap
+  %table.v2-table.logs
     %thead
       %tr
         %th Filename
@@ -9,7 +9,7 @@
     %tbody
       - @log_uploads.each do |upload|
         %tr
-          %td{class: "font-mono"}
+          %td.font-mono
             - if upload.url
               = link_to(upload.file_name, upload.url, target: '_blank')
             - else

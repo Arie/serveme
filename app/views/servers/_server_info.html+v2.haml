@@ -6,10 +6,10 @@
 
   - if statistic
     %td
-      %span.map-name-compact{class: "font-mono", data: { bs_toggle: "tooltip", bs_placement: "top" }, title: statistic.map_name}= statistic.map_name
-    %td{class: "font-mono"}= statistic.number_of_players
-    %td{class: "font-mono"}= statistic.fps
-    %td{class: "actions font-mono"}
+      %span.map-name-compact.font-mono{data: { bs_toggle: "tooltip", bs_placement: "top" }, title: statistic.map_name}= statistic.map_name
+    %td.font-mono= statistic.number_of_players
+    %td.font-mono= statistic.fps
+    %td.actions.font-mono
       #{server.inactive_minutes} minutes
   - else
     - if reservation

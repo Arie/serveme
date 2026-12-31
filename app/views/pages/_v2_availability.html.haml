@@ -31,9 +31,9 @@
     rows << { label: "Premium", free: premium_total - donator_user_reservations_in_use, total: premium_total, premium: true } if premium_total.positive?
   end
 
-%section{class: "v2-card p-0 self-start overflow-hidden", "aria-label": heading}
-  %div{class: "flex items-baseline justify-between gap-3 px-4 py-3 border-b border-line"}
-    %h2{class: "text-base font-semibold text-ink"}= heading
+%section.v2-card.p-0.self-start.overflow-hidden{"aria-label": heading}
+  .flex.items-baseline.justify-between.gap-3.px-4.py-3.border-b.border-line
+    %h2.text-base.font-semibold.text-ink= heading
     %span{class: "font-mono text-[0.8125rem] text-faint whitespace-nowrap"}
       #{I18n.l(window_start, format: :time_without_seconds)}–#{I18n.l(window_end, format: :time_without_seconds)}
   %dl
@@ -41,13 +41,13 @@
       - available = [ row[:free].to_i, 0 ].max
       - state = available.positive? ? "success" : "danger"
       %div{class: "flex items-center justify-between gap-4 px-4 py-3.5 #{'border-t border-line-soft' if index.positive?}"}
-        %dt{class: "flex items-center gap-2 text-muted"}
+        %dt.flex.items-center.gap-2.text-muted
           %span{class: "inline-block w-1.5 h-1.5 rounded-pill shrink-0", style: "background: var(--color-#{state})", "aria-hidden": "true"}
           = row[:label]
           - if row[:premium]
-            %span{class: "v2-badge v2-badge-gold"} Donators
+            %span.v2-badge.v2-badge-gold Donators
         -# The figure is the page's proof, so it carries the one display-sized
           number on the screen rather than being the smallest thing in the band.
-        %dd{class: "font-mono text-ink whitespace-nowrap"}
+        %dd.font-mono.text-ink.whitespace-nowrap
           %span{class: "text-[1.75rem] leading-none font-bold tracking-tight"}= available
           %span{class: "text-faint ml-0.5"}= "/ #{row[:total]}"

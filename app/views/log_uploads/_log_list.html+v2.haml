@@ -1,5 +1,5 @@
-%div{class: "v2-table-wrap"}
-  %table{class: "v2-table logs"}
+.v2-table-wrap
+  %table.v2-table.logs
     %thead
       %tr
         %th Filename
@@ -9,11 +9,11 @@
     %tbody
       - @logs.each do |log|
         %tr
-          %td{class: "font-mono"}= log[:file_name]
-          %td{class: "font-mono"}= I18n.l(log[:last_modified], format: :datepicker)
-          %td{class: "font-mono"}= number_to_human_size(log[:size].to_i)
-          %td{class: "px-4 py-3"}
-            %div{class: "flex flex-wrap gap-2"}
+          %td.font-mono= log[:file_name]
+          %td.font-mono= I18n.l(log[:last_modified], format: :datepicker)
+          %td.font-mono= number_to_human_size(log[:size].to_i)
+          %td.px-4.py-3
+            .flex.flex-wrap.gap-2
               = link_to show_log_reservation_log_uploads_path(reservation,  file_name: log[:file_name]), class: 'v2-btn v2-btn-outline v2-btn-sm', title: "Read log" do
                 Read log
                 %i.fa.fa-zoom-in

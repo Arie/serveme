@@ -54,7 +54,7 @@
               Recent reservations
 
       %li.dropdown.nav-item
-        %a.dropdown-toggle{data: { "bs-toggle" => "dropdown" }, href: "#", class: "nav-link", title: "Community"}
+        %a.dropdown-toggle.nav-link{data: { "bs-toggle" => "dropdown" }, href: "#", title: "Community"}
           %i.fa.fa-users
           %span.nav-label Community
           %b.caret>
@@ -104,7 +104,7 @@
 
       - if current_user && current_user.donator?
         %li.dropdown.nav-item
-          %a.dropdown-toggle{data: { "bs-toggle" => "dropdown" }, href: "#", class: "nav-link", title: "Maps"}
+          %a.dropdown-toggle.nav-link{data: { "bs-toggle" => "dropdown" }, href: "#", title: "Maps"}
             %i.fa.fa-upload
             %span.nav-label Maps
             %b.caret>
@@ -129,7 +129,7 @@
 
       - if current_user && current_user.config_admin?
         %li.dropdown.nav-item
-          %a.dropdown-toggle{data: { "bs-toggle" => "dropdown" }, href: "#", class: "nav-link", title: "Admin"}
+          %a.dropdown-toggle.nav-link{data: { "bs-toggle" => "dropdown" }, href: "#", title: "Admin"}
             %i.fa.fa-shield
             %span.nav-label Admin
             %b.caret>

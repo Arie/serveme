@@ -1,12 +1,12 @@
-%div{class: "flex items-center justify-between gap-4 my-6 flex-wrap"}
-  %h1{class: "v2-page-title"} #{@results.size} search results
+.flex.items-center.justify-between.gap-4.my-6.flex-wrap
+  %h1.v2-page-title #{@results.size} search results
   = link_to "New search", league_request_path, class: "v2-btn v2-btn-primary"
 
 = turbo_frame_tag "stac_detections", src: league_request_stac_detections_path(steam_uids: @stac_steam_uids), loading: :lazy do
-  %p{class: "text-muted"} Loading STAC detections...
+  %p.text-muted Loading STAC detections...
 
-%div{class: "v2-table-wrap"}
-  %table{class: "v2-table"}
+.v2-table-wrap
+  %table.v2-table
     %thead
       %tr
         %th Reservation ID
@@ -22,10 +22,10 @@
     %tbody
       - @results.each do |result|
         %tr
-          %td{class: "font-mono"}= link_to(result.reservation_id, show_reservation_statistic_path(reservation_id: result.reservation_id))
-          %td{class: "font-mono"}= I18n.l(result.reservation_starts_at, format: :long)
-          %td{class: "font-mono"}= I18n.l(result.reservation_ends_at, format: :time_without_seconds)
-          %td{class: "font-mono"}
+          %td.font-mono= link_to(result.reservation_id, show_reservation_statistic_path(reservation_id: result.reservation_id))
+          %td.font-mono= I18n.l(result.reservation_starts_at, format: :long)
+          %td.font-mono= I18n.l(result.reservation_ends_at, format: :time_without_seconds)
+          %td.font-mono
             - if result.ip.present?
               - asn = result.asn_number.present? ? result : @asns[result.ip]
               - if asn
@@ -75,7 +75,7 @@
                   %i.fa.fa-building
           %td
             %span.player-name= result.name
-          %td{class: "font-mono"}
+          %td.font-mono
             = link_to(result.steam_uid, league_request_path(steam_uid: result.steam_uid))
             - if ban_reason = @banned_uids[result.steam_uid]
               %span.badge.badge-danger{title: ban_reason}
@@ -87,7 +87,7 @@
 
 = render "ip_action_forms"
 
-%div{class: "mt-4"}
+.mt-4
   = link_to league_request_path, class: "v2-btn v2-btn-primary" do
     New search
 

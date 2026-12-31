@@ -16,31 +16,31 @@
   show_isp = local_assigns.fetch(:show_isp, false)
 
 .match-scoreboard.mb-3
-  %div{class: "flex justify-center items-center mb-3"}
-    %span{class: "text-3xl font-bold px-4 py-2 text-white bg-team-blue font-mono"}= blue_score
-    %span{class: "text-3xl font-bold px-4 py-2 text-white bg-team-red font-mono"}= red_score
+  .flex.justify-center.items-center.mb-3
+    %span.text-3xl.font-bold.px-4.py-2.text-white.bg-team-blue.font-mono= blue_score
+    %span.text-3xl.font-bold.px-4.py-2.text-white.bg-team-red.font-mono= red_score
 
   - if red_sorted.any? || blue_sorted.any?
-    %div{class: "v2-table-wrap"}
-      %table{class: "v2-table text-nowrap"}
+    .v2-table-wrap
+      %table.v2-table.text-nowrap
         %thead
           %tr
             %th
             %th Name
-            %th{class: "text-center", title: "Class"}
-            %th{class: "text-center", title: "Kills"} K
-            %th{class: "text-center", title: "Assists"} A
-            %th{class: "text-center", title: "Deaths"} D
-            %th{class: "text-right", title: "Damage per Minute"} DA/m
-            %th{class: "text-right", title: "Damage Taken per Minute"} DT/m
-            %th{class: "text-right", title: "Heals Received"} HR
-            %th{class: "text-center", title: "Kills + Assists per Death"} KA/D
-            %th{class: "text-center", title: "Kills per Death"} K/D
+            %th.text-center{title: "Class"}
+            %th.text-center{title: "Kills"} K
+            %th.text-center{title: "Assists"} A
+            %th.text-center{title: "Deaths"} D
+            %th.text-right{title: "Damage per Minute"} DA/m
+            %th.text-right{title: "Damage Taken per Minute"} DT/m
+            %th.text-right{title: "Heals Received"} HR
+            %th.text-center{title: "Kills + Assists per Death"} KA/D
+            %th.text-center{title: "Kills per Death"} K/D
             - if show_connection
               %th{title: "Country"}
-              %th{class: "text-right", title: "Distance"} Dist
-              %th{class: "text-right"} Ping
-              %th{class: "text-right"} Loss
+              %th.text-right{title: "Distance"} Dist
+              %th.text-right Ping
+              %th.text-right Loss
               - if show_isp
                 %th ISP
         %tbody
@@ -63,51 +63,51 @@
                     = link_to(rp.name, "https://steamcommunity.com/profiles/#{rp.steam_uid}", target: "_blank", class: "player-name")
                   - else
                     %span.player-name= stats[:name] || "Unknown"
-                %td{class: "text-center"}
+                %td.text-center
                   - if tf2_class != "unknown"
                     %span{class: "class-icon class-icon-#{tf2_class}", title: tf2_class.capitalize}
-                %td{class: "text-center font-mono"}= kills
-                %td{class: "text-center font-mono"}= assists
-                %td{class: "text-center font-mono"}= deaths
-                %td{class: "text-right font-mono"}
+                %td.text-center.font-mono= kills
+                %td.text-center.font-mono= assists
+                %td.text-center.font-mono= deaths
+                %td.text-right.font-mono
                   - if duration_minutes > 0
                     = ((stats[:damage] || 0) / duration_minutes).round
                   - else
                     \-
-                %td{class: "text-right font-mono"}
+                %td.text-right.font-mono
                   - if duration_minutes > 0
                     = ((stats[:damage_taken] || 0) / duration_minutes).round
                   - else
                     \-
-                %td{class: "text-right font-mono"}= number_with_delimiter(stats[:heals_received] || 0)
-                %td{class: "text-center font-mono"}= ka_d
-                %td{class: "text-center font-mono"}= k_d
+                %td.text-right.font-mono= number_with_delimiter(stats[:heals_received] || 0)
+                %td.text-center.font-mono= ka_d
+                %td.text-center.font-mono= k_d
                 - if show_connection
                   %td
                     - if conn && conn[:country_code].present?
                       = image_tag("flags/#{conn[:country_code]}.png", alt: conn[:country_name], title: conn[:country_name], class: "flag")
                     - elsif conn && conn[:sdr]
-                      %span{class: "text-muted"} SDR
-                  %td{class: "text-right font-mono"}
+                      %span.text-muted SDR
+                  %td.text-right.font-mono
                     - if conn && conn[:sdr]
-                      %span{class: "text-muted"} SDR
+                      %span.text-muted SDR
                     - elsif conn && conn[:distance]
                       #{conn[:distance]} #{conn[:distance_unit]}
-                  %td{class: "text-right font-mono"}
+                  %td.text-right.font-mono
                     - if conn && conn[:ping]
                       #{conn[:ping]} ms
-                  %td{class: "text-right font-mono"}
+                  %td.text-right.font-mono
                     - if conn && conn[:loss]
                       #{conn[:loss]}%
                   - if show_isp
-                    %td{class: "text-truncate isp-cell", title: conn && conn[:asn_organization]}
+                    %td.text-truncate.isp-cell{title: conn && conn[:asn_organization]}
                       - if conn && conn[:asn_organization]
                         = conn[:asn_organization]
 
   - unassigned = players.select { |p| !p[:team]&.in?(%w[Red Blue]) }
   - if unassigned.any?
-    %div{class: "v2-table-wrap mt-2"}
-      %table{class: "v2-table"}
+    .v2-table-wrap.mt-2
+      %table.v2-table
         %thead
           %tr
             %th Player

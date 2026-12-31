@@ -1,4 +1,4 @@
-%span{id: "#{copy_button_id}_container", class: "clip_container clipboard-btn v2-btn v2-btn-outline v2-btn-sm cursor-pointer", data: { "clipboard-text" => copy_text }, title: "Copy to clipboard"}
+%span.clip_container.clipboard-btn.v2-btn.v2-btn-outline.v2-btn-sm.cursor-pointer{id: "#{copy_button_id}_container", data: { "clipboard-text" => copy_text }, title: "Copy to clipboard"}
   %i.fa.fa-copy{id: "#{copy_button_id}_icon"}
   - if local_assigns[:button_text]
     = button_text

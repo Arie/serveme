@@ -8,13 +8,13 @@
 = render 'pages/v2_donation'
 
 - if @users_reservations&.any?
-  %section{class: "pt-8 pb-7 border-b border-line"}
-    %h2{class: "text-base font-semibold text-ink mb-3"} Your most recent reservations
+  %section.pt-8.pb-7.border-b.border-line
+    %h2.text-base.font-semibold.text-ink.mb-3 Your most recent reservations
     = render 'reservations/users_reservations'
 - elsif current_user
-  %section{class: "pt-8 pb-7 border-b border-line"}
-    %h2{class: "text-base font-semibold text-ink mb-3"} Your reservations
-    %div{class: "v2-card text-muted"}
+  %section.pt-8.pb-7.border-b.border-line
+    %h2.text-base.font-semibold.text-ink.mb-3 Your reservations
+    .v2-card.text-muted
       %p
         You haven't reserved a server yet.
         = link_to "Get server", new_reservation_path
@@ -23,8 +23,8 @@
         finds you one right now.
 
 - if @users_games&.any?
-  %section{class: "pt-8 pb-7 border-b border-line"}
-    %h2{class: "text-base font-semibold text-ink mb-3"} Reservations you played in
+  %section.pt-8.pb-7.border-b.border-line
+    %h2.text-base.font-semibold.text-ink.mb-3 Reservations you played in
     = render 'reservations/users_games'
 
 - unless current_user

@@ -15,12 +15,12 @@
     %meta{name: "viewport", content: "width=device-width, initial-scale=1.0, shrink-to-fit=no"}
     %meta{name: "description", content: "Free TF2 servers, ready for action in 60 seconds!"}
     = content_for(:head)
-  %body{class: "bg-page text-ink font-sans antialiased"}
+  %body.bg-page.text-ink.font-sans.antialiased
     = render 'shared/navigation'
     .container-fluid
       %main{role: "main"}
         - if notice || alert
-          %div{class: "my-2"}
+          .my-2
             = render 'shared/flash'
         = yield
       = render 'shared/timezone'

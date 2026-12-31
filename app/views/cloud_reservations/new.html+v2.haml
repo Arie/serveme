@@ -1,20 +1,20 @@
-%div{class: "max-w-3xl mx-auto"}
-  %div{class: "flex items-center justify-between gap-4 my-6 flex-wrap"}
+.max-w-3xl.mx-auto
+  .flex.items-center.justify-between.gap-4.my-6.flex-wrap
     %div
-      %h1{class: "v2-page-title"}
+      %h1.v2-page-title
         %i.fa.fa-cloud
         Launch Cloud Server
 
   = render 'shared/tf2_update_banner'
 
-  %div{class: "v2-card border-l border-l-info mb-4 text-muted"}
+  .v2-card.border-l.border-l-info.mb-4.text-muted
     %i.fa.fa-info-circle
     Cloud servers are created on-demand in the location of your choice.
     Unlike regular servers, they take
-    %strong{class: "text-ink"} a few minutes
+    %strong.text-ink a few minutes
     to start up. You'll see live progress on the reservation page.
 
-  %div{class: "v2-card"}
+  .v2-card
     = simple_form_for(@reservation, url: cloud_reservations_path, wrapper: :horizontal_form, html: { class: 'form-horizontal reservation' }) do |f|
       .form-group.row
         %label.col-sm-3.col-form-label{for: "cloud_location"} Location
@@ -44,7 +44,7 @@
 
       .row.submit-row
         .col-sm-2.offset-sm-4.col-lg-2.offset-lg-5
-          %button{type: :submit, class: "v2-btn v2-btn-primary"}
+          %button.v2-btn.v2-btn-primary{type: :submit}
             %i.fa.fa-cloud
             Launch
 

@@ -1,14 +1,14 @@
 - servers = Server.includes(:location).active.reservable_by_user(current_user).order('servers.name')
 - if servers.any?
   #server_reservations_table
-    %div{class: "v2-card mb-4"}
-      %h3{class: "font-display text-xl font-bold text-ink mb-1"}
+    .v2-card.mb-4
+      %h3.font-display.text-xl.font-bold.text-ink.mb-1
         Reservation chart for
         - starts_at = reservation.starts_at || Time.current
-        %span{class: "font-mono"}= I18n.l(starts_at, format: :datepicker)
+        %span.font-mono= I18n.l(starts_at, format: :datepicker)
         \-
-        %span{class: "font-mono"}= I18n.l(starts_at + 7.hours, format: :time_without_seconds)
-      %p{class: "text-muted mb-4"} Click on a bar to plan a reservation after that one, or click on a server name.
+        %span.font-mono= I18n.l(starts_at + 7.hours, format: :time_without_seconds)
+      %p.text-muted.mb-4 Click on a bar to plan a reservation after that one, or click on a server name.
       - reservations = {}
       - servers.each do |s|
         - reservations[s.id] = []
@@ -37,11 +37,11 @@
                   .progress-bar{role: "progressbar", style: "width: 100%"}
                     = time
 
-%div{class: "flex flex-wrap gap-2 mb-4"}
+.flex.flex-wrap.gap-2.mb-4
   - if servers.any?
-    %button#toggle_reservations_list{class: "v2-btn v2-btn-outline v2-btn-sm"}
+    %button.v2-btn.v2-btn-outline.v2-btn-sm#toggle_reservations_list
       %i.fa.fa-align-right
       Reservation chart
-  %button{class: "v2-btn v2-btn-info v2-btn-sm", "data-bs-toggle" => "modal", "data-bs-target" => "#pingsModal", type: "button"}
+  %button.v2-btn.v2-btn-info.v2-btn-sm{"data-bs-toggle" => "modal", "data-bs-target" => "#pingsModal", type: "button"}
     %i.fa.fa-signal
     Server Pings

@@ -1,5 +1,5 @@
-%div{class: "v2-table-wrap"}
-  %table{class: "v2-table"}
+.v2-table-wrap
+  %table.v2-table
     %thead
       %tr
         %th Server
@@ -12,9 +12,9 @@
         - server = reservation.server.decorate
         %tr
           %td= server.name
-          %td{class: "font-mono text-muted whitespace-nowrap"}= I18n.l(reservation.starts_at, format: :short)
-          %td{class: "font-mono text-muted whitespace-nowrap"}= I18n.l(reservation.ends_at, format: :short)
-          %td{class: "text-muted"}= reservation.user.nickname
+          %td.font-mono.text-muted.whitespace-nowrap= I18n.l(reservation.starts_at, format: :short)
+          %td.font-mono.text-muted.whitespace-nowrap= I18n.l(reservation.ends_at, format: :short)
+          %td.text-muted= reservation.user.nickname
           %td
             %div{class: "flex flex-wrap items-center gap-1.5"}
               - if reservation.younger_than_cleanup_age? || reservation.zipfile.attached?

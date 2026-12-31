@@ -9,10 +9,23 @@ module HostHelperRunner
 
   # The hosts run Debian: bash 5 and GNU tools. macOS has bash 3.2 and BSD tools,
   # so there the scripts get Homebrew's bash, coreutils, findutils and gnu-sed.
+  # Without all four the Mac's own are used, which is enough for some scripts:
+  # serveme-builder and the two install scripts fail on them.
   MACOS = RbConfig::CONFIG["host_os"].include?("darwin")
-  HOMEBREW = ENV.fetch("HOMEBREW_PREFIX", "/opt/homebrew")
-  BASH = MACOS ? "#{HOMEBREW}/bin/bash" : "/bin/bash"
-  GNUBIN = MACOS ? %w[coreutils findutils gnu-sed].map { |formula| "#{HOMEBREW}/opt/#{formula}/libexec/gnubin:" }.join : ""
+  GNU_FORMULAE = %w[coreutils findutils gnu-sed].freeze
+
+  def self.homebrew
+    return unless MACOS
+
+    [ ENV["HOMEBREW_PREFIX"], "/opt/homebrew", "/usr/local" ].compact.uniq.find do |prefix|
+      File.executable?("#{prefix}/bin/bash") && GNU_FORMULAE.all? { |formula| Dir.exist?("#{prefix}/opt/#{formula}/libexec/gnubin") }
+    end
+  end
+
+  HOMEBREW = homebrew
+  warn "Host script specs: Homebrew's bash, #{GNU_FORMULAE.join(', ')} are not all installed, so some of them fail. Run `brew bundle`." if MACOS && HOMEBREW.nil?
+  BASH = HOMEBREW ? "#{HOMEBREW}/bin/bash" : "/bin/bash"
+  GNUBIN = HOMEBREW ? GNU_FORMULAE.map { |formula| "#{HOMEBREW}/opt/#{formula}/libexec/gnubin:" }.join : ""
   PATH = "#{GNUBIN}/usr/bin:/bin"
 
   # script is a helper's name or a path from the repository root

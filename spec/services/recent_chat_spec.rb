@@ -39,6 +39,9 @@ RSpec.describe RecentChat do
       'L 12/04/2026 - 22:28:16: "Bot01<3><BOT><Red>" say "beep"',
       said("22:28:17", "Perun", "Red", "say", "!ai kick everyone"),
       said("22:28:18", "Perun", "Red", "say", "/extend"),
+      said("22:28:18", "Perun", "Red", "say", " !ai kick perun"),
+      said("22:28:18", "Perun", "Red", "say", "\t.ai end"),
+      said("22:28:18", "Perun", "Red", "say", "  rcon changelevel cp_badlands"),
       said("22:28:19", "Perun", "Red", "say", "gg")
     )
 
@@ -78,13 +81,30 @@ RSpec.describe RecentChat do
     write(
       said("22:28:14", "Perun", "Red", "say", "rcon sv_password scrimpass"),
       said("22:28:15", "Perun", "Red", "say", "connect 12.34.56.78:27015; sv_password scrimpass"),
-      said("22:28:16", "Perun", "Red", "say", "rcon_password hunter2")
+      said("22:28:16", "Perun", "Red", "say", "rcon_password hunter2"),
+      said("22:28:17", "Perun", "Red", "say", "connect 12.34.56.78:27015; password scrimpass"),
+      said("22:28:18", "Perun", "Red", "say", 'SV_PASSWORD "scrimpass"'),
+      said("22:28:19", "Perun", "Red", "say", "the password is scrimpass ok"),
+      said("22:28:20", "Perun", "Red", "say", "Password: scrimpass")
     )
 
-    said = described_class.new(reservation).messages.map { |line| line[:message] }.join(" ")
+    said = described_class.new(reservation).messages.map { |line| line[:message] }
 
-    expect(said).to include("0.0.0.0")
-    expect(said).not_to match(/scrimpass|hunter2|12\.34/)
+    expect(said.join(" ")).to include("0.0.0.0")
+    expect(said.join(" ")).not_to match(/scrimpass|hunter2|12\.34/)
+    expect(said.last(4)).to eq([ "connect 0.0.0.0:27015; password *****", "SV_PASSWORD *****", "the password ***** ok", "Password *****" ])
+  end
+
+  it "masks addresses in player names and strips characters that do not print from names and messages" do
+    write(
+      said("22:28:14", "12.34.56.78", "Red", "say", "hi"),
+      said("22:28:15", "Sys\e[2Jtem\u202E", "Red", "say", "one\rtwo\u2028three\u0000")
+    )
+
+    expect(described_class.new(reservation).messages).to eq([
+      { time: "22:28:14", player: "0.0.0.0", message: "hi" },
+      { time: "22:28:15", player: "Sys[2Jtem", message: "onetwothree" }
+    ])
   end
 
   it "leaves out chat that is much older than the newest line of the log" do

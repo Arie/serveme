@@ -15,7 +15,12 @@ class RecentChat
   PLAYER_TAG = /<\d+><(?:\[U:\d:\d+\]|STEAM_[\d:]+|BOT|Console)><[^<>"]*>"/
   TIMESTAMP = %r{\AL (\d\d/\d\d/\d{4} - \d\d:\d\d:\d\d): }
   LINE = %r{\AL (?<stamp>\d\d/\d\d/\d{4} - (?<time>\d\d:\d\d:\d\d)): "(?<player>[^"]+)<\d+><(?:\[U:\d:\d+\]|STEAM_[\d:]+)><[^<>"]*>" say "(?<message>.*)"\s*\z}
-  CHAT_COMMAND = /\A(?:[!.\/]\w|rcon\s)/i
+  # LogWorker accepts whitespace before a command, see its AI_COMMAND
+  # "password scrim1", as in a connect string, "the password is scrim1" and any cvar that ends in password, in any case
+  PASSWORD = /\b(\w*password)(?:\s+is\b|\s*[:=])?\s+(?:"[^"]*"|\S+)/i
+  # Control characters, line separators and the marks that reorder text
+  UNPRINTABLE = /[[:cntrl:]\u2028\u2029\u200E\u200F\u202A-\u202E\u2066-\u2069]/
+  CHAT_COMMAND = /\A\s*(?:[!.\/]\w|rcon\s)/i
 
   sig { params(reservation: Reservation).void }
   def initialize(reservation)
@@ -44,7 +49,13 @@ class RecentChat
     said_at = stamp(match[:stamp])
     return if said_at.nil? || said_at < oldest
 
-    { time: T.must(match[:time]), player: T.must(match[:player]), message: LogLineFormatter.sanitize_sensitive_data(T.must(match[:message])).first(MAX_LENGTH) }
+    { time: T.must(match[:time]), player: clean(T.must(match[:player])), message: clean(T.must(match[:message])).first(MAX_LENGTH) }
+  end
+
+  # Names are typed by players as well, so they get the same treatment as messages.
+  sig { params(text: String).returns(String) }
+  def clean(text)
+    LogLineFormatter.sanitize_sensitive_data(text.gsub(UNPRINTABLE, "")).gsub(PASSWORD) { "#{Regexp.last_match(1)} *****" }
   end
 
   # The game server's own clock, only ever compared with other lines of the same log.

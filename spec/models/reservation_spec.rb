@@ -1136,6 +1136,42 @@ describe Reservation do
     end
   end
 
+  describe '#change_password!' do
+    let(:reservation) { create(:reservation, password: 'oldpass') }
+    let(:server) { reservation.server }
+
+    before do
+      allow(reservation).to receive(:server).and_return(server)
+      allow(server).to receive(:update_configuration)
+      allow(server).to receive(:rcon_exec)
+    end
+
+    it 'saves the password, rewrites the config a map change executes, and sets it on the server' do
+      expect(server).to receive(:update_configuration).with(reservation).ordered
+      expect(server).to receive(:rcon_exec).with('sv_password "scrim pass"').ordered
+
+      expect(reservation.change_password!('scrim pass')).to be true
+      expect(reservation.reload.password).to eq('scrim pass')
+      expect(server.send(:config_file_writer).generate_config_file(reservation, 'reservation.cfg')).to include('sv_password "scrim pass"')
+    end
+
+    it 'leaves a locked server alone' do
+      reservation.update_columns(locked_at: Time.current, original_password: 'oldpass', password: 'lockpass')
+
+      expect(reservation.change_password!('scrim')).to be false
+      expect(reservation.reload.password).to eq('lockpass')
+      expect(server).not_to have_received(:rcon_exec)
+    end
+
+    it 'refuses a password that is empty, too long, or could end the quoted value or the command' do
+      [ '', ' ', 'a' * 65, 'a";quit', 'a;quit', 'a\\', "a\nquit" ].each do |bad|
+        expect(reservation.change_password!(bad)).to be false
+      end
+      expect(reservation.reload.password).to eq('oldpass')
+      expect(server).not_to have_received(:rcon_exec)
+    end
+  end
+
   describe '#whitelist_ip' do
     subject { build(:reservation) }
     it "first returns the user's web IP if it's IPv4" do

@@ -44,6 +44,7 @@ class Reservation < ActiveRecord::Base
 
   # Not under public/: zips must only be served through UploadsController
   ZIPFILE_DIR = T.let(Rails.root.join(Rails.env.test? ? "tmp/uploads" : "uploads"), Pathname)
+  MAX_PASSWORD_LENGTH = 64
 
   sig { returns(Integer) }
   def self.cleanup_age_in_days
@@ -445,6 +446,21 @@ class Reservation < ActiveRecord::Base
 
     server&.rcon_exec "sv_password #{restore_password}; removeid 1"
     server&.add_motd(reload)
+
+    true
+  end
+
+  # Not on a locked server: its password is the lock, and unlock! puts the old one back.
+  sig { params(new_password: String).returns(T::Boolean) }
+  def change_password!(new_password)
+    return false if locked? || new_password.blank? || new_password.length > MAX_PASSWORD_LENGTH
+    return false unless new_password.match?(Reservations::PasswordValidator::FORMAT)
+
+    update_columns(password: new_password)
+
+    # reservation.cfg sets sv_password again on every map change
+    server&.update_configuration(self)
+    server&.rcon_exec "sv_password \"#{new_password}\""
 
     true
   end

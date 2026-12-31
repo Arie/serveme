@@ -3,11 +3,13 @@
 
 module Reservations
   class PasswordValidator < ActiveModel::Validator
+    # Nothing that ends a quoted value or a command in a Source config: ; " / \ or a line break
+    FORMAT = /\A[a-zA-Z!@\d\- #$^&*()_+}'|:<>?,.\[\]]*\z/
+
     def validate(record)
-      regex = /^[a-zA-Z!@\d\- #$^&*()_+}'|:<>?,.\[\]]*$/
       options[:fields].each do |field|
         value = record.send(field)
-        next if value.blank? || value.match?(regex)
+        next if value.blank? || value.match?(FORMAT)
 
         record.errors.add(field, 'Invalid characters, e.g. ;, ", / or \\')
       end

@@ -1067,6 +1067,12 @@ RSpec.describe AiCommandHandler do
       expect(prompt).to include("PASSWORD")
     end
 
+    it 'sends password changes to the reservation tool and no longer lists sv_password as a command' do
+      expect(prompt).to include("action 'set_password', never with sv_password")
+      expect(prompt).not_to include("sv_password <password>")
+      expect(described_class::RESERVATION_TOOL.dig(:function, :parameters, :properties, :action, :enum)).to include("set_password")
+    end
+
     it 'throws away a command the model sent with success false' do
       allow(reservation.server).to receive(:rcon_say)
       expect(reservation.server).not_to receive(:rcon_exec)
@@ -1459,7 +1465,40 @@ RSpec.describe AiCommandHandler do
   end
 
   describe 'reservation modification actions' do
-    define_method(:modify) { |action| handler.send(:perform_reservation_modification, { "action" => action }) }
+    define_method(:modify) { |action, **extra| handler.send(:perform_reservation_modification, { "action" => action, **extra.transform_keys(&:to_s) }) }
+
+    it 'saves a new password through the reservation' do
+      expect(reservation).to receive(:change_password!).with("scrim").and_return(true)
+      expect(reservation).to receive(:status_update).with("Password changed via AI command")
+
+      expect(modify("set_password", password: " scrim ")).to include(success: true, message: include("Password changed to scrim"))
+    end
+
+    it 'does not change the password of a locked server, where joining gets players banned' do
+      allow(reservation).to receive(:locked?).and_return(true)
+      expect(reservation).not_to receive(:change_password!)
+
+      expect(modify("set_password", password: "scrim")).to include(success: false, message: include("Unlock it first"))
+    end
+
+    it 'reports a password that cannot be used' do
+      allow(reservation).to receive(:change_password!).and_return(false)
+      expect(reservation).not_to receive(:status_update)
+
+      expect(modify("set_password", password: 'a";quit')).to include(success: false, message: include("nothing was changed"))
+      expect(modify("set_password")).to include(success: false)
+    end
+
+    it 'refuses a bare sv_password, which the next map change would undo' do
+      allow(handler).to receive(:server_status).and_return("")
+      expect(server).not_to receive(:rcon_exec)
+      expect(server).to receive(:rcon_say).with(include("nothing was changed"))
+
+      result = { "command" => "sv_password scrim", "response" => "Password set.", "success" => true }
+      handler.send(:process_ai_result, result, "set the password to scrim")
+
+      expect(result).to include("command" => nil, "success" => false)
+    end
 
     it 'ends the reservation when the request says to end the reservation or the server' do
       [ "close server", "end the reservation", "shut the server down", "shutdown this server" ].each do |request|

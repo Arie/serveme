@@ -77,22 +77,21 @@ RSpec.describe RecentChat do
     expect(described_class.new(reservation).messages).to eq([ { time: "22:28:19", player: "Perun", message: "gg" } ])
   end
 
-  it "leaves out rcon commands typed into chat and masks passwords and addresses" do
+  it "leaves out rcon commands typed into chat and masks rcon passwords and addresses" do
     write(
       said("22:28:14", "Perun", "Red", "say", "rcon sv_password scrimpass"),
-      said("22:28:15", "Perun", "Red", "say", "connect 12.34.56.78:27015; sv_password scrimpass"),
+      said("22:28:15", "Perun", "Red", "say", "connect 12.34.56.78:27015; password scrimpass"),
       said("22:28:16", "Perun", "Red", "say", "rcon_password hunter2"),
-      said("22:28:17", "Perun", "Red", "say", "connect 12.34.56.78:27015; password scrimpass"),
-      said("22:28:18", "Perun", "Red", "say", 'SV_PASSWORD "scrimpass"'),
-      said("22:28:19", "Perun", "Red", "say", "the password is scrimpass ok"),
-      said("22:28:20", "Perun", "Red", "say", "Password: scrimpass")
+      said("22:28:17", "Perun", "Red", "say", 'RCON_PASSWORD "hunter2"'),
+      said("22:28:18", "Perun", "Red", "say", "the password is wrong")
     )
 
-    said = described_class.new(reservation).messages.map { |line| line[:message] }
-
-    expect(said.join(" ")).to include("0.0.0.0")
-    expect(said.join(" ")).not_to match(/scrimpass|hunter2|12\.34/)
-    expect(said.last(4)).to eq([ "connect 0.0.0.0:27015; password *****", "SV_PASSWORD *****", "the password ***** ok", "Password *****" ])
+    expect(described_class.new(reservation).messages.map { |line| line[:message] }).to eq([
+      "connect 0.0.0.0:27015; password scrimpass",
+      "rcon_password *****",
+      "RCON_PASSWORD *****",
+      "the password is wrong"
+    ])
   end
 
   it "masks addresses in player names and strips characters that do not print from names and messages" do

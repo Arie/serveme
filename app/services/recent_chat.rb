@@ -16,8 +16,9 @@ class RecentChat
   TIMESTAMP = %r{\AL (\d\d/\d\d/\d{4} - \d\d:\d\d:\d\d): }
   LINE = %r{\AL (?<stamp>\d\d/\d\d/\d{4} - (?<time>\d\d:\d\d:\d\d)): "(?<player>[^"]+)<\d+><(?:\[U:\d:\d+\]|STEAM_[\d:]+)><[^<>"]*>" say "(?<message>.*)"\s*\z}
   # LogWorker accepts whitespace before a command, see its AI_COMMAND
-  # "password scrim1", as in a connect string, "the password is scrim1" and any cvar that ends in password, in any case
-  PASSWORD = /\b(\w*password)(?:\s+is\b|\s*[:=])?\s+(?:"[^"]*"|\S+)/i
+  # The one secret here the model does not have. The server's own password is in its connect info,
+  # so a plain "password scrim1" stays readable. LogLineFormatter only knows the lower case cvar.
+  RCON_PASSWORD = /\b(rcon_password)\s+(?:"[^"]*"|\S+)/i
   # Control characters, line separators and the marks that reorder text
   UNPRINTABLE = /[[:cntrl:]\u2028\u2029\u200E\u200F\u202A-\u202E\u2066-\u2069]/
   CHAT_COMMAND = /\A\s*(?:[!.\/]\w|rcon\s)/i
@@ -55,7 +56,7 @@ class RecentChat
   # Names are typed by players as well, so they get the same treatment as messages.
   sig { params(text: String).returns(String) }
   def clean(text)
-    LogLineFormatter.sanitize_sensitive_data(text.gsub(UNPRINTABLE, "")).gsub(PASSWORD) { "#{Regexp.last_match(1)} *****" }
+    LogLineFormatter.sanitize_sensitive_data(text.gsub(UNPRINTABLE, "")).gsub(RCON_PASSWORD) { "#{Regexp.last_match(1)} *****" }
   end
 
   # The game server's own clock, only ever compared with other lines of the same log.

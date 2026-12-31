@@ -8,14 +8,14 @@
   %table.v2-table
     %thead
       %tr
-        %th= link_to('Map name', maps_sorted_path(sort_by: "name"))
+        %th= link_to("Map name", maps_sorted_path(sort_by: "name"))
         %th Uploader
-        %th= link_to('Times played', maps_sorted_path(sort_by: "times-played"))
-        %th= link_to('First played', maps_sorted_path(sort_by: "first-played"))
-        %th= link_to('Last played', maps_sorted_path(sort_by: "last-played"))
-        %th= link_to('Download', maps_sorted_path(sort_by: "size"))
+        %th= link_to("Times played", maps_sorted_path(sort_by: "times-played"))
+        %th= link_to("First played", maps_sorted_path(sort_by: "first-played"))
+        %th= link_to("Last played", maps_sorted_path(sort_by: "last-played"))
+        %th= link_to("Download", maps_sorted_path(sort_by: "size"))
     %tbody
-      = turbo_stream_from_beta 'admin-maps-list'
+      = turbo_stream_from_beta "admin-maps-list"
       = render("admin_list", bucket_objects: @bucket_objects, map_statistics: @map_statistics)
 
 :javascript

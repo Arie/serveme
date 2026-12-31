@@ -1,12 +1,12 @@
 - content_for(:title) { "statistics" }
 
 - if current_user
-  = render 'users/statistics', user: current_user
+  = render "users/statistics", user: current_user
 
 .my-6
   %h2.v2-page-title.mb-4 A few site statistics
   .v2-card
-    = render 'site_totals'
+    = render "site_totals"
 
 .my-6
   %h2.v2-page-title.mb-4 Reservations graph
@@ -23,8 +23,8 @@
 
 .my-6
   %h2.v2-page-title.mb-4 Top 10 users
-  = render 'top_10_users', top_10_users_hash: @top_10_users_hash
+  = render "top_10_users", top_10_users_hash: @top_10_users_hash
 
 .my-6
   %h2.v2-page-title.mb-4 Top 10 servers
-  = render 'top_10_servers', top_10_servers_hash: @top_10_servers_hash
+  = render "top_10_servers", top_10_servers_hash: @top_10_servers_hash

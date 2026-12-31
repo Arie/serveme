@@ -35,17 +35,17 @@
     - if server.team_comtress_server?
       %i.fa.fa-rocket.text-info{title: "Team Comtress 2 server"}
       %span.font-mono= server.last_known_version
-      = link_to("Restart", restart_server_path(server), class: 'v2-btn v2-btn-danger v2-btn-sm', method: :post, data: { confirm: "This will force a server restart, regardless if there are players on the servers" })
+      = link_to("Restart", restart_server_path(server), class: "v2-btn v2-btn-danger v2-btn-sm", method: :post, data: { confirm: "This will force a server restart, regardless if there are players on the servers" })
     - elsif server.last_known_version != latest_server_version
-      - if server.update_status == 'Updating'
+      - if server.update_status == "Updating"
         %i.fa.fa-refresh.fa-spin.text-warning{title: "Update started at #{I18n.l(server.update_started_at, format: :short)}. Server version #{server.last_known_version} was older than #{latest_server_version}"}
       - else
         %i.fa.fa-exclamation-circle.text-danger{title: "Server version #{server.last_known_version} is older than #{latest_server_version}"}
 
       %span.font-mono= server.last_known_version
-      = link_to("Update", force_update_server_path(server), class: 'v2-btn v2-btn-danger v2-btn-sm', method: :post, data: { confirm: "This will force a server restart, regardless if there are players on the servers" })
+      = link_to("Update", force_update_server_path(server), class: "v2-btn v2-btn-danger v2-btn-sm", method: :post, data: { confirm: "This will force a server restart, regardless if there are players on the servers" })
     - else
       %i.fa.fa-check.text-success
       %span.font-mono= server.last_known_version
-      = link_to("Restart", restart_server_path(server), class: 'v2-btn v2-btn-danger v2-btn-sm', method: :post, data: { confirm: "This will force a server restart, regardless if there are players on the servers" })
-    = link_to("Monitor", server_monitoring_path(server_id: server.id), class: 'v2-btn v2-btn-primary v2-btn-sm', target: '_blank')
+      = link_to("Restart", restart_server_path(server), class: "v2-btn v2-btn-danger v2-btn-sm", method: :post, data: { confirm: "This will force a server restart, regardless if there are players on the servers" })
+    = link_to("Monitor", server_monitoring_path(server_id: server.id), class: "v2-btn v2-btn-primary v2-btn-sm", target: "_blank")

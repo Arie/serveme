@@ -13,9 +13,9 @@
       %tbody
         - @servers.uniq { |s| s.ip }.each do |server|
           %tr{data: { ip: server.ip }}
-            %td= link_to server.name.gsub(/\s+#?\d+.*$/, ''), new_reservation_path(ip: server.ip), class: 'hover-underline text-accent-light'
-            %td= link_to server.location&.name, new_reservation_path(ip: server.ip), class: 'hover-underline text-accent-light'
-            %td.font-mono= link_to server.ip, new_reservation_path(ip: server.ip), class: 'hover-underline text-accent-light'
+            %td= link_to server.name.gsub(/\s+#?\d+.*$/, ""), new_reservation_path(ip: server.ip), class: "hover-underline text-accent-light"
+            %td= link_to server.location&.name, new_reservation_path(ip: server.ip), class: "hover-underline text-accent-light"
+            %td.font-mono= link_to server.ip, new_reservation_path(ip: server.ip), class: "hover-underline text-accent-light"
             %td.ping.font-mono Checking...
         - if @docker_hosts.present?
           - @docker_hosts.uniq { |dh| dh.hostname }.each do |docker_host|

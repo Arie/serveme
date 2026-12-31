@@ -6,7 +6,7 @@
   = description
 
 - content_for :head do
-  = render "shared/meta_tags", title: title, description: description, url: no_to_war_url, image: 'ua.jpg'
+  = render "shared/meta_tags", title: title, description: description, url: no_to_war_url, image: "ua.jpg"
 
 .jumbotron
   %h1= title
@@ -28,8 +28,8 @@
 
   %p.lead
     = form_tag do |form|
-      = check_box_tag :not_a_vatnik, 'true'
-      %label{for: 'not_a_vatnik'}
+      = check_box_tag :not_a_vatnik, "true"
+      %label{for: "not_a_vatnik"}
         I am not a vatnik
       %br
       = submit_tag "Submit"

@@ -1,21 +1,21 @@
 - unless reservation.persisted?
   .row
     .col-md-12
-      %p.alert.alert-warning{class: ('blink-alert' if current_user&.uid.in?([ '76561198082697717' ]))}
+      %p.alert.alert-warning{class: ("blink-alert" if current_user&.uid.in?([ "76561198082697717" ]))}
         Please pick your start and end time carefully, we like to see reserved servers be used. All times are in timezone:
         = link_to(Time.zone.name, edit_users_path)
 
 = render "donator_nag"
 
-= render 'shared/point_to_na'
+= render "shared/point_to_na"
 
-= render 'shared/tf2_update_banner'
+= render "shared/tf2_update_banner"
 
 = render "server_reservations_table"
 
 .row
   .col-12.col-lg-8.offset-lg-2
-    = simple_form_for(reservation, wrapper: :horizontal_form, html: { class: 'form-horizontal reservation' }) do |f|
+    = simple_form_for(reservation, wrapper: :horizontal_form, html: { class: "form-horizontal reservation" }) do |f|
       - if reservation.schedulable?
         = f.input :starts_at, as: :string, input_html: { value: I18n.l(reservation.starts_at || Time.now, format: :datepicker), data: { "datepicker-format": "dd-mm-yyyy hh:ii", "datepicker-nodefault": "false" } }, label: "Starts at"
         = f.input :ends_at, as: :string, input_html: { value: I18n.l(reservation.ends_at || 2.hours.from_now, format: :datepicker), data: { "datepicker-format": "dd-mm-yyyy hh:ii", "datepicker-nodefault": "false" } }, label: "Ends at"
@@ -41,7 +41,7 @@
                 = link_to("Buy premium and get instant access!", donate_path, data: { turbo: false })
 
       .form-group.row.string.readonly.reservation_ping.form-group-valid#refresh-ping{data: { controller: "ping" }}
-        %label.col-sm-3.col-md-3.col-form-label.string{for: 'reservation-ping'}
+        %label.col-sm-3.col-md-3.col-form-label.string{for: "reservation-ping"}
           Ping
         .col-sm-3.col-md-3
           %input.string.optional.readonly.disabled.form-control#reservation-ping{disabled: "disabled", type: "text", data: { ping_target: "selected" }}
@@ -128,9 +128,9 @@
               %tbody
                 - servers.uniq { |s| s.ip }.each do |server|
                   %tr{data: { ip: server.ip }}
-                    %td= link_to server.name.gsub(/\s+#?\d+.*$/, ''), new_reservation_path(ip: server.ip), class: 'hover-underline text-light'
+                    %td= link_to server.name.gsub(/\s+#?\d+.*$/, ""), new_reservation_path(ip: server.ip), class: "hover-underline text-light"
                     %td= server.location&.name
-                    %td= link_to server.ip, new_reservation_path(ip: server.ip), class: 'hover-underline text-light'
+                    %td= link_to server.ip, new_reservation_path(ip: server.ip), class: "hover-underline text-light"
                     %td.ping Checking...
                 - if docker_hosts.present?
                   - docker_hosts.uniq { |dh| dh.hostname }.each do |docker_host|

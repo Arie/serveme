@@ -21,7 +21,7 @@
           %td
             %code.font-mono= voucher.hyphenate
             - unless voucher.claimed?
-              = render 'shared/copy_button', copy_button_id: "voucher_#{voucher.id}",
+              = render "shared/copy_button", copy_button_id: "voucher_#{voucher.id}",
                 copy_text: new_voucher_url(code: voucher.hyphenate)
           %td.text-center
             - if voucher.product

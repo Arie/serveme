@@ -18,7 +18,7 @@
                 %select.form-control.select2#server-id{name: "server_id", data: { "server-monitor-target": "serverSelect" }}
                   %option{value: ""} Choose a server...
                   - @servers.each do |server|
-                    %option{value: server.id, data: { flag: server.location&.flag || 'unknown' }}= server.name
+                    %option{value: server.id, data: { flag: server.location&.flag || "unknown" }}= server.name
 
 
         .form-group

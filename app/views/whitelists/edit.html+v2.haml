@@ -1,6 +1,6 @@
 %h1.v2-page-title.my-6 Edit whitelist
 .v2-card.max-w-2xl
-  = simple_form_for(@whitelist, url: url_for(controller: "whitelists", action: "update"), html: { class: 'form' }) do |f|
+  = simple_form_for(@whitelist, url: url_for(controller: "whitelists", action: "update"), html: { class: "form" }) do |f|
     = f.input :file, as: :string, label: "File name (including .txt)"
     = f.input :hidden, as: :boolean, label: "Hidden"
     .mt-4

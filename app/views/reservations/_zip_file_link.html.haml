@@ -1,11 +1,11 @@
 .zip-download-status{id: dom_id(reservation, :zip_download_status)}
   - if reservation.younger_than_cleanup_age?
-    = link_to reservation.zipfile_url, class: 'btn btn-sm btn-info', title: 'Download a zip with the logs and demos of the match' do
+    = link_to reservation.zipfile_url, class: "btn btn-sm btn-info", title: "Download a zip with the logs and demos of the match" do
       Zip file
       %i.fa.fa-download
   - elsif reservation.zipfile.attached?
-    = form_with(model: reservation, url: prepare_zip_reservation_path(reservation), method: :post, id: dom_id(reservation, :zip_prepare_button_form), class: 'd-inline') do |f|
-      = f.button class: 'btn btn-sm btn-secondary', title: 'Request zip file download from cloud storage', data: { turbo_submits_with: '...' } do
+    = form_with(model: reservation, url: prepare_zip_reservation_path(reservation), method: :post, id: dom_id(reservation, :zip_prepare_button_form), class: "d-inline") do |f|
+      = f.button class: "btn btn-sm btn-secondary", title: "Request zip file download from cloud storage", data: { turbo_submits_with: "..." } do
         Cloud Download
         %i.fa.fa-cloud-download
   - else

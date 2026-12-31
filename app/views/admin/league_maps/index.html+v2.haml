@@ -66,18 +66,18 @@
         .v2-inset
           .flex.items-center.gap-2.mb-2
             %h6.font-display.text-ink.font-bold.mb-0= league.name
-            %span.v2-badge.v2-badge-info= pluralize(league.maps.size, 'map')
+            %span.v2-badge.v2-badge-info= pluralize(league.maps.size, "map")
           .flex.flex-wrap.gap-1
             - league.maps.each do |map_name|
-              - if map_name.start_with?('koth_')
+              - if map_name.start_with?("koth_")
                 %span.v2-badge.v2-badge-gold.font-mono= map_name
-              - elsif map_name.start_with?('cp_')
+              - elsif map_name.start_with?("cp_")
                 %span.v2-badge.font-mono= map_name
-              - elsif map_name.start_with?('pl_')
+              - elsif map_name.start_with?("pl_")
                 %span.v2-badge.v2-badge-success.font-mono= map_name
-              - elsif map_name.start_with?('ulti_', 'ultiduo_')
+              - elsif map_name.start_with?("ulti_", "ultiduo_")
                 %span.v2-badge.v2-badge-danger.font-mono= map_name
-              - elsif map_name.start_with?('pass_')
+              - elsif map_name.start_with?("pass_")
                 %span.v2-badge.v2-badge-info.font-mono= map_name
               - else
                 %span.v2-badge.font-mono= map_name

@@ -17,4 +17,4 @@
             %td= server_name
           %td= I18n.l(reservation.starts_at,  format: :short)
           %td= I18n.l(reservation.ends_at,    format: :short)
-          %td.actions= render 'reservations/actions', reservation: reservation
+          %td.actions= render "reservations/actions", reservation: reservation

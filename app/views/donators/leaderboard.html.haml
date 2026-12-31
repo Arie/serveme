@@ -34,8 +34,8 @@
                   months = remaining_days / 30
                   days = remaining_days % 30
                   parts = []
-                  parts << pluralize(years, 'year') if years > 0
-                  parts << pluralize(months, 'month') if months > 0
-                  parts << pluralize(days, 'day') if days > 0
+                  parts << pluralize(years, "year") if years > 0
+                  parts << pluralize(months, "month") if months > 0
+                  parts << pluralize(days, "day") if days > 0
                   parts << "0 days" if parts.empty?
-                = parts.join(', ')
+                = parts.join(", ")

@@ -3,13 +3,13 @@
 %h1.v2-page-title.my-6 Logs available for upload to logs.tf
 
 - if @logs.any?
-  = render 'log_list', logs: @logs
+  = render "log_list", logs: @logs
 - else
   %p.text-muted None :(
 
 %h2.v2-page-title.text-xl.mt-8.mb-3 Uploads
 
 - if @log_uploads.exists?
-  = render 'log_uploads_list', log_uploads: @log_uploads
+  = render "log_uploads_list", log_uploads: @log_uploads
 - else
   %p.text-muted None yet!

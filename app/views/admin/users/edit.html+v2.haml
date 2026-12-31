@@ -47,7 +47,7 @@
                 .modal-content
                   %div{data: {
                          controller: "date-extension",
-                         "date-extension-format-value": I18n.t('time.formats.javascript_datepicker'),
+                         "date-extension-format-value": I18n.t("time.formats.javascript_datepicker"),
                          "date-extension-show-meridian-value": I18n.t(:show_meridian, scope: :time)
                        }}
                     = form_with url: admin_user_path(@user), method: :patch, local: true do |f|
@@ -97,7 +97,7 @@
     %h6.text-ink.font-display Add to Group
     %div{data: {
            controller: "date-extension",
-           "date-extension-format-value": I18n.t('time.formats.javascript_datepicker'),
+           "date-extension-format-value": I18n.t("time.formats.javascript_datepicker"),
            "date-extension-show-meridian-value": I18n.t(:show_meridian, scope: :time)
          }}
       = form_with url: admin_user_path(@user), method: :patch, local: true do |f|

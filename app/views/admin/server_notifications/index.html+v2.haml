@@ -4,18 +4,18 @@
     .v2-breadcrumb Admin / Server Notifications
 
 .v2-card.max-w-2xl.mb-6
-  %h2.font-display.text-ink.mb-3= @server_notification.new_record? ? 'New Server Notification' : 'Edit Server Notification'
+  %h2.font-display.text-ink.mb-3= @server_notification.new_record? ? "New Server Notification" : "Edit Server Notification"
 
   = simple_form_for [ :admin, @server_notification ], local: true do |f|
     = f.error_notification
-    = f.error_notification message: false, class: 'alert alert-danger' if f.object.errors[:base].present?
+    = f.error_notification message: false, class: "alert alert-danger" if f.object.errors[:base].present?
 
     .form-inputs
       = f.input :message, as: :text, input_html: { rows: 3 }
-      = f.input :notification_type, collection: [ [ 'Public Message', 'public' ], [ 'Advertisement', 'ad' ] ], include_blank: 'Select a type'
+      = f.input :notification_type, collection: [ [ "Public Message", "public" ], [ "Advertisement", "ad" ] ], include_blank: "Select a type"
 
     .form-actions.mt-4
-      = f.button :submit, @server_notification.new_record? ? 'Create Notification' : 'Update Notification', class: "v2-btn v2-btn-primary"
+      = f.button :submit, @server_notification.new_record? ? "Create Notification" : "Update Notification", class: "v2-btn v2-btn-primary"
 
 %h2.font-display.text-ink.mb-3 Existing Server Notifications
 
@@ -33,5 +33,5 @@
           %td= notification.notification_type
           %td
             .flex.gap-2.items-center
-              = link_to 'Edit', edit_admin_server_notification_path(notification), class: 'v2-btn v2-btn-sm v2-btn-outline'
-              = button_to 'Delete', admin_server_notification_path(notification), method: :delete, data: { confirm: 'Are you sure?' }, class: 'v2-btn v2-btn-sm v2-btn-danger', form: { class: 'inline-block' }
+              = link_to "Edit", edit_admin_server_notification_path(notification), class: "v2-btn v2-btn-sm v2-btn-outline"
+              = button_to "Delete", admin_server_notification_path(notification), method: :delete, data: { confirm: "Are you sure?" }, class: "v2-btn v2-btn-sm v2-btn-danger", form: { class: "inline-block" }

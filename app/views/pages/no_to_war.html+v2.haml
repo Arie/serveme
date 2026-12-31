@@ -6,7 +6,7 @@
   = description
 
 - content_for :head do
-  = render "shared/meta_tags", title: title, description: description, url: no_to_war_url, image: 'ua.jpg'
+  = render "shared/meta_tags", title: title, description: description, url: no_to_war_url, image: "ua.jpg"
 
 .v2-elevated.my-6.max-w-3xl
   %h1.v2-page-title.mb-4= title
@@ -28,8 +28,8 @@
 
   %p.text-lg.text-ink
     = form_tag do |form|
-      = check_box_tag :not_a_vatnik, 'true'
-      %label.ml-2.text-ink{for: 'not_a_vatnik'}
+      = check_box_tag :not_a_vatnik, "true"
+      %label.ml-2.text-ink{for: "not_a_vatnik"}
         I am not a vatnik
       %br
       = submit_tag "Submit", class: "v2-btn v2-btn-primary mt-3"

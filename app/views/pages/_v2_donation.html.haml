@@ -6,7 +6,7 @@
 :ruby
   pct = Order.monthly_goal_percentage.round
   width = [ pct, 100 ].min
-  unit = I18n.t('number.currency.format.unit')
+  unit = I18n.t("number.currency.format.unit")
   raised = Order.monthly_total.round
   goal = Order.monthly_goal.round
   state = if pct >= 100 then "success" elsif pct >= 70 then "success" elsif pct >= 30 then "warn" else "danger" end
@@ -22,11 +22,11 @@
         here, so AU and SEA were being pointed at the European tradebot.
       %p{class: "text-faint mt-1 max-w-[68ch]"}
         - if au_system?
-          Split between the server providers by time played · #{link_to 'ozfortress on Patreon', 'https://patreon.com/ozfortress'} includes au.serveme.tf Premium on every tier.
+          Split between the server providers by time played · #{link_to "ozfortress on Patreon", "https://patreon.com/ozfortress"} includes au.serveme.tf Premium on every tier.
         - elsif sea_system?
-          Split between the server providers by time played · you can also send #{link_to 'the tradebot a trade offer', 'https://steamcommunity.com/tradeoffer/new/?partner=328658734&token=3vDIZUwa'} (2 keys/month).
+          Split between the server providers by time played · you can also send #{link_to "the tradebot a trade offer", "https://steamcommunity.com/tradeoffer/new/?partner=328658734&token=3vDIZUwa"} (2 keys/month).
         - else
-          Split between the server providers by time played · you can also send #{link_to 'a TF2 trade offer', 'https://steamcommunity.com/tradeoffer/new/?partner=231702&token=POpKIGaL'} (2 keys/month).
+          Split between the server providers by time played · you can also send #{link_to "a TF2 trade offer", "https://steamcommunity.com/tradeoffer/new/?partner=231702&token=POpKIGaL"} (2 keys/month).
     -#
       Secondary on purpose. Booking is the page's primary action, and amber
       appearing twice in one viewport spends the accent (DESIGN.md, One Job).

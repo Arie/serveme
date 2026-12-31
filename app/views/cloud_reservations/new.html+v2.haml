@@ -5,7 +5,7 @@
         %i.fa.fa-cloud
         Launch Cloud Server
 
-  = render 'shared/tf2_update_banner'
+  = render "shared/tf2_update_banner"
 
   .v2-card.border-l.border-l-info.mb-4.text-muted
     %i.fa.fa-info-circle
@@ -15,7 +15,7 @@
     to start up. You'll see live progress on the reservation page.
 
   .v2-card
-    = simple_form_for(@reservation, url: cloud_reservations_path, wrapper: :horizontal_form, html: { class: 'form-horizontal reservation' }) do |f|
+    = simple_form_for(@reservation, url: cloud_reservations_path, wrapper: :horizontal_form, html: { class: "form-horizontal reservation" }) do |f|
       .form-group.row
         %label.col-sm-3.col-form-label{for: "cloud_location"} Location
         .col-sm-9

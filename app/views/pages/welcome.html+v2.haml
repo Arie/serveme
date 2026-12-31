@@ -2,15 +2,15 @@
   Bands, top to bottom, separated by rules rather than floating as cards.
   Funding sits right under the masthead, as it always has on the classic page.
 - if current_user
-  = render 'shared/point_to_na'
+  = render "shared/point_to_na"
 
-= render 'pages/v2_hero'
-= render 'pages/v2_donation'
+= render "pages/v2_hero"
+= render "pages/v2_donation"
 
 - if @users_reservations&.any?
   %section.pt-8.pb-7.border-b.border-line
     %h2.text-base.font-semibold.text-ink.mb-3 Your most recent reservations
-    = render 'reservations/users_reservations', users_reservations: @users_reservations
+    = render "reservations/users_reservations", users_reservations: @users_reservations
 - elsif current_user
   %section.pt-8.pb-7.border-b.border-line
     %h2.text-base.font-semibold.text-ink.mb-3 Your reservations
@@ -25,12 +25,12 @@
 - if @users_games&.any?
   %section.pt-8.pb-7.border-b.border-line
     %h2.text-base.font-semibold.text-ink.mb-3 Reservations you played in
-    = render 'reservations/users_games', users_games: @users_games
+    = render "reservations/users_games", users_games: @users_games
 
 - unless current_user
-  = render 'pages/v2_proof'
+  = render "pages/v2_proof"
 
-= render 'pages/v2_contact'
+= render "pages/v2_contact"
 
 - if current_user
-  = render 'shared/nag_message'
+  = render "shared/nag_message"

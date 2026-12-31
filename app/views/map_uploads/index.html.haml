@@ -10,19 +10,19 @@
       %tr
         %td
           %strong
-            = link_to('Map name', maps_sorted_path(sort_by: "name"))
+            = link_to("Map name", maps_sorted_path(sort_by: "name"))
         %td
           %strong
-            = link_to('Times played', maps_sorted_path(sort_by: "times-played"))
+            = link_to("Times played", maps_sorted_path(sort_by: "times-played"))
         %td
           %strong
-            = link_to('First played', maps_sorted_path(sort_by: "first-played"))
+            = link_to("First played", maps_sorted_path(sort_by: "first-played"))
         %td
           %strong
-            = link_to('Last played', maps_sorted_path(sort_by: "last-played"))
+            = link_to("Last played", maps_sorted_path(sort_by: "last-played"))
         %td
           %strong
-            = link_to('Download', maps_sorted_path(sort_by: "size"))
+            = link_to("Download", maps_sorted_path(sort_by: "size"))
     - @bucket_objects.each do |bucket_object|
       - next if bucket_object[:map_name].starts_with?(MapUpload.invalid_types_regex)
       %tr

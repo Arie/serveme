@@ -28,13 +28,13 @@
         - if reservation.server
           %tr
             %td Actions
-            %td.actions= render 'actions'
+            %td.actions= render "actions"
           %tr
             %td Connect info
             %td
               .flex.flex-wrap.items-center.gap-2
                 %span.v2-connect= reservation.connect_string
-                = render 'shared/copy_button', copy_button_id: "connect_string", copy_text: reservation.connect_string
+                = render "shared/copy_button", copy_button_id: "connect_string", copy_text: reservation.connect_string
 
           %tr
             %td TF2Center info
@@ -44,11 +44,11 @@
                   %span.text-muted Server Address:
                   - ip_and_port = "#{reservation.server.ip}:#{reservation.server.port}"
                   %span.v2-connect= ip_and_port
-                  = render 'shared/copy_button', copy_button_id: "server_address", copy_text: ip_and_port
+                  = render "shared/copy_button", copy_button_id: "server_address", copy_text: ip_and_port
                 .flex.flex-wrap.items-center.gap-2
                   %span.text-muted Rcon Password:
                   %span.v2-connect= reservation.rcon
-                  = render 'shared/copy_button', copy_button_id: "rcon_password", copy_text: reservation.rcon
+                  = render "shared/copy_button", copy_button_id: "rcon_password", copy_text: reservation.rcon
 
         %tr
           %td Password
@@ -60,7 +60,7 @@
           %td
             .flex.flex-wrap.items-center.gap-2
               %span.v2-connect= reservation.rcon_string
-              = render 'shared/copy_button', copy_button_id: "rcon_string", copy_text: reservation.rcon_string
+              = render "shared/copy_button", copy_button_id: "rcon_string", copy_text: reservation.rcon_string
 
           %tr
             %td STV
@@ -82,11 +82,11 @@
               %td
                 .flex.flex-wrap.items-center.gap-2
                   - if reservation.active?
-                    = link_to reservation.stv_connect_url, class: 'v2-btn v2-btn-outline v2-btn-sm' do
+                    = link_to reservation.stv_connect_url, class: "v2-btn v2-btn-outline v2-btn-sm" do
                       Join STV
                       %i.fa.fa-film
                   %span.v2-connect= reservation.stv_connect_string
-                  = render 'shared/copy_button', copy_button_id: "stv_connect_string", copy_text: reservation.stv_connect_string
+                  = render "shared/copy_button", copy_button_id: "stv_connect_string", copy_text: reservation.stv_connect_string
                   - ip_and_port = "#{reservation.server.ip}:#{reservation.server.tv_port}"
                   - password_for_relay = reservation.tv_relaypassword.presence || reservation.tv_password
                   - if current_admin || current_league_admin || current_streamer
@@ -114,7 +114,7 @@
             %td
               .flex.flex-wrap.items-center.gap-2
                 %span.v2-connect= reservation.logsecret
-                = render 'shared/copy_button', copy_button_id: "logsecret_string", copy_text: reservation.logsecret
+                = render "shared/copy_button", copy_button_id: "logsecret_string", copy_text: reservation.logsecret
                 - ip_and_port = "#{reservation.server.ip}:#{reservation.server.port}"
                 = link_to "http://live.fakkelbrigade.eu/matches/new?host=#{ip_and_port}&rcon=#{reservation.rcon}&logsecret=#{reservation.logsecret}", title: "create livestats", class: "v2-btn v2-btn-outline v2-btn-sm", target: "_blank" do
                   Livestats

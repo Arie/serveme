@@ -50,7 +50,7 @@
                 %td.num= hop.n
                 - if hop.silent?
                   %td.mtr-faint{colspan: 3} ??? (no reply)
-                  %td.num.mtr-faint #{format('%.1f', hop.loss)}%
+                  %td.num.mtr-faint #{format("%.1f", hop.loss)}%
                   %td.num.mtr-faint= hop.sent
                   %td{colspan: 6}
                 - else
@@ -64,7 +64,7 @@
                     %span.asn-tooltip{mtr_hop_tooltip(hop), id: "mtr-net-#{run.id}-#{hop.n}"}= hop.network
                   %td.mtr-muted= hop.place || "–"
                   %td.num
-                    %span{class: "mtr-loss sev-#{hop.severity}"} #{format('%.1f', hop.loss)}%
+                    %span{class: "mtr-loss sev-#{hop.severity}"} #{format("%.1f", hop.loss)}%
                   %td.num= hop.sent
                   %td.num= mtr_ms(hop.last)
                   %td.num= mtr_ms(hop.avg)

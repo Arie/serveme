@@ -78,19 +78,19 @@
                           %h6.card-title.mb-0.text-white.fw-bold.league-card-title
                             = league.name
                             %span.badge.bg-secondary.ms-2
-                              = pluralize(league.maps.size, 'map')
+                              = pluralize(league.maps.size, "map")
                         .card-body.p-2
                           .map-list
                             - league.maps.each do |map_name|
-                              - if map_name.start_with?('koth_')
+                              - if map_name.start_with?("koth_")
                                 %span.badge.bg-warning.text-dark.me-1.mb-1.small= map_name
-                              - elsif map_name.start_with?('cp_')
+                              - elsif map_name.start_with?("cp_")
                                 %span.badge.bg-dark.text-white.me-1.mb-1.small= map_name
-                              - elsif map_name.start_with?('pl_')
+                              - elsif map_name.start_with?("pl_")
                                 %span.badge.bg-success.text-dark.me-1.mb-1.small= map_name
-                              - elsif map_name.start_with?('ulti_', 'ultiduo_')
+                              - elsif map_name.start_with?("ulti_", "ultiduo_")
                                 %span.badge.bg-danger.text-white.me-1.mb-1.small= map_name
-                              - elsif map_name.start_with?('pass_')
+                              - elsif map_name.start_with?("pass_")
                                 %span.badge.bg-primary.text-white.me-1.mb-1.small= map_name
                               - else
                                 %span.badge.bg-secondary.text-white.me-1.mb-1.small= map_name

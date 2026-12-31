@@ -11,16 +11,16 @@
     = javascript_include_tag "serveme"
     = csrf_meta_tags
     %meta{name: "time-zone", content: Time.zone.tzinfo.identifier}
-    = render 'shared/analytics'
+    = render "shared/analytics"
     %meta{name: "viewport", content: "width=device-width, initial-scale=1.0, shrink-to-fit=no"}
     %meta{name: "description", content: "Free TF2 servers, ready for action in 60 seconds!"}
     = content_for(:head)
   %body.bg-page.text-ink.font-sans.antialiased
-    = render 'shared/navigation'
+    = render "shared/navigation"
     .container-fluid
       %main{role: "main"}
         - if notice || alert
           .my-2
-            = render 'shared/flash'
+            = render "shared/flash"
         = yield
-      = render 'shared/timezone'
+      = render "shared/timezone"

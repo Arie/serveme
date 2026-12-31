@@ -1,6 +1,6 @@
 %h1.v2-page-title.my-6 New server config
 .v2-card.max-w-2xl
-  = simple_form_for(@server_config, url: url_for(controller: "server_configs", action: "create"), html: { class: 'form' }) do |f|
+  = simple_form_for(@server_config, url: url_for(controller: "server_configs", action: "create"), html: { class: "form" }) do |f|
     = f.input :file, label: "File name (without .cfg)"
     = f.input :hidden
     .mt-4

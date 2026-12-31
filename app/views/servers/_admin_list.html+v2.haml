@@ -14,6 +14,6 @@
         - inactive_servers = servers.order(:name).select { |s| s.recent_server_statistics.none? }
 
         - active_servers.each do |server|
-          = render 'servers/admin_server_info', server: server.decorate, latest_server_version: latest_server_version
+          = render "servers/admin_server_info", server: server.decorate, latest_server_version: latest_server_version
         - inactive_servers.each do |server|
-          = render 'servers/admin_server_info', server: server.decorate, latest_server_version: latest_server_version
+          = render "servers/admin_server_info", server: server.decorate, latest_server_version: latest_server_version

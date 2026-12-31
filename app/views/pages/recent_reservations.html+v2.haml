@@ -18,8 +18,8 @@
           %th Actions
     %tbody
       - @recent_reservations.each do |reservation|
-        - klass = 'table-success' if reservation.active?
-        - klass = 'table-info'    if reservation.future?
+        - klass = "table-success" if reservation.active?
+        - klass = "table-info"    if reservation.future?
         %tr{class: [ dom_class(reservation), klass ], id: dom_id(reservation)}
           - user = reservation.user.decorate
           - reservation = reservation.decorate
@@ -28,4 +28,4 @@
           %td.font-mono= I18n.l(reservation.starts_at,  format: :short)
           %td.font-mono= I18n.l(reservation.ends_at,    format: :short)
           - if current_admin || current_league_admin || current_streamer
-            %td.actions= render 'reservations/actions', reservation: reservation
+            %td.actions= render "reservations/actions", reservation: reservation

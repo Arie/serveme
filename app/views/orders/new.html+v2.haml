@@ -4,7 +4,7 @@
 
 - na_user = eu_system? && current_user&.from_na?
 %div{data: na_user ? { controller: "na-confirm" } : {}}
-  = render 'shared/point_to_na', blink: true, confirm: na_user
+  = render "shared/point_to_na", blink: true, confirm: na_user
 
   .stripe-result.hidden
     .v2-card.max-w-2xl.my-4
@@ -33,16 +33,16 @@
 
         %p
           Get
-          = link_to('au.serveme.tf premium by subscribing to the ozfortress Patreon.', 'https://patreon.com/ozfortress')
+          = link_to("au.serveme.tf premium by subscribing to the ozfortress Patreon.", "https://patreon.com/ozfortress")
 
         %p
           If you don't receive your premium within 24 hours, please reach out to
-          = link_to('@coreobs on Discord.', 'https://discordapp.com/users/226205616773922816')
+          = link_to("@coreobs on Discord.", "https://discordapp.com/users/226205616773922816")
 
     - else
       %div{class: "grid md:grid-cols-2 gap-6 items-start"}
         .order-form
-          = render 'form', order: @order, products: @products
+          = render "form", order: @order, products: @products
 
         .v2-card.v2-prose
           = render "premium_info"
@@ -50,12 +50,12 @@
           %p
             You can also
             - if sea_system?
-              = link_to('send the tradebot a trade offer.', 'https://steamcommunity.com/tradeoffer/new/?partner=328658734&token=3vDIZUwa')
+              = link_to("send the tradebot a trade offer.", "https://steamcommunity.com/tradeoffer/new/?partner=328658734&token=3vDIZUwa")
 
               The current rate is 2 keys per month, but you can also send some items just to say thanks.
 
             - else
-              = link_to('send me a TF2 trade offer.', 'https://steamcommunity.com/tradeoffer/new/?partner=231702&token=POpKIGaL')
+              = link_to("send me a TF2 trade offer.", "https://steamcommunity.com/tradeoffer/new/?partner=231702&token=POpKIGaL")
 
               The current rate is 2 keys per month, but you can also send some items just to say thanks.
 

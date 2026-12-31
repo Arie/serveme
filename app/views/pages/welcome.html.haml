@@ -1,4 +1,4 @@
-= render 'shared/nag_message' if current_user
+= render "shared/nag_message" if current_user
 
 - content_for :jumbotron do
   .jumbotron
@@ -7,14 +7,14 @@
         .col-12.col-md-8.buttons
           %h1 Welcome to #{SITE_HOST}!
           %p The easiest way to get a TF2 server
-          = link_to new_reservation_path, class: 'btn btn-lg btn-primary', title: "Get a server right now, or make a reservation" do
+          = link_to new_reservation_path, class: "btn btn-lg btn-primary", title: "Get a server right now, or make a reservation" do
             Get server
             %i.fa.fa-crosshairs
-          = link_to i_am_feeling_lucky_reservations_path, class: 'btn btn-lg btn-warning', method: :post, title: "Make a reservation in 1 click", data: { disable_with: "1-click-server <i class='fa fa-refresh fa-spin'></i>" } do
+          = link_to i_am_feeling_lucky_reservations_path, class: "btn btn-lg btn-warning", method: :post, title: "Make a reservation in 1 click", data: { disable_with: "1-click-server <i class='fa fa-refresh fa-spin'></i>" } do
             1-click-server
             %i.fa.fa-bolt
           - if current_user&.can_use_cloud_servers?
-            = link_to current_user.cloud_server_access? ? new_cloud_reservation_path : cloud_info_path, class: 'btn btn-lg btn-info', title: "Launch an on-demand cloud server" do
+            = link_to current_user.cloud_server_access? ? new_cloud_reservation_path : cloud_info_path, class: "btn btn-lg btn-info", title: "Launch an on-demand cloud server" do
               Cloud server
               %i.fa.fa-cloud
           %p.mt-2.mb-0.text-warning
@@ -23,9 +23,9 @@
               = link_to "Add our bot to your Discord server", discord_invite_path, class: "text-warning"
 
         .col-12.col-md-4.align-self-end
-          = render 'reservations/available_servers'
+          = render "reservations/available_servers"
 
-= render 'shared/point_to_na'
+= render "shared/point_to_na"
 
 .row
   .col-12
@@ -38,20 +38,20 @@
   .col-12
     %p
       Please
-      = link_to('consider contributing to the operating costs by donating.', donate_path)
+      = link_to("consider contributing to the operating costs by donating.", donate_path)
       All donations get divided between the server providers based on time played on their servers.
 
       You can also
       - if sea_system?
-        = link_to('send the tradebot a trade offer.', 'https://steamcommunity.com/tradeoffer/new/?partner=328658734&token=3vDIZUwa')
+        = link_to("send the tradebot a trade offer.", "https://steamcommunity.com/tradeoffer/new/?partner=328658734&token=3vDIZUwa")
 
         The current rate is 2 keys per month, but you can also send some items just to say thanks.
       - elsif au_system?
-        = link_to('support ozfortress on Patreon to get access to au.serveme.tf Premium.', 'https://patreon.com/ozfortress')
+        = link_to("support ozfortress on Patreon to get access to au.serveme.tf Premium.", "https://patreon.com/ozfortress")
 
         All of ozfortress' Patreon Tiers include au.serveme.tf Premium!
       - else
-        = link_to('send me a TF2 trade offer.', 'https://steamcommunity.com/tradeoffer/new/?partner=231702&token=POpKIGaL')
+        = link_to("send me a TF2 trade offer.", "https://steamcommunity.com/tradeoffer/new/?partner=231702&token=POpKIGaL")
 
         The current rate is 2 keys per month, but you can also send some items just to say thanks.
 
@@ -71,10 +71,10 @@
     if you like this service, had a problem or suggestion, I'd really appreciate it!
     - if au_system?
       Alternatively, you can reach out in the
-      = link_to "ozfortress Discord.", 'https://discord.gg/7E6kC2H', target: '_blank'
+      = link_to "ozfortress Discord.", "https://discord.gg/7E6kC2H", target: "_blank"
     - else
       Alternatively, you could leave a message on
-      = link_to "our Discord", 'https://discord.gg/0s38RdItLiCmARMm', target: '_blank'
+      = link_to "our Discord", "https://discord.gg/0s38RdItLiCmARMm", target: "_blank"
 
 .row &nbsp;
 
@@ -83,10 +83,10 @@
   %h3 Reservations you played in
   .row
     .col-12
-      = render 'reservations/users_games', users_games: @users_games
+      = render "reservations/users_games", users_games: @users_games
 
 - if @users_reservations && @users_reservations.any?
   %h3 Your most recent reservations
   .row
     .col-12
-      = render 'reservations/users_reservations', users_reservations: @users_reservations
+      = render "reservations/users_reservations", users_reservations: @users_reservations

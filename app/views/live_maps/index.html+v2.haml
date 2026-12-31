@@ -17,7 +17,7 @@
   - if @watched.any? || @demos.any?
     .flex.items-baseline.gap-3.flex-wrap.mb-3
       %h2.font-display.text-xl.text-ink Watched on stv.tf
-      %span.text-muted.text-sm #{pluralize(@watched.size, 'match')} · #{@watched.sum { |m| m['viewers'].to_i }} watching
+      %span.text-muted.text-sm #{pluralize(@watched.size, "match")} · #{@watched.sum { |m| m["viewers"].to_i }} watching
 
     .v2-table-wrap.mb-8
       %table.v2-table
@@ -48,7 +48,7 @@
                   - else
                     %span.text-ink.font-semibold= match["hostname"]
                   - if match.stalled?
-                    %span.v2-badge.v2-badge-danger no data #{match['data_age'].to_i} s
+                    %span.v2-badge.v2-badge-danger no data #{match["data_age"].to_i} s
                 .text-faint.text-sm.font-mono= match.pasted? ? match["server"] : "Reservation ##{match.reservation_id}"
               %td.font-mono= match["map"]
               %td.font-mono.text-lg.whitespace-nowrap
@@ -75,12 +75,12 @@
                             = stv_class_icon(player)
                             = player["name"]
               %td
-                .font-mono #{match['viewers']} now
-                .text-faint.text-sm peak #{match['peak']} · #{pluralize(match['views'], 'view')}
+                .font-mono #{match["viewers"]} now
+                .text-faint.text-sm peak #{match["peak"]} · #{pluralize(match["views"], "view")}
               %td
                 .font-mono.whitespace-nowrap= stv_duration(match["watching_for"])
                 - if match["owner"]
-                  .text-faint.text-sm started by #{@owner_names.fetch(match['owner'], match['owner'])}
+                  .text-faint.text-sm started by #{@owner_names.fetch(match["owner"], match["owner"])}
               %td
                 .flex.justify-end.gap-2.whitespace-nowrap
                   = link_to "Overlay", match.overlay_url, class: "v2-btn v2-btn-outline v2-btn-sm", target: "_blank", rel: "noopener"
@@ -89,16 +89,16 @@
             %tr
               %td.text-muted.text-sm{colspan: 8}
                 %details
-                  %summary.cursor-pointer #{pluralize(@demos.size, 'demo')} playing
+                  %summary.cursor-pointer #{pluralize(@demos.size, "demo")} playing
                   - @demos.each do |demo|
                     .mt-1
                       = link_to(stv_demo_label(demo), demo.url, target: "_blank", rel: "noopener")
-                      %span.text-faint · #{demo['map']} · #{demo['viewers']} watching
+                      %span.text-faint · #{demo["map"]} · #{demo["viewers"]} watching
 
   .flex.items-baseline.justify-between.gap-3.flex-wrap.mb-3
     .flex.items-baseline.gap-3.flex-wrap
       %h2.font-display.text-xl.text-ink Running reservations
-      %span.text-muted.text-sm #{pluralize(@reservation_count, 'reservation')} · #{pluralize(@player_count, 'player')}
+      %span.text-muted.text-sm #{pluralize(@reservation_count, "reservation")} · #{pluralize(@player_count, "player")}
     - if @toggle
       = link_to(*@toggle, class: "v2-btn v2-btn-ghost v2-btn-sm", data: { turbo_frame: "_top" })
 
@@ -146,6 +146,6 @@
                 - if watched
                   %span.inline-flex.items-center.gap-2.text-success-text.text-sm.whitespace-nowrap
                     %span.v2-dot.bg-success
-                    #{watched['viewers']} watching
+                    #{watched["viewers"]} watching
                 = link_to(watched ? "Join on stv.tf" : "Watch on stv.tf", watch_reservation_path(reservation), class: "v2-btn v2-btn-primary v2-btn-sm", target: "_blank", rel: "noopener", data: { turbo: false })
                 = link_to "Join STV", reservation.stv_connect_url, class: "v2-btn v2-btn-outline v2-btn-sm"

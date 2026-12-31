@@ -19,7 +19,7 @@
   - if @watched.any? || @demos.any?
     %h4.mt-3
       Watched on stv.tf
-      %small.text-muted #{pluralize(@watched.size, 'match')} · #{@watched.sum { |m| m['viewers'].to_i }} watching
+      %small.text-muted #{pluralize(@watched.size, "match")} · #{@watched.sum { |m| m["viewers"].to_i }} watching
     .table-responsive
       %table.table.table-sm.table-hover.live-stv
         %thead
@@ -53,7 +53,7 @@
                   %br
                   %small.text-muted Reservation ##{match.reservation_id}
                 - if match.stalled?
-                  %span.badge.badge-warning.ml-1 no data #{match['data_age'].to_i} s
+                  %span.badge.badge-warning.ml-1 no data #{match["data_age"].to_i} s
               %td= match["map"]
               %td
                 - if match["score"]
@@ -83,12 +83,12 @@
                 %strong= match["viewers"]
                 now
                 %br
-                %small.text-muted peak #{match['peak']} · #{pluralize(match['views'], 'view')}
+                %small.text-muted peak #{match["peak"]} · #{pluralize(match["views"], "view")}
               %td.text-nowrap
                 = stv_duration(match["watching_for"])
                 - if match["owner"]
                   %br
-                  %small.text-muted started by #{@owner_names.fetch(match['owner'], match['owner'])}
+                  %small.text-muted started by #{@owner_names.fetch(match["owner"], match["owner"])}
               %td.text-right.text-nowrap
                 = link_to "Overlay", match.overlay_url, class: "btn btn-sm btn-secondary", target: "_blank", rel: "noopener"
                 = link_to "Open", match.url, class: "btn btn-sm btn-secondary ml-1", target: "_blank", rel: "noopener"
@@ -96,16 +96,16 @@
             %tr
               %td.text-muted.small{colspan: 8}
                 %details
-                  %summary #{pluralize(@demos.size, 'demo')} playing
+                  %summary #{pluralize(@demos.size, "demo")} playing
                   - @demos.each do |demo|
                     %div
                       = link_to(stv_demo_label(demo), demo.url, target: "_blank", rel: "noopener")
-                      · #{demo['map']} · #{demo['viewers']} watching
+                      · #{demo["map"]} · #{demo["viewers"]} watching
 
   .d-flex.flex-wrap.align-items-center.justify-content-between.mt-4.mb-2
     %h4.mb-0
       Running reservations
-      %small.text-muted #{pluralize(@reservation_count, 'reservation')} · #{pluralize(@player_count, 'player')}
+      %small.text-muted #{pluralize(@reservation_count, "reservation")} · #{pluralize(@player_count, "player")}
     - if @toggle
       = link_to(*@toggle, class: "btn btn-sm btn-secondary", data: { turbo_frame: "_top" })
   .table-responsive
@@ -152,7 +152,7 @@
               - if watched
                 %span.text-success.small.mr-1
                   %i.fa.fa-circle
-                  #{watched['viewers']} watching
+                  #{watched["viewers"]} watching
               = link_to watch_reservation_path(reservation), class: "btn btn-sm btn-secondary", target: "_blank", rel: "noopener", data: { turbo: false } do
                 %i.fa.fa-map
                 = watched ? "Join on stv.tf" : "Watch on stv.tf"

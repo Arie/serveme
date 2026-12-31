@@ -6,7 +6,7 @@
 - else
   %p
     If this is your reservation,
-    = link_to 'log in', '/users/auth/steam', method: :post
+    = link_to "log in", "/users/auth/steam", method: :post
     for additional information and controls
 
 
@@ -42,7 +42,7 @@
               Temporary connect info
               %br
 
-            = render 'shared/copy_button', button_text: "Copy connect", copy_button_id: "connect_string", copy_text: reservation.connect_string
+            = render "shared/copy_button", button_text: "Copy connect", copy_button_id: "connect_string", copy_text: reservation.connect_string
 
       %tr
         %td
@@ -53,13 +53,13 @@
               Temporary SDR connect info
               %br
 
-            = render 'shared/copy_button', button_text: "Copy SDR connect", copy_button_id: "sdr_connect_string", copy_text: reservation.sdr_connect_string
+            = render "shared/copy_button", button_text: "Copy SDR connect", copy_button_id: "sdr_connect_string", copy_text: reservation.sdr_connect_string
 
       %tr
         %td STV connect info
         %td
           %div{id: "reservation_stv_connect_info_#{reservation.id}"}
-            = render 'shared/copy_button', button_text: "Copy STV connect", copy_button_id: "stv_connect_string", copy_text: reservation.stv_connect_string
+            = render "shared/copy_button", button_text: "Copy STV connect", copy_button_id: "stv_connect_string", copy_text: reservation.stv_connect_string
 
       - if reservation.server_config
         %tr

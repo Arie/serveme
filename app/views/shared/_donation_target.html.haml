@@ -12,7 +12,7 @@
 .donation_target.container
   .row
     .col-lg-3
-      %strong Monthly server bills (#{I18n.t('number.currency.format.unit')}#{Order.monthly_goal.round})
+      %strong Monthly server bills (#{I18n.t("number.currency.format.unit")}#{Order.monthly_goal.round})
 
     .col-lg-7
       .progress.progress-striped
@@ -22,4 +22,4 @@
 
     .col-lg-2
       .center-block
-        = render 'shared/paypal_button'
+        = render "shared/paypal_button"

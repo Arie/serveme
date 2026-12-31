@@ -9,6 +9,6 @@
         - servers.each do |server|
           - server_upload = file_upload.server_uploads.find { |su| su.server_id == server.id }
           - if server_upload
-            = render 'server_uploads/server_upload', server_upload: server_upload
+            = render "server_uploads/server_upload", server_upload: server_upload
           - else
-            = render 'server_uploads/server', file_upload: file_upload, server: server.decorate
+            = render "server_uploads/server", file_upload: file_upload, server: server.decorate

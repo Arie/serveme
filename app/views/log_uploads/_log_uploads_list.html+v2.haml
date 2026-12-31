@@ -11,7 +11,7 @@
         %tr
           %td.font-mono
             - if upload.url
-              = link_to(upload.file_name, upload.url, target: '_blank')
+              = link_to(upload.file_name, upload.url, target: "_blank")
             - else
               = upload.file_name
           %td= upload.title

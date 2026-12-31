@@ -8,11 +8,11 @@
   %table.v2-table
     %thead
       %tr
-        %th= link_to('Map name', admin_maps_path(sort_by: "name"))
+        %th= link_to("Map name", admin_maps_path(sort_by: "name"))
         %th Uploader
-        %th= link_to('Times played', admin_maps_path(sort_by: "times-played"))
-        %th= link_to('First played', admin_maps_path(sort_by: "first-played"))
-        %th= link_to('Last played', admin_maps_path(sort_by: "last-played"))
+        %th= link_to("Times played", admin_maps_path(sort_by: "times-played"))
+        %th= link_to("First played", admin_maps_path(sort_by: "first-played"))
+        %th= link_to("Last played", admin_maps_path(sort_by: "last-played"))
         %th Actions
     %tbody
       - @bucket_objects.each do |bucket_object|

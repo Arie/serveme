@@ -1,0 +1,11 @@
+# The RuboCop config haml-lint uses, see config_file in .haml-lint.yml.
+#
+# haml-lint inherits from this in a config it writes to the temp directory.
+# RuboCop rewrites the Include paths of a file named .rubocop* relative to that
+# directory, so omakase's Include for this cop matched on macOS but not in CI,
+# where /tmp is less deep. The paths in this file are left alone.
+inherit_from: .rubocop.yml
+
+Style/StringLiterals:
+  Include:
+    - "app/**/*"

@@ -3,7 +3,7 @@
     - if target_user && target_user != current_user
       %h1.v2-page-title
         = target_user.nickname
-        - if target_user.nickname&.end_with?('s')
+        - if target_user.nickname&.end_with?("s")
           ' reservations
         - else
           's reservations
@@ -14,4 +14,4 @@
 .text-center.my-4
   = pagination_nav(pagy)
 
-= render 'users_reservations', users_reservations: users_reservations
+= render "users_reservations", users_reservations: users_reservations

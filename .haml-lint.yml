@@ -5,3 +5,5 @@ linters:
     style: no_space
   ViewLength:
     max: 300
+  RuboCop:
+    config_file: .haml-lint-rubocop.yml

@@ -14,4 +14,4 @@
           %td= reservation.server_name
           %td.font-mono.text-muted.whitespace-nowrap= I18n.l(reservation.starts_at, format: :short)
           %td.font-mono.text-muted.whitespace-nowrap= I18n.l(reservation.ends_at, format: :short)
-          %td= render 'reservations/actions', reservation: reservation
+          %td= render "reservations/actions", reservation: reservation

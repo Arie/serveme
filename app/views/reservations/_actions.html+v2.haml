@@ -21,7 +21,7 @@
 
   - if reservation.past?
     - if reservation.younger_than_cleanup_age? || reservation.zipfile.attached?
-      = render 'reservations/zip_file_link', reservation: reservation
+      = render "reservations/zip_file_link", reservation: reservation
       = link_to "logs.tf", reservation_log_uploads_path(reservation), title: "Upload the match logs to logs.tf", class: "v2-action text-success-text border-success/30 hover:bg-success/10"
     - else
       = link_to "logs.tf", reservation.logs_tf_url, title: "Search on logs.tf", class: "v2-action text-info border-info/40 hover:bg-info/10"

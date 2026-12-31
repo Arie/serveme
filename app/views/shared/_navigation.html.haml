@@ -1,22 +1,22 @@
 %nav.navbar.navbar-expand-md.navbar-dark.bg-primary
-  = render 'shared/festive_new_year'
-  = render 'shared/festive_lights'
+  = render "shared/festive_new_year"
+  = render "shared/festive_lights"
   .navbar-brand{href: "#"}
     %ul.nav.navbar-nav
       %li.dropdown
         = link_to(SITE_HOST, root_url)
         %a.dropdown-toggle{data: { "bs-toggle" => "dropdown" }, href: "#"}
         .dropdown-menu#serveme-links
-          = link_to('https://serveme.tf', class: "dropdown-item") do
+          = link_to("https://serveme.tf", class: "dropdown-item") do
             %span{class: [ "flags", "flags-eu" ]}
             serveme.tf (Europe)
-          = link_to('https://au.serveme.tf', class: "dropdown-item") do
+          = link_to("https://au.serveme.tf", class: "dropdown-item") do
             %span{class: [ "flags", "flags-au" ]}
             au.serveme.tf (Australia)
-          = link_to('https://na.serveme.tf', class: "dropdown-item") do
+          = link_to("https://na.serveme.tf", class: "dropdown-item") do
             %span{class: [ "flags", "flags-us" ]}
             na.serveme.tf (North-America)
-          = link_to('https://sea.serveme.tf', class: "dropdown-item") do
+          = link_to("https://sea.serveme.tf", class: "dropdown-item") do
             %span{class: [ "flags", "flags-sg" ]}
             sea.serveme.tf (Asia)
 
@@ -213,8 +213,8 @@
             Logout
       - else
         %li.nav-item.d-md-none
-          = link_to '/users/auth/steam', method: :post, class: "nav-link" do
-            = image_tag 'sits_small.png', alt: "Sign in with Steam", class: "nav-icon-lg"
+          = link_to "/users/auth/steam", method: :post, class: "nav-link" do
+            = image_tag "sits_small.png", alt: "Sign in with Steam", class: "nav-icon-lg"
             Login with Steam
     %ul.nav.navbar-nav.ms-auto.d-none.d-md-flex
       %li.nav-item
@@ -230,5 +230,5 @@
             = link_to users_logout_path, method: :delete do
               %i.fa.fa-sign-out
           - else
-            = link_to '/users/auth/steam', method: :post do
-              = image_tag 'sits_small.png', alt: "Sign in with Steam"
+            = link_to "/users/auth/steam", method: :post do
+              = image_tag "sits_small.png", alt: "Sign in with Steam"

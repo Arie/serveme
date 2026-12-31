@@ -68,13 +68,40 @@ RSpec.describe ItemSearchService do
     expect(search.unused).to eq([ "shimmering" ])
   end
 
+  it "finds a one-word weapon asked for with a version that is not in its name, and reports the version as unused" do
+    {
+      "robin walker's minigun" => %w[robin walkers],
+      "self-made minigun" => %w[self made],
+      "professional killstreak minigun" => %w[professional],
+      "specialized minigun" => %w[specialized]
+    }.each do |query, version|
+      search = described_class.new(query)
+
+      expect(search.search.first).to include(command: "sm_giveweapon <target> 0 tf_weapon_minigun 202"), query
+      expect(search.unused).to eq(version), query
+    end
+  end
+
+  it "takes gold for Australium on a one-word weapon too, and still finds the items named golden" do
+    expect(commands("golden minigun").first).to end_with("202 11 2027=1,542=1")
+    expect(commands("gold minigun").first).to end_with("202 11 2027=1,542=1")
+    expect(commands("golden pan").first).to include("saxxy 1071")
+    expect(described_class.new("golden").search.first).to include(name: "Golden Frying Pan")
+    expect(commands("robin walker")).to eq([])
+  end
+
   it "gives the Australium version of the weapons that have one" do
     expect(described_class.new("australium rocket launcher").search.first).to include(command: "sm_giveweapon <target> 0 tf_weapon_rocketlauncher 205 11 2027=1,542=1", version: "Australium")
     expect(commands("golden rocket launcher").first).to end_with("205 11 2027=1,542=1")
     expect(commands("australian medigun").first).to eq("sm_giveweapon <target> 1 tf_weapon_medigun 211 11 2027=1,542=1")
     expect(commands("aussie minigun").first).to end_with("202 11 2027=1,542=1")
     expect(commands("austrailium rocket launcher").first).to end_with("205 11 2027=1,542=1")
-    expect(commands("austrian rocket launcher").first).to end_with("rocketlauncher 205")
+    %w[austrilium austrlium austrlian austrialium].each do |misspelled|
+      expect(commands("#{misspelled} rocket launcher").first).to end_with("205 11 2027=1,542=1")
+    end
+    %w[austrian austria austrians].each do |other|
+      expect(commands("#{other} rocket launcher").first).to end_with("rocketlauncher 205")
+    end
     expect(commands("golden frying pan").first).to eq("sm_giveweapon <target> 2 saxxy 1071")
     expect(described_class.new("australium direct hit").search.first).to include(command: "sm_giveweapon <target> 0 tf_weapon_rocketlauncher_directhit 127", version: /no Australium version/)
   end

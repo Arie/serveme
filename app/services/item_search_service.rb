@@ -6,10 +6,14 @@ class ItemSearchService
 
   KINDS = %w[weapon cosmetic effect].freeze
   QUALIFIERS = %w[unusual strange vintage genuine haunted collectors australium killstreak valve community].freeze
+  # Versions that are not part of an item's name, except in the few items named after them ("golden frying pan").
+  # They only count when an item has them: without one, the search runs again without them and reports them as unused.
+  VERSION_WORDS = %w[robin walker walkers self made selfmade professional specialized gold golden].freeze
   AUSTRALIUM = [ 36, 38, 45, 61, 132, 141, 194, 197, 200, 201, 202, 203, 205, 206, 207, 208, 211, 228, 424 ].freeze
   AUSTRALIUM_ATTRIBUTES = "11 2027=1,542=1"
-  # Players say "australian" and "aussie" for Australium.
-  AUSTRALIUM_WORD = /\A(aussie|austral\w*|austrail\w*)\z/
+  # Players say "australian" and "aussie" for Australium, and misspell it: "austrailium", "austrilium", "austrlium".
+  # Austria and Austrian are the only other words that start like it.
+  AUSTRALIUM_WORD = /\A(aussie|austr(?!ian?s?\z)\w+)\z/
 
   sig { params(query: String).void }
   def initialize(query)
@@ -18,6 +22,7 @@ class ItemSearchService
     @terms = T.let(named.empty? ? terms : named, T::Array[String])
     @australium = T.let(terms.include?("australium"), T::Boolean)
     @unused = T.let([], T::Array[String])
+    @version_words = T.let([], T::Array[String])
   end
 
   # Query words missing from the best match, e.g. the effect in "burning team captain".
@@ -63,6 +68,17 @@ class ItemSearchService
 
   sig { returns(T::Array[[ TfItem, T::Array[Float] ]]) }
   def ranked
+    found = rank
+    named = @terms - VERSION_WORDS
+    return found if found.any? || named.empty? || named == @terms
+
+    @version_words = @terms - named
+    @terms = named
+    rank
+  end
+
+  sig { returns(T::Array[[ TfItem, T::Array[Float] ]]) }
+  def rank
     return [] if @terms.empty?
 
     query = @terms.join(" ")
@@ -80,7 +96,7 @@ class ItemSearchService
 
   sig { params(entry: T.nilable([ TfItem, T::Array[Float] ])).returns(T::Array[String]) }
   def unmatched(entry)
-    @terms.zip(entry&.last || []).filter_map { |term, score| term if score&.zero? }
+    @terms.zip(entry&.last || []).filter_map { |term, score| term if score&.zero? } + @version_words
   end
 
   # One or two words must all match, a longer description at least half of them.

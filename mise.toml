@@ -33,6 +33,14 @@ ripgrep = "16.0.0"
 # Supervises the processes declared under [daemons]. No build for Intel Macs.
 pitchfork = { version = "2.42.0", os = ["linux", "macos/arm64"] }
 
+# The linters and scanners of config/test_suite.yml, CI and the deploy hook.
+actionlint = "1.7.12"
+betterleaks = "2.0.3"
+hadolint = "2.16.1"
+shellcheck = "0.12.0"
+trivy = "0.77.0"
+zizmor = "1.33.1"
+
 [env]
 # The address the app builds its links and the Steam sign-in return URL from,
 # see config/initializers/01_site_url.rb. WEB_PORT comes from the web daemon

@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+# Runs shellcheck on every file with a shell shebang; most have no extension.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+shebang='^#!.*[/ ](ba|da|k)?sh( |$)'
+
+files=()
+while IFS= read -r -d '' file; do
+  IFS= read -r first_line < "$file" || true
+  if [[ $first_line =~ $shebang ]]; then
+    files+=("$file")
+  fi
+done < <(git grep -lzE --untracked "$shebang")
+
+exec shellcheck "${files[@]}"

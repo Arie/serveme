@@ -5,6 +5,6 @@
 # Use this script anywhere you'd otherwise type `kamal …`.
 set -euo pipefail
 cd "$(dirname "$0")/.."
-export RUBYOPT="${RUBYOPT:-} -r$(pwd)/.kamal/patches.rb"
-export BUNDLE_GEMFILE="$(pwd)/.kamal/Gemfile"
+export RUBYOPT="${RUBYOPT:-} -r$PWD/.kamal/patches.rb"
+export BUNDLE_GEMFILE="$PWD/.kamal/Gemfile"
 exec mise x -- kamal "$@"

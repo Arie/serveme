@@ -1,0 +1,5 @@
+paths:
+  .github/workflows/renovate.yml:
+    ignore:
+      # A documented GitHub key that actionlint 1.7.12 does not know.
+      - 'unexpected key "queue" for "concurrency" section'

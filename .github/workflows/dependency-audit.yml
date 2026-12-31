@@ -1,0 +1,43 @@
+name: Dependency audit
+
+# rails.yml runs the same audits on a push. This catches an advisory that is
+# published while nothing is pushed.
+on:
+  schedule:
+    - cron: "17 5 * * 1-5"
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  audit:
+    name: Audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # bin/importmap boots the app, and ruby-vips dlopens libvips at boot.
+      - name: Install dependencies
+        run: |
+          sudo apt update
+          sudo apt install libvips42t64
+
+      - uses: ./.github/actions/ruby
+
+      - name: Scan for security vulnerabilities in Ruby dependencies
+        run: script/bundler_audit
+
+      - name: Scan for security vulnerabilities in JavaScript dependencies
+        if: ${{ !cancelled() }}
+        run: bin/importmap audit

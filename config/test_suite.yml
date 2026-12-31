@@ -22,6 +22,18 @@ tasks:
   haml_lint:
     command: "bundle exec haml-lint app"
 
+  secrets:
+    command: "script/scan_secrets"
+
+  shellcheck:
+    command: "script/shellcheck"
+
+  actionlint:
+    command: "actionlint"
+
+  zizmor:
+    command: "zizmor --offline .github"
+
   schema_sync:
     command: "script/check_schema_sync"
 
@@ -74,6 +86,10 @@ sections:
       - bundler_audit
       - rubocop
       - haml_lint
+      - secrets
+      - shellcheck
+      - actionlint
+      - zizmor
       - schema_sync
       - tapioca_gem
       - tapioca_dsl

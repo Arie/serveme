@@ -6,9 +6,7 @@ on:
   pull_request:
   workflow_dispatch:
 
-# CI only needs to read the repository; restrict the default token.
-permissions:
-  contents: read
+permissions: {}
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -19,10 +17,14 @@ jobs:
     name: Ruby dependencies
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    permissions:
+      contents: read
 
     steps:
       - name: Checkout code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       # This job warms the bundler cache that every other job reuses.
       - uses: ./.github/actions/ruby
@@ -32,10 +34,14 @@ jobs:
     runs-on: ubuntu-latest
     needs: [ruby-dependencies]
     timeout-minutes: 15
+    permissions:
+      contents: read
 
     steps:
       - name: Checkout code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       # ruby-vips dlopens libvips at boot (Active Storage requires it), and
       # bin/importmap boots the app.
@@ -70,11 +76,58 @@ jobs:
       - name: Verify Tapioca Gems
         run: bin/tapioca gem --verify
 
+  static-analysis:
+    name: Secrets, scripts and workflows
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+
+      - name: Install the linters from mise.toml
+        uses: jdx/mise-action@c722c743dbd892aaee8cd40b27c07c71f159aa28 # v5.7.0
+        with:
+          version: 2026.12.9
+          install_args: actionlint betterleaks shellcheck zizmor
+
+      - name: Scan the files for secrets
+        run: script/scan_secrets
+
+      # A secret that a later commit removed is still public.
+      - name: Scan the pushed commits for secrets
+        if: github.event_name != 'workflow_dispatch'
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+          HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          # After a force push the old tip is not in the checkout.
+          if ! git cat-file -e "$BASE^{commit}"; then
+            BASE="$HEAD~1"
+          fi
+          script/scan_secrets "$BASE..$HEAD"
+
+      - name: Lint shell scripts
+        run: script/shellcheck
+
+      - name: Lint workflows
+        run: actionlint
+
+      - name: Audit workflows
+        run: zizmor --offline .github
+
   rspec:
     name: RSpec
     runs-on: ubuntu-latest
     needs: [ruby-dependencies]
     timeout-minutes: 25
+    permissions:
+      contents: read
 
     services:
       postgres:
@@ -89,6 +142,8 @@ jobs:
     steps:
       - name: Checkout code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       # libvips42t64 is dlopened by ruby-vips at boot.
       - name: Install dependencies
@@ -109,7 +164,7 @@ jobs:
           PGUSER: serveme
           PGPASSWORD: secret
         run: |
-          RAILS_ENV=test bin/rails db:create db:migrate
+          RAILS_ENV="test" bin/rails db:create db:migrate
           RAILS_ENV=development bin/rails db:create db:migrate
 
       - name: Verify db/schema.rb is in sync with migrations
@@ -155,6 +210,8 @@ jobs:
     runs-on: ubuntu-latest
     needs: [ruby-dependencies]
     timeout-minutes: 30
+    permissions:
+      contents: read
 
     services:
       postgres:
@@ -169,6 +226,8 @@ jobs:
     steps:
       - name: Checkout code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       # libvips42t64 is dlopened by ruby-vips at boot.
       - name: Install dependencies
@@ -202,10 +261,14 @@ jobs:
     name: Docker build
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    permissions:
+      contents: read
 
     steps:
       - name: Checkout code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1

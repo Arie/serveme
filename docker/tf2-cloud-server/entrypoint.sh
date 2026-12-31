@@ -131,6 +131,7 @@ graceful_shutdown() {
 }
 trap graceful_shutdown TERM INT
 
+# shellcheck disable=SC2086 # an empty flag must not become an argument
 tf2/srcds_run -game tf -ip 0.0.0.0 -port "$PORT" $FAKEIP_FLAG \
     +clientport "$CLIENT_PORT" -steamport "$STEAM_PORT" \
     +exec serveme_boot.cfg +tv_port "$TV_PORT" +tv_maxclients 32 +tv_enable 1 \
@@ -169,7 +170,7 @@ fi
 # 8. Wait for reservation.cfg to be pushed by serveme (max 5 minutes)
 RESERVATION_CFG="$HOME/hlserver/tf2/tf/cfg/reservation.cfg"
 echo "Waiting for reservation.cfg..."
-for i in $(seq 1 3000); do
+for _ in $(seq 1 3000); do
     if [ -f "$RESERVATION_CFG" ]; then
         echo "reservation.cfg found"
         break

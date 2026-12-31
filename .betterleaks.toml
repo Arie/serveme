@@ -1,0 +1,35 @@
+# `prefilter` skips a file and `filter` drops a finding, on top of the default
+# config. Recorded cassettes are listed by name, so a new one is scanned: that
+# is where a real credential would slip in.
+prefilter = '''
+matchesAny(attributes["path"], [
+  `^sorbet/rbi/`,
+
+  // Expired sessions and Stripe test mode
+  `^spec/fixtures/vcr/NfoControlPanel/_restart/submits_the_restart_form\.yml$`,
+  `^spec/fixtures/vcr/stripe_payment_intent_success\.yml$`,
+  `^spec/fixtures/vcr/OrdersController/_create_payment_intent/returns_the_payment_intent_information_on_a_successful_creation\.yml$`,
+])
+'''
+
+filter = '''
+// A Discord user or application ID is public
+finding.rule_id == "discord-client-id" ||
+(finding.rule_id startsWith "generic-" && (
+  matchesAny(attributes["path"], [
+    `^(spec|features)/.*\.rb$`,
+    `^config/locales/`,
+    // The sudoers tag PASSWD:, followed by a command
+    `^script/install_host_helpers$`,
+    `^docker/tf2-cloud-server/Dockerfile$`,
+  ]) ||
+  // Placeholders, and the password of CI's Postgres
+  matchesAny(finding.secret, [
+    `^(secret|test123|the_password|newpassword|-changeme|can't be blank)$`,
+    `^!ruby/object:`,
+  ])
+))
+'''
+
+[extend]
+useDefault = true

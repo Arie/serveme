@@ -17,6 +17,8 @@ on:
         options: [debug, info]
         default: debug
 
+permissions: {}
+
 concurrency:
   group: renovate
   cancel-in-progress: false
@@ -36,6 +38,8 @@ jobs:
       contents: read
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       # The App, not GITHUB_TOKEN, so its pull requests trigger CI.
       - name: Mint app token
@@ -44,6 +48,12 @@ jobs:
         with:
           client-id: ${{ vars.RENOVATE_APP_CLIENT_ID }}
           private-key: ${{ secrets.RENOVATE_APP_PRIVATE_KEY }}
+          permission-contents: write
+          permission-issues: write
+          permission-pull-requests: write
+          permission-statuses: write
+          permission-vulnerability-alerts: read
+          permission-workflows: write
 
       - name: Restore repository cache
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0

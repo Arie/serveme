@@ -12,6 +12,8 @@
 # ENV:
 #   DESTINATION=eu       — uses config/deploy.eu.yml instead of config/deploy.yml
 #   SERVICE=serveme-web  — kamal-proxy service name
+#
+# shellcheck disable=SC2029 # the names expand here, not on the host
 set -euo pipefail
 
 DEST=${DESTINATION:-}

@@ -22,16 +22,17 @@
               = s.name
             .col-md-10.reservations
               - reservations[s.id].each do |r|
-                - duration = (r.duration / 25.0).round
-                - minutes_from_starts_at = ((r.starts_at - starts_at) / 25.0).round
-                - start_time = I18n.l(r.starts_at, format: :time_without_seconds)
-                - end_time = I18n.l(r.ends_at, format: :time_without_seconds)
-                - time = "#{start_time}-#{end_time}"
-                - next_start = r.ends_at + 1.minute
-                - next_end = next_start + 1.hour
-                - next_start_formatted = I18n.l(next_start, format: :datepicker)
-                - next_end_formatted = I18n.l(next_end, format: :datepicker)
-                - text = "#{r}"
+                :ruby
+                  duration = (r.duration / 25.0).round
+                  minutes_from_starts_at = ((r.starts_at - starts_at) / 25.0).round
+                  start_time = I18n.l(r.starts_at, format: :time_without_seconds)
+                  end_time = I18n.l(r.ends_at, format: :time_without_seconds)
+                  time = "#{start_time}-#{end_time}"
+                  next_start = r.ends_at + 1.minute
+                  next_end = next_start + 1.hour
+                  next_start_formatted = I18n.l(next_start, format: :datepicker)
+                  next_end_formatted = I18n.l(next_end, format: :datepicker)
+                  text = "#{r}"
                 .progress.gantt{style: "left: #{minutes_from_starts_at}px; width: #{duration}px", data: { container: "body", toggle: "tooltip", placement: "top", next_start: next_start_formatted, next_end: next_end_formatted, server_id: r.server_id }, title: text}
                   .progress-bar{role: "progressbar", style: "width: 100%"}
                     = time

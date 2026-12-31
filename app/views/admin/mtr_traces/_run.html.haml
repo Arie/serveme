@@ -1,6 +1,7 @@
-- hops = analysis.hops_for(run)
-- final = analysis.final_hop(run)
-- scale = mtr_scale(hops)
+:ruby
+  hops = analysis.hops_for(run)
+  final = analysis.final_hop(run)
+  scale = mtr_scale(hops)
 %div{class: mtr_ui(:card), id: "mtr-run-#{run.id}"}
   %div{class: mtr_ui(:body)}
     .mtr-run-head

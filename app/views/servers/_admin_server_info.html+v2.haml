@@ -1,7 +1,8 @@
 %tr
-  - server = server.decorate
-  - reservation = server.current_reservation
-  - statistic = server.recent_server_statistics.last&.decorate
+  :ruby
+    server = server.decorate
+    reservation = server.current_reservation
+    statistic = server.recent_server_statistics.last&.decorate
   %td
     = link_to show_server_player_statistic_path(server_id: server.id) do
       - if reservation

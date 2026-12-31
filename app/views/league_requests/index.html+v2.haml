@@ -29,10 +29,11 @@
             - if result.ip.present?
               - asn = result.asn_number.present? ? result : @asns[result.ip]
               - if asn
-                - asn_number = asn.respond_to?(:autonomous_system_number) ? asn.autonomous_system_number : asn.asn_number
-                - asn_org = asn.respond_to?(:autonomous_system_organization) ? asn.autonomous_system_organization : asn.asn_organization
-                - asn_net = asn.respond_to?(:network) ? asn.network : asn.asn_network
-                - tooltip_html = "<strong>ASN</strong> #{asn_number}<br><strong>ORG</strong> #{asn_org}<br><strong>NET</strong> #{asn_net}"
+                :ruby
+                  asn_number = asn.respond_to?(:autonomous_system_number) ? asn.autonomous_system_number : asn.asn_number
+                  asn_org = asn.respond_to?(:autonomous_system_organization) ? asn.autonomous_system_organization : asn.asn_organization
+                  asn_net = asn.respond_to?(:network) ? asn.network : asn.asn_network
+                  tooltip_html = "<strong>ASN</strong> #{asn_number}<br><strong>ORG</strong> #{asn_org}<br><strong>NET</strong> #{asn_net}"
                 = link_to(result.ip, league_request_path(ip: result.ip), class: "asn-tooltip", data: { toggle: "tooltip", html: true, placement: "top" }, title: tooltip_html)
                 - if ban_reason = @banned_ips[result.ip]
                   - unless @ip_lookups[result.ip]&.is_banned
@@ -54,9 +55,10 @@
                         %span.badge.badge-success
                           %i.fa.fa-user-secret
                     - else
-                      - proxy_label = ip_lookup.is_residential_proxy ? "Residential proxy" : "Proxy"
-                      - proxy_badge = ip_lookup.is_residential_proxy ? "badge-danger" : "badge-warning"
-                      - proxy_title = "#{proxy_label} (fraud score: #{ip_lookup.fraud_score}) — click to dismiss"
+                      :ruby
+                        proxy_label = ip_lookup.is_residential_proxy ? "Residential proxy" : "Proxy"
+                        proxy_badge = ip_lookup.is_residential_proxy ? "badge-danger" : "badge-warning"
+                        proxy_title = "#{proxy_label} (fraud score: #{ip_lookup.fraud_score}) — click to dismiss"
                       %button.btn.btn-sm.p-0.border-0.btn-inline-action{type: "submit", form: "dismiss-proxy-form", name: "ip", value: result.ip, title: proxy_title}
                         %span.badge{class: proxy_badge}
                           %i.fa.fa-user-secret

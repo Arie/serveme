@@ -3,13 +3,14 @@
   true figure and percentage, so being over goal reads as the success it is
   rather than as a full, meaningless bar. The bar is colour-coded by funding
   level, as the classic homepage has always done.
-- pct = Order.monthly_goal_percentage.round
-- width = [ pct, 100 ].min
-- unit = I18n.t('number.currency.format.unit')
-- raised = Order.monthly_total.round
-- goal = Order.monthly_goal.round
-- state = if pct >= 100 then "success" elsif pct >= 70 then "success" elsif pct >= 30 then "warn" else "danger" end
-- fill_class = { "success" => "bg-success", "warn" => "bg-warn", "danger" => "bg-danger" }.fetch(state)
+:ruby
+  pct = Order.monthly_goal_percentage.round
+  width = [ pct, 100 ].min
+  unit = I18n.t('number.currency.format.unit')
+  raised = Order.monthly_total.round
+  goal = Order.monthly_goal.round
+  state = if pct >= 100 then "success" elsif pct >= 70 then "success" elsif pct >= 30 then "warn" else "danger" end
+  fill_class = { "success" => "bg-success", "warn" => "bg-warn", "danger" => "bg-danger" }.fetch(state)
 
 %section{class: "pt-8 pb-7 border-b border-line", "aria-label": "Monthly funding"}
   %div{class: "flex items-start justify-between flex-wrap gap-4"}

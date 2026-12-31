@@ -16,11 +16,7 @@
 
     .col-lg-7
       .progress.progress-striped
-        - if goal_percentage <= 100
-          - width = goal_percentage
-        - else
-          - width = 100
-        .progress-bar{class: "progress-bar progress-bar-striped bg-#{bar_class}", role: "progressbar", style: "width: #{width}%"}
+        .progress-bar{class: "progress-bar progress-bar-striped bg-#{bar_class}", role: "progressbar", style: "width: #{[ goal_percentage, 100 ].min}%"}
           %strong #{goal_percentage} %
 
     .col-lg-2

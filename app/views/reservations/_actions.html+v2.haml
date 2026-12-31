@@ -8,10 +8,8 @@
       = link_to "Extend", extend_reservation_path(reservation), title: "Extend reservation", method: :post, data: { confirm: "This will extend your reservation if possible" }, class: "v2-action text-accent-light border-accent/40 hover:bg-accent/10"
 
     - if !reservation.end_instantly?
-      - if reservation.players_playing?
-        - end_message = "Are you sure you want to end your reservation? There #{I18n.t(:were_x_players_left, count: reservation.last_number_of_players, scope: :server)} left on the server at #{I18n.l(Time.zone.now, format: :time_without_seconds)}"
-      - else
-        - end_message = "Are you sure you want to end your reservation?"
+      - end_message = "Are you sure you want to end your reservation?"
+      - end_message += " There #{I18n.t(:were_x_players_left, count: reservation.last_number_of_players, scope: :server)} left on the server at #{I18n.l(Time.zone.now, format: :time_without_seconds)}" if reservation.players_playing?
       = link_to "End", reservation_path(reservation), title: "End reservation", method: :delete, data: { confirm: end_message }, class: "v2-action text-danger border-danger/40 hover:bg-danger/10"
 
       - if reservation.server && !reservation.server.sdr?

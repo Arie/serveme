@@ -134,8 +134,8 @@ describe "script/install_image_builder" do
       script = remote_script(phase)
         .gsub(%r{/etc/(systemd|serveme-builder)|/var/lib/serveme-builder}) { "#{root}#{Regexp.last_match(0)}" }
         .gsub("/usr/local/sbin", "#{root}/sbin")
-      env = { "PATH" => "#{root}/stubs:/usr/bin:/bin" }
-      stdout, stderr, status = Open3.capture3(env, "/bin/bash", "-s", stdin_data: script, unsetenv_others: true)
+      env = { "PATH" => "#{root}/stubs:#{HostHelperRunner::PATH}" }
+      stdout, stderr, status = Open3.capture3(env, HostHelperRunner::BASH, "-s", stdin_data: script, unsetenv_others: true)
       [ status.exitstatus, stdout + stderr ]
     end
 

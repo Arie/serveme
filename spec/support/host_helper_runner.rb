@@ -7,6 +7,14 @@ require "tmpdir"
 module HostHelperRunner
   STUBBED = %w[iptables ip6tables docker timeout sleep].freeze
 
+  # The hosts run Debian: bash 5 and GNU tools. macOS has bash 3.2 and BSD tools,
+  # so there the scripts get Homebrew's bash, coreutils, findutils and gnu-sed.
+  MACOS = RbConfig::CONFIG["host_os"].include?("darwin")
+  HOMEBREW = ENV.fetch("HOMEBREW_PREFIX", "/opt/homebrew")
+  BASH = MACOS ? "#{HOMEBREW}/bin/bash" : "/bin/bash"
+  GNUBIN = MACOS ? %w[coreutils findutils gnu-sed].map { |formula| "#{HOMEBREW}/opt/#{formula}/libexec/gnubin:" }.join : ""
+  PATH = "#{GNUBIN}/usr/bin:/bin"
+
   # script is a helper's name or a path from the repository root
   def self.run(script, *args, stdin: "", fail_on: nil, fail_limit: nil, outputs: {}, remove_on: {}, signal_on: {}, base: nil, also_stub: [])
     Dir.mktmpdir do |dir|
@@ -18,7 +26,7 @@ module HostHelperRunner
       copy = File.join(dir, File.basename(script))
       write_executable(copy, sandboxed(script, stubs, base))
 
-      stdout, stderr, status = Open3.capture3({ "PATH" => "#{stubs}:/usr/bin:/bin" }, copy, *args, stdin_data: stdin, unsetenv_others: true, pgroup: signal_on.any?)
+      stdout, stderr, status = Open3.capture3({ "PATH" => "#{stubs}:#{PATH}" }, copy, *args, stdin_data: stdin, unsetenv_others: true, pgroup: signal_on.any?)
       calls = File.exist?(log) ? File.readlines(log, chomp: true) : []
       [ calls, stderr, status.exitstatus, stdout ]
     end
@@ -29,7 +37,7 @@ module HostHelperRunner
     path = script.include?("/") ? script : "config/host_helpers/#{script}"
     source = File.read(File.expand_path("../../#{path}", __dir__))
     require_single_assignment(script, source, "PATH")
-    source = source.sub(/^PATH=/) { "PATH=#{stubs}:" }
+    source = source.sub(/^PATH=/) { "PATH=#{stubs}:#{GNUBIN}" }.sub(%r{\A#!/bin/bash$}) { "#!#{BASH}" }
     return source unless base || source.match?(/^\s*(?:export\s+)?BASE=/)
     raise "#{script} needs a base directory" unless base
 

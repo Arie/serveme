@@ -53,7 +53,7 @@ describe "script/install_host_helpers" do
         SH
         run = lambda do |phase|
           script = remote_script(phase, "tf2").sub("/usr/local/sbin/serveme-ssh-gate.new", "#{dir}/gate.new").gsub("mv -f /usr/local/sbin/serveme-ssh-gate.new /usr/local/sbin/serveme-ssh-gate", "true").gsub("/usr/local/sbin/serveme-ssh-gate.new", "#{dir}/gate.new")
-          out, err, status = Open3.capture3("bash", stdin_data: script.sub("set -euo pipefail\n", "set -euo pipefail\n#{stubs}"))
+          out, err, status = Open3.capture3({ "PATH" => "#{HostHelperRunner::GNUBIN}#{ENV.fetch("PATH")}" }, HostHelperRunner::BASH, stdin_data: script.sub("set -euo pipefail\n", "set -euo pipefail\n#{stubs}"))
           raise err unless status.success?
 
           out
@@ -181,8 +181,8 @@ describe "script/install_host_helpers" do
         .gsub("/root/serveme-lock-backup", backup)
         .gsub("/usr/local/sbin", "#{root}/sbin")
         .gsub("/proc/", "#{root}/proc/")
-      env = { "PATH" => "#{root}/stubs:/usr/bin:/bin", "SUDO_USER" => "arie" }.merge(env)
-      stdout, stderr, status = Open3.capture3(env, "/bin/bash", "-s", stdin_data: script, unsetenv_others: true)
+      env = { "PATH" => "#{root}/stubs:#{HostHelperRunner::PATH}", "SUDO_USER" => "arie" }.merge(env)
+      stdout, stderr, status = Open3.capture3(env, HostHelperRunner::BASH, "-s", stdin_data: script, unsetenv_others: true)
       [ status.exitstatus, stdout + stderr ]
     end
 

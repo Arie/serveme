@@ -67,7 +67,7 @@
     {
       // The range chart.js depends on.
       matchDepNames: ["@kurkle/color"],
-      allowedVersions: "< 0.4",
+      allowedVersions: "< 0.7",
     },
     {
       // Otherwise 24.04 is offered the codename tag of the next release.

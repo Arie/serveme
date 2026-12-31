@@ -16,7 +16,7 @@ pin "popper", to: "popper.js", preload: true
 # script/repin_javascript downloads the vendored files and writes those pins.
 pin "chart.js" # @4.6.4
 pin "/_/lnv3G1Je.js", to: "chart.js--lnv3G1Je.js"
-pin "@kurkle/color", to: "@kurkle--color.js" # @0.3.4
+pin "@kurkle/color", to: "@kurkle--color.js" # @0.6.6
 # Only imported on the player globe.
 pin "globe.gl", preload: false # @2.46.2
 

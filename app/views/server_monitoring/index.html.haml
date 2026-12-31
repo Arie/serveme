@@ -5,7 +5,7 @@
 %div{data: { controller: "server-monitor", server_monitor_servers_value: @servers_json, server_monitor_preselected_server_id_value: @preselected_server_id }, class: "container-fluid"}
   .row
     .col-md-12
-      #loading-indicator.text-center{style: "padding: 2rem;"}
+      .text-center#loading-indicator{style: "padding: 2rem;"}
         %i.fa.fa-spinner.fa-spin
         %span.ms-2 Loading server monitoring interface...
 
@@ -15,7 +15,7 @@
             .col-md-12
               .form-group
                 = label_tag :server_id, "Select Server"
-                %select#server_id.form-control.select2{name: "server_id", data: { "server-monitor-target": "serverSelect" }}
+                %select.form-control.select2#server_id{name: "server_id", data: { "server-monitor-target": "serverSelect" }}
                   %option{value: ""} Choose a server...
                   - @servers.each do |server|
                     %option{value: server.id, data: { flag: server.location&.flag || 'unknown' }}= server.name

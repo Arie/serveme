@@ -76,7 +76,7 @@
                       .mr-4
                         %strong{class: color}= label
                         - match.players(team).each do |player|
-                          %div.small.text-nowrap
+                          .small.text-nowrap
                             = stv_class_icon(player)
                             = player["name"]
               %td
@@ -138,7 +138,7 @@
                 %details
                   %summary= row.players.size
                   - row.players.each do |player|
-                    %div.small.text-nowrap
+                    .small.text-nowrap
                       %span{class: [ "flags", ("flags-#{player.country_code.downcase}" if player.country_code) ]}
                       = player.name
               - else

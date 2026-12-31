@@ -5,9 +5,9 @@
       %h3{class: "font-display text-xl font-bold text-ink mb-1"}
         Reservation chart for
         - starts_at = reservation.starts_at || Time.current
-        %span{class: "font-mono"} #{I18n.l(starts_at, format: :datepicker)}
+        %span{class: "font-mono"}= I18n.l(starts_at, format: :datepicker)
         \-
-        %span{class: "font-mono"} #{I18n.l(starts_at + 7.hours, format: :time_without_seconds)}
+        %span{class: "font-mono"}= I18n.l(starts_at + 7.hours, format: :time_without_seconds)
       %p{class: "text-muted mb-4"} Click on a bar to plan a reservation after that one, or click on a server name.
       - reservations = {}
       - servers.each do |s|

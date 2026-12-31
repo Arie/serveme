@@ -58,7 +58,7 @@
                     - if hop.shared
                       %span.mtr-shared{title: "on #{hop.shared} paths"} ×#{hop.shared}
                     - hop.hosts.drop(1).each do |alt|
-                      %div.mtr-faint{title: "load-balanced hop"}= alt["ip"]
+                      .mtr-faint{title: "load-balanced hop"}= alt["ip"]
                   %td
                     %span.asn-tooltip{mtr_hop_tooltip(hop), id: "mtr-net-#{run.id}-#{hop.n}"}= hop.network
                   %td.mtr-muted= hop.place || "–"

@@ -2,7 +2,7 @@
 %h1{class: "v2-page-title my-6"} Server Real-time Monitoring
 
 %div{data: { controller: "server-monitor", server_monitor_servers_value: @servers_json, server_monitor_preselected_server_id_value: @preselected_server_id }}
-  #loading-indicator.text-center{style: "padding: 2rem;", class: "text-muted"}
+  .text-center#loading-indicator{style: "padding: 2rem;", class: "text-muted"}
     Loading server monitoring interface...
 
   #main-content{style: "display: none;"}
@@ -10,7 +10,7 @@
       = form_with url: "#" do |f|
         %div{class: "form-group"}
           = label_tag :server_id, "Select Server", class: "v2-label"
-          %select#server_id.form-control.select2{name: "server_id", data: { "server-monitor-target": "serverSelect" }}
+          %select.form-control.select2#server_id{name: "server_id", data: { "server-monitor-target": "serverSelect" }}
             %option{value: ""} Choose a server...
             - @servers.each do |server|
               %option{value: server.id, data: { flag: server.location&.flag || 'unknown' }}= server.name

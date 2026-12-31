@@ -5,8 +5,8 @@
 
   %script{src: "//unpkg.com/globe.gl"}
 
-  %div.globe-wrapper{data: { controller: "globe", globe_region_value: current_region }}
-    #globe-stats.position-fixed
+  .globe-wrapper{data: { controller: "globe", globe_region_value: current_region }}
+    .position-fixed#globe-stats
       .container-fluid.py-2
         .row.align-items-center
           .col-auto.ps-3
@@ -15,17 +15,17 @@
               Live Player Globe
           .col-auto.ms-auto
             .d-flex.text-white
-              %div.px-3
+              .px-3
                 %small.text-muted.d-block Players
                 %span.h5.mb-0#total-players 0
-              %div.px-3.border-start.border-secondary
+              .px-3.border-start.border-secondary
                 %small.text-muted.d-block Servers
                 %span.h5.mb-0#active-servers 0
-              %div.px-3.border-start.border-secondary
+              .px-3.border-start.border-secondary
                 %small.text-muted.d-block Countries
                 %span.h5.mb-0#total-countries 0
 
     #globe-container
-      #globe-loading.text-center.py-5.text-white
+      .text-center.py-5.text-white#globe-loading
         %i.fa.fa-spinner.fa-spin.fa-3x
         %p.mt-3 Loading globe visualization...

@@ -1067,6 +1067,12 @@ RSpec.describe AiCommandHandler do
       expect(prompt).to include("PASSWORD")
     end
 
+    it 'says instant respawn is for the whole server, and when a map may be changed without asking' do
+      expect(prompt).to include("say in the reply that both teams get it")
+      expect(prompt).not_to include("for a team as much as for everyone")
+      expect(prompt).to include('"bball" is ctf_ballin_sky) is the map they named, so change to those without asking')
+    end
+
     it 'sends password changes to the reservation tool and no longer lists sv_password as a command' do
       expect(prompt).to include("action 'set_password', never with sv_password")
       expect(prompt).not_to include("sv_password <password>")

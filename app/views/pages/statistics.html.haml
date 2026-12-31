@@ -27,11 +27,11 @@
   .col-md-12
     %h2 Top 10 users
 
-    = render 'top_10_users'
+    = render 'top_10_users', top_10_users_hash: @top_10_users_hash
 
 
 .row
   .col-md-12
     %h2 Top 10 servers
 
-    = render 'top_10_servers'
+    = render 'top_10_servers', top_10_servers_hash: @top_10_servers_hash

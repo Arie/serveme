@@ -1,7 +1,7 @@
-- if @target_user && @target_user != current_user
+- if target_user && target_user != current_user
   %h2
-    = @target_user.nickname
-    - if @target_user.nickname&.end_with?('s')
+    = target_user.nickname
+    - if target_user.nickname&.end_with?('s')
       ' reservations
     - else
       's reservations
@@ -10,8 +10,8 @@
 
 .row
   .col-md-12
-    = pagination_nav(@pagy)
+    = pagination_nav(pagy)
 
 .row
   .col-md-12
-    = render 'users_reservations'
+    = render 'users_reservations', users_reservations: users_reservations

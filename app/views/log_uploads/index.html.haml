@@ -3,13 +3,13 @@
 %h2 Logs available for upload to logs.tf
 
 - if @logs.any?
-  = render 'log_list'
+  = render 'log_list', logs: @logs
 - else
   None :(
 
 %h3 Uploads
 
 - if @log_uploads.exists?
-  = render 'log_uploads_list'
+  = render 'log_uploads_list', log_uploads: @log_uploads
 - else
   None yet!

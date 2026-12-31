@@ -21,12 +21,12 @@ module Admin
       respond_to do |format|
         format.html do
           if turbo_frame_request?
-            render partial: "users_list", layout: false
+            render partial: "users_list", layout: false, locals: users_list_locals
           end
         end
         format.turbo_stream do
           Rails.logger.debug "Rendering turbo_stream for users index"
-          render turbo_stream: turbo_stream.replace("users_list", partial: "users_list")
+          render turbo_stream: turbo_stream.replace("users_list", partial: "users_list", locals: users_list_locals)
         end
       end
     end
@@ -129,6 +129,10 @@ module Admin
       users
         .joins(Arel.sql("LEFT JOIN (#{last_donations.to_sql}) AS last_donations ON last_donations.user_id = users.id"))
         .order(Arel.sql("last_donations.last_donation_date DESC NULLS LAST"))
+    end
+
+    def users_list_locals
+      { users: @users, pagy: @pagy, reservation_counts: @reservation_counts, lifetime_values: @lifetime_values, last_donation_dates: @last_donation_dates, last_sign_in_dates: @last_sign_in_dates }
     end
 
     def load_user_statistics

@@ -59,7 +59,7 @@ class LeagueRequestsController < ApplicationController
     else
       @stac_detections = []
     end
-    render partial: "stac_detections"
+    render partial: "stac_detections", locals: { stac_detections: @stac_detections }
   end
 
   def dismiss_proxy

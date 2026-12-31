@@ -8,7 +8,7 @@
         %th Reserved by
         %th Logs/demos
     %tbody
-      - @users_games.each do |reservation|
+      - users_games.each do |reservation|
         - server = reservation.server.decorate
         %tr
           %td= server.name

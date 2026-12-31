@@ -5,7 +5,7 @@
       %th End time
       %th Size
       %th Actions
-  - @logs.each do |log|
+  - logs.each do |log|
     %tr
       %td= log[:file_name]
       %td= I18n.l(log[:last_modified], format: :datepicker)

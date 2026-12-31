@@ -1,13 +1,13 @@
-- @products.each do |product|
+- products.each do |product|
   .hidden{id: "product-#{product.id}", data: { product_id: product.id, currency: product.currency.downcase, price: (product.price * 100).round, name: "#{SITE_HOST} - #{product.list_name}" }}
 
 .card.text-white.bg-primary
   .card-body
-    = simple_form_for(@order, data: { turbo: false }) do |f|
+    = simple_form_for(order, data: { turbo: false }) do |f|
       .row
         .col-md-12
           %h5 Product
-          = f.input :product_id, collection: @products, label_method: :list_name, label: false, include_blank: false, input_html: { id: 'order_product_id' }
+          = f.input :product_id, collection: products, label_method: :list_name, label: false, include_blank: false, input_html: { id: 'order_product_id' }
 
           %h5 Gift or personal
           = f.input :gift, as: "radio_buttons", label: "", collection: [ [ "Personal, add premium to my account", false ], [ "Gift, receive a sharable premium code", true ] ], checked: false

@@ -1,5 +1,5 @@
 = turbo_frame_tag "stac_detections" do
-  - if @stac_detections && @stac_detections.any?
+  - if stac_detections && stac_detections.any?
     .row
       .col-md-12
         %h4 STAC Anti-Cheat Detections
@@ -13,7 +13,7 @@
               %th Detections
               %th STAC Log File
           %tbody
-            - @stac_detections.each do |detection|
+            - stac_detections.each do |detection|
               %tr.table-danger
                 %td= link_to(detection[:reservation_id], show_reservation_statistic_path(reservation_id: detection[:reservation_id]))
                 %td

@@ -42,7 +42,7 @@
     - else
       %div{class: "grid md:grid-cols-2 gap-6 items-start"}
         .order-form
-          = render 'form'
+          = render 'form', order: @order, products: @products
 
         .v2-card.v2-prose
           = render "premium_info"

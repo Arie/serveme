@@ -7,7 +7,7 @@
         %th Size
         %th Actions
     %tbody
-      - @logs.each do |log|
+      - logs.each do |log|
         %tr
           %td.font-mono= log[:file_name]
           %td.font-mono= I18n.l(log[:last_modified], format: :datepicker)

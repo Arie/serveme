@@ -7,7 +7,7 @@
         %th Until
         %th Actions
     %tbody
-      - @users_reservations.each do |reservation|
+      - users_reservations.each do |reservation|
         - reservation = reservation.decorate
         - row_tint = reservation.now? ? "v2-res-now" : (reservation.future? ? "v2-res-future" : "")
         %tr{class: row_tint}

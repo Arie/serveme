@@ -14,7 +14,7 @@
           %th.text-center Joined
           %th.text-center Actions
       %tbody
-        - @users.each do |user|
+        - users.each do |user|
           %tr{class: dom_class(user), id: dom_id(user)}
             %td
               = link_to(user.nickname, user.steam_profile_url, target: "_blank", rel: "noopener", class: "player-name text-accent-light hover:underline", data: { turbo: false })
@@ -30,26 +30,26 @@
               - else
                 %span.text-faint No groups
             %td.text-center.font-mono
-              - if @reservation_counts[user.id]
-                = @reservation_counts[user.id]
+              - if reservation_counts[user.id]
+                = reservation_counts[user.id]
               - else
                 %span.text-faint 0
             %td.text-center.font-mono
-              - if @lifetime_values[user.id]
-                = number_to_currency(@lifetime_values[user.id])
+              - if lifetime_values[user.id]
+                = number_to_currency(lifetime_values[user.id])
               - else
                 %span.text-faint $0
             %td.text-center.font-mono
               - if params[:group_id].to_i == Group.donator_group.id
-                - if @last_donation_dates[user.id]
-                  %span{title: l(@last_donation_dates[user.id], format: :long), data: { toggle: "tooltip" }}
-                    = time_ago_in_words(@last_donation_dates[user.id]) + " ago"
+                - if last_donation_dates[user.id]
+                  %span{title: l(last_donation_dates[user.id], format: :long), data: { toggle: "tooltip" }}
+                    = time_ago_in_words(last_donation_dates[user.id]) + " ago"
                 - else
                   %span.text-faint Never
               - else
-                - if @last_sign_in_dates[user.id]
-                  %span{title: l(@last_sign_in_dates[user.id], format: :long), data: { toggle: "tooltip" }}
-                    = time_ago_in_words(@last_sign_in_dates[user.id]) + " ago"
+                - if last_sign_in_dates[user.id]
+                  %span{title: l(last_sign_in_dates[user.id], format: :long), data: { toggle: "tooltip" }}
+                    = time_ago_in_words(last_sign_in_dates[user.id]) + " ago"
                 - else
                   %span.text-faint Never
             %td.text-center.font-mono
@@ -58,6 +58,6 @@
               = link_to("View", admin_user_path(user), class: "v2-btn v2-btn-info v2-btn-sm", title: "View details", data: { turbo_frame: "_top" })
               = link_to("Edit", edit_admin_user_path(user), class: "v2-btn v2-btn-outline v2-btn-sm", title: "Edit user", data: { turbo_frame: "_top" })
 
-  - if @pagy
+  - if pagy
     .mt-4.flex.justify-center
-      = pagination_nav(@pagy)
+      = pagination_nav(pagy)

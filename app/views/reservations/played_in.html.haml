@@ -1,6 +1,6 @@
 %h2 Reservations you played in
 
-= render "users_games"
+= render "users_games", users_games: @users_games
 
 .text-center
   = pagination_nav(@pagy)

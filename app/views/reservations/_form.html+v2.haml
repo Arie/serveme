@@ -1,4 +1,4 @@
-- unless @reservation.persisted?
+- unless reservation.persisted?
   .flex.items-center.justify-between.gap-4.my-6.flex-wrap
     %div
       %h1.v2-page-title Book a server
@@ -16,17 +16,17 @@
 
 .w-full
   .v2-card
-    = simple_form_for(@reservation, wrapper: :horizontal_form, html: { class: 'form-horizontal reservation' }) do |f|
-      - if @reservation.schedulable?
-        = f.input :starts_at, as: :string, input_html: { value: I18n.l(@reservation.starts_at || Time.now, format: :datepicker), data: { "datepicker-format": "dd-mm-yyyy hh:ii", "datepicker-nodefault": "false" } }, label: "Starts at"
-        = f.input :ends_at, as: :string, input_html: { value: I18n.l(@reservation.ends_at || 2.hours.from_now, format: :datepicker), data: { "datepicker-format": "dd-mm-yyyy hh:ii", "datepicker-nodefault": "false" } }, label: "Ends at"
+    = simple_form_for(reservation, wrapper: :horizontal_form, html: { class: 'form-horizontal reservation' }) do |f|
+      - if reservation.schedulable?
+        = f.input :starts_at, as: :string, input_html: { value: I18n.l(reservation.starts_at || Time.now, format: :datepicker), data: { "datepicker-format": "dd-mm-yyyy hh:ii", "datepicker-nodefault": "false" } }, label: "Starts at"
+        = f.input :ends_at, as: :string, input_html: { value: I18n.l(reservation.ends_at || 2.hours.from_now, format: :datepicker), data: { "datepicker-format": "dd-mm-yyyy hh:ii", "datepicker-nodefault": "false" } }, label: "Ends at"
 
       :javascript
         free_servers = #{ERB::Util.json_escape(free_servers_json)};
-        find_server_url = "#{@reservation.persisted? ? find_servers_for_reservation_reservations_path(id: @reservation.id) : find_servers_for_user_reservations_path}";
+        find_server_url = "#{reservation.persisted? ? find_servers_for_reservation_reservations_path(id: reservation.id) : find_servers_for_user_reservations_path}";
 
-      = f.input :server_id, as: :string, label: "Server", required: true, disabled: !@reservation.schedulable?
-      - if @reservation.schedulable? && !current_user.donator?
+      = f.input :server_id, as: :string, label: "Server", required: true, disabled: !reservation.schedulable?
+      - if reservation.schedulable? && !current_user.donator?
         - if free_server_limit_reached_for_reservation?
           .buy_premium.form-group
             .col
@@ -52,46 +52,46 @@
         %button.password-refresh-btn{type: "button", data: { action: "password-refresh#refresh", password_refresh_target: "button" }, title: "Generate random password", "aria-label": "Generate random password"}
           %i.fa.fa-refresh
       .password-refresh-wrapper{data: { controller: "password-refresh" }}
-        = f.input :rcon,                as: :string, placeholder: "The RCON password to control the server", disabled: !@reservation.schedulable?, input_html: { data: { password_refresh_target: "input" } }
-        - if @reservation.schedulable?
+        = f.input :rcon,                as: :string, placeholder: "The RCON password to control the server", disabled: !reservation.schedulable?, input_html: { data: { password_refresh_target: "input" } }
+        - if reservation.schedulable?
           %button.password-refresh-btn{type: "button", data: { action: "password-refresh#refresh", password_refresh_target: "button" }, title: "Generate random password", "aria-label": "Generate random password"}
             %i.fa.fa-refresh
-      = f.input :first_map,           as: :grouped_select, group_method: :maps, group_label_method: :name, collection: LeagueMaps.all, input_html: { class: "select2" }, disabled: !@reservation.schedulable?
+      = f.input :first_map,           as: :grouped_select, group_method: :maps, group_label_method: :name, collection: LeagueMaps.all, input_html: { class: "select2" }, disabled: !reservation.schedulable?
       .password-refresh-wrapper{data: { controller: "password-refresh" }}
-        = f.input :tv_password,         as: :string,   placeholder: "Password for STV, default tv",                   disabled: !@reservation.schedulable?, input_html: { data: { password_refresh_target: "input" } }
-        - if @reservation.schedulable?
+        = f.input :tv_password,         as: :string,   placeholder: "Password for STV, default tv",                   disabled: !reservation.schedulable?, input_html: { data: { password_refresh_target: "input" } }
+        - if reservation.schedulable?
           %button.password-refresh-btn{type: "button", data: { action: "password-refresh#refresh", password_refresh_target: "button" }, title: "Generate random password", "aria-label": "Generate random password"}
             %i.fa.fa-refresh
-      = f.input :enable_plugins,      as: :boolean,                                                                  disabled: !@reservation.schedulable? || SiteSetting.always_enable_plugins?,  input_html: { checked: SiteSetting.always_enable_plugins? || @reservation.enable_plugins? }
-      = f.input :enable_demos_tf,     as: :boolean,  hint: "Enable uploading STVs to demos.tf",                     disabled: !@reservation.schedulable? || SiteSetting.always_enable_demos_tf?, input_html: { checked: SiteSetting.always_enable_demos_tf? || @reservation.enable_demos_tf? }
+      = f.input :enable_plugins,      as: :boolean,                                                                  disabled: !reservation.schedulable? || SiteSetting.always_enable_plugins?,  input_html: { checked: SiteSetting.always_enable_plugins? || reservation.enable_plugins? }
+      = f.input :enable_demos_tf,     as: :boolean,  hint: "Enable uploading STVs to demos.tf",                     disabled: !reservation.schedulable? || SiteSetting.always_enable_demos_tf?, input_html: { checked: SiteSetting.always_enable_demos_tf? || reservation.enable_demos_tf? }
       - if SiteSetting.show_democheck?
         = f.input :democheck_mode, label: "Democheck" do
           .form-control.democheck
             .form-check.form-check-inline
-              = radio_button_tag "reservation[democheck_mode]", "kick", @reservation.democheck_mode == "kick", class: "form-check-input", id: "reservation_democheck_mode_kick", disabled: !@reservation.schedulable?
+              = radio_button_tag "reservation[democheck_mode]", "kick", reservation.democheck_mode == "kick", class: "form-check-input", id: "reservation_democheck_mode_kick", disabled: !reservation.schedulable?
               %label.form-check-label{for: "reservation_democheck_mode_kick"}
                 Kick
             .form-check.form-check-inline
-              = radio_button_tag "reservation[democheck_mode]", "warn", @reservation.democheck_mode == "warn", class: "form-check-input", id: "reservation_democheck_mode_warn", disabled: !@reservation.schedulable?
+              = radio_button_tag "reservation[democheck_mode]", "warn", reservation.democheck_mode == "warn", class: "form-check-input", id: "reservation_democheck_mode_warn", disabled: !reservation.schedulable?
               %label.form-check-label{for: "reservation_democheck_mode_warn"}
                 Warn
             .form-check.form-check-inline
-              = radio_button_tag "reservation[democheck_mode]", "disable", @reservation.democheck_mode == "disable", class: "form-check-input", id: "reservation_democheck_mode_disable", disabled: !@reservation.schedulable?
+              = radio_button_tag "reservation[democheck_mode]", "disable", reservation.democheck_mode == "disable", class: "form-check-input", id: "reservation_democheck_mode_disable", disabled: !reservation.schedulable?
               %label.form-check-label{for: "reservation_democheck_mode_disable"}
                 Disable
       = f.association :server_config, collection: ServerConfig.active.ordered, hint: "Specify a league config to run on each map start", input_html: { class: "select2" }
       = f.input :whitelist_type, label: "Item whitelist" do
         .form-control.whitelist
           .form-check.form-check-inline
-            = radio_button_tag :whitelist_type, "default_whitelist", (!@reservation.custom_whitelist_id.present? && !@reservation.whitelist.present?), class: "form-check-input"
+            = radio_button_tag :whitelist_type, "default_whitelist", (!reservation.custom_whitelist_id.present? && !reservation.whitelist.present?), class: "form-check-input"
             %label.form-check-label{for: "whitelist_type_default_whitelist"}
               From config
           .form-check.form-check-inline
-            = radio_button_tag :whitelist_type, "league_whitelist", (@reservation.whitelist_id.present?), class: "form-check-input"
+            = radio_button_tag :whitelist_type, "league_whitelist", (reservation.whitelist_id.present?), class: "form-check-input"
             %label.form-check-label{for: "whitelist_type_league_whitelist"}
               League
           .form-check.form-check-inline
-            = radio_button_tag :whitelist_type, "custom_whitelist", (@reservation.custom_whitelist_id.present?), class: "form-check-input"
+            = radio_button_tag :whitelist_type, "custom_whitelist", (reservation.custom_whitelist_id.present?), class: "form-check-input"
             %label.form-check-label{for: "whitelist_type_custom_whitelist"}
               Whitelist.tf
       = f.association :whitelist,     collection: Whitelist.active.ordered,    hint: "Some configs have a default whitelist, but you can still override that here. 6v6 with 9v9 unlocks? No problem!"
@@ -107,8 +107,8 @@
     = render "datepicker_javascript_options"
 
     :javascript
-      var canEnablePlugins = #{@reservation.schedulable?};
-      var reservationSchedulable = #{@reservation.schedulable?}
+      var canEnablePlugins = #{reservation.schedulable?};
+      var reservationSchedulable = #{reservation.schedulable?}
 
 .modal.fade#pings-modal{tabindex: "-1"}
   .modal-dialog.modal-lg
@@ -127,15 +127,15 @@
                   %th IP
                   %th Ping
               %tbody
-                - @servers.uniq { |s| s.ip }.each do |server|
+                - servers.uniq { |s| s.ip }.each do |server|
                   %tr{data: { ip: server.ip }}
                     %td= link_to server.name.gsub(/\s+#?\d+.*$/, ''), new_reservation_path(ip: server.ip), class: 'hover-underline text-light'
                     %td= server.location&.name
                     %td= link_to server.ip, new_reservation_path(ip: server.ip), class: 'hover-underline text-light'
                     %td.ping Checking...
-                - if @docker_hosts.present?
-                  - @docker_hosts.uniq { |dh| dh.hostname }.each do |docker_host|
-                    - next if @servers.any? { |s| s.ip == docker_host.hostname || s.ip == docker_host.ip }
+                - if docker_hosts.present?
+                  - docker_hosts.uniq { |dh| dh.hostname }.each do |docker_host|
+                    - next if servers.any? { |s| s.ip == docker_host.hostname || s.ip == docker_host.ip }
                     %tr{data: { ip: docker_host.hostname }}
                       %td= docker_host.city
                       %td= docker_host.location&.name

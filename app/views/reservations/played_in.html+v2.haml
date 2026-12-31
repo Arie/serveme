@@ -2,7 +2,7 @@
   %div
     %h1.v2-page-title Reservations you played in
 
-= render "users_games"
+= render "users_games", users_games: @users_games
 
 .text-center.my-4
   = pagination_nav(@pagy)

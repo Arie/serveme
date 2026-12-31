@@ -85,7 +85,7 @@
           %td= link_to("OZF", "https://ozfortress.com/users/steam_id/#{result.steam_uid}")
           %td= link_to("logs.tf", "http://logs.tf/profile/#{result.steam_uid}")
 
-= render "ip_action_forms"
+= render "ip_action_forms", league_request_params: @league_request_params
 
 = link_to league_request_path do
   .btn.btn-primary

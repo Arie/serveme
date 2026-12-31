@@ -1,5 +1,5 @@
 %div{data: { controller: 'map-upload' }}
-  = simple_form_for(@map_upload, html: { class: 'form' }, data: { turbo: false, action: 'submit->map-upload#handleSubmit' }) do |f|
+  = simple_form_for(map_upload, html: { class: 'form' }, data: { turbo: false, action: 'submit->map-upload#handleSubmit' }) do |f|
     .v2-dropzone{data: { action: "click->map-upload#openFileDialog dragover->map-upload#dragover dragleave->map-upload#dragleave drop->map-upload#drop", "map-upload-target": "dropzone" }}
       %i{class: "fa fa-cloud-upload text-[1.75rem]"}
       .mt-2{data: { "map-upload-target": "fileName" }} Drag a .bsp file here, or click to browse

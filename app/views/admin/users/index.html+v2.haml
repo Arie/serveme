@@ -23,4 +23,4 @@
       = submit_tag "Filter", class: "v2-btn v2-btn-outline"
 
 = turbo_frame_tag "users_list" do
-  = render "users_list"
+  = render "users_list", users: @users, pagy: @pagy, reservation_counts: @reservation_counts, lifetime_values: @lifetime_values, last_donation_dates: @last_donation_dates, last_sign_in_dates: @last_sign_in_dates

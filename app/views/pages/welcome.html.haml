@@ -83,10 +83,10 @@
   %h3 Reservations you played in
   .row
     .col-12
-      = render 'reservations/users_games'
+      = render 'reservations/users_games', users_games: @users_games
 
 - if @users_reservations && @users_reservations.any?
   %h3 Your most recent reservations
   .row
     .col-12
-      = render 'reservations/users_reservations'
+      = render 'reservations/users_reservations', users_reservations: @users_reservations

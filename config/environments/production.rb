@@ -38,8 +38,11 @@ Serveme::Application.configure do
   # Thruster sends the file, so a zip download doesn't hold a puma thread
   config.action_dispatch.x_sendfile_header = "X-Sendfile"
 
-  # Force all access to the app over SSL, use Strict-Transport-Security, and use secure cookies.
-  config.force_ssl = false
+  # LAN installs and staging are served over plain http.
+  https = ENV["SITE_URL"].to_s.start_with?("https://")
+  config.assume_ssl = https
+  config.force_ssl = https
+  config.ssl_options = { hsts: { subdomains: false } }
 
   # See everything in the log (default is :info)
   # config.log_level = :debug

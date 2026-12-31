@@ -7,6 +7,12 @@ module Rack
 
     MOTD_PATH = %r{\A/reservations/\d+/motd\z}
     MOTD_FAIL2BAN = T.let({ maxretry: 10, findtime: 10.minutes, bantime: 1.hour }.freeze, T::Hash[Symbol, T.untyped])
+    PROBE_PATH = %r{
+      \.(?:php\d?|phtml|aspx?|ashx|jspx?|cgi)(?:/|\z) |
+      /\.(?!well-known/) |
+      /wp-(?:admin|content|includes|json|login|config) |
+      \A/(?:actuator|cgi-bin|phpmyadmin|server-status|vendor|wordpress)(?:/|\z)
+    }xi
 
     class Request
       extend T::Sig
@@ -36,6 +42,8 @@ module Rack
       blocklist("motd/password-guessing") do |req|
         req.path.match?(MOTD_PATH) && motd_banned?(req.remote_ip)
       end
+
+      blocklist("scanner probes") { |req| req.path.match?(PROBE_PATH) }
 
       throttle("req/ip", limit: 300, period: 5.minutes, &:remote_ip)
     end

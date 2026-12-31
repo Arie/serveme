@@ -12,7 +12,7 @@ return unless defined?(Rack::MiniProfiler)
 Rack::MiniProfiler.config.authorization_mode = Rails.env.production? ? :allow_authorized : :allow_all
 Rack::MiniProfiler.config.position = "bottom-right"
 
-Rack::MiniProfiler.config.enable_advanced_debugging_tools = true
+Rack::MiniProfiler.config.enable_advanced_debugging_tools = !Rails.env.production?
 
 # Production needs shared storage across puma workers; dev keeps it in-process.
 if Rails.env.production?

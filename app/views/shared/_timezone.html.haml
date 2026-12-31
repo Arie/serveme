@@ -2,7 +2,7 @@
   try {
     var timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
     if (timeZone) {
-      document.cookie = 'time_zone=' + timeZone + '; path=/; max-age=31536000; SameSite=Lax';
+      document.cookie = 'time_zone=' + timeZone + '; path=/; max-age=31536000; SameSite=Lax' + (location.protocol === 'https:' ? '; Secure' : '');
     }
   } catch (e) {
     // browser too old

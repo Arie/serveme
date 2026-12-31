@@ -1,0 +1,9 @@
+Contact: https://github.com/Arie/serveme/security/advisories/new
+Contact: https://discord.gg/0s38RdItLiCmARMm
+Expires: 2027-12-01T00:00:00Z
+Preferred-Languages: en, nl
+Canonical: https://serveme.tf/.well-known/security.txt
+Canonical: https://na.serveme.tf/.well-known/security.txt
+Canonical: https://au.serveme.tf/.well-known/security.txt
+Canonical: https://sea.serveme.tf/.well-known/security.txt
+Policy: https://github.com/Arie/serveme/blob/master/SECURITY.md

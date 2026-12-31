@@ -21,4 +21,23 @@ describe Rack::Attack do
     env = Rack::MockRequest.env_for("/", "REMOTE_ADDR" => "172.18.0.5", "HTTP_X_FORWARDED_FOR" => "83.175.190.98, 172.69.194.140")
     expect(app.call(env)[2].first).to eq("83.175.190.98")
   end
+
+  describe "PROBE_PATH" do
+    it "matches scanner probes" do
+      %w[
+        /index.php /old/shell.PHP7 /xmlrpc.php/x /login.aspx /default.asp /admin.jsp /cgi-bin/test.cgi
+        /.env /.env.production /app/.git/config /.aws/credentials
+        /wp-login /blog/wp-includes/wlwmanifest.xml /vendor/phpunit /actuator/health
+      ].each { |path| expect(path).to match(described_class::PROBE_PATH) }
+    end
+
+    it "leaves the app's own paths alone" do
+      paths = Rails.application.routes.routes.map { |route| route.path.spec.to_s.delete_suffix("(.:format)") }
+      paths += Rails.public_path.glob("**/*", File::FNM_DOTMATCH).select(&:file?).map { |file| "/#{file.relative_path_from(Rails.public_path)}" }
+      paths -= [ "/assets/.sprockets-manifest.json" ]
+      paths += %w[/player_statistics/ip/1.2.3.4 /uploads/123-456.zip /api/reservations/1.json /.well-known/security.txt]
+
+      expect(paths.grep(described_class::PROBE_PATH)).to be_empty
+    end
+  end
 end

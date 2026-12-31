@@ -46,7 +46,7 @@
     %p.font-mono.whitespace-nowrap
       %span.text-ink.font-semibold #{unit}#{raised}
       %span.text-faint of #{unit}#{goal}
-      %span{class: "text-#{state == 'danger' ? 'danger' : 'muted'} ml-1"}= "(#{pct}%)"
+      %span{class: "text-#{state == 'danger' ? 'danger' : 'muted'} ml-1"} (#{pct}%)
   - if pct >= 100
     %p.text-success-text.mt-2
       This month's bills are covered — thank you. Anything extra goes to next month.

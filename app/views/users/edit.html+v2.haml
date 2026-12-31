@@ -20,13 +20,13 @@
   - if current_user.discord_uid.present?
     %p.mt-2
       Your Discord account is linked. You can use
-      %code= "/#{SITE_HOST == 'serveme.tf' ? 'serveme' : "serveme-#{SITE_HOST.split('.').first}"}"
+      %code= discord_command
       commands in Discord.
       = button_to "Unlink", unlink_discord_path, method: :delete, class: "v2-btn v2-btn-danger v2-btn-sm", form: { style: "display: inline" }, data: { confirm: "Are you sure you want to unlink your Discord account?" }
   - else
     %p.mt-2
       Link your Discord account to use
-      %code= "/#{SITE_HOST == 'serveme.tf' ? 'serveme' : "serveme-#{SITE_HOST.split('.').first}"}"
+      %code= discord_command
       commands in Discord.
       = link_to "Link Discord", discord_link_path, class: "v2-btn v2-btn-primary v2-btn-sm"
 

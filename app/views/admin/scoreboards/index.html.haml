@@ -4,7 +4,7 @@
   .col-md-12
     %h2.mb-4
       Live Scoreboards
-      %small.text-muted= "(#{@reservations.size} active)"
+      %small.text-muted (#{@reservations.size} active)
 
 - @reservations.each do |reservation|
   - live_stats = LiveMatchStats.get_stats(reservation.id)

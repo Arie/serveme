@@ -145,6 +145,11 @@ module ApplicationHelper
     current_user.reservations.current.exists?
   end
 
+  sig { returns(String) }
+  def discord_command
+    SITE_HOST == "serveme.tf" ? "/serveme" : "/serveme-#{SITE_HOST.split('.').first}"
+  end
+
   sig { params(pagy: T.untyped).returns(ActiveSupport::SafeBuffer) }
   def pagination_nav(pagy)
     T.unsafe(self).raw(pagy.series_nav(:bootstrap))

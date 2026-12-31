@@ -3,7 +3,7 @@
 .my-6
   %h1.v2-page-title
     Live Scoreboards
-    %small.text-muted.font-mono.ml-2= "(#{@reservations.size} active)"
+    %small.text-muted.font-mono.ml-2 (#{@reservations.size} active)
 
 - @reservations.each do |reservation|
   - live_stats = LiveMatchStats.get_stats(reservation.id)

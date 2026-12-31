@@ -123,7 +123,7 @@
           %tr
             %td
               = link_to reservation.decorate.server_name, reservation_path(reservation), class: "text-ink font-semibold"
-              .text-faint.text-sm.font-mono.whitespace-nowrap= "##{reservation.id} · started #{stv_duration(Time.current - reservation.starts_at)} ago"
+              .text-faint.text-sm.font-mono.whitespace-nowrap ##{reservation.id} · started #{stv_duration(Time.current - reservation.starts_at)} ago
             %td= reservation.user&.nickname
             %td.font-mono= row.map
             %td

@@ -8,7 +8,7 @@
         %span.spinner-border.spinner-border-sm.me-1
       = build.status
       - if build.current_phase
-        %small.ms-1= "(#{build.current_phase})"
+        %small.ms-1 (#{build.current_phase})
   %dl.row.mb-0
     %dt.col-sm-3 Triggered by
     %dd.col-sm-9= build.triggered_by_label

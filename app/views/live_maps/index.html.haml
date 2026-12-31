@@ -130,7 +130,7 @@
             %td
               = link_to reservation.decorate.server_name, reservation_path(reservation)
               %br
-              %small.text-muted.text-nowrap= "##{reservation.id} · started #{stv_duration(Time.current - reservation.starts_at)} ago"
+              %small.text-muted.text-nowrap ##{reservation.id} · started #{stv_duration(Time.current - reservation.starts_at)} ago
             %td= reservation.user&.nickname
             %td= row.map
             %td

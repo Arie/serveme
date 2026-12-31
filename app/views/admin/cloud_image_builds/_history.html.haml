@@ -19,7 +19,7 @@
             %th Digest
         %tbody
           - builds.each do |build|
-            %tr.clickable-row{onclick: "window.location='#{admin_cloud_image_build_path(build)}'"}
+            %tr.clickable{onclick: "window.location='#{admin_cloud_image_build_path(build)}'"}
               %td= build.created_at.to_fs(:short)
               %td= build.version
               %td= build.triggered_by_label

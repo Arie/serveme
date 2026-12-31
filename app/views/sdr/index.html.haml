@@ -10,7 +10,7 @@
   .row
     .col-md-6
       .card.mb-4
-        .card-header.d-flex.justify-content-between.align-items-center{role: "button", data: { bs_toggle: "collapse", bs_target: "#sdr-details" }, aria: { expanded: "false", controls: "sdr-details" }}
+        .card-header.d-flex.justify-content-between.align-items-center.clickable{role: "button", data: { bs_toggle: "collapse", bs_target: "#sdr-details" }, aria: { expanded: "false", controls: "sdr-details" }}
           %div
             %strong SDR Access:
             - if @sdr_eligible

@@ -740,7 +740,7 @@ tr.table-danger, .table-danger > td { background-color: color-mix(in oklab, var(
 /* Layout rules that used to be inline styles. */
 .scroll-600 { max-height: 600px; overflow: auto; }
 .scroll-400 { max-height: 400px; overflow: auto; }
-.clickable-row { cursor: pointer; }
+.clickable { cursor: pointer; }
 .icon-cell { width: 30px; }
 .cloud-countdown { height: 46.5px; }
 .cloud-countdown-bar { height: 24px; border-radius: 4px; overflow: hidden; }

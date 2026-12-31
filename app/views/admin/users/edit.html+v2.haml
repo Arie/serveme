@@ -7,7 +7,7 @@
 %div{class: "grid grid-cols-1 md:grid-cols-2 gap-4"}
   %div{class: "v2-card"}
     %h5{class: "text-ink font-display mb-3"} User Information
-    = form_with model: [:admin, @user], local: true do |f|
+    = form_with model: [ :admin, @user ], local: true do |f|
       %div{class: "form-group"}
         = f.label :name, class: "v2-label"
         = f.text_field :name, class: "v2-input"
@@ -48,7 +48,7 @@
                   %div{data: {
                          controller: "date-extension",
                          "date-extension-format-value": I18n.t('time.formats.javascript_datepicker'),
-                         "date-extension-show-meridian-value": I18n.t(:show_meridian, :scope => :time)
+                         "date-extension-show-meridian-value": I18n.t(:show_meridian, scope: :time)
                        }}
                     = form_with url: admin_user_path(@user), method: :patch, local: true do |f|
                       .modal-header
@@ -98,13 +98,13 @@
     %div{data: {
            controller: "date-extension",
            "date-extension-format-value": I18n.t('time.formats.javascript_datepicker'),
-           "date-extension-show-meridian-value": I18n.t(:show_meridian, :scope => :time)
+           "date-extension-show-meridian-value": I18n.t(:show_meridian, scope: :time)
          }}
       = form_with url: admin_user_path(@user), method: :patch, local: true do |f|
         = hidden_field_tag :group_action, "add"
         %div{class: "form-group"}
           = select_tag :group_id,
-            options_for_select(@groups.reject { |g| @user.groups.include?(g) }.map { |g| [g.name, g.id] }),
+            options_for_select(@groups.reject { |g| @user.groups.include?(g) }.map { |g| [ g.name, g.id ] }),
             class: "v2-select",
             prompt: "Select a group..."
 

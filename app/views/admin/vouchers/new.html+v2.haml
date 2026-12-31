@@ -4,7 +4,7 @@
   %h1{class: "v2-page-title"} Create Vouchers
 
 %div{class: "v2-card max-w-2xl"}
-  = simple_form_for([:admin, @voucher], wrapper: :horizontal_form, html: { class: 'form-horizontal voucher' }) do |f|
+  = simple_form_for([ :admin, @voucher ], wrapper: :horizontal_form, html: { class: 'form-horizontal voucher' }) do |f|
     = f.error_notification
 
     .form-inputs
@@ -14,6 +14,6 @@
         hint: "Number of vouchers to create (1-100)"
 
     %div{class: "flex items-center gap-3 mt-4"}
-      %button{type: :submit, class: "v2-btn v2-btn-primary", data: { disable_with: "Creating..."}}
+      %button{type: :submit, class: "v2-btn v2-btn-primary", data: { disable_with: "Creating..." }}
         Create
       = link_to "Cancel", admin_vouchers_path, class: "v2-btn v2-btn-outline"

@@ -2,13 +2,13 @@
 
 %h2= @server_notification.new_record? ? 'New Server Notification' : 'Edit Server Notification'
 
-= simple_form_for [:admin, @server_notification], local: true do |f|
+= simple_form_for [ :admin, @server_notification ], local: true do |f|
   = f.error_notification
   = f.error_notification message: false, class: 'alert alert-danger' if f.object.errors[:base].present?
 
   .form-inputs
     = f.input :message, as: :text, input_html: { rows: 3 }
-    = f.input :notification_type, collection: [['Public Message', 'public'], ['Advertisement', 'ad']], include_blank: 'Select a type'
+    = f.input :notification_type, collection: [ [ 'Public Message', 'public' ], [ 'Advertisement', 'ad' ] ], include_blank: 'Select a type'
 
   .form-actions
     = f.button :submit, @server_notification.new_record? ? 'Create Notification' : 'Update Notification'

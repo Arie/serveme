@@ -6,13 +6,13 @@
 %div{class: "v2-card max-w-2xl mb-6"}
   %h2{class: "font-display text-ink mb-3"}= @server_notification.new_record? ? 'New Server Notification' : 'Edit Server Notification'
 
-  = simple_form_for [:admin, @server_notification], local: true do |f|
+  = simple_form_for [ :admin, @server_notification ], local: true do |f|
     = f.error_notification
     = f.error_notification message: false, class: 'alert alert-danger' if f.object.errors[:base].present?
 
     .form-inputs
       = f.input :message, as: :text, input_html: { rows: 3 }
-      = f.input :notification_type, collection: [['Public Message', 'public'], ['Advertisement', 'ad']], include_blank: 'Select a type'
+      = f.input :notification_type, collection: [ [ 'Public Message', 'public' ], [ 'Advertisement', 'ad' ] ], include_blank: 'Select a type'
 
     .form-actions{class: "mt-4"}
       = f.button :submit, @server_notification.new_record? ? 'Create Notification' : 'Update Notification', class: "v2-btn v2-btn-primary"

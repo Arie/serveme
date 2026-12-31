@@ -1,16 +1,16 @@
 - content_for(:title) { "settings" }
 
 %h2 Your settings
-= simple_form_for(@user, :html => { :class => 'form-horizontal' }) do |f|
-  = f.input :time_zone, :include_blank => true, :hint => "Auto detection thinks you're in time zone: #{time_zone_from_cookie}", :required => true, :input_html => {:class => "select2"}, :collection => ActiveSupport::TimeZone.all, :value_method => lambda { |atz| atz.tzinfo.identifier }, :label_method => lambda { |atz| "(UTC#{atz.now.formatted_offset}) #{atz.name}" }
-  - logs_tf_hint = "#{link_to('Get or generate your logs.tf API key', 'http://logs.tf/uploader', :target => '_blank')} on the logs.tf website, and enter it here".html_safe
-  - demos_tf_hint = "#{link_to('Get your demos.tf API key', 'https://demos.tf/upload', :target => '_blank')} on the demos.tf website, and enter it here".html_safe
-  = f.input :logs_tf_api_key, :placeholder => "logs.tf API key", :hint => logs_tf_hint, :as => "string"
-  = f.input :demos_tf_api_key, :placeholder => "demos.tf API key", :hint => demos_tf_hint
-  = f.input :api_key, label: "serveme.tf API key", :disabled => true, :readonly => true, :as => "string"
+= simple_form_for(@user, html: { class: 'form-horizontal' }) do |f|
+  = f.input :time_zone, include_blank: true, hint: "Auto detection thinks you're in time zone: #{time_zone_from_cookie}", required: true, input_html: { class: "select2" }, collection: ActiveSupport::TimeZone.all, value_method: lambda { |atz| atz.tzinfo.identifier }, label_method: lambda { |atz| "(UTC#{atz.now.formatted_offset}) #{atz.name}" }
+  - logs_tf_hint = "#{link_to('Get or generate your logs.tf API key', 'http://logs.tf/uploader', target: '_blank')} on the logs.tf website, and enter it here".html_safe
+  - demos_tf_hint = "#{link_to('Get your demos.tf API key', 'https://demos.tf/upload', target: '_blank')} on the demos.tf website, and enter it here".html_safe
+  = f.input :logs_tf_api_key, placeholder: "logs.tf API key", hint: logs_tf_hint, as: "string"
+  = f.input :demos_tf_api_key, placeholder: "demos.tf API key", hint: demos_tf_hint
+  = f.input :api_key, label: "serveme.tf API key", disabled: true, readonly: true, as: "string"
 
   .col-md-offset-2
-    %button.btn.btn-primary{:type => :submit}
+    %button.btn.btn-primary{type: :submit}
       Save
 
 %h2.mt-4 Discord
@@ -31,12 +31,12 @@
   %h2 Your private server
 
   :javascript
-    free_servers = #{ERB::Util.json_escape((Server.active.without_group.ordered + Server.active.member_of_groups(Group.where(id: Group.private_user(current_user).id))).map { |s| {id: s.id, text: s.name, flag: s.location_flag, ip_and_port: "#{s.public_ip}:#{s.public_port}"} }.to_json)};
-  = simple_form_for(@private_server, url: url_for(controller: "private_servers", action: "create"), :html => { :class => 'form' }) do |f|
-    = f.input :server_id, :label => "Private server", :required => true, :input_html => { :value => (current_user.private_server && current_user.private_server.id) }
+    free_servers = #{ERB::Util.json_escape((Server.active.without_group.ordered + Server.active.member_of_groups(Group.where(id: Group.private_user(current_user).id))).map { |s| { id: s.id, text: s.name, flag: s.location_flag, ip_and_port: "#{s.public_ip}:#{s.public_port}" } }.to_json)};
+  = simple_form_for(@private_server, url: url_for(controller: "private_servers", action: "create"), html: { class: 'form' }) do |f|
+    = f.input :server_id, label: "Private server", required: true, input_html: { value: (current_user.private_server && current_user.private_server.id) }
 
     .col-md-offset-2
-      %button.btn.btn-primary{:type => :submit}
+      %button.btn.btn-primary{type: :submit}
         Save private server
 
 %h2#your-vouchers
@@ -58,16 +58,16 @@
       %tr
         %td
           = link_to voucher.hyphenate, claim_path(code: voucher.hyphenate)
-          = render 'shared/copy_button', :copy_button_id => "voucher_code_#{voucher.id}", :copy_text => claim_url(code: voucher.hyphenate)
+          = render 'shared/copy_button', copy_button_id: "voucher_code_#{voucher.id}", copy_text: claim_url(code: voucher.hyphenate)
         %td= voucher.product&.name || "N/A"
         %td= I18n.l(voucher.created_at, format: :short)
         %td= I18n.l(voucher.claimed_at, format: :short) if voucher.claimed_at
         %td
           - if voucher.claimed_by
             - user = voucher.claimed_by
-            = link_to(user.nickname, user.steam_profile_url, :target => "_blank", :class => "player-name")
+            = link_to(user.nickname, user.steam_profile_url, target: "_blank", class: "player-name")
 
-= render 'statistics', :user => @user
+= render 'statistics', user: @user
 
 :javascript
   $(document).on('turbo:load', function() {

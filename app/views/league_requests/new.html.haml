@@ -1,7 +1,6 @@
 .row
   .col-md-12
-    = simple_form_for(@league_request, url: league_request_path, data: { turbo: false } ) do |f|
-
+    = simple_form_for(@league_request, url: league_request_path, data: { turbo: false }) do |f|
       = f.input :ip,              label: "IP", as: :string,  placeholder: "IPv4 address"
       = f.input :steam_uid,       label: "Steam ID 64", as: :string,  placeholder: "SteamID64"
       = f.input :reservation_ids, label: "Limit to reservation IDs", as: :string,  placeholder: "123456,123457,123458"

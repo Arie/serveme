@@ -3,7 +3,7 @@
     %h4{class: "font-display text-ink mb-0"}
       Build ##{build.id}
       %small{class: "text-muted ms-2 font-mono"} TF2 v#{build.version}
-    %span{class: ["v2-badge", "text-light", status_badge_class(build.status)]}
+    %span{class: [ "v2-badge", "text-light", status_badge_class(build.status) ]}
       - if build.status == "running"
         %span.spinner-border.spinner-border-sm.me-1
       = build.status

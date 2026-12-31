@@ -26,7 +26,7 @@
               %td= build.force_pull ? "✓" : "–"
               %td= build.no_cache ? "✓" : "–"
               %td
-                %span{class: ["v2-badge", "text-light", status_badge_class(build.status)]}= build.status
+                %span{class: [ "v2-badge", "text-light", status_badge_class(build.status) ]}= build.status
               %td{class: "font-mono"}
                 - if build.duration
                   = "#{build.duration.round}s"

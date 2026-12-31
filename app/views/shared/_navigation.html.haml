@@ -5,19 +5,19 @@
     %ul.nav.navbar-nav
       %li.dropdown
         = link_to(SITE_HOST, root_url)
-        %a.dropdown-toggle{data: {"bs-toggle" => "dropdown"}, href: "#"}
+        %a.dropdown-toggle{data: { "bs-toggle" => "dropdown" }, href: "#"}
         .dropdown-menu#serveme_links
           = link_to('https://serveme.tf', class: "dropdown-item") do
-            %span{class: ["flags", "flags-eu"]}
+            %span{class: [ "flags", "flags-eu" ]}
             serveme.tf (Europe)
           = link_to('https://au.serveme.tf', class: "dropdown-item") do
-            %span{class: ["flags", "flags-au"]}
+            %span{class: [ "flags", "flags-au" ]}
             au.serveme.tf (Australia)
           = link_to('https://na.serveme.tf', class: "dropdown-item") do
-            %span{class: ["flags", "flags-us"]}
+            %span{class: [ "flags", "flags-us" ]}
             na.serveme.tf (North-America)
           = link_to('https://sea.serveme.tf', class: "dropdown-item") do
-            %span{class: ["flags", "flags-sg"]}
+            %span{class: [ "flags", "flags-sg" ]}
             sea.serveme.tf (Asia)
 
   %button.navbar-toggler{type: "button", data: { "bs-toggle" => "collapse", "bs-target" => "#serveme-navbar" }, "aria-label": "Toggle navigation", "aria-controls": "serveme-navbar", "aria-expanded": "false"}
@@ -27,7 +27,7 @@
     %ul.navbar-nav.mr-auto
       - if current_user
         %li.nav-item.dropdown
-          %a.nav-link.dropdown-toggle{data: {"bs-toggle" => "dropdown"}, href: "#", title: "Reservations"}
+          %a.nav-link.dropdown-toggle{data: { "bs-toggle" => "dropdown" }, href: "#", title: "Reservations"}
             %i.fa.fa-calendar
             %span.nav-label Reservations
             %b.caret>
@@ -54,7 +54,7 @@
               Recent reservations
 
       %li.dropdown.nav-item
-        %a.dropdown-toggle{data: {"bs-toggle" => "dropdown"}, href: "#", class: "nav-link", title: "Community"}
+        %a.dropdown-toggle{data: { "bs-toggle" => "dropdown" }, href: "#", class: "nav-link", title: "Community"}
           %i.fa.fa-users
           %span.nav-label Community
           %b.caret>
@@ -104,7 +104,7 @@
 
       - if current_user && current_user.donator?
         %li.dropdown.nav-item
-          %a.dropdown-toggle{data: {"bs-toggle" => "dropdown"}, href: "#", class: "nav-link", title: "Maps"}
+          %a.dropdown-toggle{data: { "bs-toggle" => "dropdown" }, href: "#", class: "nav-link", title: "Maps"}
             %i.fa.fa-upload
             %span.nav-label Maps
             %b.caret>
@@ -129,7 +129,7 @@
 
       - if current_user && current_user.config_admin?
         %li.dropdown.nav-item
-          %a.dropdown-toggle{data: {"bs-toggle" => "dropdown"}, href: "#", class: "nav-link", title: "Admin"}
+          %a.dropdown-toggle{data: { "bs-toggle" => "dropdown" }, href: "#", class: "nav-link", title: "Admin"}
             %i.fa.fa-shield
             %span.nav-label Admin
             %b.caret>

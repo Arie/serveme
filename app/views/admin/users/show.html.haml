@@ -241,7 +241,7 @@
                     %td= l(map_upload.created_at, format: :long)
                     %td
                       - if map_upload.map_name.present?
-                        %code.map-name-compact{data: {bs_toggle: "tooltip", bs_placement: "top"}, title: map_upload.map_name}= map_upload.map_name
+                        %code.map-name-compact{data: { bs_toggle: "tooltip", bs_placement: "top" }, title: map_upload.map_name}= map_upload.map_name
                       - else
                         %span.text-muted Unknown map name
                     %td

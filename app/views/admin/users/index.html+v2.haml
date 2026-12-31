@@ -16,7 +16,7 @@
         data: { action: "input->user-search#debounceSearch" }
     %div{class: "min-w-[12rem]"}
       = select_tag :group_id,
-        options_for_select([["All Groups", ""]] + @filtered_groups.map { |g| [g.name, g.id] }, params[:group_id]),
+        options_for_select([ [ "All Groups", "" ] ] + @filtered_groups.map { |g| [ g.name, g.id ] }, params[:group_id]),
         class: "v2-select",
         data: { action: "change->user-search#submitNow" }
     %div

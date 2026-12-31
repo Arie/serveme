@@ -1,7 +1,7 @@
 %div{data: { controller: 'map-upload' }}
-  = simple_form_for(@map_upload, :html => { :class => 'form-inline' }, data: { turbo: false, action: 'submit->map-upload#handleSubmit' } ) do |f|
-    = f.input :file, :as => :file, :label => false, :placeholder => 'Map file, .bsp only', input_html: { data: { 'map-upload-target': 'fileInput' } }
-    %button.btn.btn-primary{:type => :submit, data: { 'map-upload-target': 'submitButton' }}
+  = simple_form_for(@map_upload, html: { class: 'form-inline' }, data: { turbo: false, action: 'submit->map-upload#handleSubmit' }) do |f|
+    = f.input :file, as: :file, label: false, placeholder: 'Map file, .bsp only', input_html: { data: { 'map-upload-target': 'fileInput' } }
+    %button.btn.btn-primary{type: :submit, data: { 'map-upload-target': 'submitButton' }}
       Upload
 
   .upload-progress.mt-3.d-none{data: { 'map-upload-target': 'progressContainer' }}

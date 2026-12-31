@@ -11,7 +11,7 @@
 
   - if stv_connect.present?
     %span{class: "v2-connect"}= stv_connect
-    = render 'shared/copy_button', :copy_button_id => "stv_connect_string", :copy_text => stv_connect
+    = render 'shared/copy_button', copy_button_id: "stv_connect_string", copy_text: stv_connect
   - elsif reservation.past?
     %span{class: "text-faint"} &mdash;
   - else

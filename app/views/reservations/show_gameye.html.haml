@@ -31,7 +31,7 @@
           %td Connect info
           %td
             = reservation.connect_string
-            = render 'shared/copy_button', :copy_button_id => "connect_string", :copy_text => reservation.connect_string
+            = render 'shared/copy_button', copy_button_id: "connect_string", copy_text: reservation.connect_string
 
         %tr
           %td TF2Center info
@@ -39,11 +39,11 @@
             Server Address:
             - ip_and_port = "#{reservation.server.ip}:#{reservation.server.port}"
             = ip_and_port
-            = render 'shared/copy_button', :copy_button_id => "server_address", :copy_text => ip_and_port
+            = render 'shared/copy_button', copy_button_id: "server_address", copy_text: ip_and_port
             %br
             Rcon Password:
             = reservation.rcon
-            = render 'shared/copy_button', :copy_button_id => "rcon_password", :copy_text => reservation.rcon
+            = render 'shared/copy_button', copy_button_id: "rcon_password", copy_text: reservation.rcon
 
       %tr
         %td Password
@@ -53,7 +53,7 @@
         %td RCON
         %td
           = reservation.rcon_string
-          = render 'shared/copy_button', :copy_button_id => "rcon_string", :copy_text => reservation.rcon_string
+          = render 'shared/copy_button', copy_button_id: "rcon_string", copy_text: reservation.rcon_string
 
         %tr
           %td STV
@@ -72,15 +72,15 @@
             %td STV connect info
             %td
               - if reservation.active?
-                = link_to reservation.stv_connect_url, :class => 'btn btn-sm btn-primary' do
+                = link_to reservation.stv_connect_url, class: 'btn btn-sm btn-primary' do
                   Join STV
                   %i.fa.fa-film
               = reservation.stv_connect_string
-              = render 'shared/copy_button', :copy_button_id => "stv_connect_string", :copy_text => reservation.stv_connect_string
+              = render 'shared/copy_button', copy_button_id: "stv_connect_string", copy_text: reservation.stv_connect_string
               - ip_and_port = "#{reservation.server.ip}:#{reservation.server.tv_port}"
               - password_for_relay = reservation.tv_relaypassword.presence || reservation.tv_password
               - if current_admin || current_league_admin || current_streamer
-                = link_to "http://relay.fakkelbrigade.eu/new?ip_port=#{ip_and_port}&password=#{password_for_relay}", :title => "create relay", :class => "btn btn-sm btn-warning", :target => "_blank" do
+                = link_to "http://relay.fakkelbrigade.eu/new?ip_port=#{ip_and_port}&password=#{password_for_relay}", title: "create relay", class: "btn btn-sm btn-warning", target: "_blank" do
                   Create relay
                   %i.fa.fa-share-alt
 
@@ -103,18 +103,18 @@
           %td Logsecret
           %td
             = reservation.logsecret
-            = render 'shared/copy_button', :copy_button_id => "logsecret_string", :copy_text => reservation.logsecret
+            = render 'shared/copy_button', copy_button_id: "logsecret_string", copy_text: reservation.logsecret
             - ip_and_port = "#{reservation.server.ip}:#{reservation.server.port}"
-            = link_to "http://live.fakkelbrigade.eu/matches/new?host=#{ip_and_port}&rcon=#{reservation.rcon}&logsecret=#{reservation.logsecret}", :title => "create livestats", :class => "btn btn-sm btn-warning", :target => "_blank" do
+            = link_to "http://live.fakkelbrigade.eu/matches/new?host=#{ip_and_port}&rcon=#{reservation.rcon}&logsecret=#{reservation.logsecret}", title: "create livestats", class: "btn btn-sm btn-warning", target: "_blank" do
               Livestats
               %i.fa.fa-bar-chart
         %tr
           %td Stats
           %td
-            = link_to show_reservation_statistic_path(reservation),         :title => "Player stats", :class => "btn btn-sm btn-info" do
+            = link_to show_reservation_statistic_path(reservation),         title: "Player stats", class: "btn btn-sm btn-info" do
               Player stats
               %i.fa.fa-bar-chart
-            = link_to show_reservation_server_statistic_path(reservation),  :title => "Server stats", :class => "btn btn-sm btn-primary" do
+            = link_to show_reservation_server_statistic_path(reservation),  title: "Server stats", class: "btn btn-sm btn-primary" do
               Server stats
               %i.fa.fa-bar-chart
 
@@ -123,5 +123,5 @@
       %table.table.table-hover.table-bordered.table-striped
         - reservation.reservation_statuses.ordered.each do |su|
           %tr
-            %td= I18n.l(su.created_at, :format => :time)
+            %td= I18n.l(su.created_at, format: :time)
             %td= su.status

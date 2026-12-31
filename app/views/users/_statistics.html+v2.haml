@@ -8,7 +8,7 @@
           %td{class: "font-mono"}= user.id
         %tr
           %td Date joined
-          %td{class: "font-mono"}= I18n.l(user.created_at, :format => :datepicker)
+          %td{class: "font-mono"}= I18n.l(user.created_at, format: :datepicker)
         %tr
           %td Login count
           %td{class: "font-mono"}= user.sign_in_count
@@ -21,11 +21,11 @@
           %td{class: "font-mono"}= "#{duration} hours"
         %tr
           %td Logs uploaded
-          %td{class: "font-mono"}= user.log_uploads.where(:status => "success").count
+          %td{class: "font-mono"}= user.log_uploads.where(status: "success").count
         %tr
           %td Premium
           %td= t("user.donator.#{!!user.donator?}")
         - if user.donator_until
           %tr
             %td Premium until
-            %td{class: "font-mono"}= I18n.l(user.donator_until, :format => :datepicker)
+            %td{class: "font-mono"}= I18n.l(user.donator_until, format: :datepicker)

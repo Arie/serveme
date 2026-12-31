@@ -19,7 +19,7 @@
         - map_stat = @map_statistics[bucket_object[:map_name]]
         %tr
           %td
-            %code{class: "map-name-compact font-mono", data: {bs_toggle: "tooltip", bs_placement: "top"}, title: bucket_object[:map_name]}= bucket_object[:map_name]
+            %code{class: "map-name-compact font-mono", data: { bs_toggle: "tooltip", bs_placement: "top" }, title: bucket_object[:map_name]}= bucket_object[:map_name]
           %td
             - if bucket_object[:uploader]
               = link_to bucket_object[:uploader].nickname, admin_user_path(bucket_object[:uploader]), title: "Uploaded #{bucket_object[:upload_date_formatted]}"

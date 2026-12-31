@@ -10,7 +10,7 @@
 
 %div{class: "v2-card max-w-2xl mt-4 form-inline"}
   = simple_form_for(Voucher.new, wrapper: :horizontal_form, html: { class: "form-horizontal voucher" }) do |f|
-    = f.input :code, :input_html => { value: @voucher.code }, :class => "col-md-10 form-control required", autofocus: true
+    = f.input :code, input_html: { value: @voucher.code }, class: "col-md-10 form-control required", autofocus: true
 
     .row.submit-row
       .col-lg-2.offset-lg-3

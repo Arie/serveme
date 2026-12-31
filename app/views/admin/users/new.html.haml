@@ -35,7 +35,7 @@
             - if @users.count == 1
               .alert.alert-success
                 User found: #{@users.first.nickname}
-              = form_with model: [:admin, @users.first], url: admin_user_path(@users.first), method: :get do |f|
+              = form_with model: [ :admin, @users.first ], url: admin_user_path(@users.first), method: :get do |f|
                 = f.submit "View User", class: "btn btn-primary"
             - else
               %p Found #{@users.count} matching users:
@@ -63,7 +63,7 @@
               - if params[:input].to_s.match?(/^\d{17}$/)
                 %br
                 %br
-                = form_with model: [:admin, User.new], local: true do |f|
+                = form_with model: [ :admin, User.new ], local: true do |f|
                   = f.hidden_field :uid, value: params[:input]
                   %p This looks like a Steam ID64. Would you like to create a new user?
                   = f.submit "Create User", class: "btn btn-success"

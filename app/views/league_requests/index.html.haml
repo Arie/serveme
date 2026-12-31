@@ -33,7 +33,7 @@
                 - asn_org = asn.respond_to?(:autonomous_system_organization) ? asn.autonomous_system_organization : asn.asn_organization
                 - asn_net = asn.respond_to?(:network) ? asn.network : asn.asn_network
                 - tooltip_html = "<strong>ASN</strong> #{asn_number}<br><strong>ORG</strong> #{asn_org}<br><strong>NET</strong> #{asn_net}"
-                = link_to(result.ip, league_request_path(ip: result.ip), class: "asn-tooltip", data: {toggle: "tooltip", html: true, placement: "top"}, title: tooltip_html)
+                = link_to(result.ip, league_request_path(ip: result.ip), class: "asn-tooltip", data: { toggle: "tooltip", html: true, placement: "top" }, title: tooltip_html)
                 - if ban_reason = @banned_ips[result.ip]
                   - unless @ip_lookups[result.ip]&.is_banned
                     %span.badge.badge-danger{title: ban_reason}

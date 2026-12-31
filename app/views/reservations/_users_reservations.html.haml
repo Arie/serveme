@@ -15,6 +15,6 @@
             %td= "#{server_name} (#{pluralize(reservation.last_number_of_players, 'player')})".html_safe
           - else
             %td= server_name
-          %td= I18n.l(reservation.starts_at,  :format => :short)
-          %td= I18n.l(reservation.ends_at,    :format => :short)
-          %td.actions= render 'reservations/actions', :reservation => reservation
+          %td= I18n.l(reservation.starts_at,  format: :short)
+          %td= I18n.l(reservation.ends_at,    format: :short)
+          %td.actions= render 'reservations/actions', reservation: reservation

@@ -9,7 +9,7 @@
 
       %tr
         %td Date joined
-        %td= I18n.l(user.created_at, :format => :datepicker)
+        %td= I18n.l(user.created_at, format: :datepicker)
 
       %tr
         %td Login count
@@ -26,7 +26,7 @@
 
       %tr
         %td Logs uploaded
-        %td= user.log_uploads.where(:status => "success").count
+        %td= user.log_uploads.where(status: "success").count
 
       %tr
         %td Premium
@@ -35,4 +35,4 @@
       - if user.donator_until
         %tr
           %td Premium until
-          %td= I18n.l(user.donator_until, :format => :datepicker)
+          %td= I18n.l(user.donator_until, format: :datepicker)

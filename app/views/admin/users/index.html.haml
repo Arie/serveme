@@ -21,7 +21,7 @@
               data: { action: "input->user-search#debounceSearch" }
           .col-md-4
             = select_tag :group_id,
-              options_for_select([["All Groups", ""]] + @filtered_groups.map { |g| [g.name, g.id] }, params[:group_id]),
+              options_for_select([ [ "All Groups", "" ] ] + @filtered_groups.map { |g| [ g.name, g.id ] }, params[:group_id]),
               class: "form-control",
               data: { action: "change->user-search#submitNow" }
           .col-md-2

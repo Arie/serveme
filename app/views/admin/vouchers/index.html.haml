@@ -42,7 +42,7 @@
                       %span.text-muted -
                   %td.text-center
                     - if voucher.claimed_at
-                      %span{title: l(voucher.claimed_at, format: :long), data: {toggle: "tooltip"}}
+                      %span{title: l(voucher.claimed_at, format: :long), data: { toggle: "tooltip" }}
                         = time_ago_in_words(voucher.claimed_at) + " ago"
                     - else
                       %span.text-muted -

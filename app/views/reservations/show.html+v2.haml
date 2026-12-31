@@ -2,7 +2,7 @@
 - show_isp = (current_admin || current_league_admin || current_streamer).present?
 = turbo_stream_from_beta @reservation, (show_isp ? :scoreboard_admin : :scoreboard)
 
-- title = "Reservation: #{reservation.to_s}"
+- title = "Reservation: #{reservation}"
 - content_for :title do
   = title
 - content_for :meta_description do
@@ -16,7 +16,7 @@
     %h1{class: "v2-page-title"}
       Reservation:
       %span{class: "font-mono"}= reservation.to_s
-  - clone_identifier = "#{[reservation&.server_config&.file, reservation&.first_map, (reservation&.whitelist&.file || reservation&.custom_whitelist_id)].reject(&:blank?).join(' | ')}"
+  - clone_identifier = "#{[ reservation&.server_config&.file, reservation&.first_map, (reservation&.whitelist&.file || reservation&.custom_whitelist_id) ].reject(&:blank?).join(' | ')}"
   = link_to new_reservation_path(reservation.template_attributes), class: 'v2-btn v2-btn-primary', title: "Clone this reservation: #{clone_identifier}", alt: clone_identifier do
     %i.fa.fa-clone
     Clone
@@ -94,7 +94,7 @@
                 - if current_admin || current_league_admin || current_streamer
                   - ip_and_port = "#{reservation&.server&.public_ip}:#{reservation&.server&.public_tv_port}"
                   - password_for_relay = reservation.tv_relaypassword.presence || reservation.tv_password
-                  = link_to "http://relay.fakkelbrigade.eu/new?ip_port=#{ip_and_port}&password=#{password_for_relay}", :title => "create relay", :class => "v2-btn v2-btn-outline v2-btn-sm", :target => "_blank" do
+                  = link_to "http://relay.fakkelbrigade.eu/new?ip_port=#{ip_and_port}&password=#{password_for_relay}", title: "create relay", class: "v2-btn v2-btn-outline v2-btn-sm", target: "_blank" do
                     Create relay
                     %i.fa.fa-share-alt
 
@@ -129,19 +129,19 @@
               %td
                 %div{class: "flex flex-wrap items-center gap-2"}
                   %span{class: "v2-connect"}= reservation.logsecret
-                  = render 'shared/copy_button', :copy_button_id => "logsecret_string", :copy_text => reservation.logsecret
+                  = render 'shared/copy_button', copy_button_id: "logsecret_string", copy_text: reservation.logsecret
                   - ip_and_port = "#{reservation&.server&.ip}:#{reservation&.server&.port}"
-                  = link_to "http://live.fakkelbrigade.eu/matches/new?host=#{ip_and_port}&rcon=#{reservation.rcon}&logsecret=#{reservation.logsecret}", :title => "create livestats", :class => "v2-btn v2-btn-outline v2-btn-sm", :target => "_blank" do
+                  = link_to "http://live.fakkelbrigade.eu/matches/new?host=#{ip_and_port}&rcon=#{reservation.rcon}&logsecret=#{reservation.logsecret}", title: "create livestats", class: "v2-btn v2-btn-outline v2-btn-sm", target: "_blank" do
                     Livestats
                     %i.fa.fa-bar-chart
             %tr
               %td Stats
               %td
                 %div{class: "flex flex-wrap gap-2"}
-                  = link_to show_reservation_statistic_path(reservation),         :title => "Player stats", :class => "v2-btn v2-btn-info v2-btn-sm" do
+                  = link_to show_reservation_statistic_path(reservation),         title: "Player stats", class: "v2-btn v2-btn-info v2-btn-sm" do
                     Player stats
                     %i.fa.fa-bar-chart
-                  = link_to show_reservation_server_statistic_path(reservation),  :title => "Server stats", :class => "v2-btn v2-btn-primary v2-btn-sm" do
+                  = link_to show_reservation_server_statistic_path(reservation),  title: "Server stats", class: "v2-btn v2-btn-primary v2-btn-sm" do
                     Server stats
                     %i.fa.fa-bar-chart
 

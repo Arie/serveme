@@ -7,10 +7,10 @@
         .col-12.col-md-8.buttons
           %h1 Welcome to #{SITE_HOST}!
           %p The easiest way to get a TF2 server
-          = link_to new_reservation_path, :class => 'btn btn-lg btn-primary', :title => "Get a server right now, or make a reservation" do
+          = link_to new_reservation_path, class: 'btn btn-lg btn-primary', title: "Get a server right now, or make a reservation" do
             Get server
             %i.fa.fa-crosshairs
-          = link_to i_am_feeling_lucky_reservations_path, :class => 'btn btn-lg btn-warning', :method => :post, :title => "Make a reservation in 1 click", data: { disable_with: "1-click-server <i class='fa fa-refresh fa-spin'></i>"} do
+          = link_to i_am_feeling_lucky_reservations_path, class: 'btn btn-lg btn-warning', method: :post, title: "Make a reservation in 1 click", data: { disable_with: "1-click-server <i class='fa fa-refresh fa-spin'></i>" } do
             1-click-server
             %i.fa.fa-bolt
           - if current_user&.can_use_cloud_servers?
@@ -71,10 +71,10 @@
     if you like this service, had a problem or suggestion, I'd really appreciate it!
     - if au_system?
       Alternatively, you can reach out in the
-      = link_to "ozfortress Discord.", 'https://discord.gg/7E6kC2H', :target => '_blank'
+      = link_to "ozfortress Discord.", 'https://discord.gg/7E6kC2H', target: '_blank'
     - else
       Alternatively, you could leave a message on
-      = link_to "our Discord", 'https://discord.gg/0s38RdItLiCmARMm', :target => '_blank'
+      = link_to "our Discord", 'https://discord.gg/0s38RdItLiCmARMm', target: '_blank'
 
 .row &nbsp;
 

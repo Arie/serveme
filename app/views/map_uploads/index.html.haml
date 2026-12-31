@@ -1,4 +1,4 @@
-- cache "public-map-list-#{params[:sort_by].to_s}", expires_in: 1.minute do
+- cache "public-map-list-#{params[:sort_by]}", expires_in: 1.minute do
   %h2
     Maps
     = link_to upload_map_path, class: "btn btn-sm btn-primary" do
@@ -27,7 +27,7 @@
       - next if bucket_object[:map_name].starts_with?(MapUpload.invalid_types_regex)
       %tr
         %td
-          %span.map-name-compact{data: {bs_toggle: "tooltip", bs_placement: "top"}, title: bucket_object[:map_name]}= bucket_object[:map_name]
+          %span.map-name-compact{data: { bs_toggle: "tooltip", bs_placement: "top" }, title: bucket_object[:map_name]}= bucket_object[:map_name]
         - map_stat = @map_statistics[bucket_object[:map_name]]
         - if map_stat
           %td

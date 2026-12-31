@@ -38,7 +38,7 @@
             - if player_info[:sdr]
               %span{class: "text-faint"} SDR
             - elsif player_info[:asn_number].present? && player_info[:asn_organization].present?
-              %span.asn-tooltip{data: {toggle: "tooltip", html: true, placement: "top"}, title: render("players/asn_tooltip", asn: player_info)}
+              %span.asn-tooltip{data: { toggle: "tooltip", html: true, placement: "top" }, title: render("players/asn_tooltip", asn: player_info)}
                 = truncate(player_info[:asn_organization], length: 30)
             - else
               %span{class: "text-faint"} Unknown

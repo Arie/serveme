@@ -4,9 +4,10 @@
 require "opentelemetry-logs-sdk"
 require "opentelemetry/exporter/otlp_logs"
 
-# Sends structured logs to OpenTelemetry/SigNoz in two ways:
+# Sends structured logs to OpenTelemetry/SigNoz in three ways:
 # 1. HTTP request logs via ActiveSupport::Notifications (controller actions with rich attributes)
-# 2. Rails.logger output via BroadcastLogger (application-level info/warn/error messages)
+# 2. Requests rejected by Rack::Attack, which never reach a controller
+# 3. Rails.logger output via BroadcastLogger (application-level info/warn/error messages)
 #
 # Lograge lines are skipped in the broadcast to avoid duplication with the request subscriber.
 class OtelLogger
@@ -24,6 +25,8 @@ class OtelLogger
   # Pattern to detect lograge-formatted lines (already handled by the request subscriber)
   # Matches both regular requests (method=GET) and ActionCable (method= path=)
   LOGRAGE_PATTERN = /\Amethod=\S* path=/
+
+  BLOCKED_STATUSES = T.let({ "throttle" => 429, "blocklist" => 403 }.freeze, T::Hash[String, Integer])
 
   sig { void }
   def self.setup!
@@ -44,6 +47,7 @@ class OtelLogger
     at_exit { logger_provider.shutdown }
 
     setup_request_subscriber(otel_logger)
+    setup_blocked_request_subscriber(otel_logger)
     setup_rails_logger_broadcast(otel_logger)
   end
 
@@ -101,6 +105,35 @@ class OtelLogger
         attributes: attributes
       )
     end
+  end
+
+  sig { params(otel_logger: T.untyped).returns(T.untyped) }
+  def self.setup_blocked_request_subscriber(otel_logger)
+    ActiveSupport::Notifications.subscribe(/\A(throttle|blocklist)\.rack_attack\z/) do |name, _start, _finish, _id, payload|
+      request = payload[:request]
+      status = BLOCKED_STATUSES.fetch(name.delete_suffix(".rack_attack"))
+      path = utf8(ActionDispatch::Request.new(request.env).filtered_path)
+
+      otel_logger.on_emit(
+        timestamp: Time.now,
+        severity_text: "WARN",
+        body: "Blocked #{request.request_method} #{path} - #{status} (#{request.env['rack.attack.matched']})",
+        attributes: {
+          "http.method" => request.request_method,
+          "http.path" => path,
+          "http.status_code" => status,
+          "user.ip" => request.remote_ip,
+          "user_agent.original" => utf8(request.user_agent),
+          "rack_attack.rule" => request.env["rack.attack.matched"]
+        }.compact.merge(correlation_attributes)
+      )
+    end
+  end
+
+  # Rack headers are binary, and the exporter drops attribute values that are not valid UTF-8.
+  sig { params(value: T.nilable(String)).returns(T.nilable(String)) }
+  def self.utf8(value)
+    value&.dup&.force_encoding(Encoding::UTF_8)&.scrub
   end
 
   sig { params(otel_logger: T.untyped).void }

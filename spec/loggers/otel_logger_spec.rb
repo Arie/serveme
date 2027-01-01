@@ -73,3 +73,57 @@ describe OtelLogger::OtelBroadcastLogger do
     expect(otel_logger).not_to have_received(:on_emit)
   end
 end
+
+describe OtelLogger do
+  describe ".setup_blocked_request_subscriber" do
+    let(:otel_logger) { double("otel_logger", on_emit: nil) }
+    let(:env) do
+      Rack::MockRequest.env_for(
+        "/reservations/1/motd?password=hunter2",
+        "REMOTE_ADDR" => "172.70.46.207",
+        "HTTP_X_FORWARDED_FOR" => "203.0.113.7",
+        "HTTP_USER_AGENT" => "scanner\xFF".b
+      )
+    end
+
+    before do
+      env["action_dispatch.parameter_filter"] = [ :password ]
+      ActionDispatch::RemoteIp.new(->(_env) { }, true, Rails.application.config.action_dispatch.trusted_proxies).call(env)
+      @subscriber = described_class.setup_blocked_request_subscriber(otel_logger)
+    end
+
+    after { ActiveSupport::Notifications.unsubscribe(@subscriber) }
+
+    it "logs throttled requests with the client IP behind Cloudflare" do
+      Rack::Attack::Throttle.new("req/ip", limit: 0, period: 60, &:remote_ip).matched_by?(Rack::Attack::Request.new(env))
+
+      expect(otel_logger).to have_received(:on_emit).once.with(
+        hash_including(
+          severity_text: "WARN",
+          body: "Blocked GET /reservations/1/motd?password=[FILTERED] - 429 (req/ip)",
+          attributes: hash_including(
+            "http.status_code" => 429,
+            "http.path" => "/reservations/1/motd?password=[FILTERED]",
+            "user.ip" => "203.0.113.7",
+            "user_agent.original" => "scanner\uFFFD",
+            "rack_attack.rule" => "req/ip"
+          )
+        )
+      )
+    end
+
+    it "logs blocklisted requests as 403" do
+      Rack::Attack::Blocklist.new("scanner probes") { true }.matched_by?(Rack::Attack::Request.new(env))
+
+      expect(otel_logger).to have_received(:on_emit).once.with(
+        hash_including(attributes: hash_including("http.status_code" => 403, "rack_attack.rule" => "scanner probes"))
+      )
+    end
+
+    it "ignores safelisted requests" do
+      Rack::Attack::Safelist.new("server-monitoring") { true }.matched_by?(Rack::Attack::Request.new(env))
+
+      expect(otel_logger).not_to have_received(:on_emit)
+    end
+  end
+end

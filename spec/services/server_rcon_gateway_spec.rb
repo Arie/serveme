@@ -55,6 +55,11 @@ RSpec.describe ServerRconGateway do
       gateway.exec("say hello//world")
     end
 
+    it "leaves no // in longer runs of slashes" do
+      expect(condenser).to receive(:rcon_exec).with("say Players: /\u200B/\u200B/\u200B/, hok")
+      gateway.exec("say Players: ////, hok")
+    end
+
     it "preserves // inside quoted strings (e.g. urls)" do
       expect(condenser).to receive(:rcon_exec).with('sm_web_rcon_url "https://serveme.tf"')
       gateway.exec('sm_web_rcon_url "https://serveme.tf"')

@@ -74,11 +74,11 @@ class ServerRconGateway
   # comment, but preserve URLs inside quoted strings (like sm_web_rcon_url "https://...").
   sig { params(command: String).returns(String) }
   def escape_comment_markers(command)
-    command.gsub(%r{//}) do |match|
+    command.gsub(%r{/(?=/)}) do |match|
       last_match = T.must(Regexp.last_match)
       before_match = last_match.pre_match
       quotes_before = before_match.scan(/"/).length
-      quotes_before.odd? ? match : "/\u200B/"
+      quotes_before.odd? ? match : "/\u200B"
     end
   end
 end

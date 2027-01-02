@@ -230,11 +230,6 @@ class User < ActiveRecord::Base
     na_timezone? || na_sign_in_ip?
   end
 
-  sig { returns(T.nilable(T::Boolean)) }
-  def banned_country?
-    current_sign_in_ip_ipv4? && ReservationPlayer.banned_country?(current_sign_in_ip.to_s)
-  end
-
   sig { returns(T::Boolean) }
   def na_timezone?
     return false unless time_zone

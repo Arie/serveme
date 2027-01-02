@@ -7,7 +7,6 @@ describe BetaUi, type: :controller do
   controller(ApplicationController) do
     # Skip filters that would redirect/short-circuit the bare test action.
     skip_before_action :authenticate_user!, raise: false
-    skip_before_action :redirect_if_country_banned, raise: false
     skip_before_action :store_current_location, raise: false
     skip_before_action :authorize_mini_profiler, raise: false
 

@@ -2,8 +2,7 @@
 # frozen_string_literal: true
 
 class PagesController < ApplicationController
-  skip_before_action :authenticate_user!, only: %i[credits faq privacy private_servers server_providers welcome stats no_vatnik not_found error]
-  skip_before_action :redirect_if_country_banned, only: %i[no_to_war welcome no_vatnik]
+  skip_before_action :authenticate_user!, only: %i[credits faq privacy private_servers server_providers welcome stats not_found error]
   before_action :require_admin_or_streamer, only: :recent_reservations
 
   def welcome
@@ -87,11 +86,6 @@ class PagesController < ApplicationController
   def privacy; end
 
   def private_servers; end
-
-  def no_vatnik
-    cookies.permanent[:not_a_vatnik] = (params[:not_a_vatnik] == "true")
-    redirect_to root_path
-  end
 
   def not_found
     render "not_found", status: 404, formats: :html

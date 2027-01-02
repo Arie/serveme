@@ -5,7 +5,6 @@
 # room's names with them. Asked with a token sealed with the key the two share.
 class StvtfLeaguePlayersController < ApplicationController
   skip_before_action :authenticate_user!
-  skip_before_action :redirect_if_country_banned
   skip_before_action :store_current_location
 
   def index

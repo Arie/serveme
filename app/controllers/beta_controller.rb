@@ -3,7 +3,6 @@
 
 class BetaController < ApplicationController
   skip_before_action :authenticate_user!
-  skip_before_action :redirect_if_country_banned
 
   def show; end
 

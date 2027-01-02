@@ -12,7 +12,6 @@ class ApplicationController < ActionController::Base
   before_action :authenticate_user!
   before_action :authorize_mini_profiler
   before_action :set_time_zone
-  before_action :redirect_if_country_banned
   before_action :store_current_location, unless: :devise_controller?
 
   def set_time_zone
@@ -165,25 +164,6 @@ class ApplicationController < ActionController::Base
       flash[:notice] = t("access.sign_in_first")
       redirect_to new_session_path
     end
-  end
-
-  def redirect_if_country_banned
-    return if cookies["not_a_vatnik"] == "true" || current_user&.donator? || ReservationPlayer.whitelisted_uid?(current_user&.uid)
-
-    redirect_to no_to_war_path if current_user&.banned_country? || ReservationPlayer.banned_country?(request.remote_ip) || recent_banned_country_ips?
-  end
-
-  def recent_banned_country_ips?
-    return false unless current_user
-
-    current_user
-      .reservation_players
-      .joins(:reservation)
-      .where(reservations: { created_at: Date.new(2022, 1, 1).. })
-      .where.not(ip: nil)
-      .distinct
-      .pluck(:ip)
-      .any? { |ip| ReservationPlayer.banned_country?(ip) }
   end
 
   def store_current_location

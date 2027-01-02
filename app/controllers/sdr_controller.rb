@@ -1,7 +1,6 @@
 # typed: true
 
 class SdrController < ApplicationController
-  skip_before_action :redirect_if_country_banned, only: [ :index ]
   skip_before_action :authenticate_user!, only: [ :index ]
   before_action :authenticate_user_allow_vpn!, only: [ :index ]
 

@@ -76,7 +76,6 @@ describe ApplicationController do
 
   context 'when user is on a VPN' do
     controller(PagesController) do
-      skip_before_action :redirect_if_country_banned
       define_method(:index) do ||
         render plain: 'foo'
       end
@@ -108,7 +107,6 @@ describe ApplicationController do
 
   context 'when whitelisted user is on a VPN' do
     controller(PagesController) do
-      skip_before_action :redirect_if_country_banned
       define_method(:index) do ||
         render plain: 'foo'
       end
@@ -134,7 +132,6 @@ describe ApplicationController do
 
   context 'when admin user is on a VPN' do
     controller(PagesController) do
-      skip_before_action :redirect_if_country_banned
       define_method(:index) do ||
         render plain: 'foo'
       end
@@ -159,7 +156,6 @@ describe ApplicationController do
 
   context 'when user is banned' do
     controller(PagesController) do
-      skip_before_action :redirect_if_country_banned
       define_method(:index) do ||
         render plain: 'foo'
       end
@@ -189,7 +185,6 @@ describe ApplicationController do
 
   context 'when user is banned by IP' do
     controller(PagesController) do
-      skip_before_action :redirect_if_country_banned
       define_method(:index) do ||
         render plain: 'foo'
       end

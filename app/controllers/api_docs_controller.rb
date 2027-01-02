@@ -3,7 +3,6 @@
 
 class ApiDocsController < ApplicationController
   skip_before_action :authenticate_user!
-  skip_before_action :redirect_if_country_banned
   def swagger_spec
     swagger_file = Rails.root.join("swagger", "v1", "swagger.yaml")
     swagger_content = YAML.load_file(swagger_file)

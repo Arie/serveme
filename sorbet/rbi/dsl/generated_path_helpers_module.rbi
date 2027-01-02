@@ -373,12 +373,6 @@ module GeneratedPathHelpersModule
   def new_whitelist_path(*args); end
 
   sig { params(args: T.untyped).returns(String) }
-  def no_to_war_path(*args); end
-
-  sig { params(args: T.untyped).returns(String) }
-  def no_vatnik_path(*args); end
-
-  sig { params(args: T.untyped).returns(String) }
   def orders_path(*args); end
 
   sig { params(args: T.untyped).returns(String) }

@@ -3,7 +3,6 @@
 
 class LocalesController < ApplicationController
   skip_before_action :authenticate_user!
-  skip_before_action :redirect_if_country_banned
   skip_before_action :store_current_location
 
   def update

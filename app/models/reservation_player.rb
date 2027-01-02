@@ -222,14 +222,6 @@ class ReservationPlayer < ActiveRecord::Base
     has_connected_with_normal_ip_recently?(steam_uid) || has_logged_in_with_normal_ip_recently?(steam_uid)
   end
 
-  sig { params(ip: String).returns(T::Boolean) }
-  def self.banned_country?(ip)
-    geocode_result = Geocoder.search(ip).first
-    return false unless geocode_result
-
-    %w[BY RU].include?(geocode_result.country_code)
-  end
-
   sig { returns(T.nilable(MaxMind::GeoIP2::Model::ASN)) }
   def asn
     @asn ||= self.class.asn(ip)

@@ -373,12 +373,6 @@ module GeneratedUrlHelpersModule
   def new_whitelist_url(*args); end
 
   sig { params(args: T.untyped).returns(String) }
-  def no_to_war_url(*args); end
-
-  sig { params(args: T.untyped).returns(String) }
-  def no_vatnik_url(*args); end
-
-  sig { params(args: T.untyped).returns(String) }
   def orders_url(*args); end
 
   sig { params(args: T.untyped).returns(String) }

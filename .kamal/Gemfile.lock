@@ -46,8 +46,10 @@ GEM
       net-ssh (>= 2.6.5, < 9.0.0)
     net-sftp (4.2.1)
       net-ssh (>= 5.0.0, < 9.0.0)
-    net-ssh (7.3.11)
+    net-ssh (8.3.1)
       logger
+      openssl (>= 3.2.0)
+    openssl (4.1.0)
     ostruct (0.6.3)
     prism (2.3.0)
     securerandom (0.4.1)
@@ -89,7 +91,8 @@ CHECKSUMS
   minitest (6.1.0) sha256=ff373595aa8888631e8a5463986a76b3845346ae6d7fa46e139c1633d418076e
   net-scp (4.2.2) sha256=af26fa536fb1fe5a3e77e0095d00685eca58fa49c28968f4fabc52fea21d35a2
   net-sftp (4.2.1) sha256=6336d9ab10420b231cd698c7bc968173630a36982aef1fb11715952874e8b0b2
-  net-ssh (7.3.11) sha256=72068f09da6e8b8d790090f11e440eab4abf961cd91928100262b9d053620ed2
+  net-ssh (8.3.1) sha256=4b17221e8c2e17714389261657d0638f8caed497db7326049462ebd73d13f46d
+  openssl (4.1.0) sha256=b5e2d34361ff57a5d8d66ca998da106c07810af57c95b840a470edd65bf2f207
   ostruct (0.6.3) sha256=95a2ed4a4bd1d190784e666b47b2d3f078e4a9efda2fccf18f84ddc6538ed912
   prism (2.3.0) sha256=1a12f07cfc8627ae13036759d3b02347752badaadd596a2e98b88d12f38d3ad3
   securerandom (0.4.1) sha256=cc5193d414a4341b6e225f0cb4446aceca8e50d5e1888743fac16987638ea0b1

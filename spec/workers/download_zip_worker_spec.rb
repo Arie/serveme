@@ -48,7 +48,7 @@ RSpec.describe DownloadZipWorker do
     expect(File.read(local_path)).to eq("helloworld")
     expect(File).not_to exist("#{local_path}.tmp")
     expect(BetaBroadcast).to have_received(:update).with(
-      reservation, hash_including(partial: "reservations/zip_download_progress_bar", locals: hash_including(progress: 100, message: "Preparing... 100%"))
+      reservation, hash_including(partial: "reservations/zip_download_progress_bar", locals: hash_including(progress: 100))
     )
     expect(BetaBroadcast).to have_received(:replace).with(
       reservation, hash_including(target: "zip_download_status_reservation_#{reservation.id}", partial: "reservations/direct_zip_download_link")

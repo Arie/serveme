@@ -12,26 +12,27 @@
   state = if pct >= 100 then "success" elsif pct >= 70 then "success" elsif pct >= 30 then "warn" else "danger" end
   fill_class = { "success" => "bg-success", "warn" => "bg-warn", "danger" => "bg-danger" }.fetch(state)
 
-%section.pt-8.pb-7.border-b.border-line{"aria-label": "Monthly funding"}
+%section.pt-8.pb-7.border-b.border-line{"aria-label": t("shared.donation_target.server_bills")}
   .flex.items-start.justify-between.flex-wrap.gap-4
     %div
       %h2.text-base.font-semibold.text-ink
-        Monthly server bills
+        = t("shared.donation_target.server_bills")
         %span.font-mono.text-muted.font-normal #{unit}#{goal}
       -# Region-aware, as the classic homepage is. The EU trade offer was hardcoded
         here, so AU and SEA were being pointed at the European tradebot.
       %p{class: "text-faint mt-1 max-w-[68ch]"}
+        = t("pages.welcome.donate_html", link: link_to(t("pages.welcome.donate_link"), donate_path, data: { turbo: false }))
         - if au_system?
-          Split between the server providers by time played · #{link_to "ozfortress on Patreon", "https://patreon.com/ozfortress"} includes au.serveme.tf Premium on every tier.
+          = t("pages.welcome.patreon_html", link: link_to(t("pages.welcome.patreon_link"), "https://patreon.com/ozfortress"))
         - elsif sea_system?
-          Split between the server providers by time played · you can also send #{link_to "the tradebot a trade offer", "https://steamcommunity.com/tradeoffer/new/?partner=328658734&token=3vDIZUwa"} (2 keys/month).
+          = t("shared.trade_offer.offer_html", link: link_to(t("shared.trade_offer.tradebot"), "https://steamcommunity.com/tradeoffer/new/?partner=328658734&token=3vDIZUwa"))
         - else
-          Split between the server providers by time played · you can also send #{link_to "a TF2 trade offer", "https://steamcommunity.com/tradeoffer/new/?partner=231702&token=POpKIGaL"} (2 keys/month).
+          = t("shared.trade_offer.offer_html", link: link_to(t("shared.trade_offer.personal"), "https://steamcommunity.com/tradeoffer/new/?partner=231702&token=POpKIGaL"))
     -#
       Secondary on purpose. Booking is the page's primary action, and amber
       appearing twice in one viewport spends the accent (DESIGN.md, One Job).
       The band, the meter and the copy carry the prominence, not the fill.
-    = link_to "Donate now", donate_path, class: "v2-btn v2-btn-outline shrink-0", data: { turbo: false }
+    = link_to t(".donate"), donate_path, class: "v2-btn v2-btn-outline shrink-0", data: { turbo: false }
 
   %div{class: "mt-4 flex items-center gap-3 flex-wrap sm:flex-nowrap"}
     -#
@@ -40,13 +41,13 @@
       The track takes its own value step, not the inset well: bg-inset is darker
       than the canvas behind it, so at 0% the meter vanished into the page
       instead of reading as an empty control. See DESIGN.md, The Visible Track Rule.
-    %div{class: "relative h-2.5 grow rounded-pill bg-elevated overflow-hidden border border-line shadow-[inset_0_1px_2px_var(--color-shadow-surface)]", role: "progressbar", "aria-valuenow": pct, "aria-valuemin": 0, "aria-valuemax": 100, "aria-label": "Monthly funding"}
+    %div{class: "relative h-2.5 grow rounded-pill bg-elevated overflow-hidden border border-line shadow-[inset_0_1px_2px_var(--color-shadow-surface)]", role: "progressbar", "aria-valuenow": pct, "aria-valuemin": 0, "aria-valuemax": 100, "aria-label": t("shared.donation_target.server_bills")}
       -# haml-lint:disable InlineStyles
       %div{class: "h-full rounded-pill #{fill_class}", style: "width: #{width}%"}
     %p.font-mono.whitespace-nowrap
       %span.text-ink.font-semibold #{unit}#{raised}
-      %span.text-faint of #{unit}#{goal}
+      %span.text-faint= t(".of_goal", goal: "#{unit}#{goal}")
       %span{class: "text-#{state == 'danger' ? 'danger' : 'muted'} ml-1"} (#{pct}%)
   - if pct >= 100
     %p.text-success-text.mt-2
-      This month's bills are covered — thank you. Anything extra goes to next month.
+      = t(".covered")

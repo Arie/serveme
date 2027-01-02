@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_06_130000) do
+ActiveRecord::Schema[8.1].define(version: 2027_01_02_120000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "btree_gist"
   enable_extension "pg_catalog.plpgsql"
@@ -549,6 +549,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_06_130000) do
     t.datetime "last_sign_in_at", precision: nil
     t.text "last_sign_in_ip"
     t.float "latitude"
+    t.string "locale"
     t.text "logs_tf_api_key"
     t.float "longitude"
     t.text "name"

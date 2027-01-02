@@ -39,7 +39,7 @@ class Order < ActiveRecord::Base
   sig { void }
   def product_must_be_active
     current_product = product
-    errors.add(:product, "is not available") if current_product && !current_product.active?
+    errors.add(:product, :unavailable) if current_product && !current_product.active?
   end
 
   sig { returns(T.nilable(String)) }

@@ -12,23 +12,23 @@
   premium_total = total_premium_server_count
 
   if current_user&.donator?
-    heading = "Servers available"
-    rows = [ { label: "For you", free: ServerForUserFinder.new(current_user, window_start, window_end).servers.size + docker_hosts_available_during(window_start, window_end), total: pool_total } ]
+    heading = t(".available")
+    rows = [ { label: t("reservations.available_servers.for_you"), free: ServerForUserFinder.new(current_user, window_start, window_end).servers.size + docker_hosts_available_during(window_start, window_end), total: pool_total } ]
   elsif current_user
-    heading = "Servers available"
+    heading = t(".available")
     if free_limit
-      rows = [ { label: "For you", free: [ free_limit - SiteSetting.free_user_reservation_count(window_start, window_end), 0 ].max, total: free_limit } ]
+      rows = [ { label: t("reservations.available_servers.for_you"), free: [ free_limit - SiteSetting.free_user_reservation_count(window_start, window_end), 0 ].max, total: free_limit } ]
     else
-      rows = [ { label: "For you", free: ServerForUserFinder.new(current_user, window_start, window_end).servers.size + docker_hosts_available_during(window_start, window_end), total: free_pool_total } ]
+      rows = [ { label: t("reservations.available_servers.for_you"), free: ServerForUserFinder.new(current_user, window_start, window_end).servers.size + docker_hosts_available_during(window_start, window_end), total: free_pool_total } ]
     end
-    rows << { label: "Premium", free: premium_total - donator_user_reservations_in_use, total: premium_total, premium: true } if premium_total.positive?
+    rows << { label: t("reservations.available_servers.premium"), free: premium_total - donator_user_reservations_in_use, total: premium_total, premium: true } if premium_total.positive?
   else
     # Anonymous visitors have no personalised availability, so report the pool as
     # free-of-total rather than a misleading 0 available.
-    heading = "Servers free right now"
+    heading = t(".free_now")
     free_in_use = free_limit ? free_user_reservations_in_use : used_free_server_count
-    rows = [ { label: "Everyone", free: free_pool_total - free_in_use, total: free_pool_total } ]
-    rows << { label: "Premium", free: premium_total - donator_user_reservations_in_use, total: premium_total, premium: true } if premium_total.positive?
+    rows = [ { label: t("reservations.available_servers.everyone"), free: free_pool_total - free_in_use, total: free_pool_total } ]
+    rows << { label: t("reservations.available_servers.premium"), free: premium_total - donator_user_reservations_in_use, total: premium_total, premium: true } if premium_total.positive?
   end
 
 %section.v2-card.p-0.self-start.overflow-hidden{"aria-label": heading}
@@ -46,7 +46,7 @@
           %span{class: "inline-block w-1.5 h-1.5 rounded-pill shrink-0", style: "background: var(--color-#{state})", "aria-hidden": "true"}
           = row[:label]
           - if row[:premium]
-            %span.v2-badge.v2-badge-gold Donators
+            %span.v2-badge.v2-badge-gold= t(".donators")
         -# The figure is the page's proof, so it carries the one display-sized
           number on the screen rather than being the smallest thing in the band.
         %dd.font-mono.text-ink.whitespace-nowrap

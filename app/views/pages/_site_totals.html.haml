@@ -2,11 +2,11 @@
 
   %thead
     %tr
-      %th What
-      %th The numbers
+      %th= t(".what")
+      %th= t(".numbers")
     %tr
-      %td Total reservations
+      %td= t(".reservations")
       %td= Statistic.total_reservations.to_i
     %tr
-      %td Total reservation time
-      %td #{(Statistic.total_playtime_seconds / 3600.0).round} hours
+      %td= t(".reservation_time")
+      %td= t(".hours", count: (Statistic.total_playtime_seconds / 3600.0).round)

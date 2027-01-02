@@ -1,10 +1,10 @@
 .page_not_found
   .row
     .col-md-8
-      %h2 Page not found
+      %h2= t(".title")
   .row
     .col-md-8
-      %p The page you're looking for could not be found.
+      %p= t(".message")
 
   .row
     .col-md-8
@@ -12,4 +12,4 @@
 
   .row.mt-3
     .col-md-8
-      = link_to "Back to home", root_path, class: "btn btn-primary"
+      = link_to t(".back"), root_path, class: "btn btn-primary"

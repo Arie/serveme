@@ -1,6 +1,11 @@
 import { Controller } from "@hotwired/stimulus";
 import { Chart, registerables } from "chart.js";
+import { t } from "i18n";
 Chart.register(...registerables);
+
+function pingText(result) {
+  return ["error", "timeout"].includes(result) ? t(`ping.${result}`) : result;
+}
 
 class PingManager {
   constructor() {
@@ -226,7 +231,7 @@ export default class extends Controller {
           }
           this.rows.forEach((row) => {
             const pingCell = row.querySelector(".ping");
-            if (pingCell) pingCell.textContent = "Checking...";
+            if (pingCell) pingCell.textContent = t("ping.checking");
           });
           this.startPingCycle();
         }
@@ -242,7 +247,7 @@ export default class extends Controller {
               (server) => server.id == serverSelect.val()
             );
             if (selectedServer && selectedServer.ip === ip) {
-              this.selectedTarget.value = ping;
+              this.selectedTarget.value = pingText(ping);
             }
           }
         });
@@ -335,13 +340,13 @@ export default class extends Controller {
           this.rows.forEach((row) => {
             const pingCell = row.querySelector(".ping");
             if (pingCell) {
-              pingCell.textContent = "Paused (inactive)";
+              pingCell.textContent = t("ping.paused");
               pingCell.classList.add("text-muted");
             }
           });
         }
         if (this.hasSelectedTarget) {
-          this.selectedTarget.value = "Paused (inactive)";
+          this.selectedTarget.value = t("ping.paused");
         }
       }
 
@@ -365,11 +370,11 @@ export default class extends Controller {
         if (!pingCell) return;
 
         const updatePing = (result) => {
-          pingCell.textContent = result;
+          pingCell.textContent = pingText(result);
           if (result === "error" || result === "timeout") {
             pingCell.classList.add("text-danger");
             pingCell.classList.remove("text-muted");
-            pingCell.title = "Server is not responding";
+            pingCell.title = t("ping.not_responding");
           } else {
             pingCell.classList.remove("text-danger", "text-muted");
             pingCell.title = "";
@@ -491,7 +496,7 @@ export default class extends Controller {
             callbacks: {
               label: function (context) {
                 const value = context.parsed.y;
-                return `${context.dataset.label}: ${value === null ? "error" : value + "ms"}`;
+                return `${context.dataset.label}: ${value === null ? t("ping.error") : value + "ms"}`;
               },
               labelColor: function(context) {
                 return {

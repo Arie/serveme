@@ -41,6 +41,21 @@ describe UsersController do
       Time.zone.to_s.should include(@user.time_zone)
     end
 
+    it 'saves the chosen language' do
+      post :update, params: { user: { locale: 'de' } }
+      @user.reload.locale.should eql 'de'
+      flash[:notice].should eql 'Einstellungen gespeichert'
+    end
+
+    it 'goes back to the language of the browser when the language is blank' do
+      @user.update!(locale: 'de')
+      request.cookies[:locale] = 'de'
+      post :update, params: { user: { locale: '' } }
+      @user.reload.locale.should be_nil
+      cookies[:locale].should be_nil
+      flash[:notice].should eql 'Settings saved'
+    end
+
     it 'ignores other parameters' do
       post :update, params: { user: { nickname: 'foobar' } }
       @user.reload.nickname.should_not eql 'abc'

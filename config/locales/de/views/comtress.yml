@@ -1,0 +1,49 @@
+de:
+  pages:
+    comtress:
+      status:
+        title: Dein Status
+        opted_in: Team-Comtress-Server sind für dich freigeschaltet!
+        reserve_html: "Du kannst jetzt Server reservieren, deren Name mit %{prefix} beginnt (z. B. „TC2 Server #1“). Zum Spielen brauchst du den Client von %{link}."
+        opt_out: Nicht mehr mitmachen
+        opt_out_confirm: Willst du Team-Comtress-Server wirklich nicht mehr nutzen?
+        not_opted_in: Team-Comtress-Server sind für dich noch nicht freigeschaltet.
+        opt_in_hint: Lust auf TF2 mit besserer Performance und Gameplay-Fixes? Klick unten, um Zugriff auf Team-Comtress-Server zu bekommen!
+        opt_in: Team Comtress freischalten
+        australia_only: Team-Comtress-Server gibt es nur in Australien.
+        visit_au_html: "Wenn du auf Team-Comtress-Server willst, geh auf %{link} und schalte sie dort frei."
+      what:
+        title: Was ist Team Comtress 2?
+        text: "Team Comtress 2 ist eine von der Community entwickelte Version von Team Fortress 2, die Hunderte Bugs behebt und die Performance verbessert, damit sich das Spiel flüssiger und direkter anfühlt."
+      performance:
+        title: Bessere Performance
+        rendering: Optimiertes Rendering und optimierte Partikelsysteme
+        fights: Bessere Performance in großen Teamfights
+        overhead: Weniger Overhead durch Spielsysteme
+        framerates: Insgesamt flüssigere Frameraten
+      gameplay:
+        title: Gameplay-Fixes
+        melee: Treffererkennung bei Backstabs und Nahkampf behoben
+        spread: Gleichmäßigere Kugelstreuung
+        damage: Verbesserter entfernungsabhängiger Schaden
+        weapons: Waffen reagieren direkter
+      networking:
+        title: Besseres Networking
+        subtick: Subtick-Unterstützung für präzises Schießen
+        lag: Verbesserte Lag-Kompensation
+        interpolation: Weniger Verzögerung durch Netzwerk-Interpolation
+        hitboxes: Hitbox-Desync bei hohen Geschwindigkeiten behoben
+      quality:
+        title: Mehr Komfort
+        mvp: Neuer MVP-Bildschirm im Casual-Modus
+        hit_markers: Anpassbare Hitmarker
+        defaults: Moderne Standardeinstellungen (90 FOV)
+        effects: Verbesserte visuelle Effekte
+      how:
+        title: So spielst du mit
+        opt_in_html: "%{action}, um auf %{host} Zugriff auf Team-Comtress-Server zu bekommen"
+        opt_in_action: Schalte sie oben frei
+        download_html: "%{action} von %{link} herunter"
+        download_action: Lade Team Comtress 2
+        reserve_html: "%{action}, dessen Name mit %{prefix} beginnt, und genieß das flüssigere Spiel!"
+        reserve_action: Reserviere einen Server

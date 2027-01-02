@@ -36,7 +36,7 @@ class CloudReservationsController < ApplicationController
     provider_name, location_code = params[:cloud_location].to_s.split(":", 2)
 
     unless offered_location?(params[:cloud_location].to_s)
-      flash[:alert] = "Invalid cloud location."
+      flash[:alert] = t("cloud_reservations.flash.invalid_location")
       redirect_to new_cloud_reservation_path
       return
     end
@@ -44,7 +44,7 @@ class CloudReservationsController < ApplicationController
     begin
       server = CloudServer.build_for_location(provider_name, location_code, rcon: params[:reservation][:rcon])
     rescue ArgumentError
-      flash[:alert] = "Invalid cloud location."
+      flash[:alert] = t("cloud_reservations.flash.invalid_location")
       redirect_to new_cloud_reservation_path
       return
     end
@@ -61,7 +61,7 @@ class CloudReservationsController < ApplicationController
         starts_at = params[:reservation][:starts_at].present? ? Time.zone.parse(params[:reservation][:starts_at].to_s) : Time.current
         ends_at = params[:reservation][:ends_at].present? ? Time.zone.parse(params[:reservation][:ends_at].to_s) : 2.hours.from_now
         if docker_host&.full_during?(starts_at, ends_at)
-          flash[:alert] = "This location is at full capacity for the selected time. Please choose another."
+          flash[:alert] = t("cloud_reservations.flash.location_full")
           redirect_to new_cloud_reservation_path
           return
         end
@@ -79,10 +79,10 @@ class CloudReservationsController < ApplicationController
       if @reservation.save
         server.update!(cloud_reservation_id: @reservation.id)
         if future_start && @reservation.starts_at > 5.minutes.from_now
-          flash[:notice] = "Cloud server is scheduled. Server will start at #{I18n.l(@reservation.starts_at, format: :short)}."
+          flash[:notice] = t("cloud_reservations.flash.scheduled", time: I18n.l(@reservation.starts_at, format: :short))
         else
           CloudServerProvisionWorker.perform_async(server.id)
-          flash[:notice] = "Cloud server is being provisioned. This usually takes #{server.provider.estimated_provision_time}."
+          flash[:notice] = t("cloud_reservations.flash.provisioning", time: t("cloud_reservations.provision_time.#{provider_name}"))
         end
         redirect_to reservation_path(@reservation)
       else
@@ -93,7 +93,7 @@ class CloudReservationsController < ApplicationController
       end
     end
   rescue RemoteLock::Error
-    flash[:alert] = "Server is busy, please try again."
+    flash[:alert] = t("cloud_reservations.flash.server_busy")
     redirect_to new_cloud_reservation_path
   end
 
@@ -113,7 +113,7 @@ class CloudReservationsController < ApplicationController
   def require_cloud_access
     return if current_user&.can_use_cloud_servers?
 
-    flash[:alert] = "Cloud servers are available to Premium users."
+    flash[:alert] = t("cloud_reservations.flash.premium_only")
     redirect_to root_path
   end
 
@@ -123,7 +123,7 @@ class CloudReservationsController < ApplicationController
     active = current_user.active_cloud_reservation
     return unless active
 
-    flash[:alert] = "You already have an active cloud server. Please end it before launching another."
+    flash[:alert] = t("cloud_reservations.flash.already_active")
     redirect_to reservation_path(active)
   end
 

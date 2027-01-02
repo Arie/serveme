@@ -1,18 +1,18 @@
-- content_for(:title) { "AI Assistant" }
+- content_for(:title) { t(".title") }
 
 .v2-card.my-6
-  %h2.font-display.text-xl.font-bold.text-gold.mb-2 In-game AI Assistant
+  %h2.font-display.text-xl.font-bold.text-gold.mb-2= t(".heading")
   %p.text-ink
-    Use the new !ai command in-game to get instant help with gameplay, configs, and server management.
+    = t(".intro")
   .relative.w-full.mb-3{class: "pb-[56.25%]"}
     %iframe.absolute.inset-0.w-full.h-full.rounded-card{src: "https://www.youtube.com/embed/uhY2x35tX5A", allow: "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture", allowfullscreen: true}
 
   %p.text-ink.mt-3
-    Get creative! The AI understands natural language, so you can ask for anything. Here are some examples to get you started:
+    = t(".get_creative")
 
   %div{class: "grid grid-cols-1 md:grid-cols-2 gap-4 mt-4"}
     %div
-      %h3.font-display.font-bold.text-gold.mb-2 Game Setup
+      %h3.font-display.font-bold.text-gold.mb-2= t(".game_setup")
       %ul.list-disc.list-inside.text-ink.space-y-1
         %li
           %code.v2-mono !ai execute the hl config
@@ -24,7 +24,7 @@
           %code.v2-mono !ai start a mapvote with 3 5cp maps
 
     %div
-      %h3.font-display.font-bold.text-gold.mb-2 Bot Management
+      %h3.font-display.font-bold.text-gold.mb-2= t(".bot_management")
       %ul.list-disc.list-inside.text-ink.space-y-1
         %li
           %code.v2-mono !ai add a 6s team of bots to the blu team
@@ -34,7 +34,7 @@
           %code.v2-mono !ai kick all the bots
 
     %div
-      %h3.font-display.font-bold.text-gold.mb-2 Fun Stuff
+      %h3.font-display.font-bold.text-gold.mb-2= t(".fun_stuff")
       %ul.list-disc.list-inside.text-ink.space-y-1
         %li
           %code.v2-mono !ai give us moon gravity
@@ -48,7 +48,7 @@
           %code.v2-mono !ai rename the red players to div 7 shitnerd
 
     %div
-      %h3.font-display.font-bold.text-gold.mb-2 Server Info
+      %h3.font-display.font-bold.text-gold.mb-2= t(".server_info")
       %ul.list-disc.list-inside.text-ink.space-y-1
         %li
           %code.v2-mono !ai does anyone have packet loss?

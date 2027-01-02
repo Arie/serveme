@@ -9,34 +9,28 @@
     .v2-card.max-w-2xl.my-4
       .mine.hidden
         %p.lead
-          Thanks for buying premium, it's been immediately activated, enjoy!
+          = t(".activated")
       .gift.hidden
         .voucher_code{data: { voucher_url: claim_url }}
         %p.lead
-          Thanks for buying premium, because you've bought it for someone else, they need to activate it.
-        Send
-        = link_to "this link", claim_path, id: "voucher-claim-url"
-        to the person you want to give premium to
+          = t(".gift_bought")
+        = t(".send_voucher_html", link: link_to(t(".voucher_link"), claim_path, id: "voucher-claim-url"))
 
   .premium-page{class: (na_user ? "d-none" : ""), data: na_user ? { "na-confirm-target": "form" } : {}}
     .my-6
-      %h1.v2-page-title Buy premium
+      %h1.v2-page-title= t(".title")
       %p.text-muted.mt-2.max-w-2xl
-        Thanks for your interest in our premium service! As a premium user you help to keep this site running and get some
-        = link_to "cool perks", "#perks"
-        in return!
+        = t(".intro_html", link: link_to(t(".intro_link"), "#perks"))
 
     - if au_system?
       .v2-card.v2-prose.max-w-2xl
         = render "premium_info"
 
         %p
-          Get
-          = link_to("au.serveme.tf premium by subscribing to the ozfortress Patreon.", "https://patreon.com/ozfortress")
+          = t(".patreon_html", link: link_to(t(".patreon_link"), "https://patreon.com/ozfortress"))
 
         %p
-          If you don't receive your premium within 24 hours, please reach out to
-          = link_to("@coreobs on Discord.", "https://discordapp.com/users/226205616773922816")
+          = t(".patreon_support_html", link: link_to(t(".patreon_support_link"), "https://discordapp.com/users/226205616773922816"))
 
     - else
       %div{class: "grid md:grid-cols-2 gap-6 items-start"}
@@ -47,15 +41,9 @@
           = render "premium_info"
 
           %p
-            You can also
             - if sea_system?
-              = link_to("send the tradebot a trade offer.", "https://steamcommunity.com/tradeoffer/new/?partner=328658734&token=3vDIZUwa")
-
-              The current rate is 2 keys per month, but you can also send some items just to say thanks.
-
+              = t("shared.trade_offer.offer_html", link: link_to(t("shared.trade_offer.tradebot"), "https://steamcommunity.com/tradeoffer/new/?partner=328658734&token=3vDIZUwa"))
             - else
-              = link_to("send me a TF2 trade offer.", "https://steamcommunity.com/tradeoffer/new/?partner=231702&token=POpKIGaL")
-
-              The current rate is 2 keys per month, but you can also send some items just to say thanks.
+              = t("shared.trade_offer.offer_html", link: link_to(t("shared.trade_offer.personal"), "https://steamcommunity.com/tradeoffer/new/?partner=231702&token=POpKIGaL"))
 
     .stripe-result.hidden

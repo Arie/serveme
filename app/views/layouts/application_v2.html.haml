@@ -1,7 +1,7 @@
 !!!
-%html
+%html{lang: I18n.locale}
   %head
-    - subtitle = content_for(:title) || "free TF2 server reservations"
+    - subtitle = content_for(:title) || t("layouts.application.title")
     %title #{SITE_HOST} - #{subtitle}
     -#
       turbo-track forces a full document load (not a Turbo snapshot) whenever we
@@ -11,6 +11,7 @@
     = stylesheet_link_tag v2_stylesheet_href, skip_pipeline: true, media: "all", data: { turbo_track: "reload" }
     = stylesheet_link_tag "v2_extras", media: "all", data: { turbo_track: "reload" }
     = content_for(:stripe)
+    = render "shared/javascript_translations"
     = javascript_importmap_tags("application")
     = javascript_include_tag "serveme"
     = csrf_meta_tags
@@ -18,10 +19,10 @@
     %meta{name: "time-zone", content: Time.zone.tzinfo.identifier}
     = render "shared/analytics"
     %meta{name: "viewport", content: "width=device-width, initial-scale=1.0, shrink-to-fit=no"}
-    %meta{name: "description", content: content_for(:meta_description) || "Free TF2 servers, ready for action in 60 seconds!"}
+    %meta{name: "description", content: content_for(:meta_description) || t("layouts.application.description")}
     = content_for(:head)
   %body.bg-page.text-ink.font-sans.antialiased.min-h-screen.flex.flex-col
-    = link_to "Skip to content", "#main", class: "sr-only"
+    = link_to t("layouts.application.skip_to_content"), "#main", class: "sr-only"
     = render "shared/navigation"
     %div{class: "mx-auto w-full max-w-[1280px] px-[26px] flex-1 flex flex-col"}
       %main.flex-1#main{role: "main"}
@@ -32,4 +33,4 @@
       = render "shared/footer"
       = render "shared/timezone"
     .fixed.bottom-4.right-4.z-50
-      = link_to "Beta · switch back", beta_disable_path, data: { turbo_method: :delete }, class: "rounded-pill bg-elevated text-muted text-sm px-4 py-2 border border-white/10 hover:text-ink"
+      = link_to t("layouts.application.switch_back"), beta_disable_path, data: { turbo_method: :delete }, class: "rounded-pill bg-elevated text-muted text-sm px-4 py-2 border border-white/10 hover:text-ink"

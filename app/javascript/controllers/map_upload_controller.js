@@ -1,4 +1,5 @@
 import { Controller } from "@hotwired/stimulus";
+import { t } from "i18n";
 
 export default class extends Controller {
   static targets = [
@@ -43,7 +44,7 @@ export default class extends Controller {
     const file = this.fileInputTarget.files[0];
     this.fileNameTarget.textContent = file
       ? file.name
-      : "Drag a .bsp file here, or click to browse";
+      : t("upload.drop_file");
   }
 
   async handleSubmit(e) {
@@ -51,18 +52,18 @@ export default class extends Controller {
 
     const file = this.fileInputTarget.files[0];
     if (!file) {
-      alert("Please select a file");
+      alert(t("upload.select_file"));
       return;
     }
 
     if (!file.name.endsWith(".bsp")) {
-      alert("Only .bsp files are allowed");
+      alert(t("upload.bsp_only"));
       return;
     }
 
     const maxSize = 500 * 1024 * 1024;
     if (file.size > maxSize) {
-      alert("File size must be less than 500MB");
+      alert(t("upload.too_large"));
       return;
     }
 
@@ -76,14 +77,12 @@ export default class extends Controller {
       await this.uploadToR2(file, presignedData);
       await this.completeUpload(presignedData.key, file.name);
 
-      this.showSuccess(
-        "Map uploaded successfully. It can take a few minutes for it to get synced to all servers."
-      );
+      this.showSuccess(t("upload.uploaded"));
       const form = this.element.querySelector("form");
       if (form) form.reset();
       this.fileSelected();
     } catch (error) {
-      this.showError(error.message || "Upload failed");
+      this.showError(error.message || t("upload.failed"));
     } finally {
       this.setLoading(false);
       this.hideProgressBar();
@@ -101,7 +100,7 @@ export default class extends Controller {
     });
 
     if (!response.ok) {
-      let errorMessage = "Failed to get upload URL";
+      let errorMessage = t("upload.no_upload_url");
       try {
         const error = await response.json();
         errorMessage = error.error || errorMessage;
@@ -131,12 +130,12 @@ export default class extends Controller {
         if (xhr.status >= 200 && xhr.status < 300) {
           resolve();
         } else {
-          reject(new Error(`Upload failed with status ${xhr.status}`));
+          reject(new Error(t("upload.failed_with_status", { status: xhr.status })));
         }
       };
 
       xhr.onerror = () => {
-        reject(new Error("Network error during upload"));
+        reject(new Error(t("upload.network_error")));
       };
 
       xhr.open("PUT", presignedData.url);
@@ -156,7 +155,7 @@ export default class extends Controller {
     });
 
     if (!response.ok) {
-      let errorMessage = "Failed to complete upload";
+      let errorMessage = t("upload.not_completed");
       try {
         const error = await response.json();
         errorMessage = error.error || errorMessage;
@@ -175,7 +174,7 @@ export default class extends Controller {
 
   setLoading(loading) {
     this.submitButtonTarget.disabled = loading;
-    this.submitButtonTarget.textContent = loading ? "Uploading..." : "Upload";
+    this.submitButtonTarget.textContent = loading ? t("upload.uploading") : t("upload.upload");
     this.fileInputTarget.disabled = loading;
   }
 

@@ -1,19 +1,13 @@
-- content_for(:title) { "Live STV map" }
+- content_for(:title) { t(".title") }
 
 .flex.items-center.justify-between.gap-4.my-6.flex-wrap
-  %h1.v2-page-title Live STV map
+  %h1.v2-page-title= t(".title")
 
-%p.text-muted.mb-4
-  Watch any match from above: paste the server's SourceTV connect string, like
-  %code connect 1.2.3.4:27020; password "tv"
-  or its address and password, like
-  %code 1.2.3.4:27020 tv
+%p.text-muted.mb-4= t(".connect_html")
 
-%p.text-muted.mb-4
-  To play a demo, paste its demos.tf link, like
-  %code https://demos.tf/1527264
+%p.text-muted.mb-4= t(".demo_html")
 
 = form_tag(live_map_path, method: :post, class: "flex flex-wrap items-center gap-2", data: { turbo: false }) do
   = hidden_field_tag :at, params[:at] if params[:at].present?
-  = text_field_tag :connect, params[:connect], class: "v2-input flex-1", placeholder: 'connect 1.2.3.4:27020; password "tv" or a demos.tf link', autocomplete: "off", required: true, autofocus: true
-  = submit_tag "Watch", class: "v2-btn v2-btn-primary"
+  = text_field_tag :connect, params[:connect], class: "v2-input flex-1", placeholder: t(".placeholder"), autocomplete: "off", required: true, autofocus: true
+  = submit_tag t(".watch"), class: "v2-btn v2-btn-primary"

@@ -2,9 +2,9 @@
   %table.v2-table
     %thead
       %tr
-        %th Who
-        %th Reservation count
-        %th Premium?
+        %th= t(".who")
+        %th= t(".reservation_count")
+        %th= t(".premium")
     %tbody
       - top_10_users_hash.each do |user, count|
         %tr

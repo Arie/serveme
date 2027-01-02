@@ -1,8 +1,8 @@
 .max-w-md.mx-auto.my-12
   .v2-card.text-center
-    %h1.v2-page-title.mb-4 Sign in with Steam
+    %h1.v2-page-title.mb-4= t(".title")
     %p.text-muted.mb-6
-      Use your Steam account to reserve and manage TF2 servers.
+      = t(".intro")
     .flex.justify-center
       = link_to "/users/auth/steam", method: :post do
-        = image_tag "sits_large_border.png", alt: "Sign in with Steam"
+        = image_tag "sits_large_border.png", alt: t(".title")

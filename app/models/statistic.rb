@@ -58,8 +58,8 @@ class Statistic
     {
       labels: data.map { |d| d[0] },
       values: data.map { |d| d[1] },
-      title: "Reservations",
-      yAxisLabel: "Number of Reservations"
+      title: I18n.t("pages.chart.reservations"),
+      yAxisLabel: I18n.t("pages.chart.number_of_reservations")
     }
   end
 
@@ -69,8 +69,8 @@ class Statistic
     {
       labels: data.map { |d| d[0] },
       values: data.map { |d| d[1] },
-      title: "Hours played",
-      yAxisLabel: "Hours played"
+      title: I18n.t("pages.chart.hours_played"),
+      yAxisLabel: I18n.t("pages.chart.hours_played")
     }
   end
 
@@ -89,7 +89,7 @@ class Statistic
 
   sig { returns(T::Array[Array]) }
   def self.reserved_hours_per_month
-    Rails.cache.fetch "reserved_hours_per_month_#{Date.current}", expires_in: 1.hour do
+    Rails.cache.fetch "reserved_hours_per_month_#{Date.current}_#{Locales.current}", expires_in: 1.hour do
       result = ActiveRecord::Base.connection.execute(<<~SQL.squish)
         SELECT TO_CHAR(starts_at, 'YYYY-MM') AS year_month,
                SUM(duration) as total_seconds
@@ -104,7 +104,7 @@ class Statistic
         seconds = row["total_seconds"].to_f
         year, month = year_month.split("-").map(&:to_i)
         date = Date.new(year, month)
-        formatted_date = date.strftime("%b %Y")
+        formatted_date = I18n.l(date, format: "%b %Y")
         hours = (seconds / 3600.0).round
         [ formatted_date, hours ]
       end

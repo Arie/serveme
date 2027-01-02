@@ -40,7 +40,7 @@ class StripeOrder < Order
         voucher: voucher&.code
       }
     else
-      { error: "Payment failed" }
+      { error: I18n.t("orders.errors.payment_failed") }
     end
   rescue Stripe::CardError => e
     { error: e.message }
@@ -99,10 +99,10 @@ class StripeOrder < Order
           voucher: voucher&.code
         }
       else
-        { error: "Payment confirmation failed", status: intent.status }
+        { error: I18n.t("orders.errors.confirmation_failed"), status: intent.status }
       end
     else
-      { error: "Payment confirmation failed - status: #{intent.status}" }
+      { error: I18n.t("orders.errors.confirmation_failed_status", status: intent.status) }
     end
   rescue Stripe::CardError => e
     { error: e.message }

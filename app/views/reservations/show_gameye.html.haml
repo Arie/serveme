@@ -3,7 +3,7 @@
   getReservationStatus();
 
 %h3
-  Reservation:
+  = t("reservations.show.heading")
   = reservation.to_s
 
 .row
@@ -16,64 +16,64 @@
           %td
             = link_to(reservation.user.nickname, reservation.user.steam_profile_url, target: "_blank")
       %tr
-        %td Status
+        %td= t("reservations.show.status")
         %td
           #reservation-status
             #reservation-status-spinner
               %i.fa.fa-spinner.fa-spin.reservation_status_spinner
-            #reservation-status-message= reservation.status.titleize
+            #reservation-status-message= Locales.translated? ? live_reservation_status(reservation.status) : reservation.status.titleize
 
       - if reservation.server
         %tr
-          %td Actions
+          %td= t("reservations.show.actions")
           %td.actions= render "actions"
         %tr
-          %td Connect info
+          %td= t("reservations.show.connect_info")
           %td
             = reservation.connect_string
             = render "shared/copy_button", copy_button_id: "connect_string", copy_text: reservation.connect_string
 
         %tr
-          %td TF2Center info
+          %td= t("reservations.show.tf2center_info")
           %td
-            Server Address:
+            = live_t("reservation_page.server_address")
             - ip_and_port = "#{reservation.server.ip}:#{reservation.server.port}"
             = ip_and_port
             = render "shared/copy_button", copy_button_id: "server_address", copy_text: ip_and_port
             %br
-            Rcon Password:
+            = live_t("reservation_page.rcon_password")
             = reservation.rcon
             = render "shared/copy_button", copy_button_id: "rcon_password", copy_text: reservation.rcon
 
       %tr
-        %td Password
+        %td= t("reservations.show.password")
         %td= reservation.password
 
       %tr
-        %td RCON
+        %td= t("reservations.show.rcon")
         %td
           = reservation.rcon_string
           = render "shared/copy_button", copy_button_id: "rcon_string", copy_text: reservation.rcon_string
 
         %tr
           %td STV
-          %td Enabled
+          %td= t(".stv_enabled")
 
         %tr
-          %td TV password
+          %td= t("reservations.show.tv_password")
           %td= reservation.tv_password
 
         %tr
-          %td Relay password
+          %td= t(".relay_password")
           %td= reservation.tv_relaypassword
 
         - if reservation.server
           %tr
-            %td STV connect info
+            %td= t("reservations.show.stv_connect_info")
             %td
               - if reservation.active?
                 = link_to reservation.stv_connect_url, class: "btn btn-sm btn-primary" do
-                  Join STV
+                  = live_t("reservation_page.join_stv")
                   %i.fa.fa-film
               = reservation.stv_connect_string
               = render "shared/copy_button", copy_button_id: "stv_connect_string", copy_text: reservation.stv_connect_string
@@ -86,16 +86,16 @@
 
       - if reservation.server_config
         %tr
-          %td Server config
+          %td= t("reservations.show.server_config")
           %td= reservation.server_config
 
       - if reservation.custom_whitelist_id.present?
         %tr
-          %td Whitelist
-          %td= link_to("Custom whitelist", "http://whitelist.tf/#{reservation.custom_whitelist_id}")
+          %td= t("reservations.show.whitelist")
+          %td= link_to(t("reservations.show.custom_whitelist"), "http://whitelist.tf/#{reservation.custom_whitelist_id}")
       - elsif reservation.whitelist
         %tr
-          %td Whitelist
+          %td= t("reservations.show.whitelist")
           %td= reservation.whitelist
 
       - if reservation.server && (current_admin || current_league_admin || current_streamer)

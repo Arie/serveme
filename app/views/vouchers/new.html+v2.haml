@@ -1,10 +1,10 @@
 .my-6
-  %h1.v2-page-title Claim premium code
+  %h1.v2-page-title= t(".title")
   - if @voucher.product
     %p.text-muted.mt-1= @voucher.product.name
 
 .v2-card.max-w-2xl
-  %p With a premium code you can get premium status, here are the perks:
+  %p= t(".intro")
 
   = render "shared/perks"
 
@@ -15,4 +15,4 @@
     .row.submit-row
       .col-lg-2.offset-lg-3
         %button.v2-btn.v2-btn-primary{type: :submit}
-          Claim
+          = t(".claim")

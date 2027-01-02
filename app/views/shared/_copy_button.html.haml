@@ -1,5 +1,5 @@
 .clip_container.clipboard-btn{id: "#{copy_button_id}_container", data: { "clipboard-text": copy_text }}
-  .clip_button{id: copy_button_id, title: "Copy to clipboard"}
+  .clip_button{id: copy_button_id, title: t("live.reservation_page.copy_title"), data: live_attributes(title: "reservation_page.copy_title")}
     %btn.btn-sm.btn-secondary{id: "#{copy_button_id}_icon"}
       - if local_assigns[:button_text]
         %i.fa.fa-copy

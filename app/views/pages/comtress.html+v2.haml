@@ -6,91 +6,70 @@
 
 .flex.flex-col.gap-4
   .v2-card
-    %h2.font-display.text-lg.font-bold.text-ink.mb-3 Your Status
+    %h2.font-display.text-lg.font-bold.text-ink.mb-3= t(".status.title")
     - if au_system?
       - if @is_member
         .alert.alert-success
-          %strong You're opted into Team Comtress servers!
-        %p.text-muted.mt-2
-          You can now reserve servers with names starting with
-          %strong.text-ink TC2
-          (e.g., "TC2 Server #1"). Download the client from
-          = link_to "teamcomtress.com", "https://teamcomtress.com/", target: "_blank", class: "alert-link"
-          to play.
+          %strong= t(".status.opted_in")
+        %p.text-muted.mt-2= t(".status.reserve_html", prefix: tag.strong("TC2", class: "text-ink"), link: link_to("teamcomtress.com", "https://teamcomtress.com/", target: "_blank", class: "alert-link"))
 
         = form_tag comtress_path, method: :post, class: "mt-3" do
           = hidden_field_tag :opt_out, "true"
-          = submit_tag "Opt Out", class: "v2-btn v2-btn-outline", data: { confirm: "Are you sure you want to opt out of Team Comtress servers?" }
+          = submit_tag t(".status.opt_out"), class: "v2-btn v2-btn-outline", data: { confirm: t(".status.opt_out_confirm") }
       - else
         .alert.alert-info
-          %strong You're not currently opted into Team Comtress servers.
-        %p.text-muted.mt-2
-          Want to experience TF2 with better performance and gameplay fixes? Click below to access Team Comtress servers!
+          %strong= t(".status.not_opted_in")
+        %p.text-muted.mt-2= t(".status.opt_in_hint")
 
         = form_tag comtress_path, method: :post, class: "mt-3" do
           = hidden_field_tag :opt_in, "true"
-          = submit_tag "Opt In to Team Comtress", class: "v2-btn v2-btn-primary"
+          = submit_tag t(".status.opt_in"), class: "v2-btn v2-btn-primary"
     - else
       .alert.alert-warning
-        %strong Team Comtress servers are only available in Australia.
-      %p.text-muted.mt-2
-        To access Team Comtress servers, visit
-        = link_to "au.serveme.tf/comtress", "https://au.serveme.tf/comtress", class: "alert-link"
-        and opt in there.
+        %strong= t(".status.australia_only")
+      %p.text-muted.mt-2= t(".status.visit_au_html", link: link_to("au.serveme.tf/comtress", "https://au.serveme.tf/comtress", class: "alert-link"))
 
   .v2-card
-    %h2.font-display.text-lg.font-bold.text-ink.mb-3 What is Team Comtress 2?
-    %p.text-lg.text-ink
-      Team Comtress 2 is a community-developed version of Team Fortress 2 that fixes hundreds of bugs and improves performance
-      for a smoother, more responsive gameplay experience.
+    %h2.font-display.text-lg.font-bold.text-ink.mb-3= t(".what.title")
+    %p.text-lg.text-ink= t(".what.text")
 
   %div{class: "grid grid-cols-1 md:grid-cols-2 gap-4"}
     .v2-card
-      %h2.font-display.text-lg.font-bold.text-ink.mb-3 Performance Improvements
+      %h2.font-display.text-lg.font-bold.text-ink.mb-3= t(".performance.title")
       %ul.list-disc.list-inside.text-muted.space-y-1
-        %li Optimized rendering and particle systems
-        %li Better performance in large team fights
-        %li Reduced overhead from game systems
-        %li Smoother framerates overall
+        %li= t(".performance.rendering")
+        %li= t(".performance.fights")
+        %li= t(".performance.overhead")
+        %li= t(".performance.framerates")
 
     .v2-card
-      %h2.font-display.text-lg.font-bold.text-ink.mb-3 Gameplay Fixes
+      %h2.font-display.text-lg.font-bold.text-ink.mb-3= t(".gameplay.title")
       %ul.list-disc.list-inside.text-muted.space-y-1
-        %li Fixed backstab and melee hit detection
-        %li More consistent bullet spread
-        %li Improved distance-based damage
-        %li Enhanced weapon responsiveness
+        %li= t(".gameplay.melee")
+        %li= t(".gameplay.spread")
+        %li= t(".gameplay.damage")
+        %li= t(".gameplay.weapons")
 
   %div{class: "grid grid-cols-1 md:grid-cols-2 gap-4"}
     .v2-card
-      %h2.font-display.text-lg.font-bold.text-ink.mb-3 Networking Upgrades
+      %h2.font-display.text-lg.font-bold.text-ink.mb-3= t(".networking.title")
       %ul.list-disc.list-inside.text-muted.space-y-1
-        %li Subtick support for precise weapon firing
-        %li Improved lag compensation
-        %li Reduced network interpolation delays
-        %li Fixed hitbox desync at high speeds
+        %li= t(".networking.subtick")
+        %li= t(".networking.lag")
+        %li= t(".networking.interpolation")
+        %li= t(".networking.hitboxes")
 
     .v2-card
-      %h2.font-display.text-lg.font-bold.text-ink.mb-3 Quality of Life
+      %h2.font-display.text-lg.font-bold.text-ink.mb-3= t(".quality.title")
       %ul.list-disc.list-inside.text-muted.space-y-1
-        %li New Casual MVP screen
-        %li Customizable hit markers
-        %li Modern default settings (90 FOV)
-        %li Enhanced visual effects
+        %li= t(".quality.mvp")
+        %li= t(".quality.hit_markers")
+        %li= t(".quality.defaults")
+        %li= t(".quality.effects")
 
   .v2-card
-    %h2.font-display.text-lg.font-bold.text-ink.mb-3 How to Play
+    %h2.font-display.text-lg.font-bold.text-ink.mb-3= t(".how.title")
     %ol.list-decimal.list-inside.text-muted.space-y-1
-      %li
-        %strong.text-ink Opt in above
-        to access Team Comtress servers on
-        #{SITE_HOST}
-      %li
-        %strong.text-ink Download Team Comtress 2
-        from
-        = link_to "teamcomtress.com", "https://teamcomtress.com/", target: "_blank"
-      %li
-        %strong.text-ink Reserve a server
-        with a name starting with
-        %strong.text-ink TC2
-        and enjoy the smoother experience!
+      %li= t(".how.opt_in_html", action: tag.strong(t(".how.opt_in_action"), class: "text-ink"), host: SITE_HOST)
+      %li= t(".how.download_html", action: tag.strong(t(".how.download_action"), class: "text-ink"), link: link_to("teamcomtress.com", "https://teamcomtress.com/", target: "_blank"))
+      %li= t(".how.reserve_html", action: tag.strong(t(".how.reserve_action"), class: "text-ink"), prefix: tag.strong("TC2", class: "text-ink"))

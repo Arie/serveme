@@ -38,7 +38,7 @@ class DonatorsController < ApplicationController
   def require_donator_with_custom_message
     return if current_user&.donator?
 
-    flash[:alert] = "This feature is only available for donators"
+    flash[:alert] = t("donators.leaderboard.donators_only")
     redirect_to root_path
   end
 end

@@ -1,0 +1,35 @@
+de:
+  sdr:
+    index:
+      title: SDR-IP:Port
+      heading: SDR-IP:Port finden
+      on_vpn: Wir glauben, du benutzt ein VPN.
+      only_page: Das ist die einzige Seite, die du mit einem VPN besuchen kannst.
+      access: 'SDR-Zugang:'
+      eligible: Du kannst SDR benutzen
+      not_eligible: Du darfst SDR nicht benutzen
+      pass_one: 'Mindestens eins davon muss zutreffen:'
+      logged_in:
+        title: Kürzlich mit echter IP angemeldet
+        explanation: In der letzten Woche %{site} mit einer IP ohne VPN besucht
+      played:
+        title: Kürzlich mit echter IP gespielt
+        explanation: In der letzten Woche mit einer IP ohne VPN auf einem Server gewesen
+      longtime:
+        title: Langjähriger Spieler
+        explanation: Vor mehr als einem Jahr zum ersten Mal mit einer IP ohne VPN gespielt
+        first_game: "(dein erstes Spiel: %{time} her)"
+        no_games: "(keine Spiele gefunden)"
+      qualify:
+        title: 'So bekommst du Zugang:'
+        explanation: Besuch diese Seite oder spiel auf Servern von %{site}, und zwar mindestens einmal pro Woche über deine normale Internetverbindung (ohne VPN).
+      login:
+        title: 'Hinweis:'
+        explanation: Du musst angemeldet sein, um zu sehen, ob du SDR benutzen darfst. Bitte melde dich an, um fortzufahren.
+      ip_port: Normale IP:Port oder Connect-String
+      submit: SDR-IP:Port abrufen
+      invalid_format: 'Ungültiges Format. Bitte gib die Serveradresse so ein: domain:port oder ip:port'
+      server_not_found: Server nicht gefunden
+      no_sdr_ip: Für diesen Server ist keine SDR-IP verfügbar
+      result: 'SDR-IP:Port:'
+    banned: 'Du wurdest gebannt: %{reason}'

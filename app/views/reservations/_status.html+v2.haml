@@ -7,4 +7,4 @@
       %small.text-muted{data: { "cloud-countdown-target": "text" }} &nbsp;
   - else
     %i.fa{class: reservation_status_spinner_class(reservation)}
-    = reservation.status
+    = live_reservation_status(reservation.status)

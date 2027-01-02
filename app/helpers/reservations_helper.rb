@@ -39,9 +39,9 @@ module ReservationsHelper
         if reservation.update(reservation_params)
           if reservation.now?
             reservation.update_reservation
-            flash[:notice] = "Reservation updated for #{reservation}, your changes will be active after a mapchange."
+            flash[:notice] = t("reservations.flash.updated_active", reservation: reservation.to_s)
           else
-            flash[:notice] = "Reservation updated for #{reservation}"
+            flash[:notice] = t("reservations.flash.updated", reservation: reservation.to_s)
           end
           redirect_to root_path
         else
@@ -51,7 +51,7 @@ module ReservationsHelper
       end
     end
   rescue ActiveRecord::RecordNotUnique, ActiveRecord::ExclusionViolation
-    reservation.errors.add(:server_id, "already booked in the selected timeframe")
+    reservation.errors.add(:server_id, :already_booked)
     @servers = Server.active.not_cloud.ordered.includes(:location)
     render :edit, status: :unprocessable_content
   end
@@ -170,7 +170,7 @@ module ReservationsHelper
   sig { returns(T.untyped) }
   def cancel_reservation
     T.bind(self, T.untyped)
-    flash[:notice] = "Reservation for #{@reservation} cancelled"
+    flash[:notice] = t("reservations.flash.cancelled", reservation: @reservation.to_s)
     reservation.destroy
   end
 
@@ -180,7 +180,7 @@ module ReservationsHelper
     reservation.update_attribute(:end_instantly, true)
     reservation.end_reservation
     link = "/uploads/#{reservation.zipfile_name}"
-    flash[:notice] = "Reservation removed, restarting server. Your STV demos and logs will be available <a href='#{link}' target=_blank>here</a> soon".html_safe
+    flash[:notice] = t("reservations.flash.ended_html", url: link)
   end
 
   sig { returns(T.nilable(Reservation)) }

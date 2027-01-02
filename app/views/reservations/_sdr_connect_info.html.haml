@@ -1,6 +1,6 @@
 %div{id: "reservation_sdr_connect_info_#{reservation.id}"}
   - if preliminary_sdr?(reservation)
-    Temporary SDR connect info
+    = live_t("reservation_page.temporary_sdr_connect_info")
     %br
 
   = reservation.sdr_connect_string

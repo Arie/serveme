@@ -1,15 +1,15 @@
 #players-content
   %h2.mb-4
-    Current Players
-    = link_to(pluralize(servers_with_players.sum { |server_data| server_data[:players].length }, "player"), player_statistics_path, class: "badge badge-info", title: "View player statistics")
+    = live_t("players.heading")
+    = link_to(live_t("players.player_count", count: servers_with_players.sum { |server_data| server_data[:players].length }), player_statistics_path, class: "badge badge-info", title: t("live.players.view_statistics"), data: live_attributes(title: "players.view_statistics"))
 
   - if servers_with_players.present?
     - servers_with_players.each do |server_data|
       .row
         .col-md-12
           %h3
-            = link_to(server_data[:server].name, show_server_statistic_path(server_data[:server].id), title: "View server statistics")
-            = link_to(pluralize(server_data[:players].length, "player"), show_server_player_statistic_path(server_data[:server].id), class: "badge badge-info", title: "View player statistics for this server")
+            = link_to(server_data[:server].name, show_server_statistic_path(server_data[:server].id), title: t("live.players.view_server_statistics"), data: live_attributes(title: "players.view_server_statistics"))
+            = link_to(live_t("players.player_count", count: server_data[:players].length), show_server_player_statistic_path(server_data[:server].id), class: "badge badge-info", title: t("live.players.view_statistics_for_server"), data: live_attributes(title: "players.view_statistics_for_server"))
 
           = render "players/connection_table", server_data: server_data, distance_unit: distance_unit
 
@@ -18,7 +18,7 @@
   - else
     .row
       .col-md-12
-        %p Currently no players are active on any servers
+        %p= live_t("players.nobody_active")
         %p
-          = link_to "View all reservations", your_reservations_path, class: "btn btn-primary"
-          = link_to "Make a reservation", new_reservation_path, class: "btn btn-success"
+          = link_to live_t("players.view_reservations"), your_reservations_path, class: "btn btn-primary"
+          = link_to live_t("players.make_reservation"), new_reservation_path, class: "btn btn-success"

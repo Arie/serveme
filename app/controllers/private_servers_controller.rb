@@ -13,9 +13,9 @@ class PrivateServersController < ApplicationController
 
     if eligible_server_ids.include?(server_id.to_i)
       current_user.private_server_id = server_id
-      flash[:notice] = "Private server saved"
+      flash[:notice] = t(".saved")
     else
-      flash[:alert] = "You cannot select that server as your private server"
+      flash[:alert] = t(".not_allowed")
     end
 
     redirect_to settings_path

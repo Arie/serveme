@@ -27,7 +27,7 @@ class SdrController < ApplicationController
       ban_reason = current_user.ban_reason
       Rails.logger.info "Logging out banned player with user id #{current_user.id} steam uid #{current_user.uid}, IP #{current_user.current_sign_in_ip}, name #{current_user.name}, reason: #{ban_reason}"
       sign_out(current_user)
-      flash[:alert] = "You have been banned: #{ban_reason}"
+      flash[:alert] = t("sdr.banned", reason: ban_reason)
       redirect_to root_path
     end
   end

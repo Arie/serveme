@@ -2,11 +2,11 @@
   %table.v2-table
     %thead
       %tr
-        %th Server
-        %th From
-        %th Until
-        %th Reserved by
-        %th Logs/demos
+        %th= t(".server")
+        %th= t(".reserved_from")
+        %th= t(".reserved_until")
+        %th= t(".reserved_by")
+        %th= t(".logs_demos")
     %tbody
       - users_games.each do |reservation|
         - server = reservation.server.decorate
@@ -20,6 +20,6 @@
               - if reservation.younger_than_cleanup_age? || reservation.zipfile.attached?
                 = render "reservations/zip_file_link", reservation: reservation
                 - if reservation.user == current_user || current_admin
-                  = link_to "logs.tf", reservation_log_uploads_path(reservation), title: "Upload the match logs to logs.tf", class: "v2-action text-success-text border-success/30 hover:bg-success/10"
+                  = link_to "logs.tf", reservation_log_uploads_path(reservation), title: t(".upload_to_logs_tf"), class: "v2-action text-success-text border-success/30 hover:bg-success/10"
               - else
-                = link_to "logs.tf", reservation.logs_tf_url, title: "Search on logs.tf", class: "v2-action text-info border-info/40 hover:bg-info/10"
+                = link_to "logs.tf", reservation.logs_tf_url, title: t(".search_on_logs_tf"), class: "v2-action text-info border-info/40 hover:bg-info/10"

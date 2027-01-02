@@ -1,5 +1,5 @@
 .max-w-md.mx-auto.my-12
   .v2-card.text-center
-    %h1.v2-page-title.mb-4 Error
-    %p.text-muted.mb-2 Couldn't authenticate you....
-    %p.text-muted Maybe Valve's login servers are temporarily down/broken
+    %h1.v2-page-title.mb-4= t(".title")
+    %p.text-muted.mb-2= t(".message")
+    %p.text-muted= t(".explanation")

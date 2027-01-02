@@ -1,152 +1,149 @@
-- content_for(:title) { "FAQ" }
+- content_for(:title) { t(".title") }
 
 .flex.items-center.justify-between.gap-4.my-6.flex-wrap
-  %h1.v2-page-title FAQ
+  %h1.v2-page-title= t(".title")
 
 %p.text-lg.text-ink.mb-6
-  Hey there, we hope you're enjoying serveme.tf. Here we'll try to answer your questions :)
+  = t(".intro")
 
-%h2.font-display.text-xl.font-bold.text-ink.mt-8.mb-3 Getting Started
+%h2.font-display.text-xl.font-bold.text-ink.mt-8.mb-3= t(".sections.getting_started")
 
 .flex.flex-col.gap-3
   .v2-card
-    .font-semibold.text-ink.mb-2 Q: What is this?
-    %em.text-muted A: This is the easiest way to borrow a TF2 server!
+    .font-semibold.text-ink.mb-2= t(".what.question")
+    %em.text-muted= t(".what.answer")
 
   .v2-card
-    .font-semibold.text-ink.mb-2 Q: Is this completely free?
-    %em.text-muted A: Yep, but there are perks for those who help us pay the bills by donating.
+    .font-semibold.text-ink.mb-2= t(".free.question")
+    %em.text-muted= t(".free.answer")
 
   .v2-card
-    .font-semibold.text-ink.mb-2 Q: Free huh? I guess these servers run on toasters with 3rd world internet!
-    %em.text-muted A: Our servers are provided by community members with years of experience running TF2 servers. And we're not tied to one location or country, so if you have lag or bad routing to a server, you can try another in a different location/country.
+    .font-semibold.text-ink.mb-2= t(".quality.question")
+    %em.text-muted= t(".quality.answer")
 
   .v2-card
-    .font-semibold.text-ink.mb-2 Q: What can I use this for?
+    .font-semibold.text-ink.mb-2= t(".usage.question")
     %em.text-muted
-      A: You're allowed to use serveme for anything vaguely related to competitive TF2.
-      1v1 practice, private clan practice, pcw's, scrims, mixes, lobbies or officials.
-      Basically anything that's not a pub or MvM match.
+      = t(".usage.answer")
 
   .v2-card
-    .font-semibold.text-ink.mb-2 Q: What do I get for donating?
+    .font-semibold.text-ink.mb-2= t(".donating.question")
     %em.text-muted
-      A: Premium users get these benefits:
+      = t(".donating.answer")
       %ul.list-disc.list-inside.mt-1.space-y-1
-        %li More servers to choose from
-        %li Longer reservations (10h instead of 2h)
-        %li Ability to upload maps
-        %li More than 1 reservation at a time allowed
-        %li Make reservations more than 3 hours in advance
+        %li= t(".donating.more_servers")
+        %li= t(".donating.longer_reservations")
+        %li= t(".donating.map_uploads")
+        %li= t(".donating.multiple_reservations")
+        %li= t(".donating.in_advance")
     .mt-3
       = render "shared/paypal_button"
 
   .v2-card
-    .font-semibold.text-ink.mb-2 Q: Can I use serveme for MvM or to play by myself against a lot of bots?
-    %em.text-muted A: Nope, sorry. MvM and lots of TF2 bots are too resource intensive.
+    .font-semibold.text-ink.mb-2= t(".bots.question")
+    %em.text-muted= t(".bots.answer")
 
   .v2-card
-    .font-semibold.text-ink.mb-2 Q: What does "1-click-server" mean?
+    .font-semibold.text-ink.mb-2= t(".one_click.question")
     %em.text-muted
-      A: When you press this button, we try to make a reservation based on your previous one. Same settings, same server, 2 hour reservation starting now. If your previous server is in use, we'll try a server on the same machine. If all servers on the machine are busy, we'll try a server in the same country. If all those are busy we try any server that's free and available for you.
+      = t(".one_click.answer")
 
-%h2.font-display.text-xl.font-bold.text-ink.mt-8.mb-3 Server Management
+%h2.font-display.text-xl.font-bold.text-ink.mt-8.mb-3= t(".sections.server_management")
 
 .flex.flex-col.gap-3
   .v2-card
-    .font-semibold.text-ink.mb-2 Q: Noone can connect to my server, what do I do?
-    %em.text-muted A: It can take a couple of minutes for the server to start (and update to the latest TF2 version), please be patient. If the server isn't up after 5 minutes, try another one.
+    .font-semibold.text-ink.mb-2= t(".cannot_connect.question")
+    %em.text-muted= t(".cannot_connect.answer")
 
   .v2-card
-    .font-semibold.text-ink.mb-2 Q: How do I manage the server?
+    .font-semibold.text-ink.mb-2= t(".manage.question")
     - if au_system?
       %em.text-muted
-        A: The RCON password is the server admin password, with it, you can execute commands on the server.
-        To use it, type "rcon_password THE-RCON-PASSWORD-OF-YOUR-RESERVATION" in console while connected to the server.
+        = t(".manage.answer")
+        = t(".manage.rcon_password")
 
-        For SDR servers: You can use !rcon command-goes-here in the in-game chat to execute commands, or !webrcon .
-        Alternatively, on your booking page, you can use the "Web RCON" button!
+        = t(".manage.sdr")
+        = t(".manage.web_rcon")
     - else
       %em.text-muted
-        A: The RCON password is the server admin password, with it, you can execute commands on the server.
-        To use it, type "rcon_password THE-RCON-PASSWORD-OF-YOUR-RESERVATION" in console while connected to the server.
+        = t(".manage.answer")
+        = t(".manage.rcon_password")
 
   .v2-card
-    .font-semibold.text-ink.mb-2 Q: What commands are available inside the server chat?
+    .font-semibold.text-ink.mb-2= t(".commands.question")
     %em.text-muted
-      A: If you booked the server, here are some handy admin commands you can use in chat:
+      = t(".commands.answer")
     .v2-table-wrap.mt-2
       %table.v2-table
         %tr
           %td.font-mono
-            !rcon command-goes-here
+            = t(".commands.rcon_usage")
           %td
-            This runs a command on the server, for example you can run "!rcon changelevel koth_product" to change the map on the server to koth_product
+            = t(".commands.rcon")
         %tr
           %td.font-mono
             !webrcon
           %td
-            This command opens the HTML MOTD (Message of the Day) screen in-game and gives you the Web RCON available also via your booking page
+            = t(".commands.webrcon")
         %tr
           %td.font-mono
             !extend
           %td
-            Extends the time of the reservation by 20 minutes, or by 1 hour for donators. However this will only work if the server is free to reserve.
+            = t(".commands.extend")
         %tr
           %td.font-mono
             !end
           %td
-            Ends the reservation and kicks all players
+            = t(".commands.end")
         %tr
           %td.font-mono
             !lock
           %td
-            Locks the server to prevent new players from joining. Changes the password and kicks any players who join after locking.
+            = t(".commands.lock")
         %tr
           %td.font-mono
             !unlock
           %td
-            Unlocks the server and restores the original password, allowing players to join again.
+            = t(".commands.unlock")
         %tr
           %td.font-mono
             !unbanall
           %td
-            Removes all banned players from the server's ban list.
+            = t(".commands.unbanall")
     .mt-4
-      %em.text-muted These commands are available to everyone:
+      %em.text-muted= t(".commands.everyone")
       .v2-table-wrap.mt-2
         %table.v2-table
           %tr
             %td.font-mono
               !who
             %td
-              Steam nickname of the person that reserved the server
+              = t(".commands.who")
           %tr
             %td.font-mono
               !timeleft
             %td
-              Minutes left in the reservation
+              = t(".commands.timeleft")
           %tr
             %td.font-mono
               !password
             %td
-              Sends you the current server password via private message (requires SourceMod plugins to be enabled)
+              = t(".commands.password")
 
   .v2-card
-    .font-semibold.text-ink.mb-2 Q: How do I change the map?
+    .font-semibold.text-ink.mb-2= t(".change_map.question")
     %em.text-muted
-      A: Assuming you don't want to play on ctf_turbine, you'll want to change the map:
-      "rcon changelevel MAPNAME"
+      = t(".change_map.answer")
 
   .v2-card
-    .font-semibold.text-ink.mb-2 Q: What maps are there?
+    .font-semibold.text-ink.mb-2= t(".maps.question")
     %em.text-muted
-      A: You can simply type "rcon maps *" for the console to list you all the maps installed on the server. There are quite a few, and with premium you can upload new maps.
+      = t(".maps.answer")
 
   .v2-card
-    .font-semibold.text-ink.mb-2 Q: I want to change my config.
+    .font-semibold.text-ink.mb-2= t(".config.question")
     %em.text-muted
-      A: The command is "rcon exec CONFIGNAME", some of the available configs:
+      = t(".config.answer")
       - if au_system?
         %p.mt-2
           %span.v2-badge.v2-badge-info ozfortress
@@ -225,23 +222,20 @@
           %code.v2-mono rgl_7s_koth_bo5
           %code.v2-mono rgl_HL_stopwatch
 
-%h2.font-display.text-xl.font-bold.text-ink.mt-8.mb-3 Account & More
+%h2.font-display.text-xl.font-bold.text-ink.mt-8.mb-3= t(".sections.account")
 
 .flex.flex-col.gap-3
   .v2-card
-    .font-semibold.text-ink.mb-2 Q: I want to use serveme.tf in one of my own projects, is there an API?
+    .font-semibold.text-ink.mb-2= t(".api.question")
     %em.text-muted
-      A: Yep! You can read how to use it
-      = link_to("here.", "https://github.com/Arie/serveme/blob/master/README.md")
-      Contact me for an API key, or get premium and look in your settings.
+      = t(".api.answer_html", link: link_to(t(".api.link"), "https://github.com/Arie/serveme/blob/master/README.md"))
 
   .v2-card
-    .font-semibold.text-ink.mb-2 Q: How long do you store the demos/logs for a match?
+    .font-semibold.text-ink.mb-2= t(".retention.question")
     %em.text-muted
-      A: You can download the demos/logs zip for a reservation you created or played in for 21 days.
+      = t(".retention.answer")
 
   .v2-card
-    .font-semibold.text-ink.mb-2 Q: I can't find my question in this FAQ
+    .font-semibold.text-ink.mb-2= t(".not_listed.question")
     %em.text-muted
-      A: Talk to us on
-      = link_to "our Discord", "https://discord.gg/0s38RdItLiCmARMm", target: "_blank"
+      = t(".not_listed.answer_html", link: link_to(t(".not_listed.link"), "https://discord.gg/0s38RdItLiCmARMm", target: "_blank"))

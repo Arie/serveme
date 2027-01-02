@@ -1,7 +1,7 @@
 %div{id: "reservation_stv_connect_info_#{reservation.id}"}
   - if reservation.active? && !reservation&.server&.sdr?
     = link_to reservation.stv_connect_url, class: "btn btn-sm btn-primary" do
-      Join STV
+      = live_t("reservation_page.join_stv")
       %i.fa.fa-film
     - if StvtfToken.enabled?
       = link_to watch_reservation_path(reservation), title: "stv.tf", class: "btn btn-sm btn-primary", target: "_blank", rel: "noopener" do

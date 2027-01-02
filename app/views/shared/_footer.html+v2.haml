@@ -10,15 +10,14 @@
 %footer.mt-auto.pt-7.pb-8.border-t.border-line.text-faint
   .flex.flex-wrap.items-start.justify-between.gap-x-10.gap-y-6
     .flex.items-center.gap-3
-      = link_to server_providers_path, class: "shrink-0", title: "Server providers" do
+      = link_to server_providers_path, class: "shrink-0", title: t("pages.server_providers.title") do
         = image_tag "server_providers/fakkelbrigade.png", alt: "FakkelBrigade", class: "h-8 w-auto opacity-80 hover:opacity-100"
       %p{class: "max-w-[42ch]"}
-        Serveme.tf is brought to you by
-        = link_to "FakkelBrigade", server_providers_path
-    %nav.flex.flex-wrap.gap-x-6.gap-y-2{"aria-label": "Site"}
-      = link_to "FAQ", faq_path
-      = link_to "Statistics", statistics_path, data: { turbo: false }
-      = link_to "Discord bot", discord_invite_path
+        = t(".brought_by_html", provider: link_to("FakkelBrigade", server_providers_path))
+    %nav.flex.flex-wrap.gap-x-6.gap-y-2{"aria-label": t(".site")}
+      = link_to t("shared.navigation.faq"), faq_path
+      = link_to t("shared.navigation.statistics"), statistics_path, data: { turbo: false }
+      = link_to t("pages.welcome.discord_bot_link"), discord_invite_path
       = link_to "Discord", "https://discord.gg/0s38RdItLiCmARMm", target: "_blank"
-      = link_to "Source on GitHub", "https://github.com/Arie/serveme", target: "_blank"
-      = link_to "Privacy", privacy_path
+      = link_to "GitHub", "https://github.com/Arie/serveme", target: "_blank"
+      = link_to t("shared.navigation.privacy"), privacy_path

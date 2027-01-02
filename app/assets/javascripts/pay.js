@@ -55,7 +55,7 @@ jQuery(document).on('turbo:load', function() {
     if (!creditCardRow().hasClass('d-none')) {
       event.preventDefault();
       clearError();
-      showProcessing("Processing payment...");
+      showProcessing(paymentText("processing"));
 
       stripe.createPaymentMethod({
         type: 'card',
@@ -155,7 +155,7 @@ jQuery(document).on('turbo:load', function() {
     });
 
     expressCheckoutElement.on('confirm', async function() {
-      showProcessing("Processing payment...");
+      showProcessing(paymentText("processing"));
 
       try {
         var response = await createExpressPaymentIntent();
@@ -177,7 +177,7 @@ jQuery(document).on('turbo:load', function() {
           showError(error.message);
         }
       } catch (err) {
-        showError("Payment failed. Please try again.");
+        showError(paymentText("failed_retry"));
       }
     });
 
@@ -231,7 +231,7 @@ jQuery(document).on('turbo:load', function() {
   }
 
   function createCardPaymentIntent(paymentMethodId) {
-    showProcessing("Creating payment...");
+    showProcessing(paymentText("creating"));
 
     $.post("/orders/create_payment_intent", {
       payment_method_id: paymentMethodId,
@@ -243,7 +243,7 @@ jQuery(document).on('turbo:load', function() {
       } else if (response.requires_action) {
         handleCardAction(response);
       } else {
-        showError(response.error || "Payment failed");
+        showError(response.error || paymentText("failed"));
       }
     }).fail(function(response) {
       orderFailed(response);
@@ -251,7 +251,7 @@ jQuery(document).on('turbo:load', function() {
   }
 
   function handleCardAction(response) {
-    showProcessing("Verifying payment...");
+    showProcessing(paymentText("verifying"));
 
     stripe.confirmCardPayment(response.payment_intent_client_secret).then(function(result) {
       if (result.error) {
@@ -291,9 +291,9 @@ jQuery(document).on('turbo:load', function() {
   function orderFailed(response) {
     try {
       var json = JSON.parse(response.responseText);
-      showError(json.error || json.charge_status || "Payment failed. Please try again.");
+      showError(json.error || json.charge_status || paymentText("failed_retry"));
     } catch (e) {
-      showError("Payment failed. Please try again.");
+      showError(paymentText("failed_retry"));
     }
   }
 
@@ -318,7 +318,11 @@ jQuery(document).on('turbo:load', function() {
   }
 
   function updateSubmitButton() {
-    orderFormSubmit().html("Pay");
+    orderFormSubmit().text(paymentText("pay"));
+  }
+
+  function paymentText(key) {
+    return JSON.parse($('meta[name=translations]').attr('content')).javascript.payment[key];
   }
 
   function getSelectedProduct() {

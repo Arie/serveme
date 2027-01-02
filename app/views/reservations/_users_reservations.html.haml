@@ -2,17 +2,17 @@
   %table.table.table-condensed.your-reservations
     %thead
       %tr
-        %th Server
-        %th Reserved from
-        %th Reserved until
-        %th Actions
+        %th= t(".server")
+        %th= t(".reserved_from")
+        %th= t(".reserved_until")
+        %th= t(".actions")
     %tbody
       - users_reservations.each do |reservation|
         %tr{class: dom_class(reservation), id: dom_id(reservation)}
           - reservation = reservation.decorate
           - server_name = reservation.server_name
           - if reservation.active?
-            %td= "#{server_name} (#{pluralize(reservation.last_number_of_players, 'player')})".html_safe
+            %td= "#{server_name} (#{t(".players", count: reservation.last_number_of_players.to_i)})".html_safe
           - else
             %td= server_name
           %td= I18n.l(reservation.starts_at,  format: :short)

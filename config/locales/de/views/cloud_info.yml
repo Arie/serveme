@@ -1,0 +1,52 @@
+de:
+  pages:
+    cloud_info:
+      title: Cloud-Server
+      reservation_page: Cloud-Reservierungsseite
+      status:
+        title: Dein Status
+        access: Du hast Zugriff auf Cloud-Server!
+        launch_html: "Du kannst Cloud-Server bei Bedarf über die %{link} oder über die Option „Cloud-Server“ im Reservierungsmenü starten."
+        disable: Cloud-Server deaktivieren
+        can_enable: Als Premium-Nutzer kannst du Cloud-Server aktivieren.
+        enable_hint: Lies dir unten durch, was Cloud-Server sind, und klick dann auf den Button, um sie für deinen Account zu aktivieren.
+        enable: Cloud-Server aktivieren
+        premium_only: Cloud-Server gibt es für Premium-Nutzer.
+        donate_html: "%{link}, um Premium-Nutzer zu werden und Zugriff auf Cloud-Server zu bekommen."
+        donate_link: Spende
+      what:
+        title: Was sind Cloud-Server?
+        text: "Cloud-Server sind TF2-Server auf Abruf, die nur für dich eingerichtet werden. Statt dir einen Pool fester Server mit anderen zu teilen, bekommst du einen frischen Server, der in der Cloud gestartet wird, wenn du ihn brauchst, und gelöscht wird, wenn du fertig bist."
+      locations:
+        title: Mehr Standorte
+        regions: Server in Regionen, in denen es keine festen Server gibt
+        closest: Wähle den Standort, der deinen Spielern am nächsten ist
+        new: Regelmäßig neue Standorte
+        available: Verfügbare Standorte
+      fresh:
+        title: Jedes Mal frisch
+        instance: Eine brandneue Server-Instanz für jede Reservierung
+        destroyed: Der Server wird gelöscht, wenn deine Reservierung endet
+        always_available: Auch verfügbar, wenn alle festen Server belegt sind
+      on_demand:
+        title: Auf Abruf
+        created: Server werden erstellt, wenn du sie brauchst
+        schedule: Server lassen sich im Voraus planen
+        provisioning: Das Einrichten dauert etwa 5 Minuten
+        destroyed: Wird automatisch gelöscht, wenn du fertig bist
+      features:
+        title: Gleiche Funktionen
+        rcon: Voller RCON-Zugriff
+        configs: Eigene Configs und Whitelists
+        demos: STV-Demos und Log-Uploads
+        plugins: Plugin-Unterstützung
+      how:
+        title: So funktioniert's
+        launch_html: "%{action} über die %{link} oder das Reservierungsmenü"
+        launch_action: Starte einen Cloud-Server
+        location_html: "%{action} und stell deinen Server ein"
+        location_action: Wähle einen Standort
+        wait_html: "%{action} - dein Server ist in ein paar Minuten bereit"
+        wait_action: Warte auf die Einrichtung
+        play_html: "%{action} Verbinde dich und hab Spaß auf deinem eigenen Server"
+        play_action: Spiel los!

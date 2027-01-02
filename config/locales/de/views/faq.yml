@@ -1,0 +1,79 @@
+de:
+  pages:
+    faq:
+      title: FAQ
+      intro: Hey, wir hoffen, du hast Spaß mit serveme.tf. Hier versuchen wir, deine Fragen zu beantworten :)
+      sections:
+        getting_started: Erste Schritte
+        server_management: Serververwaltung
+        account: Account & mehr
+      what:
+        question: 'F: Was ist das hier?'
+        answer: 'A: Der einfachste Weg, dir einen TF2-Server auszuleihen!'
+      free:
+        question: 'F: Ist das komplett kostenlos?'
+        answer: 'A: Jap, aber es gibt Extras für alle, die uns mit einer Spende helfen, die Rechnungen zu bezahlen.'
+      quality:
+        question: 'F: Kostenlos, soso? Dann laufen die Server bestimmt auf Toastern mit Internet aus der Steinzeit!'
+        answer: 'A: Unsere Server werden von Leuten aus der Community gestellt, die seit Jahren TF2-Server betreiben. Und wir sind nicht an einen Standort oder ein Land gebunden: Wenn du auf einem Server Lag oder schlechtes Routing hast, probier einfach einen an einem anderen Standort oder in einem anderen Land.'
+      usage:
+        question: 'F: Wofür darf ich das benutzen?'
+        answer: 'A: Du darfst serveme für alles benutzen, was auch nur entfernt mit Competitive TF2 zu tun hat: 1v1-Training, privates Clan-Training, PCWs, Scrims, Mixes, Lobbys oder offizielle Matches. Also eigentlich alles, was kein Pub und kein MvM ist.'
+      donating:
+        question: 'F: Was bekomme ich, wenn ich spende?'
+        answer: 'A: Premium-Nutzer bekommen diese Vorteile:'
+        more_servers: Mehr Server zur Auswahl
+        longer_reservations: Längere Reservierungen (10 Std. statt 2 Std.)
+        map_uploads: Eigene Maps hochladen
+        multiple_reservations: Mehr als eine Reservierung gleichzeitig
+        in_advance: Mehr als 3 Stunden im Voraus reservieren
+      bots:
+        question: 'F: Kann ich auf serveme MvM spielen oder allein gegen einen Haufen Bots?'
+        answer: 'A: Nee, sorry. MvM und viele TF2-Bots fressen zu viele Ressourcen.'
+      one_click:
+        question: 'F: Was bedeutet „1-Klick-Server“?'
+        answer: 'A: Wenn du auf diesen Button klickst, versuchen wir, eine Reservierung nach dem Vorbild deiner letzten zu erstellen: gleiche Einstellungen, gleicher Server, 2 Stunden ab sofort. Ist dein letzter Server belegt, versuchen wir es mit einem Server auf derselben Maschine. Sind dort alle belegt, nehmen wir einen Server im selben Land. Und wenn die auch alle belegt sind, irgendeinen Server, der frei und für dich verfügbar ist.'
+      cannot_connect:
+        question: 'F: Niemand kommt auf meinen Server, was mache ich jetzt?'
+        answer: 'A: Es kann ein paar Minuten dauern, bis der Server gestartet ist (und sich auf die neueste TF2-Version aktualisiert hat), hab bitte etwas Geduld. Wenn er nach 5 Minuten immer noch nicht läuft, probier einen anderen.'
+      manage:
+        question: 'F: Wie verwalte ich den Server?'
+        answer: 'A: Das RCON-Passwort ist das Admin-Passwort des Servers. Damit kannst du Befehle auf dem Server ausführen.'
+        rcon_password: Gib dazu „rcon_password DAS-RCON-PASSWORT-DEINER-RESERVIERUNG“ in die Konsole ein, während du auf dem Server bist.
+        sdr: 'Bei SDR-Servern: Mit !rcon dein-befehl kannst du im Ingame-Chat Befehle ausführen, oder du nimmst !webrcon .'
+        web_rcon: Alternativ gibt es auf deiner Reservierungsseite den Button „Web RCON“!
+      commands:
+        question: 'F: Welche Befehle gibt es im Server-Chat?'
+        answer: 'A: Wenn du den Server reserviert hast, kannst du im Chat diese praktischen Admin-Befehle benutzen:'
+        rcon_usage: "!rcon dein-befehl"
+        rcon: Führt einen Befehl auf dem Server aus. Mit „!rcon changelevel koth_product“ wechselst du zum Beispiel die Map auf dem Server zu koth_product
+        webrcon: Öffnet ingame das HTML-MOTD (Message of the Day) mit dem Web RCON, das du auch über deine Reservierungsseite erreichst
+        extend: Verlängert die Reservierung um 20 Minuten, für Donatoren um 1 Stunde. Das klappt aber nur, wenn der Server danach noch frei ist.
+        end: Beendet die Reservierung und kickt alle Spieler
+        lock: Sperrt den Server, damit keine neuen Spieler mehr joinen können. Ändert das Passwort und kickt alle, die nach dem Sperren noch joinen.
+        unlock: Entsperrt den Server und stellt das ursprüngliche Passwort wieder her, sodass wieder Spieler joinen können.
+        unbanall: Entfernt alle gebannten Spieler von der Bannliste des Servers.
+        everyone: 'Diese Befehle kann jeder benutzen:'
+        who: Steam-Nickname der Person, die den Server reserviert hat
+        timeleft: Verbleibende Minuten der Reservierung
+        password: Schickt dir das aktuelle Serverpasswort als private Nachricht (dafür müssen die SourceMod-Plugins aktiviert sein)
+      change_map:
+        question: 'F: Wie wechsle ich die Map?'
+        answer: 'A: Falls du nicht auf ctf_turbine spielen willst, wechselst du die Map so: „rcon changelevel MAPNAME“'
+      maps:
+        question: 'F: Welche Maps gibt es?'
+        answer: 'A: Gib einfach „rcon maps *“ ein, dann listet dir die Konsole alle Maps auf, die auf dem Server installiert sind. Es sind eine ganze Menge, und mit Premium kannst du neue Maps hochladen.'
+      config:
+        question: 'F: Ich möchte meine Config ändern.'
+        answer: 'A: Der Befehl ist „rcon exec CONFIGNAME“. Einige der verfügbaren Configs:'
+      api:
+        question: 'F: Ich möchte serveme.tf in einem eigenen Projekt benutzen, gibt es eine API?'
+        answer_html: 'A: Jap! Wie du sie benutzt, steht %{link} Für einen API-Key kannst du dich bei mir melden, oder du holst dir Premium und schaust in deine Einstellungen.'
+        link: hier.
+      retention:
+        question: 'F: Wie lange speichert ihr die Demos/Logs eines Matches?'
+        answer: 'A: Die Zip-Datei mit den Demos/Logs einer Reservierung, die du erstellt oder in der du gespielt hast, kannst du 21 Tage lang herunterladen.'
+      not_listed:
+        question: 'F: Meine Frage steht nicht in diesen FAQ'
+        answer_html: 'A: Schreib uns auf %{link}'
+        link: unserem Discord

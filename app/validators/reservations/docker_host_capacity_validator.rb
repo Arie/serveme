@@ -10,7 +10,7 @@ module Reservations
       return unless docker_host
 
       if docker_host.full_during?(record.starts_at, record.ends_at)
-        record.errors.add(:server, "this location is at full capacity for the selected time, please try another")
+        record.errors.add(:server, :location_full)
       end
     end
   end

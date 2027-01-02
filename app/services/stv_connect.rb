@@ -38,8 +38,8 @@ class StvConnect
     pass = inline&.sub(/\Apassword\s*/, "")
     rest.each { |part| pass = part.strip.delete_prefix("password") if part.strip.start_with?("password") }
     host, port = address.to_s.delete('"').split(":", 2)
-    raise Error, "Paste a connect string or an address like 1.2.3.4:27020" if host.blank? || host !~ /\A[A-Za-z0-9.-]+\z/
-    raise Error, "#{port} is not a port" if port && port !~ /\A\d{1,5}\z/
+    raise Error, I18n.t("stv_connect.errors.unreadable") if host.blank? || host !~ /\A[A-Za-z0-9.-]+\z/
+    raise Error, I18n.t("stv_connect.errors.bad_port", port: port) if port && port !~ /\A\d{1,5}\z/
 
     new(host, port ? port.to_i : DEFAULT_PORT, pass.to_s.strip.delete_prefix('"').delete_suffix('"').presence)
   end
@@ -57,11 +57,11 @@ class StvConnect
     case challenge(ip, port)
     when AUTH_SOURCETV then self
     when AUTH_STEAM
-      raise Error, "#{host}:#{port} is a game server, and no SourceTV answers on #{port + 5}" unless challenge(ip, port + 5) == AUTH_SOURCETV
+      raise Error, I18n.t("stv_connect.errors.game_server", address: "#{host}:#{port}", tv_port: port + 5) unless challenge(ip, port + 5) == AUTH_SOURCETV
 
       @port = port + 5
       self
-    else raise Error, "No SourceTV answers at #{host}:#{port}. Is SourceTV on (tv_enable 1), and is this its port?"
+    else raise Error, I18n.t("stv_connect.errors.no_answer", address: "#{host}:#{port}")
     end
   end
 
@@ -77,14 +77,14 @@ class StvConnect
     ensure
       dns&.close
     end
-    raise Error, "#{host} has no IPv4 address" unless address
+    raise Error, I18n.t("stv_connect.errors.no_ipv4", host: host) unless address
 
     ip = IPAddr.new(address)
-    raise Error, "#{host} is not a public address" if NON_PUBLIC.any? { |n| n.include?(ip) }
+    raise Error, I18n.t("stv_connect.errors.not_public", host: host) if NON_PUBLIC.any? { |n| n.include?(ip) }
 
     ip
   rescue Resolv::ResolvError, ArgumentError
-    raise Error, "#{host} has no IPv4 address"
+    raise Error, I18n.t("stv_connect.errors.no_ipv4", host: host)
   end
 
   # The authentication protocol in the server's reply to a challenge request, or nil without one.

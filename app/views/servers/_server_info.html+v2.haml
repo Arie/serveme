@@ -10,10 +10,10 @@
     %td.font-mono= statistic.number_of_players
     %td.font-mono= statistic.fps
     %td.actions.font-mono
-      #{pluralize(server.inactive_minutes, "minute")}
+      = live_t("servers.inactive_minutes", count: server.inactive_minutes)
   - else
     - if reservation
-      %td{colspan: 3} N/A
+      %td{colspan: 3}= live_t("servers.not_available")
       %td.actions
     - else
-      %td{colspan: 4} Idle
+      %td{colspan: 4}= live_t("servers.idle")

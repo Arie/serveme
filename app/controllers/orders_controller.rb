@@ -20,7 +20,7 @@ class OrdersController < ApplicationController
         if paypal_order.save && paypal_order.prepare
           redirect_to paypal_order.checkout_url, allow_other_host: true
         else
-          flash[:alert] = "Something went wrong creating your order, please try again"
+          flash[:alert] = t("orders.errors.not_created")
           render :new, status: :unprocessable_content
         end
       end
@@ -39,7 +39,7 @@ class OrdersController < ApplicationController
       result[:payment_intent_id] = order.payment_id
       render json: result
     else
-      render json: { error: "Could not create order" }, status: :unprocessable_content
+      render json: { error: t("orders.errors.could_not_create") }, status: :unprocessable_content
     end
   end
 
@@ -51,7 +51,7 @@ class OrdersController < ApplicationController
       result = order.confirm_payment(params[:payment_intent_id])
       render json: result
     else
-      render json: { error: "Order not found" }, status: :not_found
+      render json: { error: t("orders.errors.not_found") }, status: :not_found
     end
   end
 
@@ -66,7 +66,7 @@ class OrdersController < ApplicationController
       result = order.create_express_payment_intent
       render json: result
     else
-      render json: { error: "Could not create order" }, status: :unprocessable_content
+      render json: { error: t("orders.errors.could_not_create") }, status: :unprocessable_content
     end
   end
 
@@ -74,14 +74,14 @@ class OrdersController < ApplicationController
   def redirect
     if order.charge(params[:PayerID])
       if order.gift?
-        flash[:notice] = "Your payment has been received and we've given you a premium code that you can give away"
+        flash[:notice] = t("orders.paid.gift")
         redirect_to settings_path(anchor: "your-vouchers"), data: { turbo: false }
       else
-        flash[:notice] = "Your payment has been received and your donator perks are now activated, thanks! <3"
+        flash[:notice] = t("orders.paid.personal")
         redirect_to root_path
       end
     else
-      flash[:alert] = "Something went wrong while trying to activate your donator status, please check if you have sufficient funds in your PayPal account"
+      flash[:alert] = t("orders.errors.activation_failed")
       redirect_to root_path
     end
   end
@@ -98,10 +98,10 @@ class OrdersController < ApplicationController
 
       if result[:success]
         if order.gift?
-          flash[:notice] = "Your payment has been received and we've given you a premium code that you can give away"
+          flash[:notice] = t("orders.paid.gift")
           redirect_to settings_path(anchor: "your-vouchers"), data: { turbo: false }
         else
-          flash[:notice] = "Your payment has been received and your donator perks are now activated, thanks! <3"
+          flash[:notice] = t("orders.paid.personal")
           redirect_to root_path
         end
       else
@@ -109,13 +109,13 @@ class OrdersController < ApplicationController
         redirect_to new_order_path
       end
     else
-      flash[:alert] = "Order not found"
+      flash[:alert] = t("orders.errors.not_found")
       redirect_to new_order_path
     end
   rescue StandardError => e
     Rails.logger.error "Error in stripe_return: #{e.class} - #{e.message}"
     Rails.logger.error e.backtrace&.join("\n")
-    flash[:alert] = "An error occurred while processing your payment. Please contact support."
+    flash[:alert] = t("orders.errors.processing")
     redirect_to new_order_path
   end
 
@@ -130,7 +130,7 @@ class OrdersController < ApplicationController
         voucher: order.voucher&.code
       }
     else
-      render json: { error: "Order not found" }, status: :not_found
+      render json: { error: t("orders.errors.not_found") }, status: :not_found
     end
   end
 

@@ -1,0 +1,49 @@
+en:
+  pages:
+    comtress:
+      status:
+        title: Your Status
+        opted_in: You're opted into Team Comtress servers!
+        reserve_html: "You can now reserve servers with names starting with %{prefix} (e.g., \"TC2 Server #1\"). Download the client from %{link} to play."
+        opt_out: Opt Out
+        opt_out_confirm: Are you sure you want to opt out of Team Comtress servers?
+        not_opted_in: You're not currently opted into Team Comtress servers.
+        opt_in_hint: Want to experience TF2 with better performance and gameplay fixes? Click below to access Team Comtress servers!
+        opt_in: Opt In to Team Comtress
+        australia_only: Team Comtress servers are only available in Australia.
+        visit_au_html: "To access Team Comtress servers, visit %{link} and opt in there."
+      what:
+        title: What is Team Comtress 2?
+        text: "Team Comtress 2 is a community-developed version of Team Fortress 2 that fixes hundreds of bugs and improves performance for a smoother, more responsive gameplay experience."
+      performance:
+        title: Performance Improvements
+        rendering: Optimized rendering and particle systems
+        fights: Better performance in large team fights
+        overhead: Reduced overhead from game systems
+        framerates: Smoother framerates overall
+      gameplay:
+        title: Gameplay Fixes
+        melee: Fixed backstab and melee hit detection
+        spread: More consistent bullet spread
+        damage: Improved distance-based damage
+        weapons: Enhanced weapon responsiveness
+      networking:
+        title: Networking Upgrades
+        subtick: Subtick support for precise weapon firing
+        lag: Improved lag compensation
+        interpolation: Reduced network interpolation delays
+        hitboxes: Fixed hitbox desync at high speeds
+      quality:
+        title: Quality of Life
+        mvp: New Casual MVP screen
+        hit_markers: Customizable hit markers
+        defaults: Modern default settings (90 FOV)
+        effects: Enhanced visual effects
+      how:
+        title: How to Play
+        opt_in_html: "%{action} to access Team Comtress servers on %{host}"
+        opt_in_action: Opt in above
+        download_html: "%{action} from %{link}"
+        download_action: Download Team Comtress 2
+        reserve_html: "%{action} with a name starting with %{prefix} and enjoy the smoother experience!"
+        reserve_action: Reserve a server

@@ -9,16 +9,20 @@ class UsersController < ApplicationController
   end
 
   def update
-    flash[:notice] = "Settings saved" if current_user.update(user_params)
+    if current_user.update(user_params)
+      cookies.delete(:locale) if user_params[:locale] == ""
+      I18n.locale = visitor_locale
+      flash[:notice] = t(".saved")
+    end
     redirect_to root_path
   end
 
   def unlink_discord
     if current_user.discord_uid.present?
       current_user.update!(discord_uid: nil)
-      flash[:notice] = "Discord account unlinked"
+      flash[:notice] = t(".unlinked")
     else
-      flash[:alert] = "No Discord account linked"
+      flash[:alert] = t(".not_linked")
     end
     redirect_to settings_path
   end
@@ -49,6 +53,6 @@ class UsersController < ApplicationController
   private
 
   def user_params
-    params.require(:user).permit(:logs_tf_api_key, :demos_tf_api_key, :time_zone)
+    params.require(:user).permit(:logs_tf_api_key, :demos_tf_api_key, :time_zone, :locale)
   end
 end

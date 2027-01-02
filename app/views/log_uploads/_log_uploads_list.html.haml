@@ -1,10 +1,10 @@
 %table.table.table-condensed.logs
   %thead
     %tr
-      %th Filename
-      %th Title
-      %th Map
-      %th Upload status
+      %th= t(".file_name")
+      %th= t(".title")
+      %th= t(".map")
+      %th= t(".upload_status")
   - log_uploads.each do |upload|
     %tr
       %td

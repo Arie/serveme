@@ -1,5 +1,5 @@
 - if !@reservation.schedulable?
   .v2-card.border-l.border-l-gold.mb-4.text-muted
-    Changes to an active reservation won't take effect until a map change
+    = t(".active_reservation_warning")
 
 = render "form", reservation: @reservation, servers: @servers, docker_hosts: @docker_hosts

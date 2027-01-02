@@ -108,10 +108,10 @@ class PagesController < ApplicationController
     if request.post? && current_user&.donator?
       if params[:enable] == "true" && !current_user.cloud_member?
         current_user.group_users.find_or_create_by!(group: Group.cloud_group)
-        flash[:notice] = "Cloud servers are now enabled! You can launch one from the cloud reservation page."
+        flash[:notice] = t(".enabled_notice")
       elsif params[:disable] == "true"
         current_user.group_users.where(group: Group.cloud_group).destroy_all
-        flash[:notice] = "Cloud servers have been disabled."
+        flash[:notice] = t(".disabled_notice")
       end
       redirect_to cloud_info_path
     end
@@ -148,10 +148,10 @@ class PagesController < ApplicationController
         group_membership = current_user.group_users.find_or_initialize_by(group: @team_comtress_group)
         group_membership.expires_at = nil
         group_membership.save!
-        flash[:notice] = "You have opted into Team Comtress servers."
+        flash[:notice] = t(".opted_in_notice")
       elsif params[:opt_out] == "true"
         current_user.group_users.where(group: @team_comtress_group).destroy_all
-        flash[:notice] = "You have opted out of Team Comtress servers."
+        flash[:notice] = t(".opted_out_notice")
       end
       redirect_to comtress_path
     end

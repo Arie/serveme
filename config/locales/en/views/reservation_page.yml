@@ -1,0 +1,203 @@
+en:
+  activerecord:
+    attributes:
+      log_upload:
+        file_name: File name
+        title: Title
+        map_name: Map name
+    errors:
+      models:
+        log_upload:
+          attributes:
+            file_name:
+              does_not_exist: file does not exist
+  reservations:
+    show:
+      title: "Reservation: %{reservation}"
+      heading: "Reservation:"
+      clone: Clone
+      clone_title: "Clone this reservation: %{settings}"
+      sdr_network: This is a server hosted on Valve's SDR network. A special kind of VPN to improve pings and defend against DDoS attacks.
+      sdr_limits: SDR servers can't be used for TF2Center/TF2Stadium and you can only use RCON with the !rcon chat command
+      sdr_connect: Use the connect command in TF2 console to connect to the server.
+      status: Status
+      status_log: Status log
+      actions: Actions
+      server_control: Server control
+      web_rcon: Web RCON
+      monitoring: Monitoring
+      connect_info: Connect info
+      sdr_connect_info: SDR connect info
+      stv_connect_info: STV connect info
+      tf2center_info: TF2Center info
+      password: Password
+      rcon: RCON
+      tv_password: TV password
+      server_config: Server config
+      democheck_mode: Democheck mode (required for RGL matches)
+      democheck_kick: Kick (default)
+      democheck_warn: Warn only
+      democheck_disabled: Disabled
+      whitelist: Whitelist
+      custom_whitelist: Custom whitelist
+    show_gameye:
+      stv_enabled: Enabled
+      relay_password: Relay password
+    rcon:
+      command_placeholder: RCON command...
+      send: Send
+      view_commands: View available commands
+      available_commands: Available Commands
+      search_commands: Search commands...
+      close: Close
+    rcon_response:
+      copy: Copy
+      close: Close
+    motd:
+      welcome: "Welcome to this %{site} server"
+      log_in_html: "If this is your reservation, %{link} for additional information and controls"
+      log_in_link: log in
+      reserved_by: Reserved by
+      time_remaining: Time remaining
+      copy_connect: Copy connect
+      copy_sdr_connect: Copy SDR connect
+      copy_stv_connect: Copy STV connect
+      initial_server_config: Initial server config
+      initial_whitelist: Initial whitelist
+      current_players: Current Players
+      player: Player
+      country: Country
+      distance: Distance
+      connected: Connected
+      ping: Ping
+      loss: Loss
+      minutes_connected: "%{minutes} min"
+      unknown: Unknown
+      unknown_player: Unknown Player
+  log_viewer:
+    search: Search logs...
+    clear_search: Clear search
+    delay: "Delay:"
+    highlights_only: Highlights only
+    loading: Loading...
+    no_log_lines: No log lines
+    scroll_to_top: Scroll to top (Home)
+    scroll_to_bottom: Scroll to bottom (End)
+  log_uploads:
+    create:
+      uploaded: Logfile uploaded to logs.tf
+    show_log:
+      not_found: Log file not found
+    form:
+      log_file: Log file
+      title: Title
+      map: Map
+      upload: Upload
+    index:
+      page_title: logs
+      heading: Logs available for upload to logs.tf
+      no_logs: "None :("
+      uploads: Uploads
+      no_uploads: None yet!
+    log_list:
+      file_name: Filename
+      end_time: End time
+      size: Size
+      actions: Actions
+      read_log: Read log
+      send_to_logs_tf: Send to logs.tf
+    log_uploads_list:
+      file_name: Filename
+      title: Title
+      map: Map
+      upload_status: Upload status
+    new:
+      no_api_key: You haven't entered your logs.tf API key yet. You can still upload logs to logs.tf, but you won't be able to manage them on the logs.tf website
+      enter_api_key_html: "If you want to be able to edit or delete your log later, enter your logs.tf API key %{link}"
+      enter_api_key_link: here
+  javascript:
+    countdown:
+      server_ready: Server ready
+      remaining: "%{phase} – approximately %{time} remaining"
+      almost_done: "%{phase} – almost done..."
+      with_total: "%{text} (total: ~%{time})"
+      phases:
+        creating_vm: Creating VM
+        starting_container: Starting container
+        waiting_for_ssh: Waiting for SSH
+        installing_game_server: Installing game server
+        sending_configs: Sending configs
+        starting_tf2: Starting TF2
+        changing_map: Changing map
+        restarting_server: Restarting server
+        waiting_for_server: Waiting for server
+        waiting_for_start: Waiting for start
+        ending_reservation: Ending reservation
+        downloading_logs: Downloading logs
+        zipping_files: Zipping files
+    virtual_log:
+      line: "Line %{number}"
+      match: "Match %{number}"
+      line_of: "Line %{current} of %{total}"
+      match_of: "Match %{current} of %{total}"
+      no_lines: No lines
+      no_matches: No matches
+      buffered: "%{events} buffered | %{seconds}s ahead of STV"
+      buffering: "Buffering: %{filled}s / %{delay}s"
+  live:
+    reservation_page:
+      temporary_connect_info: Temporary connect info
+      temporary_sdr_connect_info: Temporary SDR connect info
+      not_available_yet: Not available yet
+      join_stv: Join STV
+      server_address: "Server Address:"
+      rcon_password: "Rcon Password:"
+      rcon_not_available: RCON is not available for SDR servers, use !rcon in chat
+      details: Details
+      edit: Edit
+      edit_title: Edit reservation
+      extend: Extend
+      extend_title: Extend reservation
+      extend_confirm: This will extend your reservation if possible
+      end: End
+      end_title: End reservation
+      end_confirm: Are you sure you want to end your reservation?
+      end_confirm_players:
+        one: "Are you sure you want to end your reservation? There was %{count} player left on the server at %{time}"
+        other: "Are you sure you want to end your reservation? There were %{count} players left on the server at %{time}"
+      join: Join
+      cancel: Cancel
+      cancel_title: Cancel reservation
+      logs_tf_upload_title: Upload the match logs to logs.tf
+      logs_tf_search_title: Search on logs.tf
+      demos_tf_search_title: Search on demos.tf
+      zip_file: Zip file
+      zip_file_title: Download a zip with the logs and demos of the match
+      cloud_download: Cloud Download
+      cloud_download_title: Request zip file download from cloud storage
+      no_zip: No zip
+      zip_preparing: "Preparing... %{progress}%"
+      zip_error_no_zipfile: "Error: No zipfile found in cloud storage."
+      zip_error_not_found: "Error: Cloud file not found."
+      zip_error_download: "Error: Error during download."
+      copy: Copy
+      copied: Copied!
+      copy_title: Copy to clipboard
+      name: Name
+      player: Player
+      unknown: Unknown
+      unknown_player: Unknown Player
+      class: Class
+      kills: Kills
+      assists: Assists
+      deaths: Deaths
+      damage_per_minute: Damage per Minute
+      damage_taken_per_minute: Damage Taken per Minute
+      heals_received: Heals Received
+      kills_assists_per_death: Kills + Assists per Death
+      kills_per_death: Kills per Death
+      country: Country
+      distance: Distance
+      distance_short: Dist
+      ping: Ping
+      loss: Loss

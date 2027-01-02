@@ -2,7 +2,7 @@
 - show_isp = (current_admin || current_league_admin || current_streamer).present?
 = turbo_stream_from @reservation, (show_isp ? :scoreboard_admin : :scoreboard)
 
-- title = "Reservation: #{reservation}"
+- title = t(".title", reservation: reservation)
 - content_for :title do
   = title
 - content_for :meta_description do
@@ -12,22 +12,22 @@
   = render "shared/meta_tags", title: title, description: title, url: reservation_url(reservation)
 
 %h3
-  Reservation:
+  = t(".heading")
   = reservation.to_s
   - clone_identifier = "#{[ reservation&.server_config&.file, reservation&.first_map, (reservation&.whitelist&.file || reservation&.custom_whitelist_id) ].reject(&:blank?).join(' | ')}"
-  = link_to new_reservation_path(reservation.template_attributes), class: "btn btn-lg btn-primary", title: "Clone this reservation: #{clone_identifier}", alt: clone_identifier do
+  = link_to new_reservation_path(reservation.template_attributes), class: "btn btn-lg btn-primary", title: t(".clone_title", settings: clone_identifier), alt: clone_identifier do
     %i.fa.fa-clone
-    Clone
+    = t(".clone")
 
 - if reservation&.server&.sdr?
   .row
     .col-md-12
       %p.alert.alert-warning
-        This is a server hosted on Valve's SDR network. A special kind of VPN to improve pings and defend against DDoS attacks.
+        = t(".sdr_network")
         %br
-        SDR servers can't be used for TF2Center/TF2Stadium and you can only use RCON with the !rcon chat command
+        = t(".sdr_limits")
         %br
-        Use the connect command in TF2 console to connect to the server.
+        = t(".sdr_connect")
 
 .row
   .col-md-12
@@ -39,53 +39,52 @@
             %td
               = link_to(reservation.user.nickname, reservation.user.steam_profile_url, target: "_blank", class: "player-name")
         %tr
-          %td Status
+          %td= t(".status")
           %td
             = render "status"
 
         %tr
-          %td Actions
+          %td= t(".actions")
           %td.actions= render "actions"
 
         - if reservation.now?
           %tr
-            %td Server control
+            %td= t(".server_control")
             %td
-              = link_to "Web RCON", rcon_reservation_path(reservation), class: "btn btn-sm btn-warning"
-              = link_to "Monitoring", server_monitoring_path(server_id: reservation.server_id), class: "btn btn-sm btn-info", target: "_blank"
+              = link_to t(".web_rcon"), rcon_reservation_path(reservation), class: "btn btn-sm btn-warning"
+              = link_to t(".monitoring"), server_monitoring_path(server_id: reservation.server_id), class: "btn btn-sm btn-info", target: "_blank"
 
         %tr
-          %td Connect info
+          %td= t(".connect_info")
           %td
             = render "connect_info"
 
         %tr
-          %td
-            SDR connect info
+          %td= t(".sdr_connect_info")
           %td
             = render "sdr_connect_info"
 
         - if !reservation&.server&.sdr?
           %tr
-            %td TF2Center info
+            %td= t(".tf2center_info")
             %td
               = render "tf2center_info"
 
         %tr
-          %td Password
+          %td= t(".password")
           %td= reservation.password
 
         %tr
-          %td RCON
+          %td= t(".rcon")
           %td
             = render "rcon_info"
 
         %tr
-          %td TV password
+          %td= t(".tv_password")
           %td= reservation.tv_password
 
         %tr
-          %td STV connect info
+          %td= t(".stv_connect_info")
           %td
             = render "stv_connect_info"
             - if current_admin || current_league_admin || current_streamer
@@ -97,27 +96,27 @@
 
         - if reservation.server_config
           %tr
-            %td Server config
+            %td= t(".server_config")
             %td= reservation.server_config
 
         - if SiteSetting.show_democheck?
           %tr
-            %td Democheck mode (required for RGL matches)
+            %td= t(".democheck_mode")
             - case reservation.democheck_mode
             - when "kick"
-              %td Kick (default)
+              %td= t(".democheck_kick")
             - when "warn"
-              %td.text-warning Warn only
+              %td.text-warning= t(".democheck_warn")
             - when "disable"
-              %td.text-danger Disabled
+              %td.text-danger= t(".democheck_disabled")
 
         - if reservation.custom_whitelist_id.present?
           %tr
-            %td Whitelist
-            %td= link_to("Custom whitelist", "http://whitelist.tf/#{reservation.custom_whitelist_id}")
+            %td= t(".whitelist")
+            %td= link_to(t(".custom_whitelist"), "http://whitelist.tf/#{reservation.custom_whitelist_id}")
         - elsif reservation.whitelist
           %tr
-            %td Whitelist
+            %td= t(".whitelist")
             %td= reservation.whitelist
 
         - if current_admin || current_league_admin || current_streamer

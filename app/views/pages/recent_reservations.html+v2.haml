@@ -1,7 +1,7 @@
-- content_for(:title) { "recent reservations" }
+- content_for(:title) { t(".page_title") }
 
 .flex.items-center.justify-between.gap-4.my-6.flex-wrap
-  %h1.v2-page-title Recent reservations
+  %h1.v2-page-title= t(".title")
 
 .mb-4
   = pagination_nav(@pagy)
@@ -10,12 +10,12 @@
   %table.v2-table
     %thead
       %tr
-        %th Server
-        %th Reserved by
-        %th Reserved from
-        %th Reserved until
+        %th= t(".server")
+        %th= t(".reserved_by")
+        %th= t(".reserved_from")
+        %th= t(".reserved_until")
         - if current_admin || current_league_admin || current_streamer
-          %th Actions
+          %th= t(".actions")
     %tbody
       - @recent_reservations.each do |reservation|
         - klass = "table-success" if reservation.active?

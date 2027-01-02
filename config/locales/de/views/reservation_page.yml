@@ -1,0 +1,264 @@
+de:
+  activerecord:
+    attributes:
+      log_upload:
+        file_name: Dateiname
+        title: Titel
+        map_name: Map-Name
+    errors:
+      models:
+        log_upload:
+          attributes:
+            file_name:
+              does_not_exist: gehört zu keiner vorhandenen Datei
+  reservations:
+    show:
+      title: "Reservierung: %{reservation}"
+      heading: "Reservierung:"
+      clone: Klonen
+      clone_title: "Diese Reservierung klonen: %{settings}"
+      sdr_network: Dieser Server läuft über Valves SDR-Netzwerk, eine spezielle Art VPN, die für bessere Pings sorgt und vor DDoS-Angriffen schützt.
+      sdr_limits: SDR-Server funktionieren nicht mit TF2Center/TF2Stadium, und RCON geht nur über den Chat-Befehl !rcon
+      sdr_connect: Gib den Connect-Befehl in die TF2-Konsole ein, um auf den Server zu kommen.
+      status: Status
+      status_log: Statusverlauf
+      actions: Aktionen
+      server_control: Serversteuerung
+      web_rcon: Web-RCON
+      monitoring: Monitoring
+      connect_info: Connect-Infos
+      sdr_connect_info: SDR-Connect-Infos
+      stv_connect_info: STV-Connect-Infos
+      tf2center_info: TF2Center-Infos
+      password: Passwort
+      rcon: RCON
+      tv_password: STV-Passwort
+      server_config: Server-Config
+      democheck_mode: Democheck-Modus (Pflicht für RGL-Matches)
+      democheck_kick: Kick (Standard)
+      democheck_warn: Nur warnen
+      democheck_disabled: Deaktiviert
+      whitelist: Whitelist
+      custom_whitelist: Eigene Whitelist
+    show_gameye:
+      stv_enabled: Aktiviert
+      relay_password: Relay-Passwort
+    rcon:
+      command_placeholder: RCON-Befehl...
+      send: Senden
+      view_commands: Verfügbare Befehle anzeigen
+      available_commands: Verfügbare Befehle
+      search_commands: Befehle durchsuchen...
+      close: Schließen
+    rcon_response:
+      copy: Kopieren
+      close: Schließen
+    motd:
+      welcome: "Willkommen auf diesem Server von %{site}"
+      log_in_html: "Ist das deine Reservierung? Dann %{link}, um mehr Infos und die Steuerung zu sehen"
+      log_in_link: melde dich an
+      reserved_by: Reserviert von
+      time_remaining: Verbleibende Zeit
+      copy_connect: Connect kopieren
+      copy_sdr_connect: SDR-Connect kopieren
+      copy_stv_connect: STV-Connect kopieren
+      initial_server_config: Server-Config beim Start
+      initial_whitelist: Whitelist beim Start
+      current_players: Aktuelle Spieler
+      player: Spieler
+      country: Land
+      distance: Entfernung
+      connected: Verbunden
+      ping: Ping
+      loss: Loss
+      minutes_connected: "%{minutes} Min."
+      unknown: Unbekannt
+      unknown_player: Unbekannter Spieler
+  rcon_commands:
+    ban: Spieler bannen
+    banid: Spieler per ID bannen
+    banip: IP-Adresse bannen
+    changelevel: Map wechseln
+    end: Deine Reservierung beenden
+    exec: Config ausführen
+    extend: Deine Reservierung verlängern
+    host_timescale: Spielgeschwindigkeit festlegen
+    kick: Spieler per Name kicken
+    kickall: Alle Spieler kicken
+    kickid: Spieler per ID kicken
+    listid: Gebannte Steam-IDs auflisten
+    listip: Gebannte IPs auflisten
+    mp_autoteambalance: Automatischen Teamausgleich steuern
+    mp_disable_respawn_times: Respawn-Zeiten abschalten
+    mp_friendlyfire: Friendly Fire steuern
+    mp_respawnwavetime: Zeit zwischen den Respawn-Wellen festlegen
+    mp_restartround: Runde neu starten
+    mp_scrambleteams: Teams durchmischen
+    mp_teams_unbalance_limit: Erlaubten Größenunterschied der Teams festlegen
+    mp_timelimit: Zeitlimit der Map festlegen
+    mp_tournament: Turniermodus steuern
+    mp_tournament_restart: Match neu starten
+    mp_tournament_whitelist: Whitelist festlegen
+    mp_waitingforplayers_cancel: Warten auf Spieler abbrechen
+    mp_winlimit: Siege bis zum Matchende festlegen
+    pause: Match pausieren
+    removeid: Gebannte Steam-ID entfernen
+    removeip: Gebannte IP entfernen
+    say: Etwas sagen
+    stats: Serverstatistiken anzeigen
+    status: Serverstatus anzeigen
+    sv_alltalk: Alltalk steuern
+    sv_cheats: Cheats ein- oder ausschalten
+    sv_gravity: Schwerkraft festlegen
+    sv_pausable: Festlegen, ob das Match pausiert werden darf
+    tf_avoidteammates_pushaway: Ob sich Teammates gegenseitig wegschieben, wenn sie an derselben Stelle stehen
+    tf_bot_add: Bot hinzufügen
+    tf_bot_difficulty: Schwierigkeit der Bots festlegen
+    tf_bot_kick: Bot kicken
+    tf_bot_kill: Bot töten
+    tf_bot_quota: Anzahl der Bots festlegen
+    tf_forced_holiday: TF2-Feiertagsmodus steuern
+    tf_tournament_classlimit_demoman: Klassenlimit für Demoman festlegen
+    tf_tournament_classlimit_engineer: Klassenlimit für Engineer festlegen
+    tf_tournament_classlimit_heavy: Klassenlimit für Heavy festlegen
+    tf_tournament_classlimit_medic: Klassenlimit für Medic festlegen
+    tf_tournament_classlimit_pyro: Klassenlimit für Pyro festlegen
+    tf_tournament_classlimit_scout: Klassenlimit für Scout festlegen
+    tf_tournament_classlimit_sniper: Klassenlimit für Sniper festlegen
+    tf_tournament_classlimit_soldier: Klassenlimit für Soldier festlegen
+    tf_tournament_classlimit_spy: Klassenlimit für Spy festlegen
+    tf_use_fixed_weaponspreads: Zufällige Waffenstreuung steuern
+    tf_weapon_criticals: Zufällige Crits ein- oder ausschalten
+    tftrue_whitelist_id: Aktuelle Whitelist von whitelist.tf laden und setzen
+    tv_delay: STV-Verzögerung festlegen
+    tv_delaymapchange: Map-Wechsel verzögern, bis STV fertig übertragen hat
+    tv_delaymapchange_protect: Manuellen Map-Wechsel verhindern, solange STV noch überträgt und ein wichtiges Ereignis wie round_end noch nicht gezeigt hat
+    tv_record: STV-Aufnahme starten
+    tv_stoprecord: STV-Aufnahme stoppen
+  log_viewer:
+    search: Logs durchsuchen...
+    clear_search: Suche leeren
+    delay: "Verzögerung:"
+    highlights_only: Nur Highlights
+    loading: Lädt...
+    no_log_lines: Keine Logzeilen
+    scroll_to_top: Zum Anfang scrollen (Pos1)
+    scroll_to_bottom: Zum Ende scrollen (Ende)
+  log_uploads:
+    create:
+      uploaded: Log auf logs.tf hochgeladen
+    show_log:
+      not_found: Log-Datei nicht gefunden
+    form:
+      log_file: Log-Datei
+      title: Titel
+      map: Map
+      upload: Hochladen
+    index:
+      page_title: Logs
+      heading: Logs, die du auf logs.tf hochladen kannst
+      no_logs: "Keine :("
+      uploads: Uploads
+      no_uploads: Noch keine!
+    log_list:
+      file_name: Dateiname
+      end_time: Endzeit
+      size: Größe
+      actions: Aktionen
+      read_log: Log lesen
+      send_to_logs_tf: An logs.tf senden
+    log_uploads_list:
+      file_name: Dateiname
+      title: Titel
+      map: Map
+      upload_status: Upload-Status
+    new:
+      no_api_key: Du hast deinen logs.tf API-Key noch nicht eingetragen. Du kannst trotzdem Logs auf logs.tf hochladen, sie dort aber nicht verwalten
+      enter_api_key_html: "Wenn du dein Log später bearbeiten oder löschen möchtest, trage deinen logs.tf API-Key %{link} ein"
+      enter_api_key_link: hier
+  javascript:
+    countdown:
+      server_ready: Server bereit
+      remaining: "%{phase} – noch etwa %{time}"
+      almost_done: "%{phase} – fast fertig..."
+      with_total: "%{text} (insgesamt: ~%{time})"
+      phases:
+        creating_vm: VM erstellen
+        starting_container: Container starten
+        waiting_for_ssh: Auf SSH warten
+        installing_game_server: Gameserver installieren
+        sending_configs: Configs senden
+        starting_tf2: TF2 starten
+        changing_map: Map wechseln
+        restarting_server: Server neu starten
+        waiting_for_server: Auf Server warten
+        waiting_for_start: Auf Start warten
+        ending_reservation: Reservierung beenden
+        downloading_logs: Logs herunterladen
+        zipping_files: Dateien zippen
+    virtual_log:
+      line: "Zeile %{number}"
+      match: "Treffer %{number}"
+      line_of: "Zeile %{current} von %{total}"
+      match_of: "Treffer %{current} von %{total}"
+      no_lines: Keine Zeilen
+      no_matches: Keine Treffer
+      buffered: "%{events} gepuffert | STV %{seconds}s voraus"
+      buffering: "Puffert: %{filled}s / %{delay}s"
+  live:
+    reservation_page:
+      temporary_connect_info: Vorläufige Connect-Infos
+      temporary_sdr_connect_info: Vorläufige SDR-Connect-Infos
+      not_available_yet: Noch nicht verfügbar
+      join_stv: STV beitreten
+      server_address: "Serveradresse:"
+      rcon_password: "RCON-Passwort:"
+      rcon_not_available: RCON gibt es für SDR-Server nicht, nutze !rcon im Chat
+      details: Details
+      edit: Bearbeiten
+      edit_title: Reservierung bearbeiten
+      extend: Verlängern
+      extend_title: Reservierung verlängern
+      extend_confirm: Deine Reservierung wird verlängert, falls möglich
+      end: Beenden
+      end_title: Reservierung beenden
+      end_confirm: Möchtest du deine Reservierung wirklich beenden?
+      end_confirm_players:
+        one: "Möchtest du deine Reservierung wirklich beenden? Um %{time} war noch %{count} Spieler auf dem Server"
+        other: "Möchtest du deine Reservierung wirklich beenden? Um %{time} waren noch %{count} Spieler auf dem Server"
+      join: Beitreten
+      cancel: Abbrechen
+      cancel_title: Reservierung abbrechen
+      logs_tf_upload_title: Match-Logs auf logs.tf hochladen
+      logs_tf_search_title: Auf logs.tf suchen
+      demos_tf_search_title: Auf demos.tf suchen
+      zip_file: Zip-Datei
+      zip_file_title: Zip mit den Logs und Demos des Matches herunterladen
+      cloud_download: Cloud-Download
+      cloud_download_title: Zip-Datei aus dem Cloud-Speicher anfordern
+      no_zip: Keine Zip-Datei
+      zip_preparing: "Wird vorbereitet... %{progress}%"
+      zip_error_no_zipfile: "Fehler: Keine Zip-Datei im Cloud-Speicher gefunden."
+      zip_error_not_found: "Fehler: Datei im Cloud-Speicher nicht gefunden."
+      zip_error_download: "Fehler: Beim Herunterladen ist etwas schiefgelaufen."
+      copy: Kopieren
+      copied: Kopiert!
+      copy_title: In die Zwischenablage kopieren
+      name: Name
+      player: Spieler
+      unknown: Unbekannt
+      unknown_player: Unbekannter Spieler
+      class: Klasse
+      kills: Kills
+      assists: Assists
+      deaths: Tode
+      damage_per_minute: Schaden pro Minute
+      damage_taken_per_minute: Erlittener Schaden pro Minute
+      heals_received: Erhaltene Heilung
+      kills_assists_per_death: Kills + Assists pro Tod
+      kills_per_death: Kills pro Tod
+      country: Land
+      distance: Entfernung
+      distance_short: Entf.
+      ping: Ping
+      loss: Loss

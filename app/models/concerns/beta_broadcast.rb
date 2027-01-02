@@ -24,23 +24,28 @@ module BetaBroadcast
   end
 
   def replace(streamables, **rendering)
-    Turbo::StreamsChannel.broadcast_replace_to(*Array(streamables), **rendering)
-    Turbo::StreamsChannel.broadcast_replace_to(*stream(streamables), **with_variant(rendering))
+    broadcast(:broadcast_replace_to, streamables, rendering)
   end
 
   def update(streamables, **rendering)
-    Turbo::StreamsChannel.broadcast_update_to(*Array(streamables), **rendering)
-    Turbo::StreamsChannel.broadcast_update_to(*stream(streamables), **with_variant(rendering))
+    broadcast(:broadcast_update_to, streamables, rendering)
   end
 
   def append(streamables, **rendering)
-    Turbo::StreamsChannel.broadcast_append_to(*Array(streamables), **rendering)
-    Turbo::StreamsChannel.broadcast_append_to(*stream(streamables), **with_variant(rendering))
+    broadcast(:broadcast_append_to, streamables, rendering)
   end
 
   def prepend(streamables, **rendering)
-    Turbo::StreamsChannel.broadcast_prepend_to(*Array(streamables), **rendering)
-    Turbo::StreamsChannel.broadcast_prepend_to(*stream(streamables), **with_variant(rendering))
+    broadcast(:broadcast_prepend_to, streamables, rendering)
+  end
+
+  # Always in the region's default language, also when the broadcast comes from a
+  # visitor's request in another one. The browser translates the live_t strings.
+  def broadcast(action, streamables, rendering)
+    I18n.with_locale(I18n.default_locale) do
+      Turbo::StreamsChannel.public_send(action, *Array(streamables), **rendering)
+      Turbo::StreamsChannel.public_send(action, *stream(streamables), **with_variant(rendering))
+    end
   end
 
   # Render the v2 variant of a partial.

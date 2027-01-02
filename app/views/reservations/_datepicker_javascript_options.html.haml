@@ -1,5 +1,23 @@
+- if Locales.translated?
+  :ruby
+    day_names = t("date.day_names")
+    short_day_names = t("date.abbr_day_names")
+    picker_language = {
+      days: day_names + day_names.first(1),
+      daysShort: short_day_names + short_day_names.first(1),
+      daysMin: short_day_names + short_day_names.first(1),
+      months: t("date.month_names").compact,
+      monthsShort: t("date.abbr_month_names").compact,
+      meridiem: [],
+      suffix: [],
+      today: t(".today"),
+      weekStart: 1
+    }
+  :javascript
+    $.fn.datetimepicker.dates['#{Locales.current}'] = #{picker_language.to_json};
 :javascript
   var datepicker_options = {
+    language: '#{Locales.current}',
     autoclose: true,
     minuteStep: 1,
     startView: 1,

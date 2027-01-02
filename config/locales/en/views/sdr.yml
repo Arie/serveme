@@ -1,0 +1,35 @@
+en:
+  sdr:
+    index:
+      title: SDR IP:Port
+      heading: Find SDR IP:Port
+      on_vpn: We think you are on a VPN.
+      only_page: This is the only page you can visit while using a VPN.
+      access: 'SDR Access:'
+      eligible: You can use SDR
+      not_eligible: You are not allowed to use SDR
+      pass_one: 'Pass at least one:'
+      logged_in:
+        title: Logged in with real IP recently
+        explanation: Visited %{site} with a non-VPN IP in the past week
+      played:
+        title: Played with real IP recently
+        explanation: Connected to a server with a non-VPN IP in the past week
+      longtime:
+        title: Longtime player
+        explanation: First played with a non-VPN IP more than 1 year ago
+        first_game: "(your first game: %{time} ago)"
+        no_games: "(no games found)"
+      qualify:
+        title: 'How to qualify:'
+        explanation: Visit this page or play on %{site} servers using your normal internet connection (no VPN) at least once per week.
+      login:
+        title: 'Note:'
+        explanation: You must be logged in to see if you are eligible for SDR access. Please log in to continue.
+      ip_port: Normal IP:port or connect string
+      submit: Get SDR IP:Port
+      invalid_format: 'Invalid format. Please enter server address in format: domain:port or ip:port'
+      server_not_found: Server not found
+      no_sdr_ip: No SDR IP available for this server
+      result: 'SDR IP:Port:'
+    banned: 'You have been banned: %{reason}'

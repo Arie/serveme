@@ -1,4 +1,5 @@
 import { Controller } from "@hotwired/stimulus"
+import { t } from "i18n"
 
 export default class extends Controller {
   static values = { region: String, texture: String }
@@ -143,9 +144,9 @@ export default class extends Controller {
       const regionName = group.servers[0]?.region ? this.getRegionDisplayName(group.servers[0].region) : ''
       const regionPrefix = regionName ? `[${regionName}] ` : ''
 
-      const label = group.servers.length > 1
-        ? `${regionPrefix}${locationLabel} - ${activeServers}/${totalServers} servers in use (${group.totalPlayers} players)`
-        : `${regionPrefix}${group.servers[0].name} (${group.servers[0].location}) - ${group.totalPlayers > 0 ? 'In use' : 'Available'} (${group.totalPlayers} players)`
+      const label = regionPrefix + (group.servers.length > 1
+        ? t("globe.servers_in_use", { location: locationLabel, active: activeServers, total: totalServers, players: group.totalPlayers })
+        : t(group.totalPlayers > 0 ? "globe.server_in_use" : "globe.server_available", { server: group.servers[0].name, location: group.servers[0].location, players: group.totalPlayers }))
 
       return {
         lat: group.lat,
@@ -201,9 +202,7 @@ export default class extends Controller {
           loss: player.loss,
           minutes_connected: player.minutes_connected,
           distance: distance,
-          label: player.city_name
-            ? `${player.city_name}, ${player.country_name || 'Unknown'}: ${player.ping}ms (${player.loss}% loss)`
-            : `${player.country_name || 'Unknown'}: ${player.ping}ms (${player.loss}% loss)`
+          label: t("globe.player_connection", { place: this.placeName(player), ping: player.ping, loss: player.loss })
         }
 
         newArcs.push(arc)
@@ -270,32 +269,37 @@ export default class extends Controller {
     const qualityEmoji = arc.loss >= 10 || arc.ping >= 150 ? '🔴' :
                         arc.loss >= 5 || arc.ping >= 100 ? '🟡' : '🟢'
 
-    const connectionTime = arc.minutes_connected ? `${arc.minutes_connected} min` : 'Just connected'
+    const connectionTime = arc.minutes_connected ? `${arc.minutes_connected} min` : t("globe.just_connected")
 
     // Localize distance based on region
     const distanceStr = this.formatDistance(arc.distance || 0)
 
     return `
       <div style="font-family: monospace; padding: 8px; min-width: 250px;">
-        <strong style="color: #4CAF50;">Player → Server Connection</strong><br/>
+        <strong style="color: #4CAF50;">${t("globe.tooltip_heading")}</strong><br/>
         <hr style="margin: 4px 0; opacity: 0.3;"/>
 
-        <strong>📍 Player:</strong><br/>
-        ${arc.playerCity || arc.playerCountry || 'Unknown'}<br/>
+        <strong>📍 ${t("globe.player")}</strong><br/>
+        ${arc.playerCity || arc.playerCountry || t("globe.unknown")}<br/>
 
-        <strong>🖥️ Server:</strong><br/>
+        <strong>🖥️ ${t("globe.server")}</strong><br/>
         ${arc.serverName}<br/>
         ${arc.serverLocation}<br/>
 
         <hr style="margin: 4px 0; opacity: 0.3;"/>
 
-        <strong>📊 Connection:</strong><br/>
-        ${qualityEmoji} Ping: ${arc.ping}ms<br/>
-        ${qualityEmoji} Loss: ${arc.loss}%<br/>
-        ⏱️ Time: ${connectionTime}<br/>
-        📏 Distance: ${distanceStr}
+        <strong>📊 ${t("globe.connection")}</strong><br/>
+        ${qualityEmoji} ${t("globe.ping")} ${arc.ping}ms<br/>
+        ${qualityEmoji} ${t("globe.loss")} ${arc.loss}%<br/>
+        ⏱️ ${t("globe.time")} ${connectionTime}<br/>
+        📏 ${t("globe.distance")} ${distanceStr}
       </div>
     `
+  }
+
+  placeName({ city_name, country_name }) {
+    const country = country_name || t("globe.unknown")
+    return city_name ? `${city_name}, ${country}` : country
   }
 
   formatDistance(distanceKm) {
@@ -381,9 +385,7 @@ export default class extends Controller {
           loss: player.loss,
           minutes_connected: player.minutes_connected,
           distance: distance,
-          label: player.city_name
-            ? `${player.city_name}, ${player.country_name || 'Unknown'}: ${player.ping}ms (${player.loss}% loss)`
-            : `${player.country_name || 'Unknown'}: ${player.ping}ms (${player.loss}% loss)`
+          label: t("globe.player_connection", { place: this.placeName(player), ping: player.ping, loss: player.loss })
         }
 
         newArcs.push(arc)
@@ -516,7 +518,7 @@ export default class extends Controller {
             <span style="color: ${region.color}; font-size: 1.2em;">●</span> ${region.displayName}
           </small>
           <span class="small">
-            ${stats.players} players - ${stats.activeServers}/${stats.totalServers} servers
+            ${t("globe.region_totals", { players: stats.players, active: stats.activeServers, total: stats.totalServers })}
           </span>
         </div>
       `
@@ -668,9 +670,7 @@ export default class extends Controller {
         loss: 0,
         minutes_connected: 0,
         distance: distance,
-        label: playerData.city_name
-          ? `${playerData.city_name}, ${playerData.country_name || 'Unknown'}: Connecting...`
-          : `${playerData.country_name || 'Unknown'}: Connecting...`
+        label: t("globe.player_connecting", { place: this.placeName(playerData) })
       }
 
       this.pendingArcUpdates.set(arcKey, {

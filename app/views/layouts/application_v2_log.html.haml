@@ -1,12 +1,13 @@
 !!!
-%html
+%html{lang: I18n.locale}
   %head
-    - subtitle = content_for(:title) || "free TF2 server reservations"
+    - subtitle = content_for(:title) || t("layouts.application.title")
     %title #{SITE_HOST} - #{subtitle}
     = stylesheet_link_tag v2_stylesheet_href, skip_pipeline: true, media: "all", data: { turbo_track: "reload" }
     = stylesheet_link_tag "v2_log", media: "all", data: { turbo_track: "reload" }
     = stylesheet_link_tag "v2_extras", media: "all", data: { turbo_track: "reload" }
     = content_for(:stripe)
+    = render "shared/javascript_translations"
     = javascript_importmap_tags("application")
     = javascript_include_tag "serveme"
     = csrf_meta_tags
@@ -14,7 +15,7 @@
     %meta{name: "time-zone", content: Time.zone.tzinfo.identifier}
     = render "shared/analytics"
     %meta{name: "viewport", content: "width=device-width, initial-scale=1.0, shrink-to-fit=no"}
-    %meta{name: "description", content: "Free TF2 servers, ready for action in 60 seconds!"}
+    %meta{name: "description", content: t("layouts.application.description")}
     = content_for(:head)
   %body.bg-page.text-ink.font-sans.antialiased
     = render "shared/navigation"

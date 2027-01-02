@@ -2,12 +2,12 @@
   = simple_form_for(map_upload, html: { class: "form" }, data: { turbo: false, action: "submit->map-upload#handleSubmit" }) do |f|
     .v2-dropzone{data: { action: "click->map-upload#openFileDialog dragover->map-upload#dragover dragleave->map-upload#dragleave drop->map-upload#drop", "map-upload-target": "dropzone" }}
       %i{class: "fa fa-cloud-upload text-[1.75rem]"}
-      .mt-2{data: { "map-upload-target": "fileName" }} Drag a .bsp file here, or click to browse
-      %div{class: "text-faint text-[0.8125rem] mt-1"} .bsp only, up to 500&nbsp;MB
+      .mt-2{data: { "map-upload-target": "fileName" }}= t(".drop_file")
+      %div{class: "text-faint text-[0.8125rem] mt-1"}= t(".limits")
     = f.file_field :file, class: "hidden", data: { "map-upload-target": "fileInput", action: "change->map-upload#fileSelected" }
     = f.error :file, class: "text-danger mt-2"
     %button.v2-btn.v2-btn-primary.mt-3{type: :submit, data: { 'map-upload-target': "submitButton" }}
-      Upload
+      = t(".upload")
 
   .upload-progress.mt-3.d-none{data: { 'map-upload-target': "progressContainer" }}
     .progress.w-100.upload-progress-bar

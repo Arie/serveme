@@ -1,0 +1,25 @@
+de:
+  pages:
+    credits:
+      title: Credits
+      heading: Credits
+      intro: Diese Leute haben zu diesem Projekt beigetragen, danke!
+      who: Wer
+      what: Was
+      logo: Logo
+      plugin_html: 'Plugin: %{link}'
+      service_html: 'Dienst: %{link}'
+      servers: Server
+      server: Server
+      install_guide: Installationsanleitung korrigiert, diverse Pull Requests
+      suggestions:
+        extended_logs: 'Vorschlag: Ausführlichere Logs'
+        zipped_logs: 'Vorschlag: Logs und Demos als Zip-Datei'
+        private_server: 'Vorschlag: Ein Server, den nur bestimmte Leute reservieren können'
+        connect_url: 'Vorschlag: steam://-Connect-Link nach dem Erstellen einer Reservierung'
+        end_reminder: 'Vorschlag: Nutzer daran erinnern, ihre Reservierungen zu beenden'
+        auto_end: 'Vorschlag: Reservierungen automatisch beenden, wenn der Server 30 Minuten leer ist'
+        logs_tf_upload: 'Vorschlag: Upload zu logs.tf'
+        disable_stv: 'Vorschlag: STV für TF2Lobby-Spiele deaktivieren'
+        edit_reservations: 'Vorschlag: Reservierungen bearbeiten können'
+        end_warning: 'Vorschlag: Warnung beim Beenden einer Reservierung, wenn noch Spieler auf dem Server sind'

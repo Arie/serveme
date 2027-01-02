@@ -2,10 +2,10 @@
   %table.v2-table
     %thead
       %tr
-        %th Server
-        %th From
-        %th Until
-        %th Actions
+        %th= t(".server")
+        %th= t(".reserved_from")
+        %th= t(".reserved_until")
+        %th= t(".actions")
     %tbody
       - users_reservations.each do |reservation|
         - reservation = reservation.decorate

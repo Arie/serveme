@@ -1347,6 +1347,51 @@ class User
     def latitude_will_change!; end
 
     sig { returns(T.nilable(::String)) }
+    def locale; end
+
+    sig { params(value: T.nilable(::String)).returns(T.nilable(::String)) }
+    def locale=(value); end
+
+    sig { returns(T::Boolean) }
+    def locale?; end
+
+    sig { returns(T.nilable(::String)) }
+    def locale_before_last_save; end
+
+    sig { returns(T.untyped) }
+    def locale_before_type_cast; end
+
+    sig { returns(T::Boolean) }
+    def locale_came_from_user?; end
+
+    sig { returns(T.nilable([T.nilable(::String), T.nilable(::String)])) }
+    def locale_change; end
+
+    sig { returns(T.nilable([T.nilable(::String), T.nilable(::String)])) }
+    def locale_change_to_be_saved; end
+
+    sig { params(from: T.untyped, to: T.untyped).returns(T::Boolean) }
+    def locale_changed?(from: T.unsafe(nil), to: T.unsafe(nil)); end
+
+    sig { returns(T.nilable(::String)) }
+    def locale_in_database; end
+
+    sig { returns(T.nilable([T.nilable(::String), T.nilable(::String)])) }
+    def locale_previous_change; end
+
+    sig { params(from: T.untyped, to: T.untyped).returns(T::Boolean) }
+    def locale_previously_changed?(from: T.unsafe(nil), to: T.unsafe(nil)); end
+
+    sig { returns(T.nilable(::String)) }
+    def locale_previously_was; end
+
+    sig { returns(T.nilable(::String)) }
+    def locale_was; end
+
+    sig { void }
+    def locale_will_change!; end
+
+    sig { returns(T.nilable(::String)) }
     def logs_tf_api_key; end
 
     sig { params(value: T.nilable(::String)).returns(T.nilable(::String)) }
@@ -1839,6 +1884,9 @@ class User
     def restore_latitude!; end
 
     sig { void }
+    def restore_locale!; end
+
+    sig { void }
     def restore_logs_tf_api_key!; end
 
     sig { void }
@@ -1966,6 +2014,12 @@ class User
 
     sig { params(from: T.untyped, to: T.untyped).returns(T::Boolean) }
     def saved_change_to_latitude?(from: T.unsafe(nil), to: T.unsafe(nil)); end
+
+    sig { returns(T.nilable([T.nilable(::String), T.nilable(::String)])) }
+    def saved_change_to_locale; end
+
+    sig { params(from: T.untyped, to: T.untyped).returns(T::Boolean) }
+    def saved_change_to_locale?(from: T.unsafe(nil), to: T.unsafe(nil)); end
 
     sig { returns(T.nilable([T.nilable(::String), T.nilable(::String)])) }
     def saved_change_to_logs_tf_api_key; end
@@ -2323,6 +2377,9 @@ class User
 
     sig { params(from: T.untyped, to: T.untyped).returns(T::Boolean) }
     def will_save_change_to_latitude?(from: T.unsafe(nil), to: T.unsafe(nil)); end
+
+    sig { params(from: T.untyped, to: T.untyped).returns(T::Boolean) }
+    def will_save_change_to_locale?(from: T.unsafe(nil), to: T.unsafe(nil)); end
 
     sig { params(from: T.untyped, to: T.untyped).returns(T::Boolean) }
     def will_save_change_to_logs_tf_api_key?(from: T.unsafe(nil), to: T.unsafe(nil)); end

@@ -1,0 +1,11 @@
+de:
+  pages:
+    ai:
+      title: KI-Assistent
+      heading: KI-Assistent im Spiel
+      intro: Mit dem neuen Befehl !ai bekommst du direkt im Spiel Hilfe zu Gameplay, Configs und Serververwaltung.
+      get_creative: 'Sei kreativ! Die KI versteht ganz normale Sprache, du kannst also um alles Mögliche bitten. Hier ein paar Beispiele für den Anfang:'
+      game_setup: Spiel vorbereiten
+      bot_management: Bots verwalten
+      fun_stuff: Spaß und Quatsch
+      server_info: Server-Infos

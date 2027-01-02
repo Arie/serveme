@@ -1,13 +1,10 @@
 
-%h2 Welcome to this #{SITE_HOST} server
+%h2= t(".welcome", site: SITE_HOST)
 
 - if current_user && reservation.user == current_user
   = turbo_stream_from @reservation
 - else
-  %p
-    If this is your reservation,
-    = link_to "log in", "/users/auth/steam", method: :post
-    for additional information and controls
+  %p= t(".log_in_html", link: link_to(t(".log_in_link"), "/users/auth/steam", method: :post))
 
 
 .row
@@ -15,81 +12,80 @@
 
     %table.table.table-hover.table-bordered.table-striped
       %tr
-        %td Reserved by
+        %td= t(".reserved_by")
         %td
           = link_to(reservation.user.nickname, reservation.user.steam_profile_url, target: "_blank")
 
       - if current_user && reservation.user == current_user
         %tr
-          %td Status
+          %td= t("reservations.show.status")
           %td
             = render "status"
 
         %tr
-          %td Actions
+          %td= t("reservations.show.actions")
           %td= render "actions"
 
       %tr
-        %td Time remaining
+        %td= t(".time_remaining")
         %td
           #countdown
 
       %tr
-        %td Connect info
+        %td= t("reservations.show.connect_info")
         %td
           %div{id: "reservation_connect_info_#{reservation.id}"}
             - if reservation&.server&.sdr? && preliminary_sdr?(reservation)
-              Temporary connect info
+              = live_t("reservation_page.temporary_connect_info")
               %br
 
-            = render "shared/copy_button", button_text: "Copy connect", copy_button_id: "connect_string", copy_text: reservation.connect_string
+            = render "shared/copy_button", button_text: t(".copy_connect"), copy_button_id: "connect_string", copy_text: reservation.connect_string
 
       %tr
-        %td
-          SDR connect info
+        %td= t("reservations.show.sdr_connect_info")
         %td
           %div{id: "reservation_sdr_connect_info_#{reservation.id}"}
             - if preliminary_sdr?(reservation)
-              Temporary SDR connect info
+              = live_t("reservation_page.temporary_sdr_connect_info")
               %br
 
-            = render "shared/copy_button", button_text: "Copy SDR connect", copy_button_id: "sdr_connect_string", copy_text: reservation.sdr_connect_string
+            = render "shared/copy_button", button_text: t(".copy_sdr_connect"), copy_button_id: "sdr_connect_string", copy_text: reservation.sdr_connect_string
 
       %tr
-        %td STV connect info
+        %td= t("reservations.show.stv_connect_info")
         %td
           %div{id: "reservation_stv_connect_info_#{reservation.id}"}
-            = render "shared/copy_button", button_text: "Copy STV connect", copy_button_id: "stv_connect_string", copy_text: reservation.stv_connect_string
+            = render "shared/copy_button", button_text: t(".copy_stv_connect"), copy_button_id: "stv_connect_string", copy_text: reservation.stv_connect_string
 
       - if reservation.server_config
         %tr
-          %td Initial server config
+          %td= t(".initial_server_config")
           %td= reservation.server_config
 
       - if reservation.custom_whitelist_id.present?
         %tr
-          %td Initial whitelist
-          %td= link_to("Custom whitelist", "http://whitelist.tf/#{reservation.custom_whitelist_id}")
+          %td= t(".initial_whitelist")
+          %td= link_to(t("reservations.show.custom_whitelist"), "http://whitelist.tf/#{reservation.custom_whitelist_id}")
       - elsif reservation.whitelist
         %tr
-          %td Initial whitelist
+          %td= t(".initial_whitelist")
           %td= reservation.whitelist
 
       - if SiteSetting.show_democheck?
         %tr
-          %td Democheck mode (required for RGL matches)
+          %td= t("reservations.show.democheck_mode")
           - case reservation.democheck_mode
           - when "kick"
-            %td Kick (default)
+            %td= t("reservations.show.democheck_kick")
           - when "warn"
-            %td.text-warning Warn only
+            %td.text-warning= t("reservations.show.democheck_warn")
           - when "disable"
-            %td.text-danger Disabled
+            %td.text-danger= t("reservations.show.democheck_disabled")
 
 - if @current_players.present?
   .row
     .col-md-12
-      %h3 Current Players
+      %h3= t(".current_players")
       %table.table.table-hover.table-bordered.table-striped
         %colgroup
           %col.col-player
@@ -109,12 +105,12 @@
           }
         %thead
           %tr
-            %th Player
-            %th Country
-            %th Distance
-            %th Connected
-            %th Ping
-            %th Loss
+            %th= t(".player")
+            %th= t(".country")
+            %th= t(".distance")
+            %th= t(".connected")
+            %th= t(".ping")
+            %th= t(".loss")
         %tbody
           - @current_players.each do |player_info|
             %tr
@@ -123,7 +119,7 @@
                 - if reservation_player&.steam_uid && reservation_player&.name
                   = link_to(reservation_player.name, "https://steamcommunity.com/profiles/#{reservation_player.steam_uid}", target: "_blank", class: "player-name")
                 - else
-                  %span.player-name= reservation_player&.name || "Unknown Player"
+                  %span.player-name= reservation_player&.name || t(".unknown_player")
               %td
                 - if player_info[:sdr]
                   %span.text-muted SDR
@@ -131,29 +127,29 @@
                   = image_tag("flags/#{player_info[:country_code].downcase}.png", alt: player_info[:country_name], class: "flag", style: "margin-right: 0.5em;")
                   = player_info[:country_name]
                 - else
-                  %span.text-muted Unknown
+                  %span.text-muted= t(".unknown")
               %td
                 - if player_info[:sdr]
                   %span.text-muted SDR
                 - elsif player_info[:distance].present?
                   #{player_info[:distance]} #{@distance_unit}
                 - else
-                  %span.text-muted Unknown
+                  %span.text-muted= t(".unknown")
               %td
                 - if player_info[:player_statistic]&.minutes_connected.present?
-                  #{player_info[:player_statistic].minutes_connected} min
+                  = t(".minutes_connected", minutes: player_info[:player_statistic].minutes_connected)
                 - else
-                  %span.text-muted Unknown
+                  %span.text-muted= t(".unknown")
               %td
                 - if player_info[:player_statistic]&.ping.present?
                   #{player_info[:player_statistic].ping} ms
                 - else
-                  %span.text-muted Unknown
+                  %span.text-muted= t(".unknown")
               %td
                 - if player_info[:player_statistic]&.loss.present?
                   #{player_info[:player_statistic].loss}%
                 - else
-                  %span.text-muted Unknown
+                  %span.text-muted= t(".unknown")
 
 - if current_user && reservation.user == current_user
   .row

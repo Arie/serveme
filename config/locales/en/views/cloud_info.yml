@@ -1,0 +1,52 @@
+en:
+  pages:
+    cloud_info:
+      title: Cloud Servers
+      reservation_page: cloud reservation page
+      status:
+        title: Your Status
+        access: You have access to cloud servers!
+        launch_html: "You can launch on-demand cloud servers from the %{link} or through the \"Cloud server\" option in the reservation menu."
+        disable: Disable cloud servers
+        can_enable: As a Premium user, you can enable cloud servers.
+        enable_hint: Read about cloud servers below, then click the button to enable them on your account.
+        enable: Enable cloud servers
+        premium_only: Cloud servers are available to Premium users.
+        donate_html: "%{link} to become a Premium user and get access to cloud servers."
+        donate_link: Donate
+      what:
+        title: What are Cloud Servers?
+        text: "Cloud servers are on-demand TF2 servers that are provisioned just for you. Instead of sharing a pool of permanent servers, a fresh server is spun up in the cloud when you need it and destroyed when you're done."
+      locations:
+        title: More Locations
+        regions: Servers in regions not covered by permanent servers
+        closest: Choose the location closest to your players
+        new: New locations added regularly
+        available: Available Locations
+      fresh:
+        title: Fresh Every Time
+        instance: A brand new server instance for every reservation
+        destroyed: Server is destroyed when your reservation ends
+        always_available: Available even when all permanent servers are in use
+      on_demand:
+        title: On-Demand
+        created: Servers are created when you need them
+        schedule: Schedule servers in advance
+        provisioning: Provisioning takes about 5 minutes
+        destroyed: Automatically destroyed when done
+      features:
+        title: Same Features
+        rcon: Full RCON access
+        configs: Custom configs and whitelists
+        demos: STV demos and log uploads
+        plugins: Plugin support
+      how:
+        title: How It Works
+        launch_html: "%{action} from the %{link} or the reservation menu"
+        launch_action: Launch a cloud server
+        location_html: "%{action} and configure your server settings"
+        location_action: Pick a location
+        wait_html: "%{action} - your server will be ready in a few minutes"
+        wait_action: Wait for provisioning
+        play_html: "%{action} Connect and enjoy your dedicated server"
+        play_action: Play!

@@ -1,12 +1,7 @@
 - if target_user && target_user != current_user
-  %h2
-    = target_user.nickname
-    - if target_user.nickname&.end_with?("s")
-      ' reservations
-    - else
-      's reservations
+  %h2= t(target_user.nickname&.end_with?("s") ? ".title_of_user_ending_in_s" : ".title_of_user", user: target_user.nickname)
 - else
-  %h2 Your reservations
+  %h2= t(".title")
 
 .row
   .col-md-12

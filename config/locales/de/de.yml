@@ -1,0 +1,36 @@
+de:
+  timeleft:
+    one: "%{count} Minute"
+    other: "%{count} Minuten"
+  user:
+    donator:
+      "true": Ja! :)
+      "false": Nein :(
+  server:
+    available:
+      one: "ein Server verfügbar"
+      other: "%{count} verfügbare Server"
+  simple_form:
+    "yes": Ja
+    "no": Nein
+    required:
+      text: erforderlich
+      mark: "*"
+    error_notification:
+      default_message: "Bitte überprüfe die folgenden Fehler:"
+  devise:
+    failure:
+      already_authenticated: Du bist bereits angemeldet.
+      unauthenticated: Du musst dich zuerst über Steam anmelden.
+      locked: Dein Konto ist gesperrt.
+      invalid: Ungültige Anmeldung.
+      timeout: Deine Sitzung ist abgelaufen, bitte melde dich erneut an.
+      inactive: Dein Konto wurde noch nicht aktiviert.
+    sessions:
+      signed_in: Erfolgreich angemeldet.
+      signed_out: Erfolgreich abgemeldet.
+      user:
+        success: Über Steam angemeldet
+    omniauth_callbacks:
+      success: "Erfolgreich über %{kind} angemeldet."
+      failure: "Anmeldung über %{kind} nicht möglich: „%{reason}“."

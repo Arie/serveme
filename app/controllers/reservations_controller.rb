@@ -13,7 +13,7 @@ class ReservationsController < ApplicationController
 
   def new
     if user_made_two_very_short_reservations_in_last_ten_minutes?
-      flash[:alert] = "You made 2 very short reservations in the last ten minutes, please wait a bit before making another one. If there was a problem with your server, let us know in the comments below"
+      flash[:alert] = t("reservations.flash.too_many_short_reservations")
       redirect_to root_path
     end
     @reservation ||= new_reservation
@@ -37,12 +37,12 @@ class ReservationsController < ApplicationController
       @reservation = current_user.reservations.build(reservation_params.except(:starts_at, :ends_at))
       @servers = Server.active.not_cloud.ordered.includes(:location)
       @docker_hosts = DockerHost.active.ordered
-      flash.now[:alert] = "Invalid date or time entered, please try again."
+      flash.now[:alert] = t("reservations.flash.invalid_time")
       render :new, status: :unprocessable_content
       return
     end
     if SiteSetting.free_server_limit_reached?(current_user, starts_at, ends_at)
-      flash[:alert] = "All free servers are currently in use. Try again later or get premium for more servers."
+      flash[:alert] = t("reservations.flash.all_free_servers_in_use")
       redirect_to new_reservation_path
       return
     end
@@ -56,7 +56,7 @@ class ReservationsController < ApplicationController
 
   def i_am_feeling_lucky
     if SiteSetting.free_server_limit_reached?(current_user, Time.current, 2.hours.from_now)
-      flash[:alert] = "All free servers are currently in use. Try again later or get premium for more servers."
+      flash[:alert] = t("reservations.flash.all_free_servers_in_use")
       redirect_to root_path
       return
     end
@@ -71,7 +71,7 @@ class ReservationsController < ApplicationController
           end
         end
       rescue ActiveRecord::RecordNotUnique, ActiveRecord::ExclusionViolation
-        @reservation.errors.add(:server_id, "already booked in the selected timeframe")
+        @reservation.errors.add(:server_id, :already_booked)
       end
       if @reservation.persisted?
         reservation_saved
@@ -110,7 +110,7 @@ class ReservationsController < ApplicationController
 
   def update
     if reservation.past?
-      flash[:alert] = "Reservation has expired, can't update it anymore"
+      flash[:alert] = t("reservations.flash.expired")
       redirect_to root_path
     else
       update_reservation
@@ -119,9 +119,9 @@ class ReservationsController < ApplicationController
 
   def extend_reservation
     if reservation.extend!
-      flash[:notice] = "Reservation extended to #{I18n.l(reservation.ends_at, format: :datepicker)}"
+      flash[:notice] = t("reservations.flash.extended", time: I18n.l(reservation.ends_at, format: :datepicker))
     else
-      flash[:alert] = "Could not extend, conflicting reservation"
+      flash[:alert] = t("reservations.flash.could_not_extend")
     end
     redirect_to stored_location_for(:user) || root_path
   end
@@ -143,7 +143,7 @@ class ReservationsController < ApplicationController
       redirect_to root_path
       return
     elsif reservation.just_started? && reservation.provisioned?
-      flash[:alert] = "Your reservation was started in the last 2 minutes. Please give the server some time to start before ending your reservation"
+      flash[:alert] = t("reservations.flash.just_started")
     else
       end_reservation
     end
@@ -338,13 +338,13 @@ class ReservationsController < ApplicationController
     case rcon_command
     when "extend", "!extend"
       if reservation.extend!
-        "Reservation extended to #{I18n.l(reservation.ends_at, format: :datepicker)}"
+        t("reservations.flash.extended", time: I18n.l(reservation.ends_at, format: :datepicker))
       else
-        "Could not extend, conflicting reservation"
+        t("reservations.flash.could_not_extend")
       end
     when "end", "!end"
       end_reservation
-      "Ending reservation"
+      t("reservations.flash.ending")
     else
       reservation.server.rcon_exec(rcon_command, allow_blocked: current_user&.admin? || current_user&.streamer?).to_s
     end
@@ -377,7 +377,7 @@ class ReservationsController < ApplicationController
   end
 
   def unlucky_response
-    flash[:alert] = "You're not very lucky, no server is available for the timerange #{@reservation.human_timerange} :("
+    flash[:alert] = t("reservations.flash.unlucky_timerange", timerange: @reservation.human_timerange)
     redirect_to root_path
   end
 
@@ -391,7 +391,7 @@ class ReservationsController < ApplicationController
           end
         end
       rescue ActiveRecord::RecordNotUnique, ActiveRecord::ExclusionViolation
-        @reservation.errors.add(:server_id, "already booked in the selected timeframe")
+        @reservation.errors.add(:server_id, :already_booked)
       end
     end
     if @reservation.persisted?
@@ -413,10 +413,10 @@ class ReservationsController < ApplicationController
       reservation_params: reservation_params
     )
     @reservation = creator.create!
-    flash[:notice] = "Server is being provisioned. This usually takes about 1 minute."
+    flash[:notice] = t("reservations.flash.provisioning")
     redirect_to reservation_path(@reservation)
   rescue ActiveRecord::RecordNotFound
-    flash[:alert] = "This location is not available."
+    flash[:alert] = t("reservations.flash.location_unavailable")
     redirect_to new_reservation_path
   rescue DockerHostReservationCreator::CapacityError => e
     flash[:alert] = e.message
@@ -437,10 +437,10 @@ class ReservationsController < ApplicationController
       reservation_params: lucky.docker_host_reservation_params
     )
     @reservation = creator.create!
-    flash[:notice] = "Reservation created on #{@reservation.server_name}. The server is being configured, give it a minute to start.".html_safe
+    flash[:notice] = t("reservations.flash.created_on_docker_host", server: @reservation.server_name)
     redirect_to reservation_path(@reservation)
   rescue DockerHostReservationCreator::CapacityError, DockerHostReservationCreator::ValidationError
-    flash[:alert] = "You're not very lucky, no server is available right now :("
+    flash[:alert] = t("reservations.flash.unlucky_now")
     redirect_to root_path
   end
 
@@ -448,7 +448,7 @@ class ReservationsController < ApplicationController
     if @reservation.now?
       @reservation.update_attribute(:start_instantly, true)
       @reservation.start_reservation
-      flash[:notice] = "Reservation created for #{@reservation.server_name}. The server is now being configured, give it a minute to start".html_safe
+      flash[:notice] = t("reservations.flash.created", server: @reservation.server_name)
     end
     redirect_to reservation_path(@reservation)
   end
@@ -482,7 +482,7 @@ class ReservationsController < ApplicationController
       turbo_stream.replace(
         dom_id(@reservation, :zip_prepare_button_form),
         partial: "reservations/zip_download_progress",
-        locals: { reservation: @reservation, progress: 0, message: "Preparing... 0%" }
+        locals: { reservation: @reservation, progress: 0 }
       ),
       turbo_stream.append_all(
         "body",

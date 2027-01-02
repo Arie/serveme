@@ -1,0 +1,199 @@
+en:
+  layouts:
+    application:
+      title: free TF2 server reservations
+      description: Free TF2 servers, ready for action in 60 seconds!
+      skip_to_content: Skip to content
+      switch_back: Beta · switch back
+    maps:
+      title: Map List
+  shared:
+    navigation:
+      toggle: Toggle navigation
+      switch_region: Switch region
+      europe: Europe
+      australia: Australia
+      north_america: North-America
+      asia: Asia
+      reservations: Reservations
+      make_reservation: Make reservation
+      one_click_title: Make a reservation in 1 click
+      one_click_reservation: 1-click reservation
+      cloud_server: Cloud server
+      your_reservations: Your reservations
+      played_in: Reservations you played in
+      recent_reservations: Recent reservations
+      community: Community
+      players: Players
+      servers: Servers
+      player_globe: Player Globe
+      statistics: Statistics
+      faq: FAQ
+      leaderboard: Leaderboard
+      sponsors: Sponsors
+      credits: Credits
+      privacy: Privacy
+      discord_title: serveme.tf on discord
+      discord_alt: Join our Discord server
+      github_title: serveme.tf source code
+      github_alt: Fork me on GitHub
+      maps: Maps
+      upload_map: Upload map
+      browse_maps: Browse maps
+      premium: Premium
+      settings: Settings
+      logout: Logout
+      sign_in: Sign in with Steam
+      login: Login with Steam
+    footer:
+      site: Site
+      brought_by_html: "Serveme.tf is brought to you by %{provider}"
+    nag_message:
+      message:
+        one: "Hi there! You've made %{count} hour worth of reservations so far, have you considered buying premium to keep this service running?"
+        other: "Hi there! You've made %{count} hours worth of reservations so far, have you considered buying premium to keep this service running?"
+    perks:
+      servers:
+        one: An extra server
+        other: "More servers (%{count} premium-only servers)"
+      simultaneous: More than 1 reservation at a time
+      longer: Longer reservations (10h instead of 2h)
+      ahead: Reservations more than 3 hours ahead of time
+      map_uploads: Map uploads
+    point_to_na:
+      message_html: "Howdy! It looks like you're not from Europe, but from %{country}, perhaps you're looking for %{link}?"
+      north_america: North-America
+      countries:
+        US: the United States
+        CA: Canada
+        MX: Mexico
+      visit: "Go to %{site}"
+      confirm: I understand this is the EU site and I want to buy EU premium
+    donation_target:
+      server_bills: Monthly server bills
+    paypal_button:
+      alt: PayPal – The safer, easier way to pay online.
+    tf2_update_banner:
+      message: A TF2 update was just released. Fewer servers than usual may be available while we get them updated.
+    trade_offer:
+      offer_html: "You can also %{link} The current rate is 2 keys per month, but you can also send some items just to say thanks."
+      tradebot: send the tradebot a trade offer.
+      personal: send me a TF2 trade offer.
+  pages:
+    welcome:
+      title: "Welcome to %{site}!"
+      tagline: The easiest way to get a TF2 server
+      get_server: Get server
+      get_server_title: Get a server right now, or make a reservation
+      one_click_server: 1-click-server
+      one_click_title: Make a reservation in 1 click
+      cloud_server: Cloud server
+      cloud_server_title: Launch an on-demand cloud server
+      discord_bot_html: "<strong>New:</strong> %{link}"
+      discord_bot_link: Add our bot to your Discord server
+      intro_html: "%{link} and within a few seconds your server will be ready and yours to use. Feel free to use the server for any kind of match you want."
+      intro_link: Book a server
+      donate_html: "Please %{link} All donations get divided between the server providers based on time played on their servers."
+      donate_link: consider contributing to the operating costs by donating.
+      patreon_html: "You can also %{link} All of ozfortress' Patreon Tiers include au.serveme.tf Premium!"
+      patreon_link: support ozfortress on Patreon to get access to au.serveme.tf Premium.
+      comment_html: "%{link} if you like this service, had a problem or suggestion, I'd really appreciate it!"
+      comment_link: Leave a comment
+      ozfortress_discord_html: "Alternatively, you can reach out in the %{link}"
+      ozfortress_discord_link: ozfortress Discord.
+      discord_html: "Alternatively, you could leave a message on %{link}"
+      discord_link: our Discord
+      recent_reservations: Your most recent reservations
+      no_reservations_html: "You haven't reserved a server yet. %{get_server} lets you pick a time and a location; %{one_click_server} finds you one right now."
+    v2_hero:
+      finding_server: Finding a server…
+      sign_in_title: Sign in to reserve a server
+    v2_availability:
+      available: Servers available
+      free_now: Servers free right now
+      donators: Donators
+    v2_donation:
+      donate: Donate now
+      of_goal: "of %{goal}"
+      covered: This month's bills are covered — thank you. Anything extra goes to next month.
+    v2_proof:
+      server_locations: Server locations
+    site_totals:
+      what: What
+      numbers: The numbers
+      reservations: Total reservations
+      reservation_time: Total reservation time
+      hours:
+        one: "%{count} hour"
+        other: "%{count} hours"
+    top_10_users:
+      who: Who
+      reservation_count: Reservation count
+      premium: Premium?
+    top_10_servers:
+      which: Which
+      reservation_count: Reservation count
+    statistics:
+      page_title: statistics
+      site_statistics: A few site statistics
+      graph: Reservations graph
+      loading_reservations: Loading reservations chart...
+      loading_hours: Loading hours chart...
+      top_10_users: Top 10 users
+      top_10_servers: Top 10 servers
+    chart:
+      reservations: Reservations
+      number_of_reservations: Number of Reservations
+      hours_played: Hours played
+    recent_reservations:
+      page_title: recent reservations
+      title: Recent reservations
+      server: Server
+      reserved_by: Reserved by
+      reserved_from: Reserved from
+      reserved_until: Reserved until
+      actions: Actions
+    server_providers:
+      page_title: server providers
+      title: Server providers
+      intro: These awesome organisations and individuals have contributed gameservers to the reservation system
+      supporters: Community supporters
+      logo: Logo
+      name: Name
+      description: Description
+      location: Location
+      ip: IP
+      fakkelbrigade_html: "FakkelBrigade is a long time supporter of the European TF2 scene, providing free services for clans. Free mumble, free servers and free STV relays. They also host community website %{link} FakkelBrigades provides a number of gameservers."
+      fakkelbrigade_locations: Germany - Falkenstein + Dusseldorf, France - Roubaix, the Netherlands - Rotterdam
+    private_servers:
+      title: Private servers
+      intro: You can rent any serveme.tf server to be your private clanserver. You get both premium status and the option to pick any server as your private server. You can even change which server is exclusively yours
+      differences: "Here's what's different compared to renting a server from an old-fashioned server hoster:"
+      switch: Ability to switch which server is yours
+      zips: Automated logs/demo zips instead of FTP access
+      reserve: "You reserve your server through %{site}"
+      perks: "Getting a private server will also get you all the premium perks, like:"
+      longer: Longer reservations (10h instead of 2h)
+      upload_maps: Ability to upload maps
+      future_reservations: More than 1 future reservation allowed
+      ahead: Allowed to make reservations more than 3 hours in the future
+      how: Here's how it works
+      step_option_html: "Select the private server option %{link}"
+      step_option_link: when buying premium
+      step_payment: Complete your payment
+      step_select_html: "Select your private server %{link}"
+      step_select_link: on the settings page
+      rent: Rent a private server
+    error:
+      title: Error
+      message: Something went wrong while processing your request, we've been notified of this error
+    not_found:
+      title: Page not found
+      message: The page you're looking for could not be found.
+      back: Back to home
+    cloud_info:
+      enabled_notice: Cloud servers are now enabled! You can launch one from the cloud reservation page.
+      disabled_notice: Cloud servers have been disabled.
+    comtress:
+      opted_in_notice: You have opted into Team Comtress servers.
+      opted_out_notice: You have opted out of Team Comtress servers.

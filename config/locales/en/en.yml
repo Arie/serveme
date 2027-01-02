@@ -7,9 +7,6 @@ en:
       "true": Yes! :)
       "false": No :(
   server:
-    were_x_players_left:
-      one: was %{count} player
-      other: were %{count} players
     available:
       one: "a server available"
       other: "%{count} available servers"

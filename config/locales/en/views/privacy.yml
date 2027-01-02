@@ -1,0 +1,83 @@
+en:
+  pages:
+    privacy:
+      title: Privacy Policy
+      updated: "Last updated: 17 October 2026"
+      translation_notice: ""
+      intro: "serveme.tf lets you reserve Team Fortress 2 servers. This page explains what personal data we collect, why, what we do with it, and the rights you have under the EU General Data Protection Regulation (GDPR). It also covers players who join a reserved server without ever logging in to serveme.tf."
+      our_discord: our Discord
+      who:
+        title: Who we are
+        text_html: "serveme.tf is the <strong>data controller</strong> for the personal data described here. You can reach us on %{discord} for any privacy question or request."
+      stored:
+        title: What we store and why
+        data: Data
+        reason: Why we have it
+        steam_account:
+          data_html: "<strong>Steam account</strong> (Steam ID, name, avatar)"
+          reason: To identify you and let you log in and book servers.
+        ip_addresses:
+          data_html: "<strong>IP addresses</strong> (website and game servers)"
+          reason: "Running and securing the service, and as an anti-cheat and league ban-enforcement tool (see below). Connecting to a website or game server always reveals your IP to it, so we can't provide the service without it."
+        location:
+          data_html: "<strong>Approximate location and network</strong> (country/city, ISP, ASN)"
+          reason: "Estimated from your IP address using a GeoIP database. Used to suggest nearby servers and as part of the anti-cheat checks below."
+        anti_cheat:
+          data_html: "<strong>Anti-cheat detections</strong> (StAC)"
+          reason: "Our servers run the StAC anti-cheat plugin. Its detections are stored with your Steam ID and posted to a private admin Discord channel so suspected cheaters can be investigated."
+        reservations:
+          data_html: "<strong>Reservations</strong> (servers booked, times, settings, players who joined)"
+          reason: To provide and manage your bookings.
+        server_activity:
+          data_html: "<strong>Server activity</strong> (in-game chat logs and demos/recordings of your reservations)"
+          reason_html: "So <strong>you</strong> can review and download your matches afterwards, to analyse your team's play, settle in-game disputes, and submit demos as evidence to your league."
+        donations:
+          data: Donations
+          reason: "Payment is handled by PayPal or Stripe. We never see your card details. We only store that a payment was made and which perks it unlocked."
+        discord_link:
+          data_html: "<strong>Discord link</strong> (optional)"
+          reason: To connect your Discord account if you choose to.
+      bans:
+        title: IP addresses and league bans
+        intro: "Cheating and ban evasion are a real problem in competitive TF2. To help fight it:"
+        alts: "We use IP addresses to detect alternate accounts and players evading bans (for example, someone banned for cheating returning on a new Steam account)."
+        reputation: "We check IP addresses against IPQualityScore, a third-party IP reputation service, to spot proxies and VPNs used for ban evasion."
+        leagues_html: "We give trusted representatives of the leagues we work with, <strong>ETF2L, ozfortress, and RGL</strong>, access to this information so they can investigate and enforce their own bans. Access is limited to a tiny, named list per region, usually just one or two people per league."
+        legal_basis: "The legal basis for this is our (and the leagues') legitimate interest in keeping competitive play fair. We do not sell your data or share it with advertisers."
+        accountability_html: "<strong>Accountability:</strong> every search a league admin makes is logged in detail. If you'd like to know whether a league admin has looked up your details, just ask us on %{discord} and we'll check the logs for you. We do not tolerate misuse of this feature, and access is removed from anyone who abuses it."
+      rcon:
+        title: Other players and RCON
+        password_html: "When you book a server you get its <strong>RCON</strong> (admin) password, and you can pass it to others. Anyone who has RCON on a server can run admin commands, and that includes commands that show the IP addresses of players currently connected."
+        ip_visible_html: "This means that <strong>if you play in someone else's reservation, the person holding RCON can potentially see your IP address.</strong> We can't prevent this; it's how game servers work. If you don't trust whoever controls a reservation with that information, don't play in it."
+      logs_tf:
+        title: Match logs on logs.tf
+        text_html: "After a match the server normally uploads the match log (scores, player names, Steam IDs, and in-game stats) automatically to %{logs_tf}, a public third-party stats site. This is how you and others can view detailed match statistics afterwards. Because logs.tf is public, anyone with the link can see those stats. logs.tf is run by a third party under their own terms and privacy policy."
+      pickups:
+        title: Pickup and PUG services (live logs)
+        text: "Some TF2 services, such as TF2Center and other pickup/PUG sites, book servers through our API or are given the server's RCON, and have the server stream its live log to them while the match is played. These live log lines can include player IP addresses and Steam IDs."
+      casters:
+        title: Casters and streamers
+        text: "Some matches are cast (streamed) by community casters. Trusted members of our streamer group can look up the connection details (such as the SourceTV/STV info) of matches they want to cast, so they can spectate and broadcast them. Access is limited to a small number of approved casters per casting organisation."
+      retention:
+        title: How long we keep things
+        demos_html: "<strong>Demos, logs, and chat</strong> are kept <strong>indefinitely</strong> in our own storage so they stay available to you and for anti-cheat purposes. The logs and demos we make available for you to download have player IP addresses scrubbed out."
+        account_html: "<strong>Account, reservation, and IP data</strong> is kept as long as your account exists or as long as it remains useful for anti-cheat and ban enforcement."
+      errors:
+        title: Error reporting
+        text_html: "When something breaks, an error report is sent to <strong>Sentry</strong> so we can fix it. These reports can include your IP address, Steam ID, the page you were on, and your browser details."
+      ai:
+        title: In-game AI commands
+        text_html: "If someone in a reservation uses the in-game AI assistant, their request and the server's current player list (names and Steam IDs, with IP addresses removed) are sent to <strong>OpenAI</strong> to work out which server commands to run."
+      processing:
+        title: Where your data is processed
+        text_html: "Each region (EU, NA, AU, SEA) runs its own local servers and storage. Long-term storage of demos and logs is in the EU. We use <strong>Cloudflare</strong> in front of the website to protect against DDoS attacks and abuse; it processes your IP address and connection details to do this. Some sub-processors (e.g. Steam, PayPal, Stripe, Discord, Cloudflare, Sentry, IPQualityScore, OpenAI, logs.tf) may process data outside the EU under their own safeguards."
+      rights:
+        title: Your rights
+        list: "You can ask us to show you the data we hold about you, correct it, delete it, or limit what we do with it. You can object to processing, ask for a copy of your data, and withdraw any consent (like the Discord link) at any time. You can also complain to your country's data protection authority."
+        contact_html: "To do any of this, message us on %{discord}. Some data, like IP history tied to a ban, may be kept anyway where we have a strong reason to prevent ban evasion."
+      cookies:
+        title: Cookies
+        text: "We use cookies only to keep you logged in and to remember your preferences. No advertising or third-party tracking cookies."
+      changes:
+        title: Changes
+        text: If we change this policy we'll update the date at the top.

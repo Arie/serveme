@@ -1,0 +1,83 @@
+de:
+  pages:
+    privacy:
+      title: Datenschutzerklärung
+      updated: "Zuletzt aktualisiert: 17. Oktober 2026"
+      translation_notice: "Dies ist eine Übersetzung; maßgeblich ist die englische Fassung."
+      intro: "Mit serveme.tf kannst du Team-Fortress-2-Server reservieren. Auf dieser Seite erklären wir, welche personenbezogenen Daten wir erheben, warum, was wir damit machen und welche Rechte du nach der Datenschutz-Grundverordnung (DSGVO) der EU hast. Sie gilt auch für Spieler, die einem reservierten Server beitreten, ohne sich je bei serveme.tf angemeldet zu haben."
+      our_discord: unserem Discord
+      who:
+        title: Wer wir sind
+        text_html: "serveme.tf ist der <strong>Verantwortliche</strong> für die hier beschriebenen personenbezogenen Daten. Bei allen Fragen und Anliegen zum Datenschutz erreichst du uns auf %{discord}."
+      stored:
+        title: Was wir speichern und warum
+        data: Daten
+        reason: Warum wir sie haben
+        steam_account:
+          data_html: "<strong>Steam-Account</strong> (Steam-ID, Name, Avatar)"
+          reason: "Um dich zu identifizieren und damit du dich anmelden und Server reservieren kannst."
+        ip_addresses:
+          data_html: "<strong>IP-Adressen</strong> (Website und Gameserver)"
+          reason: "Für den Betrieb und die Sicherheit des Dienstes sowie als Mittel gegen Cheater und zur Durchsetzung von Liga-Bans (siehe unten). Wenn du dich mit einer Website oder einem Gameserver verbindest, wird deine IP dort immer sichtbar. Ohne sie können wir den Dienst also nicht anbieten."
+        location:
+          data_html: "<strong>Ungefährer Standort und Netzwerk</strong> (Land/Stadt, Internetanbieter, ASN)"
+          reason: "Anhand deiner IP-Adresse mit einer GeoIP-Datenbank geschätzt. Wird verwendet, um dir Server in der Nähe vorzuschlagen, und als Teil der unten beschriebenen Anti-Cheat-Prüfungen."
+        anti_cheat:
+          data_html: "<strong>Anti-Cheat-Erkennungen</strong> (StAC)"
+          reason: "Auf unseren Servern läuft das Anti-Cheat-Plugin StAC. Seine Erkennungen werden zusammen mit deiner Steam-ID gespeichert und in einem privaten Discord-Kanal für Admins gepostet, damit mutmaßliche Cheater überprüft werden können."
+        reservations:
+          data_html: "<strong>Reservierungen</strong> (reservierte Server, Zeiten, Einstellungen, beigetretene Spieler)"
+          reason: Um deine Reservierungen bereitzustellen und zu verwalten.
+        server_activity:
+          data_html: "<strong>Serveraktivität</strong> (Chatlogs aus dem Spiel und Demos/Aufzeichnungen deiner Reservierungen)"
+          reason_html: "Damit <strong>du</strong> deine Matches hinterher ansehen und herunterladen kannst, um das Spiel deines Teams zu analysieren, Streitigkeiten aus dem Spiel zu klären und Demos als Beweis bei deiner Liga einzureichen."
+        donations:
+          data: Spenden
+          reason: "Die Zahlung wird von PayPal oder Stripe abgewickelt. Wir sehen deine Kartendaten nie. Wir speichern nur, dass eine Zahlung erfolgt ist und welche Vorteile sie freigeschaltet hat."
+        discord_link:
+          data_html: "<strong>Discord-Verknüpfung</strong> (optional)"
+          reason: Um deinen Discord-Account zu verknüpfen, wenn du das möchtest.
+      bans:
+        title: IP-Adressen und Liga-Bans
+        intro: "Cheaten und das Umgehen von Bans sind im kompetitiven TF2 ein echtes Problem. Um dagegen vorzugehen:"
+        alts: "Wir verwenden IP-Adressen, um Zweitaccounts und Spieler zu erkennen, die Bans umgehen (zum Beispiel, wenn jemand nach einem Ban wegen Cheatens mit einem neuen Steam-Account zurückkommt)."
+        reputation: "Wir gleichen IP-Adressen mit IPQualityScore ab, einem externen Dienst für IP-Reputation, um Proxys und VPNs zu erkennen, die zum Umgehen von Bans genutzt werden."
+        leagues_html: "Wir geben vertrauenswürdigen Vertretern der Ligen, mit denen wir zusammenarbeiten, <strong>ETF2L, ozfortress und RGL</strong>, Zugriff auf diese Informationen, damit sie ihre eigenen Bans untersuchen und durchsetzen können. Der Zugriff ist pro Region auf eine winzige, namentlich festgelegte Liste beschränkt, in der Regel nur ein oder zwei Personen pro Liga."
+        legal_basis: "Die Rechtsgrundlage dafür ist unser berechtigtes Interesse (und das der Ligen) an einem fairen Wettbewerb. Wir verkaufen deine Daten nicht und geben sie nicht an Werbetreibende weiter."
+        accountability_html: "<strong>Rechenschaft:</strong> Jede Suche eines Liga-Admins wird detailliert protokolliert. Wenn du wissen möchtest, ob ein Liga-Admin deine Daten abgefragt hat, frag uns einfach auf %{discord}, und wir sehen für dich in den Protokollen nach. Wir dulden keinen Missbrauch dieser Funktion, und wer sie missbraucht, verliert den Zugriff."
+      rcon:
+        title: Andere Spieler und RCON
+        password_html: "Wenn du einen Server reservierst, bekommst du sein <strong>RCON</strong>-Passwort (Admin-Passwort) und kannst es an andere weitergeben. Wer RCON auf einem Server hat, kann Admin-Befehle ausführen, und dazu gehören auch Befehle, die die IP-Adressen der gerade verbundenen Spieler anzeigen."
+        ip_visible_html: "Das bedeutet: <strong>Wenn du in der Reservierung von jemand anderem spielst, kann die Person mit RCON möglicherweise deine IP-Adresse sehen.</strong> Wir können das nicht verhindern; so funktionieren Gameserver nun mal. Wenn du der Person, die eine Reservierung kontrolliert, diese Information nicht anvertrauen willst, spiel dort nicht mit."
+      logs_tf:
+        title: Match-Logs auf logs.tf
+        text_html: "Nach einem Match lädt der Server das Match-Log (Punktestände, Spielernamen, Steam-IDs und Statistiken aus dem Spiel) normalerweise automatisch auf %{logs_tf} hoch, eine öffentliche Statistik-Website eines Drittanbieters. So können du und andere danach detaillierte Match-Statistiken ansehen. Da logs.tf öffentlich ist, kann jeder mit dem Link diese Statistiken sehen. logs.tf wird von einem Dritten mit eigenen Nutzungsbedingungen und eigener Datenschutzerklärung betrieben."
+      pickups:
+        title: Pickup- und PUG-Dienste (Live-Logs)
+        text: "Einige TF2-Dienste, etwa TF2Center und andere Pickup-/PUG-Seiten, reservieren Server über unsere API oder bekommen das RCON des Servers und lassen sich vom Server während des Matches dessen Live-Log übertragen. Diese Live-Log-Zeilen können IP-Adressen und Steam-IDs von Spielern enthalten."
+      casters:
+        title: Caster und Streamer
+        text: "Einige Matches werden von Castern aus der Community gecastet (gestreamt). Vertrauenswürdige Mitglieder unserer Streamer-Gruppe können die Verbindungsdaten (etwa die SourceTV-/STV-Infos) von Matches abrufen, die sie casten möchten, damit sie zuschauen und übertragen können. Der Zugriff ist auf eine kleine Zahl zugelassener Caster pro Cast-Organisation beschränkt."
+      retention:
+        title: Speicherdauer
+        demos_html: "<strong>Demos, Logs und Chat</strong> werden <strong>unbegrenzt</strong> in unserem eigenen Speicher aufbewahrt, damit sie für dich und für Anti-Cheat-Zwecke verfügbar bleiben. Aus den Logs und Demos, die wir dir zum Herunterladen bereitstellen, sind die IP-Adressen der Spieler entfernt."
+        account_html: "<strong>Account-, Reservierungs- und IP-Daten</strong> werden aufbewahrt, solange dein Account existiert oder solange sie für Anti-Cheat und die Durchsetzung von Bans nützlich sind."
+      errors:
+        title: Fehlerberichte
+        text_html: "Wenn etwas kaputtgeht, wird ein Fehlerbericht an <strong>Sentry</strong> gesendet, damit wir es beheben können. Diese Berichte können deine IP-Adresse, deine Steam-ID, die Seite, auf der du warst, und Angaben zu deinem Browser enthalten."
+      ai:
+        title: KI-Befehle im Spiel
+        text_html: "Wenn jemand in einer Reservierung den KI-Assistenten im Spiel benutzt, werden die Anfrage und die aktuelle Spielerliste des Servers (Namen und Steam-IDs, ohne IP-Adressen) an <strong>OpenAI</strong> gesendet, um zu ermitteln, welche Serverbefehle ausgeführt werden sollen."
+      processing:
+        title: Wo deine Daten verarbeitet werden
+        text_html: "Jede Region (EU, NA, AU, SEA) betreibt ihre eigenen lokalen Server und ihren eigenen Speicher. Demos und Logs werden langfristig in der EU gespeichert. Zum Schutz vor DDoS-Angriffen und Missbrauch setzen wir <strong>Cloudflare</strong> vor der Website ein; dafür verarbeitet Cloudflare deine IP-Adresse und Verbindungsdaten. Einige Unterauftragsverarbeiter (z. B. Steam, PayPal, Stripe, Discord, Cloudflare, Sentry, IPQualityScore, OpenAI, logs.tf) verarbeiten Daten möglicherweise außerhalb der EU unter ihren eigenen Schutzmaßnahmen."
+      rights:
+        title: Deine Rechte
+        list: "Du kannst von uns Auskunft über die Daten verlangen, die wir über dich gespeichert haben, sowie ihre Berichtigung, ihre Löschung oder die Einschränkung ihrer Verarbeitung. Du kannst der Verarbeitung widersprechen, eine Kopie deiner Daten anfordern und jede Einwilligung (etwa die Discord-Verknüpfung) jederzeit widerrufen. Außerdem kannst du dich bei der Datenschutzbehörde deines Landes beschweren."
+        contact_html: "Schreib uns dafür auf %{discord}. Manche Daten, etwa der IP-Verlauf im Zusammenhang mit einem Ban, können trotzdem aufbewahrt werden, wenn wir einen triftigen Grund haben, das Umgehen von Bans zu verhindern."
+      cookies:
+        title: Cookies
+        text: "Wir verwenden Cookies nur, damit du angemeldet bleibst und wir uns deine Einstellungen merken können. Keine Werbe-Cookies und keine Tracking-Cookies von Dritten."
+      changes:
+        title: Änderungen
+        text: "Wenn wir diese Datenschutzerklärung ändern, aktualisieren wir das Datum oben."

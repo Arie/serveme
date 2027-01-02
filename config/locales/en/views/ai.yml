@@ -1,0 +1,11 @@
+en:
+  pages:
+    ai:
+      title: AI Assistant
+      heading: In-game AI Assistant
+      intro: Use the new !ai command in-game to get instant help with gameplay, configs, and server management.
+      get_creative: 'Get creative! The AI understands natural language, so you can ask for anything. Here are some examples to get you started:'
+      game_setup: Game Setup
+      bot_management: Bot Management
+      fun_stuff: Fun Stuff
+      server_info: Server Info

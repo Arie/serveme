@@ -1,3 +1,3 @@
-= link_to reservation.zipfile_url, class: "btn btn-sm btn-info", title: "Download a zip with the logs and demos of the match", data: { controller: "reveal-download" } do
-  Zip file
+= link_to reservation.zipfile_url, class: "btn btn-sm btn-info", title: t("live.reservation_page.zip_file_title"), data: { controller: "reveal-download" }.merge(live_attributes(title: "reservation_page.zip_file_title")) do
+  = live_t("reservation_page.zip_file")
   %i.fa.fa-download

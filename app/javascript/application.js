@@ -10,6 +10,8 @@ import "chart.js"
 
 import "@rails/actiontext"
 
+import { translateLive } from "live_translations"
+
 const cspNonce = () => document.querySelector("meta[name=csp-nonce]")?.content
 
 document.addEventListener("turbo:before-fetch-request", (event) => {
@@ -33,6 +35,7 @@ document.addEventListener("turbo:before-frame-render", (event) => {
 
 // Turbo clones the template of a stream, which loses the nonce it put on the scripts.
 document.addEventListener("turbo:before-stream-render", (event) => {
+  translateLive(event.target.templateElement.content)
   event.target.templateElement.content.querySelectorAll("script").forEach((script) => {
     script.setAttribute("nonce", cspNonce())
   })

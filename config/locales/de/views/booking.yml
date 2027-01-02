@@ -1,0 +1,166 @@
+de:
+  activerecord:
+    attributes:
+      reservation:
+        starts_at: Beginn
+        ends_at: Ende
+        server: Server
+        server_id: Server
+        password: Passwort
+        rcon: RCON
+        first_map: Erste Map
+        enable_plugins: Plugins aktivieren
+        server_config: Server-Config
+        custom_whitelist_id: Eigene Whitelist
+        auto_end: Automatisch beenden
+    errors:
+      models:
+        reservation:
+          invalid_characters: 'enthält ungültige Zeichen, z. B. ;, ", / oder \'
+          overlaps_own_reservation: du hast in diesem Zeitraum schon eine Reservierung
+          attributes:
+            starts_at:
+              already_planned: ohne Donator-Status kannst du nur 1 Reservierung gleichzeitig vorausplanen
+              too_far_in_future: so weit im Voraus kannst du nur als Donator reservieren
+              too_far_in_past: darf nicht mehr als 15 Minuten in der Vergangenheit liegen
+            ends_at:
+              minimum_duration: muss mindestens 30 Minuten nach dem Beginn liegen
+              maximum_duration:
+                one: "du kannst höchstens %{count} Stunde reservieren"
+                other: "du kannst höchstens %{count} Stunden reservieren"
+            server:
+              active_cloud_server: du hast schon einen aktiven Cloud-Server
+              location_full: dieser Standort ist im gewählten Zeitraum voll belegt, bitte probier einen anderen
+              image_updating: ist gerade nicht verfügbar, weil das TF2-Server-Image aktualisiert wird, bitte versuch es in ein paar Minuten nochmal
+            server_id:
+              already_booked: ist im gewählten Zeitraum schon reserviert
+              not_available_for_user: ist für dich nicht verfügbar
+            first_map:
+              unsupported_mode: diesen Modus kannst du auf unseren Servern nicht spielen
+              unknown_map: gibt es nicht
+            custom_whitelist_id:
+              invalid_whitelist: 'ungültige Whitelist: „%{whitelist}“'
+              download_failed: 'die eigene Whitelist konnte nicht heruntergeladen werden: „%{whitelist}“'
+  docker_host_reservation_creator:
+    location_full: Dieser Standort ist im gewählten Zeitraum voll belegt. Bitte wähle einen anderen Server.
+    server_busy: Der Server ist gerade beschäftigt, bitte versuch es nochmal.
+  javascript:
+    reservation:
+      no_matches: Nichts gefunden
+      no_more_servers: "Zwischen %{from} und %{until} sind keine Server mehr verfügbar"
+      democheck_disabled: Democheck ist deaktiviert! Für RGL-Matches ist er Pflicht
+  reservations:
+    flash:
+      too_many_short_reservations: Du hast in den letzten zehn Minuten 2 sehr kurze Reservierungen erstellt, bitte warte ein bisschen, bevor du die nächste erstellst. Falls es ein Problem mit deinem Server gab, sag uns unten in den Kommentaren Bescheid
+      invalid_time: Ungültiges Datum oder ungültige Uhrzeit, bitte versuch es nochmal.
+      all_free_servers_in_use: Alle kostenlosen Server sind gerade belegt. Versuch es später nochmal oder hol dir Premium für mehr Server.
+      expired: Die Reservierung ist abgelaufen und kann nicht mehr geändert werden
+      extended: "Reservierung verlängert bis %{time}"
+      could_not_extend: Verlängern nicht möglich, es gibt schon eine andere Reservierung
+      just_started: Deine Reservierung wurde in den letzten 2 Minuten gestartet. Bitte gib dem Server etwas Zeit zum Starten, bevor du sie beendest
+      ending: Reservierung wird beendet
+      unlucky_timerange: "Du hast nicht viel Glück, für den Zeitraum %{timerange} ist kein Server verfügbar :("
+      unlucky_now: "Du hast nicht viel Glück, gerade ist kein Server verfügbar :("
+      provisioning: Der Server wird bereitgestellt. Das dauert normalerweise etwa 1 Minute.
+      location_unavailable: Dieser Standort ist nicht verfügbar.
+      created: "Reservierung für %{server} erstellt. Der Server wird jetzt konfiguriert, gib ihm eine Minute zum Starten"
+      created_on_docker_host: "Reservierung auf %{server} erstellt. Der Server wird konfiguriert, gib ihm eine Minute zum Starten."
+      updated: "Reservierung %{reservation} aktualisiert"
+      updated_active: "Reservierung %{reservation} aktualisiert, deine Änderungen sind nach einem Mapwechsel aktiv."
+      cancelled: "Reservierung %{reservation} storniert"
+      ended_html: "Reservierung entfernt, der Server wird neu gestartet. Deine STV-Demos und Logs findest du in Kürze <a href='%{url}' target=_blank>hier</a>"
+    edit:
+      active_reservation_warning: Änderungen an einer laufenden Reservierung werden erst nach einem Mapwechsel wirksam
+    form:
+      title: Server reservieren
+      pick_times_html: "Bitte wähle Beginn und Ende mit Bedacht, wir sehen es gern, wenn reservierte Server auch genutzt werden. Alle Zeiten gelten für die Zeitzone: %{time_zone}"
+      all_free_servers_in_use: Alle kostenlosen Server sind gerade belegt.
+      get_premium: Hol dir Premium für mehr Server!
+      no_servers_available: Im gewählten Zeitraum sind für dich keine Server verfügbar.
+      ping: Ping
+      password_placeholder: Das Server-Passwort, um dem Spiel beizutreten
+      rcon_placeholder: Das RCON-Passwort, um den Server zu steuern
+      tv_password_placeholder: Passwort für STV, standardmäßig tv
+      generate_password: Zufälliges Passwort erzeugen
+      enable_demos_tf_hint: STVs zu demos.tf hochladen
+      democheck: Democheck
+      democheck_kick: Kicken
+      democheck_warn: Warnen
+      democheck_disable: Deaktivieren
+      server_config_hint: Wähle eine Liga-Config, die bei jedem Mapstart ausgeführt wird
+      whitelist_type: Item-Whitelist
+      whitelist_from_config: Aus der Config
+      whitelist_league: Liga
+      whitelist_hint: Manche Configs haben eine Standard-Whitelist, aber die kannst du hier überschreiben. 6v6 mit 9v9-Unlocks? Kein Problem!
+      custom_whitelist_hint_html: "Gib die Whitelist-ID oder den Preset-Namen (z. B. etf2l_6v6_s22) von <a href='http://whitelist.tf/configure' target='_blank'>whitelist.tf</a> ein"
+      auto_end_hint: Die Reservierung automatisch beenden, sobald alle den Server verlassen haben
+      save: Speichern
+      server_pings: Server-Pings
+      close: Schließen
+      name: Name
+      location: Standort
+      ip: IP
+      checking: Wird geprüft...
+    donator_nag:
+      premium_available:
+        one: Für Premium-Nutzer ist gerade ein Server verfügbar.
+        other: "Für Premium-Nutzer sind gerade %{count} Server verfügbar."
+      buy_premium: Kauf Premium und leg sofort los!
+    available_servers:
+      servers_available: "Verfügbare Server (%{from} - %{until})"
+      for_you: Für dich
+      servers_in_use: Belegte Server
+      everyone: Alle
+      premium: Premium
+      server_usage: "%{used} / %{total} Server"
+    datepicker_javascript_options:
+      today: Heute
+    your_reservations:
+      title: Deine Reservierungen
+      title_of_user: "Reservierungen von %{user}"
+      title_of_user_ending_in_s: "Reservierungen von %{user}"
+      new_reservation: Neue Reservierung
+    users_reservations:
+      server: Server
+      reserved_from: Reserviert von
+      reserved_until: Reserviert bis
+      actions: Aktionen
+      players:
+        one: "%{count} Spieler"
+        other: "%{count} Spieler"
+    users_games:
+      server: Server
+      reserved_from: Reserviert von
+      reserved_until: Reserviert bis
+      reserved_by: Reserviert durch
+      logs_demos: Logs/Demos
+      upload_to_logs_tf: Die Match-Logs zu logs.tf hochladen
+      search_on_logs_tf: Auf logs.tf suchen
+      search_on_demos_tf: Auf demos.tf suchen
+    played_in:
+      title: Reservierungen, in denen du gespielt hast
+    server_reservations_table:
+      title_html: "Reservierungsübersicht für %{from} - %{until}"
+      click_to_plan: Klick auf einen Balken, um eine Reservierung direkt danach zu planen, oder klick auf einen Servernamen.
+      show_chart: Reservierungsübersicht
+  cloud_reservations:
+    flash:
+      invalid_location: Ungültiger Cloud-Standort.
+      location_full: Dieser Standort ist im gewählten Zeitraum voll belegt. Bitte wähle einen anderen.
+      scheduled: "Der Cloud-Server ist eingeplant. Er startet am %{time}."
+      provisioning: "Der Cloud-Server wird bereitgestellt. Das dauert normalerweise %{time}."
+      server_busy: Der Server ist gerade beschäftigt, bitte versuch es nochmal.
+      premium_only: Cloud-Server gibt es nur für Premium-Nutzer.
+      already_active: Du hast schon einen aktiven Cloud-Server. Bitte beende ihn, bevor du einen neuen startest.
+    provision_time:
+      hetzner: etwa 4 Minuten
+      vultr: etwa 4 Minuten
+      docker: weniger als eine Minute
+      remote_docker: etwa 1 Minute
+    new:
+      title: Cloud-Server starten
+      intro_html: "Cloud-Server werden auf Abruf am Standort deiner Wahl erstellt. Anders als normale Server brauchen sie %{duration} zum Starten. Den Fortschritt siehst du live auf der Reservierungsseite."
+      intro_duration: ein paar Minuten
+      enable_plugins_hint: Plugins aktivieren
+      estimated_startup_time: "Voraussichtliche Startdauer: %{time}"
+      launch: Starten

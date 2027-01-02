@@ -3,11 +3,11 @@
     %table.table.table-hover.table-bordered.table-striped
       %thead
         %tr
-          %th Name
-          %th Map name
-          %th Players
-          %th FPS
-          %th Inactive
+          %th= live_t("servers.name")
+          %th= live_t("servers.map_name")
+          %th= live_t("servers.players")
+          %th= live_t("servers.fps")
+          %th= live_t("servers.inactive")
       %tbody
         - active_servers = servers.order(:name).select { |s| s.recent_server_statistics.any? }
         - inactive_servers = servers.order(:name).select { |s| s.recent_server_statistics.none? }

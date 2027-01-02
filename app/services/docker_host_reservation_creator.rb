@@ -33,7 +33,7 @@ class DockerHostReservationCreator
       ends_at = reservation_params[:ends_at].present? ? Time.zone.parse(reservation_params[:ends_at].to_s) : 2.hours.from_now
 
       if docker_host.full_during?(starts_at, ends_at)
-        raise CapacityError, "This location is at full capacity for the selected time. Please choose another server."
+        raise CapacityError, I18n.t("docker_host_reservation_creator.location_full")
       end
 
       reservation = T.cast(user.reservations.build(reservation_params.except(:server_id)), Reservation)
@@ -55,7 +55,7 @@ class DockerHostReservationCreator
       end
     end
   rescue RemoteLock::Error
-    raise CapacityError, "Server is busy, please try again."
+    raise CapacityError, I18n.t("docker_host_reservation_creator.server_busy")
   end
 
   class CapacityError < StandardError; end

@@ -286,6 +286,9 @@ module GeneratedPathHelpersModule
   def live_stv_path(*args); end
 
   sig { params(args: T.untyped).returns(String) }
+  def locale_path(*args); end
+
+  sig { params(args: T.untyped).returns(String) }
   def log_lines_api_reservation_path(*args); end
 
   sig { params(args: T.untyped).returns(String) }

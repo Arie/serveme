@@ -9,123 +9,127 @@
         .dropdown-menu#serveme-links
           = link_to("https://serveme.tf", class: "dropdown-item") do
             %span{class: [ "flags", "flags-eu" ]}
-            serveme.tf (Europe)
+            serveme.tf (#{t(".europe")})
           = link_to("https://au.serveme.tf", class: "dropdown-item") do
             %span{class: [ "flags", "flags-au" ]}
-            au.serveme.tf (Australia)
+            au.serveme.tf (#{t(".australia")})
           = link_to("https://na.serveme.tf", class: "dropdown-item") do
             %span{class: [ "flags", "flags-us" ]}
-            na.serveme.tf (North-America)
+            na.serveme.tf (#{t(".north_america")})
           = link_to("https://sea.serveme.tf", class: "dropdown-item") do
             %span{class: [ "flags", "flags-sg" ]}
-            sea.serveme.tf (Asia)
+            sea.serveme.tf (#{t(".asia")})
 
-  %button.navbar-toggler{type: "button", data: { "bs-toggle" => "collapse", "bs-target" => "#serveme-navbar" }, "aria-label": "Toggle navigation", "aria-controls": "serveme-navbar", "aria-expanded": "false"}
+  %button.navbar-toggler{type: "button", data: { "bs-toggle" => "collapse", "bs-target" => "#serveme-navbar" }, "aria-label": t(".toggle"), "aria-controls": "serveme-navbar", "aria-expanded": "false"}
     %span.navbar-toggler-icon
 
   .collapse.navbar-collapse#serveme-navbar
     %ul.navbar-nav.mr-auto
       - if current_user
         %li.nav-item.dropdown
-          %a.nav-link.dropdown-toggle{data: { "bs-toggle" => "dropdown" }, href: "#", title: "Reservations"}
+          %a.nav-link.dropdown-toggle{data: { "bs-toggle" => "dropdown" }, href: "#", title: t(".reservations")}
             %i.fa.fa-calendar
-            %span.nav-label Reservations
+            %span.nav-label= t(".reservations")
             %b.caret>
           .dropdown-menu
             = link_to new_reservation_path, class: "dropdown-item" do
               %i.fa.fa-plus
-              Make reservation
-            = link_to i_am_feeling_lucky_reservations_path, method: :post, title: "Make a reservation in 1 click", class: "dropdown-item" do
+              = t(".make_reservation")
+            = link_to i_am_feeling_lucky_reservations_path, method: :post, title: t(".one_click_title"), class: "dropdown-item" do
               %i.fa.fa-magic
-              1-click reservation
+              = t(".one_click_reservation")
             - if current_user.can_use_cloud_servers?
               = link_to current_user.cloud_server_access? ? new_cloud_reservation_path : cloud_info_path, class: "dropdown-item" do
                 %i.fa.fa-cloud
-                Cloud server
+                = t(".cloud_server")
             .dropdown-divider
             = link_to your_reservations_path, class: "dropdown-item" do
               %i.fa.fa-user
-              Your reservations
+              = t(".your_reservations")
             = link_to played_in_path, class: "dropdown-item" do
               %i.fa.fa-child
-              Reservations you played in
+              = t(".played_in")
             = link_to recent_reservations_path, class: "dropdown-item" do
               %i.fa.fa-clock-o
-              Recent reservations
+              = t(".recent_reservations")
 
       %li.dropdown.nav-item
-        %a.dropdown-toggle.nav-link{data: { "bs-toggle" => "dropdown" }, href: "#", title: "Community"}
+        %a.dropdown-toggle.nav-link{data: { "bs-toggle" => "dropdown" }, href: "#", title: t(".community")}
           %i.fa.fa-users
-          %span.nav-label Community
+          %span.nav-label= t(".community")
           %b.caret>
         .dropdown-menu
           - if current_user
             = link_to players_path, class: "dropdown-item" do
               %i.fa.fa-gamepad
-              Players
+              = t(".players")
             = link_to servers_path, class: "dropdown-item" do
               %i.fa.fa-tasks
-              Servers
+              = t(".servers")
             - if (current_admin || current_league_admin || current_streamer) && StvtfToken.enabled?
               = link_to live_stv_path, class: "dropdown-item" do
                 %i.fa.fa-map
                 Live STV
           = link_to players_globe_path, class: "dropdown-item", data: { turbo: false } do
             %i.fa.fa-globe
-            Player Globe
+            = t(".player_globe")
           = link_to statistics_path, class: "dropdown-item", data: { turbo: false } do
             %i.fa.fa-bar-chart-o
-            Statistics
+            = t(".statistics")
 
           = link_to faq_path, class: "dropdown-item" do
             %i.fa.fa-question
-            FAQ
+            = t(".faq")
           .dropdown-divider
           - if current_user
             = link_to leaderboard_donators_path, class: "dropdown-item" do
               %i.fa.fa-trophy
-              Leaderboard
+              = t(".leaderboard")
           = link_to server_providers_path, class: "dropdown-item" do
             %i.fa.fa-handshake-o
-            Sponsors
+            = t(".sponsors")
           = link_to credits_path, class: "dropdown-item" do
             %i.fa.fa-thumbs-up
-            Credits
+            = t(".credits")
           = link_to privacy_path, class: "dropdown-item" do
             %i.fa.fa-shield
-            Privacy
+            = t(".privacy")
           .dropdown-divider
-          = link_to("https://discord.gg/0s38RdItLiCmARMm", title: "serveme.tf on discord", class: "dropdown-item", target: "_blank") do
-            = image_tag "discord.png", alt: "Join our Discord server", class: "nav-icon"
+          = link_to("https://discord.gg/0s38RdItLiCmARMm", title: t(".discord_title"), class: "dropdown-item", target: "_blank") do
+            = image_tag "discord.png", alt: t(".discord_alt"), class: "nav-icon"
             Discord
-          = link_to "https://github.com/Arie/serveme", title: "serveme.tf source code", class: "dropdown-item", target: "_blank" do
-            = image_tag "octocat.png", alt: "Fork me on GitHub", class: "nav-icon"
+          = link_to "https://github.com/Arie/serveme", title: t(".github_title"), class: "dropdown-item", target: "_blank" do
+            = image_tag "octocat.png", alt: t(".github_alt"), class: "nav-icon"
             GitHub
 
       - if current_user && current_user.donator?
         %li.dropdown.nav-item
-          %a.dropdown-toggle.nav-link{data: { "bs-toggle" => "dropdown" }, href: "#", title: "Maps"}
+          %a.dropdown-toggle.nav-link{data: { "bs-toggle" => "dropdown" }, href: "#", title: t(".maps")}
             %i.fa.fa-upload
-            %span.nav-label Maps
+            %span.nav-label= t(".maps")
             %b.caret>
           .dropdown-menu
             = link_to upload_map_path, class: "dropdown-item" do
               %i.fa.fa-plus
-              Upload map
+              = t(".upload_map")
             = link_to maps_path, class: "dropdown-item" do
               %i.fa.fa-list
-              Browse maps
+              = t(".browse_maps")
 
       - if current_user
         %li.nav-item
-          = link_to donate_path, class: "nav-link btn-outline-warning", title: "Premium", data: { turbo: false } do
+          = link_to donate_path, class: "nav-link btn-outline-warning", title: t(".premium"), data: { turbo: false } do
             %i.fa.fa-star
-            %span.nav-label Premium
+            %span.nav-label= t(".premium")
 
         %li.nav-item
-          = link_to settings_path, class: "nav-link", title: "Settings" do
+          = link_to settings_path, class: "nav-link", title: t(".settings") do
             %i.fa.fa-cogs
-            %span.nav-label Settings
+            %span.nav-label= t(".settings")
+
+      - unless current_user
+        - Locales::NAMES.except(Locales.current).each do |code, name|
+          %li.nav-item= link_to name, locale_path(locale: code), data: { turbo_method: :put }, lang: code, class: "nav-link"
 
       - if current_user && current_user.config_admin?
         %li.dropdown.nav-item
@@ -210,18 +214,18 @@
         %li.nav-item.d-md-none
           = link_to users_logout_path, method: :delete, class: "nav-link" do
             %i.fa.fa-sign-out
-            Logout
+            = t(".logout")
       - else
         %li.nav-item.d-md-none
           = link_to "/users/auth/steam", method: :post, class: "nav-link" do
-            = image_tag "sits_small.png", alt: "Sign in with Steam", class: "nav-icon-lg"
-            Login with Steam
+            = image_tag "sits_small.png", alt: t(".sign_in"), class: "nav-icon-lg"
+            = t(".login")
     %ul.nav.navbar-nav.ms-auto.d-none.d-md-flex
       %li.nav-item
-        = link_to("https://discord.gg/0s38RdItLiCmARMm", title: "serveme.tf on discord", class: "discord", target: "_blank") do
-          = image_tag "discord.png", alt: "Join our Discord server", class: "nav-icon-lg"
-        = link_to "https://github.com/Arie/serveme", title: "serveme.tf source code", class: "octocat", target: "_blank" do
-          = image_tag "octocat.png", alt: "Fork me on GitHub", class: "nav-icon-lg"
+        = link_to("https://discord.gg/0s38RdItLiCmARMm", title: t(".discord_title"), class: "discord", target: "_blank") do
+          = image_tag "discord.png", alt: t(".discord_alt"), class: "nav-icon-lg"
+        = link_to "https://github.com/Arie/serveme", title: t(".github_title"), class: "octocat", target: "_blank" do
+          = image_tag "octocat.png", alt: t(".github_alt"), class: "nav-icon-lg"
       %li.nav-item
         .account
           - if current_user
@@ -231,4 +235,4 @@
               %i.fa.fa-sign-out
           - else
             = link_to "/users/auth/steam", method: :post do
-              = image_tag "sits_small.png", alt: "Sign in with Steam"
+              = image_tag "sits_small.png", alt: t(".sign_in")

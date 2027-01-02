@@ -45,7 +45,7 @@ Durable constraints confirmed by the user:
 
 - **The v2 Tailwind track is the committed direction.** The `+v2.haml` templates behind the `ui_v2` gate are where the product is going; the v1 Bootstrap templates are legacy to be retired, not co-designed.
 - **Every change ships in all four regions.** One codebase serves EU/NA/AU/SEA; region switching stays a first-class affordance and nothing may assume a single region.
-- **English only, dark UI only.** Locales are `en`, `en-AU`, `en-SG`, `en-US` — regional variants, not translations. There is no light-mode requirement.
+- **English and German, dark UI only.** `en`, `en-AU`, `en-SG` and `en-US` are regional variants; `de` is a translation, available in every region. The classic (v1) wording is the source text for both designs. Staff pages are English only. There is no light-mode requirement.
 - **Donations and sponsor visibility are load-bearing.** Premium/donate paths, the donation target, and the server-provider/sponsor credits fund the service and must stay prominent.
 
 Technical constraints: Ruby on Rails with Haml views, Hotwire/Turbo, Stimulus, import maps; PostgreSQL and Redis; Sidekiq for background work; deployed with Kamal behind kamal-proxy. Tailwind v4 for v2 is served as a static prebuilt stylesheet from `public/` because sassc-rails cannot parse it. Bootstrap-compat CSS still coexists with the v2 layer.

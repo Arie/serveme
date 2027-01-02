@@ -6,7 +6,7 @@ module Reservations
     def validate(record)
       return unless record.starts_at && record.starts_at < 15.minutes.ago
 
-      record.errors.add(:starts_at, "can't be more than 15 minutes in the past")
+      record.errors.add(:starts_at, :too_far_in_past)
     end
   end
 end

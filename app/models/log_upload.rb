@@ -91,7 +91,7 @@ class LogUpload < ActiveRecord::Base
   def validate_log_file_exists
     return if log_file_and_name_present?
 
-    errors.add(:file_name, "file does not exist")
+    errors.add(:file_name, :does_not_exist)
   end
 
   sig { returns(T::Boolean) }

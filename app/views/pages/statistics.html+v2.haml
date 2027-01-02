@@ -1,30 +1,30 @@
-- content_for(:title) { "statistics" }
+- content_for(:title) { t(".page_title") }
 
 - if current_user
   = render "users/statistics", user: current_user
 
 .my-6
-  %h2.v2-page-title.mb-4 A few site statistics
+  %h2.v2-page-title.mb-4= t(".site_statistics")
   .v2-card
     = render "site_totals"
 
 .my-6
-  %h2.v2-page-title.mb-4 Reservations graph
+  %h2.v2-page-title.mb-4= t(".graph")
 
   = turbo_frame_tag "reservations_chart", src: statistics_chart_path("reservations_per_day"), loading: "lazy" do
     .v2-card.flex.flex-col.items-center.py-8
       .spinner-border.text-accent.mb-2{role: "status"}
-      %span.text-muted Loading reservations chart...
+      %span.text-muted= t(".loading_reservations")
 
   = turbo_frame_tag "hours_chart", src: statistics_chart_path("reserved_hours_per_month"), loading: "lazy" do
     .v2-card.flex.flex-col.items-center.py-8.mt-4
       .spinner-border.text-accent.mb-2{role: "status"}
-      %span.text-muted Loading hours chart...
+      %span.text-muted= t(".loading_hours")
 
 .my-6
-  %h2.v2-page-title.mb-4 Top 10 users
+  %h2.v2-page-title.mb-4= t(".top_10_users")
   = render "top_10_users", top_10_users_hash: @top_10_users_hash
 
 .my-6
-  %h2.v2-page-title.mb-4 Top 10 servers
+  %h2.v2-page-title.mb-4= t(".top_10_servers")
   = render "top_10_servers", top_10_servers_hash: @top_10_servers_hash

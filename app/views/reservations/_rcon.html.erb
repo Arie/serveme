@@ -13,33 +13,33 @@
        data-virtual-log-timestamp-index-value="<%= (@timestamp_index || []).to_json %>">
     <div class="log-controls-bar">
       <div class="log-search-container">
-        <input type="text" class="log-search-input" placeholder="Search logs..." value="<%= @initial_query %>" data-action="input->virtual-log#search" data-virtual-log-target="searchInput">
-        <button type="button" class="log-search-clear" data-action="click->virtual-log#clearSearch" title="Clear search">&times;</button>
+        <input type="text" class="log-search-input" placeholder="<%= t("log_viewer.search") %>" value="<%= @initial_query %>" data-action="input->virtual-log#search" data-virtual-log-target="searchInput">
+        <button type="button" class="log-search-clear" data-action="click->virtual-log#clearSearch" title="<%= t("log_viewer.clear_search") %>">&times;</button>
         <span class="log-search-count" data-virtual-log-target="searchCount"></span>
       </div>
 
       <div class="feed-controls" data-virtual-log-target="feedControls">
         <div class="delay-control">
-          <label class="delay-label">Delay:</label>
+          <label class="delay-label"><%= t("log_viewer.delay") %></label>
           <input type="range" class="delay-slider" min="0" max="90" value="0" data-virtual-log-target="delaySlider" data-action="input->virtual-log#previewDelay change->virtual-log#adjustDelay">
           <span class="delay-display" data-virtual-log-target="delayDisplay">0s</span>
         </div>
 
         <div class="highlight-control">
-          <label class="form-check-label" title="Highlights only">
+          <label class="form-check-label" title="<%= t("log_viewer.highlights_only") %>">
             <input type="checkbox" class="form-check-input" data-virtual-log-target="highlightToggle" data-action="change->virtual-log#toggleHighlightOnly">
             ⭐
           </label>
         </div>
 
-        <span class="buffer-status live" data-virtual-log-target="bufferStatus">0 buffered | 90s ahead of STV</span>
+        <span class="buffer-status live" data-virtual-log-target="bufferStatus"><%= t("javascript.virtual_log.buffered", events: 0, seconds: 90) %></span>
       </div>
     </div>
 
     <div class="log-lines-wrapper">
       <div class="log-loading-overlay" data-virtual-log-target="loadingOverlay">
         <div class="log-load-more-spinner"></div>
-        <span>Loading...</span>
+        <span><%= t("log_viewer.loading") %></span>
       </div>
 
       <div class="virtual-log-viewport" data-virtual-log-target="viewport">
@@ -63,20 +63,20 @@
               <%= simple_form_for(@reservation, url: url_for(controller: "reservations", action: @action || "rcon_command"), html: { class: "rcon-command-inline", autocomplete: "off"}, data: { controller: "suggestions", action: "turbo:submit-end->suggestions#resetForm", suggestions_url_value: rcon_autocomplete_url(reservation_id: @reservation.id), suggestions_debounce_value: "150", suggestions_prevent_default_submission: true }) do |f| %>
                 <div class="suggestions">
                   <%= f.input :query, label: false do %>
-                    <%= text_field_tag :query, nil, placeholder: "RCON command...", class: "form-control rcon-input-inline", autocomplete: "off", autofocus: true, spellcheck: false, data: { action: "keyup->suggestions#fetchResults keydown->suggestions#navigateResults", suggestions_target: "query", command_list_target: "input" } %>
+                    <%= text_field_tag :query, nil, placeholder: t(".command_placeholder"), class: "form-control rcon-input-inline", autocomplete: "off", autofocus: true, spellcheck: false, data: { action: "keyup->suggestions#fetchResults keydown->suggestions#navigateResults", suggestions_target: "query", command_list_target: "input" } %>
                   <% end %>
                   <div data-suggestions-target="results" class="suggestions-results-bottom"></div>
                 </div>
-                <%= submit_tag "Send", name: "commit", class: "btn btn-primary btn-sm", data: { action: "click->suggestions#submitForm" } %>
-                <a href="#" data-action="click->command-list#show" class="rcon-help-link" title="View available commands">?</a>
+                <%= submit_tag t(".send"), name: "commit", class: "btn btn-primary btn-sm", data: { action: "click->suggestions#submitForm" } %>
+                <a href="#" data-action="click->command-list#show" class="rcon-help-link" title="<%= t(".view_commands") %>">?</a>
               <% end %>
               <div data-command-list-target="list" class="command-list-popup command-list-popup-bottom">
                 <div class="command-list-header">
-                  <h6>Available Commands</h6>
-                  <button type="button" class="command-list-close" data-action="click->command-list#hide" aria-label="Close">&times;</button>
+                  <h6><%= t(".available_commands") %></h6>
+                  <button type="button" class="command-list-close" data-action="click->command-list#hide" aria-label="<%= t(".close") %>">&times;</button>
                 </div>
                 <div class="command-list-search">
-                  <input type="text" class="form-control form-control-sm" placeholder="Search commands..."
+                  <input type="text" class="form-control form-control-sm" placeholder="<%= t(".search_commands") %>"
                          data-command-list-target="search"
                          data-action="input->command-list#filterCommands">
                 </div>
@@ -85,10 +85,10 @@
                     <div class="command-item"
                          data-command-list-target="commandItem"
                          data-command-text="<%= cmd[:command] %>"
-                         data-command-desc="<%= cmd[:description] %>">
+                         data-command-desc="<%= rcon_command_description(cmd) %>">
                       <a href="#" class="command-link" data-action="click->command-list#selectCommand" data-command="<%= cmd[:command] %>">
                         <strong class="command-name"><%= cmd[:command] %></strong>
-                        <small class="command-desc"><%= cmd[:description] %></small>
+                        <small class="command-desc"><%= rcon_command_description(cmd) %></small>
                       </a>
                     </div>
                   <% end %>
@@ -98,17 +98,17 @@
           <% end %>
           <div class="log-status-controls">
             <% if @total_lines > 0 %>
-              <button type="button" class="log-nav-btn" data-action="click->virtual-log#scrollToTop" data-virtual-log-target="topBtn" title="Scroll to top (Home)">↑</button>
+              <button type="button" class="log-nav-btn" data-action="click->virtual-log#scrollToTop" data-virtual-log-target="topBtn" title="<%= t("log_viewer.scroll_to_top") %>">↑</button>
             <% end %>
             <span class="log-status-text" data-virtual-log-target="statusText">
               <% if @total_lines == 0 %>
-                No log lines
+                <%= t("log_viewer.no_log_lines") %>
               <% else %>
-                Line <%= @total_lines %> of <%= @total_lines %>
+                <%= t("javascript.virtual_log.line_of", current: @total_lines, total: @total_lines) %>
               <% end %>
             </span>
             <% if @total_lines > 0 %>
-              <button type="button" class="log-nav-btn" data-action="click->virtual-log#scrollToBottom" data-virtual-log-target="bottomBtn" title="Scroll to bottom (End)">↓</button>
+              <button type="button" class="log-nav-btn" data-action="click->virtual-log#scrollToBottom" data-virtual-log-target="bottomBtn" title="<%= t("log_viewer.scroll_to_bottom") %>">↓</button>
             <% end %>
           </div>
         </div>

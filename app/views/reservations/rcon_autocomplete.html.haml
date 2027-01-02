@@ -6,4 +6,4 @@
           %div{data: { suggestion: suggestion[:command], action: "click->suggestions#fillInput" }}
             .command= suggestion[:display_text] || suggestion[:command]
             - if suggestion[:description].present?
-              .description= suggestion[:description]
+              .description= rcon_command_description(suggestion)

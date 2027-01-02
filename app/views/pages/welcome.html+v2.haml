@@ -9,22 +9,18 @@
 
 - if @users_reservations&.any?
   %section.pt-8.pb-7.border-b.border-line
-    %h2.text-base.font-semibold.text-ink.mb-3 Your most recent reservations
+    %h2.text-base.font-semibold.text-ink.mb-3= t(".recent_reservations")
     = render "reservations/users_reservations", users_reservations: @users_reservations
 - elsif current_user
   %section.pt-8.pb-7.border-b.border-line
-    %h2.text-base.font-semibold.text-ink.mb-3 Your reservations
+    %h2.text-base.font-semibold.text-ink.mb-3= t("shared.navigation.your_reservations")
     .v2-card.text-muted
       %p
-        You haven't reserved a server yet.
-        = link_to "Get server", new_reservation_path
-        lets you pick a time and a location;
-        = link_to "1-click server", i_am_feeling_lucky_reservations_path, data: { turbo_method: :post }
-        finds you one right now.
+        = t(".no_reservations_html", get_server: link_to(t(".get_server"), new_reservation_path), one_click_server: link_to(t(".one_click_server"), i_am_feeling_lucky_reservations_path, data: { turbo_method: :post }))
 
 - if @users_games&.any?
   %section.pt-8.pb-7.border-b.border-line
-    %h2.text-base.font-semibold.text-ink.mb-3 Reservations you played in
+    %h2.text-base.font-semibold.text-ink.mb-3= t("shared.navigation.played_in")
     = render "reservations/users_games", users_games: @users_games
 
 - unless current_user

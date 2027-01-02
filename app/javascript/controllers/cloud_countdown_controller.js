@@ -1,4 +1,5 @@
 import { Controller } from "@hotwired/stimulus"
+import { t, translate } from "i18n"
 
 export default class extends Controller {
   static targets = ["bar", "text"]
@@ -17,7 +18,7 @@ export default class extends Controller {
     this.buildBar()
     if (this.completedValue) {
       if (this.hasTextTarget) {
-        this.textTarget.textContent = "Server ready"
+        this.textTarget.textContent = t("countdown.server_ready")
       }
       return
     }
@@ -90,7 +91,7 @@ export default class extends Controller {
       label.style.fontWeight = (this.completedValue || i === currentIdx) ? "bold" : "normal"
 
       const icon = (this.completedValue || i < currentIdx) ? "fa-check" : phase.icon
-      label.innerHTML = `<i class="fa ${icon}"></i> ${phase.label}`
+      label.innerHTML = `<i class="fa ${icon}"></i> ${this.phaseLabel(phase)}`
       el.appendChild(label)
 
       // Right border between segments
@@ -139,17 +140,22 @@ export default class extends Controller {
 
       let phaseText
       if (phaseRemaining > 0) {
-        phaseText = `${currentPhase.label} \u2013 approximately ${this.formatTime(phaseRemaining)} remaining`
+        phaseText = t("countdown.remaining", { phase: this.phaseLabel(currentPhase), time: this.formatTime(phaseRemaining) })
       } else {
-        phaseText = `${currentPhase.label} \u2013 almost done...`
+        phaseText = t("countdown.almost_done", { phase: this.phaseLabel(currentPhase) })
       }
 
       if (totalRemaining > 0 && futureSeconds > 0) {
-        phaseText += ` (total: ~${this.formatTime(totalRemaining)})`
+        phaseText = t("countdown.with_total", { text: phaseText, time: this.formatTime(totalRemaining) })
       }
 
       this.textTarget.textContent = phaseText
     }
+  }
+
+  // By label: providers use the same phase key for different labels
+  phaseLabel(phase) {
+    return translate(`javascript.countdown.phases.${phase.label.toLowerCase().replaceAll(" ", "_")}`) ?? phase.label
   }
 
   formatTime(seconds) {

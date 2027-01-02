@@ -1,9 +1,9 @@
-%span.clip_container.clipboard-btn.v2-btn.v2-btn-outline.v2-btn-sm.cursor-pointer{id: "#{copy_button_id}_container", data: { "clipboard-text" => copy_text }, title: "Copy to clipboard"}
+%span.clip_container.clipboard-btn.v2-btn.v2-btn-outline.v2-btn-sm.cursor-pointer{id: "#{copy_button_id}_container", data: { "clipboard-text" => copy_text, "copied-text" => t("live.reservation_page.copied") }.merge(live_attributes(title: "reservation_page.copy_title", "data-copied-text": "reservation_page.copied")), title: t("live.reservation_page.copy_title")}
   %i.fa.fa-copy{id: "#{copy_button_id}_icon"}
   - if local_assigns[:button_text]
     = button_text
   - else
-    Copy
+    = live_t("reservation_page.copy")
 :javascript
   (function(){
     var btn = document.getElementById("#{copy_button_id}_container");
@@ -14,7 +14,7 @@
       btn.dataset.copying = "1";
       var html = btn.innerHTML;
       btn.classList.add("v2-copied");
-      btn.innerHTML = '<i class="fa fa-check"></i> Copied!';
+      btn.innerHTML = '<i class="fa fa-check"></i> ' + btn.dataset.copiedText;
       setTimeout(function(){
         btn.classList.remove("v2-copied");
         btn.innerHTML = html;

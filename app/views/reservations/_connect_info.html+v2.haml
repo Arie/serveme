@@ -2,7 +2,7 @@
   - connect = reservation.connect_string
   - if connect.present?
     - if reservation&.server&.sdr? && preliminary_sdr?(reservation)
-      %span{class: "text-faint text-[0.8125rem] w-full"} Temporary connect info
+      %span{class: "text-faint text-[0.8125rem] w-full"}= live_t("reservation_page.temporary_connect_info")
     %span.v2-connect= connect
     = render "shared/copy_button", copy_button_id: "connect_string", copy_text: connect
   - elsif reservation.past?
@@ -10,4 +10,4 @@
   - else
     %span.text-faint.inline-flex.items-center.gap-1
       %i.fa.fa-clock-o
-      Not available yet
+      = live_t("reservation_page.not_available_yet")

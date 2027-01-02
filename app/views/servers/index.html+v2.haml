@@ -1,7 +1,7 @@
-- content_for(:title) { "servers" }
+- content_for(:title) { t(".title") }
 .flex.items-center.justify-between.gap-4.my-6
-  %h1.v2-page-title Servers
-  %span{class: "text-faint text-[0.9375rem]"} refreshes every minute
+  %h1.v2-page-title= t(".heading")
+  %span{class: "text-faint text-[0.9375rem]"}= t(".refreshes")
 
 = turbo_stream_from_beta "server-list"
 = render "list", servers: @servers

@@ -1,0 +1,166 @@
+en:
+  activerecord:
+    attributes:
+      reservation:
+        starts_at: Starts at
+        ends_at: Ends at
+        server: Server
+        server_id: Server
+        password: Password
+        rcon: Rcon
+        first_map: First map
+        enable_plugins: Enable plugins
+        server_config: Server config
+        custom_whitelist_id: Custom whitelist
+        auto_end: Auto end
+    errors:
+      models:
+        reservation:
+          invalid_characters: 'Invalid characters, e.g. ;, ", / or \'
+          overlaps_own_reservation: you already have a reservation in this timeframe
+          attributes:
+            starts_at:
+              already_planned: you can only have 1 planned reservation at a time if you're not a donator
+              too_far_in_future: can't be this far in the future for non-donators
+              too_far_in_past: can't be more than 15 minutes in the past
+            ends_at:
+              minimum_duration: needs to be at least 30 minutes after start time
+              maximum_duration:
+                one: "maximum reservation time is %{count} hour"
+                other: "maximum reservation time is %{count} hours"
+            server:
+              active_cloud_server: you already have an active cloud server
+              location_full: this location is at full capacity for the selected time, please try another
+              image_updating: is temporarily unavailable while the TF2 server image updates, please try again in a few minutes
+            server_id:
+              already_booked: already booked in the selected timeframe
+              not_available_for_user: is not available for you
+            first_map:
+              unsupported_mode: you can't play this mode on our servers
+              unknown_map: does not exist
+            custom_whitelist_id:
+              invalid_whitelist: 'invalid whitelist: "%{whitelist}"'
+              download_failed: 'couldn''t download the custom whitelist: "%{whitelist}"'
+  docker_host_reservation_creator:
+    location_full: This location is at full capacity for the selected time. Please choose another server.
+    server_busy: Server is busy, please try again.
+  javascript:
+    reservation:
+      no_matches: No matches found
+      no_more_servers: "No more servers available between %{from} and %{until}"
+      democheck_disabled: Democheck is disabled! It is required for RGL matches
+  reservations:
+    flash:
+      too_many_short_reservations: You made 2 very short reservations in the last ten minutes, please wait a bit before making another one. If there was a problem with your server, let us know in the comments below
+      invalid_time: Invalid date or time entered, please try again.
+      all_free_servers_in_use: All free servers are currently in use. Try again later or get premium for more servers.
+      expired: Reservation has expired, can't update it anymore
+      extended: "Reservation extended to %{time}"
+      could_not_extend: Could not extend, conflicting reservation
+      just_started: Your reservation was started in the last 2 minutes. Please give the server some time to start before ending your reservation
+      ending: Ending reservation
+      unlucky_timerange: "You're not very lucky, no server is available for the timerange %{timerange} :("
+      unlucky_now: "You're not very lucky, no server is available right now :("
+      provisioning: Server is being provisioned. This usually takes about 1 minute.
+      location_unavailable: This location is not available.
+      created: "Reservation created for %{server}. The server is now being configured, give it a minute to start"
+      created_on_docker_host: "Reservation created on %{server}. The server is being configured, give it a minute to start."
+      updated: "Reservation updated for %{reservation}"
+      updated_active: "Reservation updated for %{reservation}, your changes will be active after a mapchange."
+      cancelled: "Reservation for %{reservation} cancelled"
+      ended_html: "Reservation removed, restarting server. Your STV demos and logs will be available <a href='%{url}' target=_blank>here</a> soon"
+    edit:
+      active_reservation_warning: Changes to an active reservation won't take effect until a map change
+    form:
+      title: Book a server
+      pick_times_html: "Please pick your start and end time carefully, we like to see reserved servers be used. All times are in timezone: %{time_zone}"
+      all_free_servers_in_use: All free servers are currently in use.
+      get_premium: Get premium for more servers!
+      no_servers_available: No servers available for you during the selected times.
+      ping: Ping
+      password_placeholder: The server password to join the game
+      rcon_placeholder: The RCON password to control the server
+      tv_password_placeholder: Password for STV, default tv
+      generate_password: Generate random password
+      enable_demos_tf_hint: Enable uploading STVs to demos.tf
+      democheck: Democheck
+      democheck_kick: Kick
+      democheck_warn: Warn
+      democheck_disable: Disable
+      server_config_hint: Specify a league config to run on each map start
+      whitelist_type: Item whitelist
+      whitelist_from_config: From config
+      whitelist_league: League
+      whitelist_hint: Some configs have a default whitelist, but you can still override that here. 6v6 with 9v9 unlocks? No problem!
+      custom_whitelist_hint_html: "Enter the whitelist ID or preset name (e.g. etf2l_6v6_s22) from <a href='http://whitelist.tf/configure' target='_blank'>whitelist.tf</a>"
+      auto_end_hint: Automatically end the reservation once everyone has left the server
+      save: Save
+      server_pings: Server Pings
+      close: Close
+      name: Name
+      location: Location
+      ip: IP
+      checking: Checking...
+    donator_nag:
+      premium_available:
+        one: Premium users have a server available right now.
+        other: "Premium users have %{count} available servers right now."
+      buy_premium: Buy premium and get instant access!
+    available_servers:
+      servers_available: "Servers available (%{from} - %{until})"
+      for_you: For you
+      servers_in_use: Servers in use
+      everyone: Everyone
+      premium: Premium
+      server_usage: "%{used} / %{total} servers"
+    datepicker_javascript_options:
+      today: Today
+    your_reservations:
+      title: Your reservations
+      title_of_user: "%{user}'s reservations"
+      title_of_user_ending_in_s: "%{user}' reservations"
+      new_reservation: New reservation
+    users_reservations:
+      server: Server
+      reserved_from: Reserved from
+      reserved_until: Reserved until
+      actions: Actions
+      players:
+        one: "%{count} player"
+        other: "%{count} players"
+    users_games:
+      server: Server
+      reserved_from: Reserved from
+      reserved_until: Reserved until
+      reserved_by: Reserved by
+      logs_demos: Logs/demos
+      upload_to_logs_tf: Upload the match logs to logs.tf
+      search_on_logs_tf: Search on logs.tf
+      search_on_demos_tf: Search on demos.tf
+    played_in:
+      title: Reservations you played in
+    server_reservations_table:
+      title_html: "Reservation chart for %{from} - %{until}"
+      click_to_plan: Click on a bar to plan a reservation after that one, or click on a server name.
+      show_chart: Reservation chart
+  cloud_reservations:
+    flash:
+      invalid_location: Invalid cloud location.
+      location_full: This location is at full capacity for the selected time. Please choose another.
+      scheduled: "Cloud server is scheduled. Server will start at %{time}."
+      provisioning: "Cloud server is being provisioned. This usually takes %{time}."
+      server_busy: Server is busy, please try again.
+      premium_only: Cloud servers are available to Premium users.
+      already_active: You already have an active cloud server. Please end it before launching another.
+    provision_time:
+      hetzner: about 4 minutes
+      vultr: about 4 minutes
+      docker: less than a minute
+      remote_docker: about 1 minute
+    new:
+      title: Launch Cloud Server
+      intro_html: "Cloud servers are created on-demand in the location of your choice. Unlike regular servers, they take %{duration} to start up. You'll see live progress on the reservation page."
+      intro_duration: a few minutes
+      enable_plugins_hint: Enable plugins
+      estimated_startup_time: "Estimated startup time: %{time}"
+      launch: Launch

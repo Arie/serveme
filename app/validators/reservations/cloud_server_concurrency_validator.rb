@@ -12,7 +12,7 @@ module Reservations
       return unless active
       return if active.id == record.id
 
-      record.errors.add(:server, "you already have an active cloud server")
+      record.errors.add(:server, :active_cloud_server)
     end
   end
 end

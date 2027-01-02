@@ -25,6 +25,8 @@ class User < ActiveRecord::Base
   has_many :map_uploads
   has_one :file_upload_permission, dependent: :destroy
   geocoded_by :current_sign_in_ip
+  validates :locale, inclusion: { in: Locales::NAMES.keys }, allow_nil: true
+  normalizes :locale, with: ->(locale) { locale.presence }
   before_save :geocode, if: :current_sign_in_ip_changed_and_ipv4?
 
   sig { returns(T.nilable(String)) }

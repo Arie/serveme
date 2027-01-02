@@ -6,24 +6,24 @@
   = render "shared/festive_lights"
   %div{class: "mx-auto max-w-[1280px] px-[26px] flex items-center gap-4 h-[60px]"}
     .dropdown.relative
-      %a{href: "#", data: { "bs-toggle" => "dropdown" }, class: "font-display font-bold text-ink tracking-tight inline-flex items-center gap-1.5", title: "Switch region"}
+      %a{href: "#", data: { "bs-toggle" => "dropdown" }, class: "font-display font-bold text-ink tracking-tight inline-flex items-center gap-1.5", title: t(".switch_region")}
         = SITE_HOST
         %span.text-faint.font-normal ▾
       .dropdown-menu
         = link_to "https://serveme.tf", class: "dropdown-item" do
           %span{class: [ "flags", "flags-eu" ]}
-          serveme.tf (Europe)
+          serveme.tf (#{t(".europe")})
         = link_to "https://au.serveme.tf", class: "dropdown-item" do
           %span{class: [ "flags", "flags-au" ]}
-          au.serveme.tf (Australia)
+          au.serveme.tf (#{t(".australia")})
         = link_to "https://na.serveme.tf", class: "dropdown-item" do
           %span{class: [ "flags", "flags-us" ]}
-          na.serveme.tf (North-America)
+          na.serveme.tf (#{t(".north_america")})
         = link_to "https://sea.serveme.tf", class: "dropdown-item" do
           %span{class: [ "flags", "flags-sg" ]}
-          sea.serveme.tf (Asia)
+          sea.serveme.tf (#{t(".asia")})
 
-    %button{type: "button", data: { action: "navbar#toggle" }, "aria-label": "Toggle navigation", class: "md:hidden ml-auto text-muted hover:text-ink"}
+    %button{type: "button", data: { action: "navbar#toggle" }, "aria-label": t(".toggle"), class: "md:hidden ml-auto text-muted hover:text-ink"}
       %span.text-xl ☰
 
     #serveme-navbar-v2{class: "v2-navmenu md:items-center md:gap-1 grow", data: { "navbar-target": "menu" }}
@@ -31,37 +31,37 @@
         - if current_user
           .dropdown.relative
             %a{href: "#", data: { "bs-toggle" => "dropdown" }, class: "px-3 py-2 rounded-btn text-muted hover:text-ink hover:bg-white/5 cursor-pointer inline-flex items-center gap-1.5"}
-              Reservations
+              = t(".reservations")
               %span.text-faint ▾
             .dropdown-menu
-              = link_to "Make reservation", new_reservation_path, class: "dropdown-item"
-              = link_to "1-click reservation", i_am_feeling_lucky_reservations_path, data: { turbo_method: :post }, class: "dropdown-item"
+              = link_to t(".make_reservation"), new_reservation_path, class: "dropdown-item"
+              = link_to t(".one_click_reservation"), i_am_feeling_lucky_reservations_path, data: { turbo_method: :post }, class: "dropdown-item"
               - if current_user.can_use_cloud_servers?
-                = link_to "Cloud server", (current_user.cloud_server_access? ? new_cloud_reservation_path : cloud_info_path), class: "dropdown-item"
+                = link_to t(".cloud_server"), (current_user.cloud_server_access? ? new_cloud_reservation_path : cloud_info_path), class: "dropdown-item"
               .dropdown-divider
-              = link_to "Your reservations", your_reservations_path, class: "dropdown-item"
-              = link_to "Reservations you played in", played_in_path, class: "dropdown-item"
-              = link_to "Recent reservations", recent_reservations_path, class: "dropdown-item"
+              = link_to t(".your_reservations"), your_reservations_path, class: "dropdown-item"
+              = link_to t(".played_in"), played_in_path, class: "dropdown-item"
+              = link_to t(".recent_reservations"), recent_reservations_path, class: "dropdown-item"
 
         .dropdown.relative
           %a{href: "#", data: { "bs-toggle" => "dropdown" }, class: "px-3 py-2 rounded-btn text-muted hover:text-ink hover:bg-white/5 cursor-pointer inline-flex items-center gap-1.5"}
-            Community
+            = t(".community")
             %span.text-faint ▾
           .dropdown-menu
             - if current_user
-              = link_to "Players", players_path, class: "dropdown-item"
-              = link_to "Servers", servers_path, class: "dropdown-item"
+              = link_to t(".players"), players_path, class: "dropdown-item"
+              = link_to t(".servers"), servers_path, class: "dropdown-item"
               - if (current_admin || current_league_admin || current_streamer) && StvtfToken.enabled?
                 = link_to "Live STV", live_stv_path, class: "dropdown-item"
-            = link_to "Player Globe", players_globe_path, class: "dropdown-item", data: { turbo: false }
-            = link_to "Statistics", statistics_path, class: "dropdown-item", data: { turbo: false }
-            = link_to "FAQ", faq_path, class: "dropdown-item"
+            = link_to t(".player_globe"), players_globe_path, class: "dropdown-item", data: { turbo: false }
+            = link_to t(".statistics"), statistics_path, class: "dropdown-item", data: { turbo: false }
+            = link_to t(".faq"), faq_path, class: "dropdown-item"
             .dropdown-divider
             - if current_user
-              = link_to "Leaderboard", leaderboard_donators_path, class: "dropdown-item"
-            = link_to "Sponsors", server_providers_path, class: "dropdown-item"
-            = link_to "Credits", credits_path, class: "dropdown-item"
-            = link_to "Privacy", privacy_path, class: "dropdown-item"
+              = link_to t(".leaderboard"), leaderboard_donators_path, class: "dropdown-item"
+            = link_to t(".sponsors"), server_providers_path, class: "dropdown-item"
+            = link_to t(".credits"), credits_path, class: "dropdown-item"
+            = link_to t(".privacy"), privacy_path, class: "dropdown-item"
             .dropdown-divider
             = link_to "Discord", "https://discord.gg/0s38RdItLiCmARMm", target: "_blank", class: "dropdown-item"
             = link_to "GitHub", "https://github.com/Arie/serveme", target: "_blank", class: "dropdown-item"
@@ -69,16 +69,16 @@
         - if current_user&.donator?
           .dropdown.relative
             %a{href: "#", data: { "bs-toggle" => "dropdown" }, class: "px-3 py-2 rounded-btn text-muted hover:text-ink hover:bg-white/5 cursor-pointer inline-flex items-center gap-1.5"}
-              Maps
+              = t(".maps")
               %span.text-faint ▾
             .dropdown-menu
-              = link_to "Upload map", upload_map_path, class: "dropdown-item"
-              = link_to "Browse maps", maps_path, class: "dropdown-item"
+              = link_to t(".upload_map"), upload_map_path, class: "dropdown-item"
+              = link_to t(".browse_maps"), maps_path, class: "dropdown-item"
 
         - if current_user
-          = link_to donate_path, class: "px-3 py-2 rounded-btn text-gold hover:brightness-110", title: "Premium", data: { turbo: false } do
-            ★ Premium
-          = link_to "Settings", settings_path, class: "px-3 py-2 rounded-btn hover:text-ink hover:bg-white/5"
+          = link_to donate_path, class: "px-3 py-2 rounded-btn text-gold hover:brightness-110", title: t(".premium"), data: { turbo: false } do
+            ★ #{t(".premium")}
+          = link_to t(".settings"), settings_path, class: "px-3 py-2 rounded-btn hover:text-ink hover:bg-white/5"
 
         - if current_user&.config_admin?
           .dropdown.relative
@@ -118,18 +118,20 @@
                 = link_to "Manage Maps", admin_maps_path, class: "dropdown-item"
 
       %div{class: "flex items-center gap-3 md:ml-auto text-[0.9375rem] mt-2 md:mt-0"}
-        = link_to "https://discord.gg/0s38RdItLiCmARMm", target: "_blank", title: "serveme.tf on discord", class: "text-info hover:brightness-110" do
-          = image_tag "discord.png", alt: "Discord", class: "h-5 w-5 inline"
-        = link_to "https://github.com/Arie/serveme", target: "_blank", title: "serveme.tf source code", class: "text-muted hover:text-ink" do
-          = image_tag "octocat.png", alt: "GitHub", class: "h-5 w-5 inline"
+        = link_to "https://discord.gg/0s38RdItLiCmARMm", target: "_blank", title: t(".discord_title"), class: "text-info hover:brightness-110" do
+          = image_tag "discord.png", alt: t(".discord_alt"), class: "h-5 w-5 inline"
+        = link_to "https://github.com/Arie/serveme", target: "_blank", title: t(".github_title"), class: "text-muted hover:text-ink" do
+          = image_tag "octocat.png", alt: t(".github_alt"), class: "h-5 w-5 inline"
         - if current_user
           = link_to settings_path, class: "v2-badge inline-flex items-center gap-1" do
             = current_user.decorate.nickname
-          = link_to users_logout_path, data: { turbo_method: :delete }, title: "Logout", "aria-label": "Logout", class: "text-muted hover:text-ink" do
+          = link_to users_logout_path, data: { turbo_method: :delete }, title: t(".logout"), "aria-label": t(".logout"), class: "text-muted hover:text-ink" do
             %i.fa.fa-sign-out
         - else
+          - Locales::NAMES.except(Locales.current).each do |code, name|
+            = link_to name, locale_path(locale: code), data: { turbo_method: :put }, lang: code, class: "text-muted hover:text-ink"
           -#
             Secondary, not amber: the masthead's "Get server" is the one primary
             action in view, and two ambers in one viewport spends the accent.
           = link_to "/users/auth/steam", method: :post, class: "v2-btn v2-btn-outline v2-btn-sm" do
-            Sign in through Steam
+            = t(".sign_in")

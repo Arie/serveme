@@ -1,13 +1,13 @@
-- content_for(:title) { "server providers" }
+- content_for(:title) { t(".page_title") }
 
-%h2 Server providers
+%h2= t(".title")
 
 .row
   .col-md-12
     %p
-      These awesome organisations and individuals have contributed gameservers to the reservation system
+      = t(".intro")
 
-%h3 Community supporters
+%h3= t(".supporters")
 
 .row
   .col-md-12
@@ -15,11 +15,11 @@
       %table.table.table-hover.table-bordered.table-striped
         %thead
           %tr
-            %th Logo
-            %th Name
-            %th Description
-            %th Location
-            %th IP
+            %th= t(".logo")
+            %th= t(".name")
+            %th= t(".description")
+            %th= t(".location")
+            %th= t(".ip")
 
         %tbody
           %tr
@@ -27,8 +27,6 @@
             %td= link_to("FakkelBrigade", "http://fakkelbrigade.eu",        target: "_blank")
             %td
               %p
-                FakkelBrigade is a long time supporter of the European TF2 scene, providing free services for clans. Free mumble, free servers and free STV relays. They also host community website
-                = link_to("VanillaTF2.", "http://www.vanillatf2.org",       target: "_blank")
-                FakkelBrigades provides a number of gameservers.
-            %td Germany - Falkenstein + Dusseldorf, France - Roubaix, the Netherlands - Rotterdam
+                = t(".fakkelbrigade_html", link: link_to("VanillaTF2.", "http://www.vanillatf2.org", target: "_blank"))
+            %td= t(".fakkelbrigade_locations")
             %td fakkelbrigade.eu, beret.fakkelbrigade.eu, bolus.fakkelbrigade.eu, kroket.fakkelbrigade.eu, orage.fakkelbrigade.eu & wilhelm.fakkelbrigade.eu

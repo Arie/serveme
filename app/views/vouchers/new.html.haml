@@ -1,7 +1,7 @@
 .row
   .col-md-12
     %h2
-      Claim premium code
+      = t(".title")
     - if @voucher.product
       %h3
         #{@voucher.product.name}
@@ -9,7 +9,7 @@
 .row
   .col-md-12
 
-    %p With a premium code you can get premium status, here are the perks:
+    %p= t(".intro")
 
     = render "shared/perks"
 
@@ -21,4 +21,4 @@
       .row.submit-row
         .col-lg-2.offset-lg-3
           %button.btn.btn-warning{type: :submit}
-            Claim
+            = t(".claim")

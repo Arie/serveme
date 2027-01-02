@@ -35,7 +35,7 @@ class LiveMapsController < ApplicationController
   end
 
   def create
-    return redirect_to(live_map_path, alert: "The live map is not available here") unless StvtfToken.enabled?
+    return redirect_to(live_map_path, alert: t("live_maps.unavailable")) unless StvtfToken.enabled?
 
     input = params[:connect].to_s.first(300)
     redirect_to start_url(input) + moment, allow_other_host: true

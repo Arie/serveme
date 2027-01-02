@@ -2,6 +2,6 @@
   .row
     .col-md-12
       %p.alert.alert-warning
-        Changes to an active reservation won't take effect until a map change
+        = t(".active_reservation_warning")
 
 = render "form", reservation: @reservation, servers: @servers, docker_hosts: @docker_hosts

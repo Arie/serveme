@@ -3,13 +3,9 @@
   #server-reservations-table
     .row
       .col-md-12
-        %h3
-          Reservation chart for
-          - starts_at = reservation.starts_at || Time.current
-          #{I18n.l(starts_at, format: :datepicker)}
-          \-
-          #{I18n.l(starts_at + 7.hours, format: :time_without_seconds)}
-        %p.lead Click on a bar to plan a reservation after that one, or click on a server name.
+        - starts_at = reservation.starts_at || Time.current
+        %h3= t(".title_html", from: l(starts_at, format: :datepicker), until: l(starts_at + 7.hours, format: :time_without_seconds))
+        %p.lead= t(".click_to_plan")
     .row
       .col-md-12
         - reservations = {}
@@ -46,7 +42,7 @@
     - if servers.any?
       %button#toggle-reservations-list{class: "btn btn-sm btn-success"}
         %i.fa.fa-align-right
-        Reservation chart
+        = t(".show_chart")
     %button.btn.btn-sm.btn-info{"data-bs-toggle" => "modal", "data-bs-target" => "#pings-modal", type: "button"}
       %i.fa.fa-chart-line
-      Server Pings
+      = t("reservations.form.server_pings")

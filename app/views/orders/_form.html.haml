@@ -6,30 +6,30 @@
     = simple_form_for(order, data: { turbo: false, stripe_key: STRIPE_PUBLISHABLE_KEY, stripe_return_url: stripe_return_orders_url }) do |f|
       .row
         .col-md-12
-          %h5 Product
+          %h5= t(".product")
           = f.input :product_id, collection: products, label_method: :list_name, label: false, include_blank: false, input_html: { id: "order_product_id" }
 
-          %h5 Gift or personal
-          = f.input :gift, as: "radio_buttons", label: "", collection: [ [ "Personal, add premium to my account", false ], [ "Gift, receive a sharable premium code", true ] ], checked: false
+          %h5= t(".gift_or_personal")
+          = f.input :gift, as: "radio_buttons", label: "", collection: [ [ t(".personal"), false ], [ t(".gift"), true ] ], checked: false
 
           = f.input :payer_id, as: :hidden
 
       .row.mt-3.payment-loading
         .col-md-12.text-center
           .spinner-border.text-light{role: "status"}
-          %p.mt-2 Loading payment methods...
+          %p.mt-2= t(".loading")
 
       .payment-methods-wrapper
         .payment-methods-inner
           .row.mt-3.standard-payment-section
             .col-md-12
-              %h5 Payment method
+              %h5= t(".payment_method")
               .payment-method-buttons
                 %button.payment-method-btn.paypal-btn{type: "submit"}
                   = image_tag "paypal-logo.svg", alt: "PayPal", class: "payment-logo"
                 %button.payment-method-btn.card-btn{type: "button"}
-                  = image_tag "card-logo.svg", alt: "Card", class: "payment-logo"
-                  %span Card
+                  = image_tag "card-logo.svg", alt: t(".card"), class: "payment-logo"
+                  %span= t(".card")
 
           .row.credit-card-row.d-none
             .col-md-12
@@ -37,12 +37,12 @@
               .text-danger#stripe-errors
               .mt-3
                 %button.btn.btn-success.submit{type: :submit}
-                  Pay
+                  = t(".pay")
 
           .row.mt-3.express-checkout-divider
             .col-md-12
               .divider.text-center.text-muted
-                %span or use express checkout
+                %span= t(".express_checkout")
 
           .row.mt-3.express-checkout-section
             .col-md-12

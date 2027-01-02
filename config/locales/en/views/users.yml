@@ -1,0 +1,52 @@
+en:
+  activerecord:
+    attributes:
+      user:
+        time_zone: Time zone
+        locale: Language
+  users:
+    edit:
+      page_title: settings
+      title: Your settings
+      automatic_language: Automatic (your browser's language)
+      time_zone_hint: "Auto detection thinks you're in time zone: %{time_zone}"
+      logs_tf_hint_html: "%{link} on the logs.tf website, and enter it here"
+      logs_tf_link: Get or generate your logs.tf API key
+      demos_tf_hint_html: "%{link} on the demos.tf website, and enter it here"
+      demos_tf_link: Get your demos.tf API key
+      api_key: serveme.tf API key
+      save: Save
+      discord_linked_html: "Your Discord account is linked. You can use %{command} commands in Discord."
+      unlink: Unlink
+      unlink_confirm: Are you sure you want to unlink your Discord account?
+      discord_unlinked_html: "Link your Discord account to use %{command} commands in Discord."
+      link_discord: Link Discord
+      your_private_server: Your private server
+      private_server: Private server
+      save_private_server: Save private server
+      premium_codes: Your premium codes
+      buy: Buy
+      code: Code
+      product: Product
+      generated: Generated
+      claimed: Claimed
+      claimed_by: Claimed by
+      no_product: N/A
+    statistics:
+      title: Your stats
+      user_number: "User #"
+      date_joined: Date joined
+      login_count: Login count
+      reservations_made: Reservations made
+      reservation_time: Total reservation time
+      hours:
+        one: "%{count} hour"
+        other: "%{count} hours"
+      logs_uploaded: Logs uploaded
+      premium: Premium
+      premium_until: Premium until
+    update:
+      saved: Settings saved
+    unlink_discord:
+      unlinked: Discord account unlinked
+      not_linked: No Discord account linked

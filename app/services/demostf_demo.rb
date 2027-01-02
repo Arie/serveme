@@ -32,11 +32,11 @@ class DemostfDemo
       f.options.timeout = 5
       f.options.open_timeout = 2
     end.get(id.to_s)
-    raise Error, "demos.tf has no demo #{id}" if response.status == 404
-    raise Error, "demos.tf did not answer about demo #{id}, try again later" unless response.success?
+    raise Error, I18n.t("demostf_demo.errors.not_found", id: id) if response.status == 404
+    raise Error, I18n.t("demostf_demo.errors.no_answer", id: id) unless response.success?
 
     self
   rescue Faraday::Error
-    raise Error, "demos.tf did not answer about demo #{id}, try again later"
+    raise Error, I18n.t("demostf_demo.errors.no_answer", id: id)
   end
 end

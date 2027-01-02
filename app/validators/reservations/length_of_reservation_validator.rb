@@ -7,9 +7,8 @@ module Reservations
       return unless !record.extending && record.duration.round > maximum_reservation_length(record)
 
       duration_in_hours = (maximum_reservation_length(record) / 3600.0).round
-      message = "maximum reservation time is #{duration_in_hours} hours"
 
-      record.errors.add(:ends_at, message)
+      record.errors.add(:ends_at, :maximum_duration, count: duration_in_hours)
     end
 
     private

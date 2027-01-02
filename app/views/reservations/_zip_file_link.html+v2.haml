@@ -1,8 +1,8 @@
 .inline-flex{id: dom_id(reservation, :zip_download_status)}
   - if reservation.younger_than_cleanup_age?
-    = link_to "Zip file", reservation.zipfile_url, title: "Download a zip with the logs and demos of the match", class: "v2-action text-info border-info/40 hover:bg-info/10"
+    = link_to live_t("reservation_page.zip_file"), reservation.zipfile_url, title: t("live.reservation_page.zip_file_title"), data: live_attributes(title: "reservation_page.zip_file_title"), class: "v2-action text-info border-info/40 hover:bg-info/10"
   - elsif reservation.zipfile.attached?
     = form_with(model: reservation, url: prepare_zip_reservation_path(reservation), method: :post, id: dom_id(reservation, :zip_prepare_button_form), class: "inline") do |f|
-      = f.button "Cloud Download", title: "Request zip file download from cloud storage", data: { turbo_submits_with: "..." }, class: "v2-action text-info border-info/40 hover:bg-info/10"
+      = f.button live_t("reservation_page.cloud_download"), title: t("live.reservation_page.cloud_download_title"), data: { turbo_submits_with: "..." }.merge(live_attributes(title: "reservation_page.cloud_download_title")), class: "v2-action text-info border-info/40 hover:bg-info/10"
   - else
-    %span{class: "text-faint text-[0.8125rem]"} No zip
+    %span{class: "text-faint text-[0.8125rem]"}= live_t("reservation_page.no_zip")

@@ -1,65 +1,62 @@
-- content_for(:title) { "settings" }
+- content_for(:title) { t(".page_title") }
 
-%h2 Your settings
+%h2= t(".title")
 = simple_form_for(@user, html: { class: "form-horizontal" }) do |f|
-  = f.input :time_zone, include_blank: true, hint: "Auto detection thinks you're in time zone: #{time_zone_from_cookie}", required: true, input_html: { class: "select2" }, collection: ActiveSupport::TimeZone.all, value_method: lambda { |atz| atz.tzinfo.identifier }, label_method: lambda { |atz| "(UTC#{atz.now.formatted_offset}) #{atz.name}" }
-  - logs_tf_hint = "#{link_to('Get or generate your logs.tf API key', 'http://logs.tf/uploader', target: '_blank')} on the logs.tf website, and enter it here".html_safe
-  - demos_tf_hint = "#{link_to('Get your demos.tf API key', 'https://demos.tf/upload', target: '_blank')} on the demos.tf website, and enter it here".html_safe
-  = f.input :logs_tf_api_key, placeholder: "logs.tf API key", hint: logs_tf_hint, as: "string"
-  = f.input :demos_tf_api_key, placeholder: "demos.tf API key", hint: demos_tf_hint
-  = f.input :api_key, label: "serveme.tf API key", disabled: true, readonly: true, as: "string"
+  = f.input :time_zone, include_blank: true, hint: t(".time_zone_hint", time_zone: time_zone_from_cookie), required: true, input_html: { class: "select2" }, collection: ActiveSupport::TimeZone.all, value_method: lambda { |atz| atz.tzinfo.identifier }, label_method: lambda { |atz| "(UTC#{atz.now.formatted_offset}) #{atz.name}" }
+  = f.input :locale, collection: Locales::NAMES.invert.to_a, include_blank: t(".automatic_language")
+  - logs_tf_hint = t(".logs_tf_hint_html", link: link_to(t(".logs_tf_link"), "http://logs.tf/uploader", target: "_blank"))
+  - demos_tf_hint = t(".demos_tf_hint_html", link: link_to(t(".demos_tf_link"), "https://demos.tf/upload", target: "_blank"))
+  = f.input :logs_tf_api_key, placeholder: User.human_attribute_name(:logs_tf_api_key), hint: logs_tf_hint, as: "string"
+  = f.input :demos_tf_api_key, placeholder: User.human_attribute_name(:demos_tf_api_key), hint: demos_tf_hint
+  = f.input :api_key, label: t(".api_key"), disabled: true, readonly: true, as: "string"
 
   .col-md-offset-2
     %button.btn.btn-primary{type: :submit}
-      Save
+      = t(".save")
 
 %h2.mt-4 Discord
 - if current_user.discord_uid.present?
   %p
-    Your Discord account is linked. You can use
-    %code= discord_command
-    commands in Discord.
-    = button_to "Unlink", unlink_discord_path, method: :delete, class: "btn btn-danger btn-sm", form: { style: "display: inline" }, data: { confirm: "Are you sure you want to unlink your Discord account?" }
+    = t(".discord_linked_html", command: tag.code(discord_command))
+    = button_to t(".unlink"), unlink_discord_path, method: :delete, class: "btn btn-danger btn-sm", form: { style: "display: inline" }, data: { confirm: t(".unlink_confirm") }
 - else
   %p
-    Link your Discord account to use
-    %code= discord_command
-    commands in Discord.
-    = link_to "Link Discord", discord_link_path, class: "btn btn-primary btn-sm"
+    = t(".discord_unlinked_html", command: tag.code(discord_command))
+    = link_to t(".link_discord"), discord_link_path, class: "btn btn-primary btn-sm"
 
 - if current_user.private_server_option?
-  %h2 Your private server
+  %h2= t(".your_private_server")
 
   :javascript
     free_servers = #{ERB::Util.json_escape((Server.active.without_group.ordered + Server.active.member_of_groups(Group.where(id: Group.private_user(current_user).id))).map { |s| { id: s.id, text: s.name, flag: s.location_flag, ip_and_port: "#{s.public_ip}:#{s.public_port}" } }.to_json)};
   = simple_form_for(@private_server, url: url_for(controller: "private_servers", action: "create"), html: { class: "form" }) do |f|
-    = f.input :server_id, label: "Private server", required: true, input_html: { value: (current_user.private_server && current_user.private_server.id) }
+    = f.input :server_id, label: t(".private_server"), required: true, input_html: { value: (current_user.private_server && current_user.private_server.id) }
 
     .col-md-offset-2
       %button.btn.btn-primary{type: :submit}
-        Save private server
+        = t(".save_private_server")
 
 %h2#your-vouchers
-  Your premium codes
-  = link_to "Buy", donate_path(gift: true), class: "btn btn-success", data: { turbo: false }
+  = t(".premium_codes")
+  = link_to t(".buy"), donate_path(gift: true), class: "btn btn-success", data: { turbo: false }
 
 - if @vouchers.any?
 
   %table.table.table-condensed
     %thead
       %tr
-        %th Code
-        %th Product
-        %th Generated
-        %th Claimed
-        %th Claimed by
+        %th= t(".code")
+        %th= t(".product")
+        %th= t(".generated")
+        %th= t(".claimed")
+        %th= t(".claimed_by")
 
     - @vouchers.each do |voucher|
       %tr
         %td
           = link_to voucher.hyphenate, claim_path(code: voucher.hyphenate)
           = render "shared/copy_button", copy_button_id: "voucher_code_#{voucher.id}", copy_text: claim_url(code: voucher.hyphenate)
-        %td= voucher.product&.name || "N/A"
+        %td= voucher.product&.name || t(".no_product")
         %td= I18n.l(voucher.created_at, format: :short)
         %td= I18n.l(voucher.claimed_at, format: :short) if voucher.claimed_at
         %td

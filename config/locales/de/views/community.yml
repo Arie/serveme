@@ -1,0 +1,166 @@
+de:
+  activerecord:
+    attributes:
+      map_upload:
+        file: Datei
+    errors:
+      models:
+        map_upload:
+          attributes:
+            file:
+              not_a_bsp: ist keine Map (.bsp-Datei)
+              unsafe_name: "darf im Namen nur Buchstaben, Zahlen, - _ und . enthalten"
+              game_type_not_allowed: gehört zu einem Spielmodus, der nicht erlaubt ist
+              already_available: ist schon vorhanden
+  servers:
+    index:
+      title: Server
+      heading: Server
+      refreshes: (wird jede Minute aktualisiert)
+  players:
+    index:
+      title: Aktuelle Spieler
+    globe:
+      title: Spieler-Globus
+      heading: Live-Spieler-Globus
+      players: Spieler
+      servers: Server
+      countries: Länder
+      loading: Globus wird geladen...
+  map_uploads:
+    index:
+      heading: Maps
+      upload: Hochladen
+      map_name: Map
+      times_played: Wie oft gespielt
+      first_played: Zuerst gespielt
+      last_played: Zuletzt gespielt
+      download: Herunterladen
+      bytes: "%{size} Bytes"
+    new:
+      heading: Map hochladen
+      bsp_only: Nur .bsp-Dateien
+    form:
+      file_placeholder: Map-Datei, nur .bsp
+      drop_file: Zieh eine .bsp-Datei hierher oder klick, um eine auszuwählen
+      limits: "Nur .bsp, bis zu 500\u00A0MB"
+      upload: Hochladen
+    create:
+      uploaded: Die Map wurde hochgeladen. Es kann ein paar Minuten dauern, bis sie auf allen Servern ist.
+    complete:
+      completed: Erfolgreich hochgeladen
+    errors:
+      missing_filename: Der Dateiname fehlt
+      bsp_only: Nur .bsp-Dateien sind erlaubt
+      invalid_filename: Ungültiger Dateiname
+      map_exists: Diese Map gibt es schon
+      game_type_not_allowed: Dieser Spielmodus ist nicht erlaubt
+      no_upload_url: Die Upload-URL konnte nicht erstellt werden
+      missing_parameters: Es fehlen Parameter
+      key_mismatch: Der Schlüssel passt nicht zum Dateinamen
+      unknown_upload: Unbekannter Upload
+      invalid_map_name: "Ungültiger Map-Name: enthält einen Pfad oder unerlaubte Zeichen"
+      invalid_key: Ungültiger Upload-Schlüssel
+      file_exists: Die Datei ist schon in der Datenbank
+      not_completed: Der Upload konnte nicht abgeschlossen werden
+      too_large: Die Datei ist zu groß
+      not_a_bsp: Das ist keine gültige BSP-Datei
+      not_found: Datei nicht gefunden
+      not_validated: Die Datei konnte nicht überprüft werden
+  pings:
+    index:
+      title: Pings
+      heading: Server-Pings (laufend aktualisiert)
+      name: Name
+      location: Standort
+      ip: IP
+      ping: Ping
+      checking: Wird geprüft...
+  live_maps:
+    unavailable: Die Live-Karte gibt es hier nicht
+    new:
+      title: Live-STV-Karte
+      connect_html: "Schau dir jedes Match von oben an: Füge den SourceTV-Connect-String des Servers ein, zum Beispiel <code>connect 1.2.3.4:27020; password \"tv\"</code> oder seine Adresse und sein Passwort, zum Beispiel <code>1.2.3.4:27020 tv</code>"
+      demo_html: Um eine Demo abzuspielen, füge ihren demos.tf-Link ein, zum Beispiel <code>https://demos.tf/1527264</code>
+      placeholder: connect 1.2.3.4:27020; password "tv" oder ein demos.tf-Link
+      watch: Ansehen
+  stv_connect:
+    errors:
+      unreadable: Füge einen Connect-String oder eine Adresse wie 1.2.3.4:27020 ein
+      bad_port: "%{port} ist kein Port"
+      game_server: "%{address} ist ein Gameserver, und auf %{tv_port} antwortet kein SourceTV"
+      no_answer: "Unter %{address} antwortet kein SourceTV. Ist SourceTV an (tv_enable 1), und ist das der richtige Port?"
+      no_ipv4: "%{host} hat keine IPv4-Adresse"
+      not_public: "%{host} ist keine öffentliche Adresse"
+  demostf_demo:
+    errors:
+      not_found: demos.tf hat keine Demo %{id}
+      no_answer: demos.tf hat zu Demo %{id} nicht geantwortet, versuch es später noch mal
+  live:
+    servers:
+      name: Name
+      map_name: Map
+      players: Spieler
+      fps: FPS
+      inactive: Inaktiv
+      inactive_minutes:
+        one: "%{count} Min."
+        other: "%{count} Min."
+      not_available: k. A.
+      idle: Unbenutzt
+    players:
+      heading: Aktuelle Spieler
+      player_count:
+        one: "%{count} Spieler"
+        other: "%{count} Spieler"
+      view_statistics: Spielerstatistiken ansehen
+      view_server_statistics: Serverstatistiken ansehen
+      view_statistics_for_server: Spielerstatistiken für diesen Server ansehen
+      nobody_active: Gerade spielt niemand auf einem der Server
+      view_reservations: Alle Reservierungen ansehen
+      make_reservation: Reservierung erstellen
+      player: Spieler
+      country: Land
+      distance: Entfernung
+      connected: Verbunden
+      ping: Ping
+      loss: Loss
+      unknown_player: Unbekannter Spieler
+      unknown: Unbekannt
+  javascript:
+    upload:
+      drop_file: Zieh eine .bsp-Datei hierher oder klick, um eine auszuwählen
+      select_file: Bitte wähle eine Datei aus
+      bsp_only: Nur .bsp-Dateien sind erlaubt
+      too_large: Die Datei muss kleiner als 500 MB sein
+      uploaded: Die Map wurde hochgeladen. Es kann ein paar Minuten dauern, bis sie auf allen Servern ist.
+      failed: Hochladen fehlgeschlagen
+      no_upload_url: Es gab keine Upload-URL
+      failed_with_status: Hochladen fehlgeschlagen mit Status %{status}
+      network_error: Netzwerkfehler beim Hochladen
+      not_completed: Der Upload konnte nicht abgeschlossen werden
+      uploading: Wird hochgeladen...
+      upload: Hochladen
+    ping:
+      checking: Wird geprüft...
+      paused: Pausiert (inaktiv)
+      not_responding: Der Server antwortet nicht
+      error: Fehler
+      timeout: Timeout
+    globe:
+      servers_in_use: "%{location} - %{active}/%{total} Server belegt (%{players} Spieler)"
+      server_in_use: "%{server} (%{location}) - Belegt (%{players} Spieler)"
+      server_available: "%{server} (%{location}) - Verfügbar (%{players} Spieler)"
+      unknown: Unbekannt
+      player_connection: "%{place}: %{ping}ms (%{loss}% Loss)"
+      player_connecting: "%{place}: Verbindet..."
+      tooltip_heading: Verbindung Spieler → Server
+      player: "Spieler:"
+      server: "Server:"
+      connection: "Verbindung:"
+      ping: "Ping:"
+      loss: "Loss:"
+      time: "Zeit:"
+      distance: "Entfernung:"
+      just_connected: Gerade erst verbunden
+      region_totals: "%{players} Spieler - %{active}/%{total} Server"

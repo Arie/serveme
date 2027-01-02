@@ -1,38 +1,38 @@
 .row
   .col-md-12
-    %h2 Your stats
+    %h2= t(".title")
     %table.table.table-condensed.table-hover.table-bordered
 
       %tr
-        %td User #
+        %td= t(".user_number")
         %td= user.id
 
       %tr
-        %td Date joined
+        %td= t(".date_joined")
         %td= I18n.l(user.created_at, format: :datepicker)
 
       %tr
-        %td Login count
+        %td= t(".login_count")
         %td= user.sign_in_count
 
       %tr
-        %td Reservations made
+        %td= t(".reservations_made")
         %td= user.has_attribute?(:reservations_count) ? user.reservations_count : user.reservations.count
 
       %tr
-        %td Total reservation time
+        %td= t(".reservation_time")
         - duration = (user.total_reservation_seconds / 3600.0).round
-        %td #{duration} hours
+        %td= t(".hours", count: duration)
 
       %tr
-        %td Logs uploaded
+        %td= t(".logs_uploaded")
         %td= user.log_uploads.where(status: "success").count
 
       %tr
-        %td Premium
+        %td= t(".premium")
         %td= t("user.donator.#{!!user.donator?}")
 
       - if user.donator_until
         %tr
-          %td Premium until
+          %td= t(".premium_until")
           %td= I18n.l(user.donator_until, format: :datepicker)

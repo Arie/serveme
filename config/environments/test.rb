@@ -46,4 +46,6 @@ Serveme::Application.configure do
   config.cache_store = :memory_store, { size: 32.megabytes }
   config.active_storage.service = :local
   config.active_job.queue_adapter = :inline
+
+  config.i18n.raise_on_missing_translations = true
 end

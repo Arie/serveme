@@ -1,4 +1,5 @@
 import { Controller } from "@hotwired/stimulus"
+import { t } from "i18n"
 
 /**
  * Virtual Log Scroller Controller - Simplified
@@ -401,10 +402,8 @@ export default class extends Controller {
     if (this.hasStreamTargetValue && this.tailing) {
       this.updateProgressPosition(100)
       if (this.hasStatusTextTarget) {
-        const label = this.totalMatches !== null ? 'Match' : 'Line'
         const ts = this.timestampForLine(effectiveTotal)
-        const tsPrefix = ts ? `${ts} · ` : ''
-        this.statusTextTarget.textContent = `${tsPrefix}${label} ${effectiveTotal} of ${effectiveTotal}`
+        this.statusTextTarget.textContent = this.positionText(ts, effectiveTotal, effectiveTotal)
       }
       return
     }
@@ -484,7 +483,7 @@ export default class extends Controller {
     const lineNumber = Math.round((percent / 100) * effectiveTotal)
 
     this.progressTooltipTarget.style.left = `${percent}%`
-    this.progressTooltipTarget.textContent = this.timestampForLine(lineNumber) || `Line ${lineNumber}`
+    this.progressTooltipTarget.textContent = this.timestampForLine(lineNumber) || t("virtual_log.line", { number: lineNumber })
   }
 
   // Handle drag start
@@ -515,16 +514,14 @@ export default class extends Controller {
     // Update tooltip and status
     const effectiveTotal = this.getEffectiveTotal()
     const targetIndex = Math.round((percent / 100) * effectiveTotal)
-    const label = this.totalMatches !== null ? 'Match' : 'Line'
     const ts = this.timestampForLine(targetIndex)
 
     if (this.hasProgressTooltipTarget) {
       this.progressTooltipTarget.style.left = `${percent}%`
-      this.progressTooltipTarget.textContent = ts || `${label} ${targetIndex}`
+      this.progressTooltipTarget.textContent = ts || t(this.totalMatches !== null ? "virtual_log.match" : "virtual_log.line", { number: targetIndex })
     }
     if (this.hasStatusTextTarget) {
-      const tsPrefix = ts ? `${ts} · ` : ''
-      this.statusTextTarget.textContent = `${tsPrefix}${label} ${Math.max(1, targetIndex)} of ${effectiveTotal}`
+      this.statusTextTarget.textContent = this.positionText(ts, Math.max(1, targetIndex), effectiveTotal)
     }
 
     // Scroll viewport instantly
@@ -560,7 +557,7 @@ export default class extends Controller {
 
     const effectiveTotal = this.getEffectiveTotal()
     if (effectiveTotal === 0) {
-      this.statusTextTarget.textContent = this.totalMatches !== null ? 'No matches' : 'No lines'
+      this.statusTextTarget.textContent = t(this.totalMatches !== null ? "virtual_log.no_matches" : "virtual_log.no_lines")
       return
     }
 
@@ -582,10 +579,13 @@ export default class extends Controller {
       currentIndex = Math.max(1, Math.min(currentLine + 1, effectiveTotal))
     }
 
-    const label = this.totalMatches !== null ? 'Match' : 'Line'
     const ts = this.timestampForLine(currentIndex)
-    const tsPrefix = ts ? `${ts} · ` : ''
-    this.statusTextTarget.textContent = `${tsPrefix}${label} ${currentIndex} of ${effectiveTotal}`
+    this.statusTextTarget.textContent = this.positionText(ts, currentIndex, effectiveTotal)
+  }
+
+  positionText(timestamp, current, total) {
+    const text = t(this.totalMatches !== null ? "virtual_log.match_of" : "virtual_log.line_of", { current, total })
+    return timestamp ? `${timestamp} · ${text}` : text
   }
 
   // Update search count display
@@ -949,10 +949,8 @@ export default class extends Controller {
 
       // Directly set status text to avoid calculation issues
       if (this.hasStatusTextTarget) {
-        const label = this.totalMatches !== null ? 'Match' : 'Line'
         const ts = this.timestampForLine(effectiveTotal)
-        const tsPrefix = ts ? `${ts} · ` : ''
-        this.statusTextTarget.textContent = `${tsPrefix}${label} ${effectiveTotal} of ${effectiveTotal}`
+        this.statusTextTarget.textContent = this.positionText(ts, effectiveTotal, effectiveTotal)
       }
 
       // Clear flag after a short delay to let any queued scroll events pass
@@ -1220,7 +1218,7 @@ export default class extends Controller {
 
     // Live mode (no delay)
     if (delaySeconds === 0) {
-      this.bufferStatusTarget.textContent = `${count} buffered | ${stvAhead}s ahead of STV`
+      this.bufferStatusTarget.textContent = t("virtual_log.buffered", { events: count, seconds: stvAhead })
       this.bufferStatusTarget.classList.add('live')
       this.bufferStatusTarget.classList.remove('buffering')
       return
@@ -1228,7 +1226,7 @@ export default class extends Controller {
 
     // Once events have started flowing, stay in ready state
     if (this.bufferPrimed) {
-      this.bufferStatusTarget.textContent = `${count} buffered | ${stvAhead}s ahead of STV`
+      this.bufferStatusTarget.textContent = t("virtual_log.buffered", { events: count, seconds: stvAhead })
       this.bufferStatusTarget.classList.add('live')
       this.bufferStatusTarget.classList.remove('buffering')
       return
@@ -1252,14 +1250,14 @@ export default class extends Controller {
     // Check if buffer has filled enough
     if (fillSeconds >= delaySeconds) {
       // Buffer is ready (green)
-      this.bufferStatusTarget.textContent = `${count} buffered | ${stvAhead}s ahead of STV`
+      this.bufferStatusTarget.textContent = t("virtual_log.buffered", { events: count, seconds: stvAhead })
       this.bufferStatusTarget.classList.add('live')
       this.bufferStatusTarget.classList.remove('buffering')
     } else {
       // Still filling buffer (yellow)
       const fillStr = String(fillSeconds).padStart(2, '\u00A0')
       const delayStr = String(delaySeconds).padStart(2, '\u00A0')
-      this.bufferStatusTarget.textContent = `Buffering: ${fillStr}s / ${delayStr}s`
+      this.bufferStatusTarget.textContent = t("virtual_log.buffering", { filled: fillStr, delay: delayStr })
       this.bufferStatusTarget.classList.add('buffering')
       this.bufferStatusTarget.classList.remove('live')
     }

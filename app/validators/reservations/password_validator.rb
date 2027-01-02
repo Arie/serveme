@@ -11,7 +11,7 @@ module Reservations
         value = record.send(field)
         next if value.blank? || value.match?(FORMAT)
 
-        record.errors.add(field, 'Invalid characters, e.g. ;, ", / or \\')
+        record.errors.add(field, :invalid_characters)
       end
     end
   end

@@ -1,15 +1,15 @@
-- content_for(:title) { "logs" }
+- content_for(:title) { t(".page_title") }
 
-%h2 Logs available for upload to logs.tf
+%h2= t(".heading")
 
 - if @logs.any?
   = render "log_list", logs: @logs
 - else
-  None :(
+  = t(".no_logs")
 
-%h3 Uploads
+%h3= t(".uploads")
 
 - if @log_uploads.exists?
   = render "log_uploads_list", log_uploads: @log_uploads
 - else
-  None yet!
+  = t(".no_uploads")

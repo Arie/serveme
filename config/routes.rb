@@ -39,6 +39,8 @@ Serveme::Application.routes.draw do
     resources :reservations, only: :index
   end
 
+  resource :locale, only: :update
+
   resources :cloud_reservations, only: %i[new create] do
     collection do
       post :available_locations

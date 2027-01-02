@@ -26,21 +26,21 @@
         %thead
           %tr
             %th
-            %th Name
-            %th.text-center{title: "Class"}
-            %th.text-center{title: "Kills"} K
-            %th.text-center{title: "Assists"} A
-            %th.text-center{title: "Deaths"} D
-            %th.text-end{title: "Damage per Minute"} DA/m
-            %th.text-end{title: "Damage Taken per Minute"} DT/m
-            %th.text-end{title: "Heals Received"} HR
-            %th.text-center{title: "Kills + Assists per Death"} KA/D
-            %th.text-center{title: "Kills per Death"} K/D
+            %th= live_t("reservation_page.name")
+            %th.text-center{title: t("live.reservation_page.class"), data: live_attributes(title: "reservation_page.class")}
+            %th.text-center{title: t("live.reservation_page.kills"), data: live_attributes(title: "reservation_page.kills")} K
+            %th.text-center{title: t("live.reservation_page.assists"), data: live_attributes(title: "reservation_page.assists")} A
+            %th.text-center{title: t("live.reservation_page.deaths"), data: live_attributes(title: "reservation_page.deaths")} D
+            %th.text-end{title: t("live.reservation_page.damage_per_minute"), data: live_attributes(title: "reservation_page.damage_per_minute")} DA/m
+            %th.text-end{title: t("live.reservation_page.damage_taken_per_minute"), data: live_attributes(title: "reservation_page.damage_taken_per_minute")} DT/m
+            %th.text-end{title: t("live.reservation_page.heals_received"), data: live_attributes(title: "reservation_page.heals_received")} HR
+            %th.text-center{title: t("live.reservation_page.kills_assists_per_death"), data: live_attributes(title: "reservation_page.kills_assists_per_death")} KA/D
+            %th.text-center{title: t("live.reservation_page.kills_per_death"), data: live_attributes(title: "reservation_page.kills_per_death")} K/D
             - if show_connection
-              %th{title: "Country"}
-              %th.text-end{title: "Distance"} Dist
-              %th.text-end Ping
-              %th.text-end Loss
+              %th{title: t("live.reservation_page.country"), data: live_attributes(title: "reservation_page.country")}
+              %th.text-end{title: t("live.reservation_page.distance"), data: live_attributes(title: "reservation_page.distance")}= live_t("reservation_page.distance_short")
+              %th.text-end= live_t("reservation_page.ping")
+              %th.text-end= live_t("reservation_page.loss")
               - if show_isp
                 %th ISP
         %tbody
@@ -62,7 +62,7 @@
                   - if rp&.steam_uid && rp&.name
                     = link_to(rp.name, "https://steamcommunity.com/profiles/#{rp.steam_uid}", target: "_blank", class: "player-name")
                   - else
-                    %span.player-name= stats[:name] || "Unknown"
+                    %span.player-name= stats[:name] || live_t("reservation_page.unknown")
                 %td.text-center
                   - if tf2_class != "unknown"
                     %span{class: "class-icon class-icon-#{tf2_class}", title: tf2_class.capitalize}
@@ -109,7 +109,7 @@
     %table.table.table-hover.table-bordered.table-striped.table-sm
       %thead.table-secondary
         %tr
-          %th Player
+          %th= live_t("reservation_page.player")
       %tbody
         - unassigned.each do |stats|
           %tr
@@ -118,4 +118,4 @@
               - if rp&.steam_uid && rp&.name
                 = link_to(rp.name, "https://steamcommunity.com/profiles/#{rp.steam_uid}", target: "_blank", class: "player-name")
               - else
-                %span.player-name= stats[:name] || "Unknown Player"
+                %span.player-name= stats[:name] || live_t("reservation_page.unknown_player")

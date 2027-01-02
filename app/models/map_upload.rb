@@ -156,7 +156,7 @@ class MapUpload < ActiveRecord::Base
 
   sig { params(name: String).returns(String) }
   def self.sanitize_map_name(name)
-    raise ArgumentError, "Invalid map name: contains path traversal or illegal characters" unless name.match?(SAFE_MAP_NAME_REGEX)
+    raise ArgumentError, I18n.t("map_uploads.errors.invalid_map_name") unless name.match?(SAFE_MAP_NAME_REGEX)
 
     name
   end
@@ -204,7 +204,7 @@ class MapUpload < ActiveRecord::Base
 
     return unless attachable.read(4) != "VBSP"
 
-    errors.add(:file, "not a map (bsp) file")
+    errors.add(:file, :not_a_bsp)
   end
 
   # The name becomes the maps/ key and the map name on every server
@@ -213,14 +213,14 @@ class MapUpload < ActiveRecord::Base
     return unless attachment_changes["file"] && file.attached?
 
     name = T.unsafe(file).blob&.filename.to_s
-    errors.add(:file, "name may only contain letters, numbers, - _ and .") unless name.end_with?(".bsp") && name.delete_suffix(".bsp").match?(SAFE_MAP_NAME_REGEX)
+    errors.add(:file, :unsafe_name) unless name.end_with?(".bsp") && name.delete_suffix(".bsp").match?(SAFE_MAP_NAME_REGEX)
   end
 
   sig { void }
   def validate_not_blacklisted_type
     return unless file.attached? && T.unsafe(file).blob&.filename && self.class.blacklisted_type?(T.unsafe(file).blob.filename.to_s)
 
-    errors.add(:file, "game type not allowed")
+    errors.add(:file, :game_type_not_allowed)
   end
 
   sig { void }
@@ -232,7 +232,7 @@ class MapUpload < ActiveRecord::Base
 
     return if is_r2_upload
 
-    errors.add(:file, "already available") if ActiveStorage::Blob.service.exist?(blob.key)
+    errors.add(:file, :already_available) if ActiveStorage::Blob.service.exist?(blob.key)
   end
 
   sig { params(filename: String).returns(T.nilable(T::Boolean)) }
@@ -248,15 +248,15 @@ class MapUpload < ActiveRecord::Base
   def self.create_from_direct_upload(user:, pending_key:, filename:)
     begin
       sanitize_map_name(filename.delete_suffix(".bsp"))
-      raise ArgumentError, "Invalid upload key" unless pending_key_for?(pending_key, filename)
+      raise ArgumentError, I18n.t("map_uploads.errors.invalid_key") unless pending_key_for?(pending_key, filename)
     rescue ArgumentError => e
       return { success: false, error: e.message }
     end
 
     key = "maps/#{filename}"
     existing_blob = ActiveStorage::Blob.find_by(key: key)
-    return { success: false, error: "File already exists in database" } if existing_blob
-    return { success: false, error: "Map already exists" } if ActiveStorage::Blob.service.exist?(key)
+    return { success: false, error: I18n.t("map_uploads.errors.file_exists") } if existing_blob
+    return { success: false, error: I18n.t("map_uploads.errors.map_exists") } if ActiveStorage::Blob.service.exist?(key)
 
     validation_result = validate_direct_upload_file(pending_key)
     unless validation_result[:valid]
@@ -268,7 +268,7 @@ class MapUpload < ActiveRecord::Base
       copy_object(pending_key, key)
     rescue => e
       Rails.logger.error "Failed to move upload #{pending_key} to #{key}: #{e.message}"
-      return { success: false, error: "Failed to complete upload" }
+      return { success: false, error: I18n.t("map_uploads.errors.not_completed") }
     ensure
       delete_pending_upload(pending_key)
     end
@@ -298,7 +298,7 @@ class MapUpload < ActiveRecord::Base
     rescue => e
       Rails.logger.error "Error completing upload: #{e.message}"
       blob&.purge
-      { success: false, error: "Failed to complete upload" }
+      { success: false, error: I18n.t("map_uploads.errors.not_completed") }
     end
   end
 
@@ -344,13 +344,13 @@ class MapUpload < ActiveRecord::Base
 
       head_response = s3_client.head_object(bucket: bucket_name, key: key)
       file_size = head_response.content_length
-      return { valid: false, error: "File too large" } if file_size > MAX_DIRECT_UPLOAD_SIZE
+      return { valid: false, error: I18n.t("map_uploads.errors.too_large") } if file_size > MAX_DIRECT_UPLOAD_SIZE
 
       range_response = s3_client.get_object(bucket: bucket_name, key: key, range: "bytes=0-3")
       header = range_response.body.read
 
       unless header == "VBSP"
-        return { valid: false, error: "Not a valid BSP file" }
+        return { valid: false, error: I18n.t("map_uploads.errors.not_a_bsp") }
       end
 
       full_response = s3_client.get_object(bucket: bucket_name, key: key)
@@ -358,10 +358,10 @@ class MapUpload < ActiveRecord::Base
 
       { valid: true, size: file_size, checksum: checksum }
     rescue Aws::S3::Errors::NoSuchKey
-      { valid: false, error: "File not found" }
+      { valid: false, error: I18n.t("map_uploads.errors.not_found") }
     rescue => e
       Rails.logger.error "Error validating file #{key}: #{e.message}"
-      { valid: false, error: "Failed to validate file" }
+      { valid: false, error: I18n.t("map_uploads.errors.not_validated") }
     end
   end
 

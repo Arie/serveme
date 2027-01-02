@@ -1,16 +1,14 @@
 %p
-  What do you get with premium?
+  = t(".perks")
 
 = render "shared/perks"
 
 %p#perks
-  We use the money for the following things:
+  = t(".money")
   %ul
-    %li
-      Pay
-      = link_to("for the servers", server_providers_path)
-    %li Pay for the hosting of the site
-    %li Fund additional gameservers
+    %li= t(".servers_html", link: link_to(t(".servers_link"), server_providers_path))
+    %li= t(".hosting")
+    %li= t(".more_servers")
 
 %p
-  Premium status is site-specific, so you either pay for serveme.tf, na.serveme.tf, sea.serveme.tf or au.serveme.tf, make sure you're on the right site before paying.
+  = t(".site_specific")

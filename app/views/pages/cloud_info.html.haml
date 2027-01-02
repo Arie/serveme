@@ -1,89 +1,80 @@
-- content_for(:title) { "Cloud Servers" }
+- content_for(:title) { t(".title") }
 
 .row
   .col-md-12
     %h2.text-center.mb-4
       %i.fa.fa-cloud
-      Cloud Servers
+      = t(".title")
 
     .card.bg-faded.mb-3
       .card-header.text-white
         %i.fa.fa-user
-        Your Status
+        = t(".status.title")
       .card-body
         - if current_user&.cloud_server_access?
           .alert.alert-success
             %strong
               %i.fa.fa-check-circle
-              You have access to cloud servers!
-          %p
-            You can launch on-demand cloud servers from the
-            = link_to "cloud reservation page", new_cloud_reservation_path
-            or through the "Cloud server" option in the reservation menu.
+              = t(".status.access")
+          %p= t(".status.launch_html", link: link_to(t(".reservation_page"), new_cloud_reservation_path))
           - if current_user.donator? && !current_user.admin?
             = form_tag cloud_info_path, method: :post do
               = hidden_field_tag :disable, "true"
               %button.btn.btn-sm.btn-outline-danger{type: :submit}
                 %i.fa.fa-times
-                Disable cloud servers
+                = t(".status.disable")
         - elsif current_user&.donator?
           .alert.alert-info
             %strong
               %i.fa.fa-info-circle
-              As a Premium user, you can enable cloud servers.
-          %p
-            Read about cloud servers below, then click the button to enable them on your account.
+              = t(".status.can_enable")
+          %p= t(".status.enable_hint")
           = form_tag cloud_info_path, method: :post do
             = hidden_field_tag :enable, "true"
             %button.btn.btn-success{type: :submit}
               %i.fa.fa-cloud
-              Enable cloud servers
+              = t(".status.enable")
         - else
           .alert.alert-warning
             %strong
               %i.fa.fa-info-circle
-              Cloud servers are available to Premium users.
-          %p
-            = link_to "Donate", donate_path
-            to become a Premium user and get access to cloud servers.
+              = t(".status.premium_only")
+          %p= t(".status.donate_html", link: link_to(t(".status.donate_link"), donate_path))
 
     .card.bg-faded.mb-3
       .card-header.text-white
         %i.fa.fa-star
-        What are Cloud Servers?
+        = t(".what.title")
       .card-body
-        %p.lead
-          Cloud servers are on-demand TF2 servers that are provisioned just for you.
-          Instead of sharing a pool of permanent servers, a fresh server is spun up
-          in the cloud when you need it and destroyed when you're done.
+        %p.lead= t(".what.text")
 
     .row
       .col-md-6
         .card.bg-faded.mb-3
           .card-header.text-white
             %i.fa.fa-globe
-            More Locations
+            = t(".locations.title")
           .card-body
             %ul
-              %li Servers in regions not covered by permanent servers
-              %li Choose the location closest to your players
-              %li New locations added regularly
+              %li= t(".locations.regions")
+              %li= t(".locations.closest")
+              %li= t(".locations.new")
 
       .col-md-6
         .card.bg-faded.mb-3
           .card-header.text-white
             %i.fa.fa-refresh
-            Fresh Every Time
+            = t(".fresh.title")
           .card-body
             %ul
-              %li A brand new server instance for every reservation
-              %li Server is destroyed when your reservation ends
-              %li Available even when all permanent servers are in use
+              %li= t(".fresh.instance")
+              %li= t(".fresh.destroyed")
+              %li= t(".fresh.always_available")
 
     .card.bg-faded.mb-3
       .card-header.text-white
         %i.fa.fa-map-marker
-        Available Locations
+        = t(".locations.available")
       .card-body
         .row
           - @cloud_locations.each do |country, locations|
@@ -98,43 +89,33 @@
         .card.bg-faded.mb-3
           .card-header.text-white
             %i.fa.fa-clock-o
-            On-Demand
+            = t(".on_demand.title")
           .card-body
             %ul
-              %li Servers are created when you need them
-              %li Schedule servers in advance
-              %li Provisioning takes about 5 minutes
-              %li Automatically destroyed when done
+              %li= t(".on_demand.created")
+              %li= t(".on_demand.schedule")
+              %li= t(".on_demand.provisioning")
+              %li= t(".on_demand.destroyed")
 
       .col-md-6
         .card.bg-faded.mb-3
           .card-header.text-white
             %i.fa.fa-cogs
-            Same Features
+            = t(".features.title")
           .card-body
             %ul
-              %li Full RCON access
-              %li Custom configs and whitelists
-              %li STV demos and log uploads
-              %li Plugin support
+              %li= t(".features.rcon")
+              %li= t(".features.configs")
+              %li= t(".features.demos")
+              %li= t(".features.plugins")
 
     .card.bg-faded
       .card-header.text-white
         %i.fa.fa-info-circle
-        How It Works
+        = t(".how.title")
       .card-body
         %ol
-          %li
-            %strong Launch a cloud server
-            from the
-            = link_to "cloud reservation page", new_cloud_reservation_path
-            or the reservation menu
-          %li
-            %strong Pick a location
-            and configure your server settings
-          %li
-            %strong Wait for provisioning
-            \- your server will be ready in a few minutes
-          %li
-            %strong Play!
-            Connect and enjoy your dedicated server
+          %li= t(".how.launch_html", action: tag.strong(t(".how.launch_action")), link: link_to(t(".reservation_page"), new_cloud_reservation_path))
+          %li= t(".how.location_html", action: tag.strong(t(".how.location_action")))
+          %li= t(".how.wait_html", action: tag.strong(t(".how.wait_action")))
+          %li= t(".how.play_html", action: tag.strong(t(".how.play_action")))

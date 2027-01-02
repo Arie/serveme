@@ -2,11 +2,11 @@
   %table.table.table-condensed.your-reservations
     %thead
       %tr
-        %th Server
-        %th Reserved from
-        %th Reserved until
-        %th Reserved by
-        %th Logs/demos
+        %th= t(".server")
+        %th= t(".reserved_from")
+        %th= t(".reserved_until")
+        %th= t(".reserved_by")
+        %th= t(".logs_demos")
     %tbody
       - users_games.each do |reservation|
         %tr{class: dom_class(reservation), id: dom_id(reservation)}
@@ -20,13 +20,13 @@
             - if reservation.younger_than_cleanup_age? || reservation.zipfile.attached?
               = render "reservations/zip_file_link", reservation: reservation
               - if reservation.user == current_user || current_admin
-                = link_to reservation_log_uploads_path(reservation), class: "btn btn-sm btn-success", title: "Upload the match logs to logs.tf" do
+                = link_to reservation_log_uploads_path(reservation), class: "btn btn-sm btn-success", title: t(".upload_to_logs_tf") do
                   logs.tf
                   %i.fa.fa-upload
             - else
-              = link_to reservation.logs_tf_url, class: "btn btn-sm btn-info", title: "Search on logs.tf" do
+              = link_to reservation.logs_tf_url, class: "btn btn-sm btn-info", title: t(".search_on_logs_tf") do
                 logs.tf
                 %i.fa.fa-search
-              = link_to demos_tf_url(reservation.user), class: "btn btn-sm btn-info", title: "Search on demos.tf" do
+              = link_to demos_tf_url(reservation.user), class: "btn btn-sm btn-info", title: t(".search_on_demos_tf") do
                 demos.tf
                 %i.fa.fa-search

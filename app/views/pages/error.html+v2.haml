@@ -1,6 +1,6 @@
-- content_for(:title) { "error" }
+- content_for(:title) { t(".title") }
 
 .max-w-xl.mx-auto.text-center.py-16
-  %h1.v2-page-title Error
-  %p.text-muted.mt-3 Something went wrong while processing your request, we've been notified of this error
+  %h1.v2-page-title= t(".title")
+  %p.text-muted.mt-3= t(".message")
   = image_tag "500.gif", class: "mx-auto mt-6 rounded-card max-w-full"

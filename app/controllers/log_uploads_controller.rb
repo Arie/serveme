@@ -21,7 +21,7 @@ class LogUploadsController < ApplicationController
 
         if @log_upload.save
           @log_upload.upload
-          flash[:notice] = "Logfile uploaded to logs.tf"
+          flash[:notice] = t(".uploaded")
           redirect_to(reservation_log_uploads_path(reservation))
         else
           render :new, status: :unprocessable_content
@@ -55,7 +55,7 @@ class LogUploadsController < ApplicationController
     @initial_total_matches = result[:total_matches]
     @timestamp_index = service.timestamp_index
   rescue Errno::ENOENT
-    flash[:error] = "Log file not found"
+    flash[:error] = t(".not_found")
     redirect_to reservation_log_uploads_path(reservation)
   end
 

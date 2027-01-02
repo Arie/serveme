@@ -5,7 +5,7 @@
 # in (through Steam, if they have not yet), and go back with a token of who they are.
 class StvtfSignInsController < ApplicationController
   def show
-    return redirect_to(root_path, alert: "The live map is not available here") unless StvtfToken.enabled?
+    return redirect_to(root_path, alert: t("live_maps.unavailable")) unless StvtfToken.enabled?
 
     redirect_to StvtfToken.sign_in_url(user: current_user, path: map_path(params[:return])), allow_other_host: true
   end

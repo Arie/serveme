@@ -5,22 +5,21 @@
     .container
       .row
         .col-12.col-md-8.buttons
-          %h1 Welcome to #{SITE_HOST}!
-          %p The easiest way to get a TF2 server
-          = link_to new_reservation_path, class: "btn btn-lg btn-primary", title: "Get a server right now, or make a reservation" do
-            Get server
+          %h1= t(".title", site: SITE_HOST)
+          %p= t(".tagline")
+          = link_to new_reservation_path, class: "btn btn-lg btn-primary", title: t(".get_server_title") do
+            = t(".get_server")
             %i.fa.fa-crosshairs
-          = link_to i_am_feeling_lucky_reservations_path, class: "btn btn-lg btn-warning", method: :post, title: "Make a reservation in 1 click", data: { disable_with: "1-click-server <i class='fa fa-refresh fa-spin'></i>" } do
-            1-click-server
+          = link_to i_am_feeling_lucky_reservations_path, class: "btn btn-lg btn-warning", method: :post, title: t(".one_click_title"), data: { disable_with: "#{t(".one_click_server")} <i class='fa fa-refresh fa-spin'></i>" } do
+            = t(".one_click_server")
             %i.fa.fa-bolt
           - if current_user&.can_use_cloud_servers?
-            = link_to current_user.cloud_server_access? ? new_cloud_reservation_path : cloud_info_path, class: "btn btn-lg btn-info", title: "Launch an on-demand cloud server" do
-              Cloud server
+            = link_to current_user.cloud_server_access? ? new_cloud_reservation_path : cloud_info_path, class: "btn btn-lg btn-info", title: t(".cloud_server_title") do
+              = t(".cloud_server")
               %i.fa.fa-cloud
           %p.mt-2.mb-0.text-warning
             %small
-              %strong New:
-              = link_to "Add our bot to your Discord server", discord_invite_path, class: "text-warning"
+              = t(".discord_bot_html", link: link_to(t(".discord_bot_link"), discord_invite_path, class: "text-warning"))
 
         .col-12.col-md-4.align-self-end
           = render "reservations/available_servers"
@@ -30,30 +29,18 @@
 .row
   .col-12
     %p.lead
-      = link_to("Book a server", new_reservation_path)
-      and within a few seconds your server will be ready and yours to use.
-      Feel free to use the server for any kind of match you want.
+      = t(".intro_html", link: link_to(t(".intro_link"), new_reservation_path))
 
 .row
   .col-12
     %p
-      Please
-      = link_to("consider contributing to the operating costs by donating.", donate_path)
-      All donations get divided between the server providers based on time played on their servers.
-
-      You can also
+      = t(".donate_html", link: link_to(t(".donate_link"), donate_path))
       - if sea_system?
-        = link_to("send the tradebot a trade offer.", "https://steamcommunity.com/tradeoffer/new/?partner=328658734&token=3vDIZUwa")
-
-        The current rate is 2 keys per month, but you can also send some items just to say thanks.
+        = t("shared.trade_offer.offer_html", link: link_to(t("shared.trade_offer.tradebot"), "https://steamcommunity.com/tradeoffer/new/?partner=328658734&token=3vDIZUwa"))
       - elsif au_system?
-        = link_to("support ozfortress on Patreon to get access to au.serveme.tf Premium.", "https://patreon.com/ozfortress")
-
-        All of ozfortress' Patreon Tiers include au.serveme.tf Premium!
+        = t(".patreon_html", link: link_to(t(".patreon_link"), "https://patreon.com/ozfortress"))
       - else
-        = link_to("send me a TF2 trade offer.", "https://steamcommunity.com/tradeoffer/new/?partner=231702&token=POpKIGaL")
-
-        The current rate is 2 keys per month, but you can also send some items just to say thanks.
+        = t("shared.trade_offer.offer_html", link: link_to(t("shared.trade_offer.personal"), "https://steamcommunity.com/tradeoffer/new/?partner=231702&token=POpKIGaL"))
 
 
 - if au_system?
@@ -67,26 +54,23 @@
 
 .row
   .col-md-12
-    = link_to("Leave a comment", "#leave-a-comment")
-    if you like this service, had a problem or suggestion, I'd really appreciate it!
+    = t(".comment_html", link: link_to(t(".comment_link"), "#leave-a-comment"))
     - if au_system?
-      Alternatively, you can reach out in the
-      = link_to "ozfortress Discord.", "https://discord.gg/7E6kC2H", target: "_blank"
+      = t(".ozfortress_discord_html", link: link_to(t(".ozfortress_discord_link"), "https://discord.gg/7E6kC2H", target: "_blank"))
     - else
-      Alternatively, you could leave a message on
-      = link_to "our Discord", "https://discord.gg/0s38RdItLiCmARMm", target: "_blank"
+      = t(".discord_html", link: link_to(t(".discord_link"), "https://discord.gg/0s38RdItLiCmARMm", target: "_blank"))
 
 .row &nbsp;
 
 
 - if @users_games && @users_games.any?
-  %h3 Reservations you played in
+  %h3= t("shared.navigation.played_in")
   .row
     .col-12
       = render "reservations/users_games", users_games: @users_games
 
 - if @users_reservations && @users_reservations.any?
-  %h3 Your most recent reservations
+  %h3= t(".recent_reservations")
   .row
     .col-12
       = render "reservations/users_reservations", users_reservations: @users_reservations

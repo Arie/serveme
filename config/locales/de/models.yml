@@ -1,0 +1,11 @@
+de:
+  activerecord:
+    attributes:
+      user:
+        logs_tf_api_key: logs.tf-API-Key
+        demos_tf_api_key: demos.tf-API-Key
+      reservation:
+        whitelist: Liga-Whitelist
+        tv_relaypassword: Relay-Passwort
+        tv_password: STV-Passwort
+        enable_demos_tf: demos.tf

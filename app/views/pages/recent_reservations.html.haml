@@ -1,6 +1,6 @@
-- content_for(:title) { "recent reservations" }
+- content_for(:title) { t(".page_title") }
 
-%h2 Recent reservations
+%h2= t(".title")
 
 .row
   .col-md-12
@@ -12,12 +12,12 @@
       %table.table.table-condensed.table-hover
         %thead
           %tr
-            %th Server
-            %th Reserved by
-            %th Reserved from
-            %th Reserved until
+            %th= t(".server")
+            %th= t(".reserved_by")
+            %th= t(".reserved_from")
+            %th= t(".reserved_until")
             - if current_admin || current_league_admin || current_streamer
-              %th Actions
+              %th= t(".actions")
         %tbody
           - @recent_reservations.each do |reservation|
             - klass = "table-success" if reservation.active?

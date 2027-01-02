@@ -25,6 +25,7 @@ class LogUploadsController
     include ::ApplicationHelper
     include ::DonatorsHelper
     include ::LiveMapsHelper
+    include ::LiveTranslationHelper
     include ::LogLineHelper
     include ::ERB::Escape
     include ::ERB::Util

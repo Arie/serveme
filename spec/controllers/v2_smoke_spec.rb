@@ -38,7 +38,7 @@ describe "v2 template smoke render", type: :request do
     get root_path
     expect(response).to have_http_status(:ok)
     expect(response.body).to include("/builds/v2.css")
-    expect(response.body).to include("Sign in through Steam")
+    expect(response.body).to include("Sign in with Steam")
   end
 
   it "pages" do

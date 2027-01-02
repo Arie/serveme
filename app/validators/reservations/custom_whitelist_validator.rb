@@ -9,7 +9,7 @@ module Reservations
       if record.custom_whitelist_id.match(/\A[a-zA-Z0-9_-]*\z/)
         try_to_download_custom_whitelist(record)
       else
-        record.errors.add(:custom_whitelist_id, "invalid whitelist: \"#{record.custom_whitelist_id}\"")
+        record.errors.add(:custom_whitelist_id, :invalid_whitelist, whitelist: record.custom_whitelist_id)
       end
     end
 
@@ -18,7 +18,7 @@ module Reservations
     def try_to_download_custom_whitelist(record)
       WhitelistTf.download_and_save_whitelist(record.custom_whitelist_id)
     rescue ActiveRecord::RecordInvalid, Faraday::ClientError
-      record.errors.add(:custom_whitelist_id, "couldn't download the custom whitelist: \"#{record.custom_whitelist_id}\"")
+      record.errors.add(:custom_whitelist_id, :download_failed, whitelist: record.custom_whitelist_id)
     end
   end
 end

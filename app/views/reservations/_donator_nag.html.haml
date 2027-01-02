@@ -4,5 +4,5 @@
       .col-md-12
         .donate.alert.alert-info.donator-nag
           %h4
-            Premium users have #{I18n.t(:available, count: free_donator_server_count, scope: :server)} right now.
-            = link_to("Buy premium and get instant access!", donate_path, data: { turbo: false })
+            = t(".premium_available", count: free_donator_server_count)
+            = link_to(t(".buy_premium"), donate_path, data: { turbo: false })

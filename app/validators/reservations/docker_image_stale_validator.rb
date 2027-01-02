@@ -10,7 +10,7 @@ module Reservations
       return unless record.server&.cloud_provider == "remote_docker"
       return unless DockerImageReadiness.stale?
 
-      record.errors.add(:server, "is temporarily unavailable while the TF2 server image updates, please try again in a few minutes")
+      record.errors.add(:server, :image_updating)
     end
   end
 end

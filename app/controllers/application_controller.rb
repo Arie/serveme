@@ -5,6 +5,7 @@ class ApplicationController < ActionController::Base
   include Pagy::Method
   include ApplicationHelper
   include BetaUi
+  include LocaleSelection
 
   protect_from_forgery with: :exception
   layout :resolve_layout
@@ -137,7 +138,7 @@ class ApplicationController < ActionController::Base
   def require_donator
     return if current_user&.donator?
 
-    flash[:alert] = "Only donators can do that..."
+    flash[:alert] = t("access.donators_only")
     redirect_to root_path
   end
 
@@ -149,19 +150,19 @@ class ApplicationController < ActionController::Base
         ban_reason = current_user.ban_reason
         Rails.logger.info "Logging out banned player with user id #{current_user.id} steam uid #{current_user.uid}, IP #{current_user.current_sign_in_ip}, name #{current_user.name}, reason: #{ban_reason}"
         sign_out(current_user)
-        flash[:alert] = "You have been banned: #{ban_reason}"
+        flash[:alert] = t("access.banned", reason: ban_reason)
         redirect_to root_path
       elsif current_user.current_sign_in_ip && ReservationPlayer.banned_asn_ip?(current_user.current_sign_in_ip) && !current_user.admin? && !ReservationPlayer.whitelisted_uid?(current_user.uid)
         Rails.logger.info "Logging out player on VPN with user id #{current_user.id} steam uid #{current_user.uid}, IP #{current_user.current_sign_in_ip}, name #{current_user.name}"
         sign_out(current_user)
-        flash[:alert] = "You appear to be on a VPN, please log in without it"
+        flash[:alert] = t("access.vpn")
         redirect_to root_path
       else
         super
       end
     else
       session[:user_return_to] = request.url
-      flash[:notice] = "Please log in first"
+      flash[:notice] = t("access.sign_in_first")
       redirect_to new_session_path
     end
   end

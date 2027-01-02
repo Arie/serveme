@@ -2,4 +2,4 @@
   -# haml-lint:disable InlineStyles
   .progress-bar.bg-secondary.zip-download-fill{role: "progressbar", style: "width: #{progress}%;", "aria-valuenow": progress, "aria-valuemin": "0", "aria-valuemax": "100"}
   %span.zip-download-label
-    %span.text-white.px-2= message
+    %span.text-white.px-2= live_t("reservation_page.zip_preparing", progress: progress)

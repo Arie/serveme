@@ -1,6 +1,10 @@
 var free_servers;
 
 function loadReservationPage() {
+  function translate(key) {
+    return JSON.parse($("meta[name=translations]").attr("content")).javascript.reservation[key];
+  };
+
   function formatServer(server) {
     return "<span class='flags flags-" + server.flag + "'></span>" + server.text;
   };
@@ -28,6 +32,8 @@ function loadReservationPage() {
   if ($("#whitelist_type_league_whitelist").is(':checked')) { enableLeagueWhitelist(); };
   if ($("#whitelist_type_custom_whitelist").is(':checked')) { enableCustomWhitelist(); };
 
+  $.fn.select2.defaults.formatNoMatches = function() { return translate("no_matches"); };
+
   $("#reservation_whitelist_id").select2();
 
   $("#reservation_first_map").select2({
@@ -42,7 +48,7 @@ function loadReservationPage() {
     formatResult: formatServer,
     formatSelection: formatServer,
     formatNoMatches: function() {
-      return "No more servers available between " + startsAt().val() + " and " + endsAt().val();
+      return translate("no_more_servers").replace("%{from}", startsAt().val()).replace("%{until}", endsAt().val());
     },
     data: function() {
       return {
@@ -179,7 +185,7 @@ function loadReservationPage() {
     });
     if (selected === "disable") {
       democheckModeRadios.filter("[value='disable']").closest(".form-check").addClass("text-danger fw-bold");
-      container.append('<div class="democheck-warning text-danger fw-bold"><i class="fa fa-exclamation-triangle"></i> Democheck is disabled! It is required for RGL matches</div>');
+      container.append('<div class="democheck-warning text-danger fw-bold"><i class="fa fa-exclamation-triangle"></i> ' + translate("democheck_disabled") + '</div>');
     } else if (selected === "warn") {
       democheckModeRadios.filter("[value='warn']").closest(".form-check").addClass("text-warning fw-bold");
     }

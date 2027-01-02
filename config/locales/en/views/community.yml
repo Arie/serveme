@@ -1,0 +1,166 @@
+en:
+  activerecord:
+    attributes:
+      map_upload:
+        file: File
+    errors:
+      models:
+        map_upload:
+          attributes:
+            file:
+              not_a_bsp: not a map (bsp) file
+              unsafe_name: "name may only contain letters, numbers, - _ and ."
+              game_type_not_allowed: game type not allowed
+              already_available: already available
+  servers:
+    index:
+      title: servers
+      heading: Servers
+      refreshes: (refreshes every minute)
+  players:
+    index:
+      title: Current Players
+    globe:
+      title: Player Globe
+      heading: Live Player Globe
+      players: Players
+      servers: Servers
+      countries: Countries
+      loading: Loading globe visualization...
+  map_uploads:
+    index:
+      heading: Maps
+      upload: Upload
+      map_name: Map name
+      times_played: Times played
+      first_played: First played
+      last_played: Last played
+      download: Download
+      bytes: "%{size} bytes"
+    new:
+      heading: Upload map
+      bsp_only: .bsp files only
+    form:
+      file_placeholder: Map file, .bsp only
+      drop_file: Drag a .bsp file here, or click to browse
+      limits: ".bsp only, up to 500\u00A0MB"
+      upload: Upload
+    create:
+      uploaded: Map upload succeeded. It can take a few minutes for it to get synced to all servers.
+    complete:
+      completed: Upload completed successfully
+    errors:
+      missing_filename: Missing filename
+      bsp_only: Only .bsp files are allowed
+      invalid_filename: Invalid filename
+      map_exists: Map already exists
+      game_type_not_allowed: Game type not allowed
+      no_upload_url: Failed to generate upload URL
+      missing_parameters: Missing parameters
+      key_mismatch: Key does not match filename
+      unknown_upload: Unknown upload
+      invalid_map_name: "Invalid map name: contains path traversal or illegal characters"
+      invalid_key: Invalid upload key
+      file_exists: File already exists in database
+      not_completed: Failed to complete upload
+      too_large: File too large
+      not_a_bsp: Not a valid BSP file
+      not_found: File not found
+      not_validated: Failed to validate file
+  pings:
+    index:
+      title: pings
+      heading: Server Pings (continuous updates)
+      name: Name
+      location: Location
+      ip: IP
+      ping: Ping
+      checking: Checking...
+  live_maps:
+    unavailable: The live map is not available here
+    new:
+      title: Live STV map
+      connect_html: "Watch any match from above: paste the server's SourceTV connect string, like <code>connect 1.2.3.4:27020; password \"tv\"</code> or its address and password, like <code>1.2.3.4:27020 tv</code>"
+      demo_html: To play a demo, paste its demos.tf link, like <code>https://demos.tf/1527264</code>
+      placeholder: connect 1.2.3.4:27020; password "tv" or a demos.tf link
+      watch: Watch
+  stv_connect:
+    errors:
+      unreadable: Paste a connect string or an address like 1.2.3.4:27020
+      bad_port: "%{port} is not a port"
+      game_server: "%{address} is a game server, and no SourceTV answers on %{tv_port}"
+      no_answer: "No SourceTV answers at %{address}. Is SourceTV on (tv_enable 1), and is this its port?"
+      no_ipv4: "%{host} has no IPv4 address"
+      not_public: "%{host} is not a public address"
+  demostf_demo:
+    errors:
+      not_found: demos.tf has no demo %{id}
+      no_answer: demos.tf did not answer about demo %{id}, try again later
+  live:
+    servers:
+      name: Name
+      map_name: Map name
+      players: Players
+      fps: FPS
+      inactive: Inactive
+      inactive_minutes:
+        one: "%{count} minute"
+        other: "%{count} minutes"
+      not_available: N/A
+      idle: Idle
+    players:
+      heading: Current Players
+      player_count:
+        one: "%{count} player"
+        other: "%{count} players"
+      view_statistics: View player statistics
+      view_server_statistics: View server statistics
+      view_statistics_for_server: View player statistics for this server
+      nobody_active: Currently no players are active on any servers
+      view_reservations: View all reservations
+      make_reservation: Make a reservation
+      player: Player
+      country: Country
+      distance: Distance
+      connected: Connected
+      ping: Ping
+      loss: Loss
+      unknown_player: Unknown Player
+      unknown: Unknown
+  javascript:
+    upload:
+      drop_file: Drag a .bsp file here, or click to browse
+      select_file: Please select a file
+      bsp_only: Only .bsp files are allowed
+      too_large: File size must be less than 500MB
+      uploaded: Map uploaded successfully. It can take a few minutes for it to get synced to all servers.
+      failed: Upload failed
+      no_upload_url: Failed to get upload URL
+      failed_with_status: Upload failed with status %{status}
+      network_error: Network error during upload
+      not_completed: Failed to complete upload
+      uploading: Uploading...
+      upload: Upload
+    ping:
+      checking: Checking...
+      paused: Paused (inactive)
+      not_responding: Server is not responding
+      error: error
+      timeout: timeout
+    globe:
+      servers_in_use: "%{location} - %{active}/%{total} servers in use (%{players} players)"
+      server_in_use: "%{server} (%{location}) - In use (%{players} players)"
+      server_available: "%{server} (%{location}) - Available (%{players} players)"
+      unknown: Unknown
+      player_connection: "%{place}: %{ping}ms (%{loss}% loss)"
+      player_connecting: "%{place}: Connecting..."
+      tooltip_heading: Player → Server Connection
+      player: "Player:"
+      server: "Server:"
+      connection: "Connection:"
+      ping: "Ping:"
+      loss: "Loss:"
+      time: "Time:"
+      distance: "Distance:"
+      just_connected: Just connected
+      region_totals: "%{players} players - %{active}/%{total} servers"

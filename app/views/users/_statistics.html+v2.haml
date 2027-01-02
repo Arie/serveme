@@ -1,31 +1,31 @@
-%h2.v2-page-title.my-6 Your stats
+%h2.v2-page-title.my-6= t(".title")
 .v2-card
   .v2-table-wrap
     %table.v2-table
       %tbody
         %tr
-          %td User #
+          %td= t(".user_number")
           %td.font-mono= user.id
         %tr
-          %td Date joined
+          %td= t(".date_joined")
           %td.font-mono= I18n.l(user.created_at, format: :datepicker)
         %tr
-          %td Login count
+          %td= t(".login_count")
           %td.font-mono= user.sign_in_count
         %tr
-          %td Reservations made
+          %td= t(".reservations_made")
           %td.font-mono= user.has_attribute?(:reservations_count) ? user.reservations_count : user.reservations.count
         %tr
-          %td Total reservation time
+          %td= t(".reservation_time")
           - duration = (user.total_reservation_seconds / 3600.0).round
-          %td.font-mono #{duration} hours
+          %td.font-mono= t(".hours", count: duration)
         %tr
-          %td Logs uploaded
+          %td= t(".logs_uploaded")
           %td.font-mono= user.log_uploads.where(status: "success").count
         %tr
-          %td Premium
+          %td= t(".premium")
           %td= t("user.donator.#{!!user.donator?}")
         - if user.donator_until
           %tr
-            %td Premium until
+            %td= t(".premium_until")
             %td.font-mono= I18n.l(user.donator_until, format: :datepicker)

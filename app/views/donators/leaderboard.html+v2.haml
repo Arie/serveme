@@ -1,28 +1,28 @@
 .my-6
-  %h1.v2-page-title Premium Supporters
+  %h1.v2-page-title= t(".title")
   %p.text-muted.mt-2
-    Top contributors ranked by total server time purchased.
+    = t(".intro")
 
 .v2-table-wrap
   %table.v2-table
     %thead
       %tr
-        %th Rank
-        %th Supporter
-        %th Total Time
+        %th= t(".rank")
+        %th= t(".supporter")
+        %th= t(".total_time")
     %tbody
       - @donators.each_with_index do |(user, days), index|
         %tr
           %td
             - case index
             - when 0
-              %span.v2-badge.v2-badge-gold 1st
+              %span.v2-badge.v2-badge-gold= t(".first")
             - when 1
-              %span.v2-badge.v2-badge-info 2nd
+              %span.v2-badge.v2-badge-info= t(".second")
             - when 2
-              %span.v2-badge.v2-badge-info 3rd
+              %span.v2-badge.v2-badge-info= t(".third")
             - else
-              %span.font-mono.text-muted #{index + 1}th
+              %span.font-mono.text-muted= t(".nth", rank: index + 1)
           %td
             = link_to(user.nickname, user.steam_profile_url, target: "_blank", class: "text-accent-light hover:underline")
           %td.font-mono
@@ -32,8 +32,8 @@
               months = remaining_days / 30
               days = remaining_days % 30
               parts = []
-              parts << pluralize(years, "year") if years > 0
-              parts << pluralize(months, "month") if months > 0
-              parts << pluralize(days, "day") if days > 0
-              parts << "0 days" if parts.empty?
+              parts << t(".years", count: years) if years > 0
+              parts << t(".months", count: months) if months > 0
+              parts << t(".days", count: days) if days > 0
+              parts << t(".days", count: 0) if parts.empty?
             = parts.join(", ")

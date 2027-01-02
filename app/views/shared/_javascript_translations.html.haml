@@ -1,0 +1,3 @@
+- translations = { javascript: t("javascript") }
+- translations[:live] = t("live") if Locales.translated?
+%meta{name: "translations", content: translations.to_json, data: { turbo_track: "reload" }}

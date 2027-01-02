@@ -14,6 +14,12 @@ module RconHelper
     ]
   end
 
+  def rcon_command_description(suggestion)
+    return suggestion[:description] if suggestion[:display_text]
+
+    I18n.t(suggestion[:command].split.first.delete_prefix("!"), scope: :rcon_commands, default: suggestion[:description])
+  end
+
   def clean_rcon(rcon_command)
     rcon_command.to_s.gsub(/^\s*!?rcon\ /, "").gsub(/^\s*map\ /, "changelevel ").strip
   end

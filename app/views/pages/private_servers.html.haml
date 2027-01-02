@@ -1,37 +1,33 @@
 .row
   .col-md-12
-    %h2 Private servers
+    %h2= t(".title")
 
     %p
-      You can rent any serveme.tf server to be your private clanserver. You get both premium status and the option to pick any server as your private server. You can even change which server is exclusively yours
+      = t(".intro")
 
     %p
-      Here's what's different compared to renting a server from an old-fashioned server hoster:
+      = t(".differences")
 
     %ul
-      %li Ability to switch which server is yours
-      %li Automated logs/demo zips instead of FTP access
-      %li You reserve your server through #{SITE_URL}
+      %li= t(".switch")
+      %li= t(".zips")
+      %li= t(".reserve", site: SITE_URL)
 
     %p
-      Getting a private server will also get you all the premium perks, like:
+      = t(".perks")
 
     %ul
-      %li Longer reservations (10h instead of 2h)
-      %li Ability to upload maps
-      %li More than 1 future reservation allowed
-      %li Allowed to make reservations more than 3 hours in the future
+      %li= t(".longer")
+      %li= t(".upload_maps")
+      %li= t(".future_reservations")
+      %li= t(".ahead")
 
     %p
-      Here's how it works
+      = t(".how")
 
     %ol
-      %li
-        Select the private server option
-        = link_to "when buying premium", donate_path, data: { turbo: false }
-      %li Complete your payment
-      %li
-        Select your private server
-        = link_to "on the settings page", settings_path
+      %li= t(".step_option_html", link: link_to(t(".step_option_link"), donate_path, data: { turbo: false }))
+      %li= t(".step_payment")
+      %li= t(".step_select_html", link: link_to(t(".step_select_link"), settings_path))
 
-    = link_to "Rent a private server", donate_path, class: "btn btn-success", data: { turbo: false }
+    = link_to t(".rent"), donate_path, class: "btn btn-success", data: { turbo: false }

@@ -1,10 +1,10 @@
-- content_for(:title) { "SDR IP:Port" }
-%h2 Find SDR IP:Port
+- content_for(:title) { t(".title") }
+%h2= t(".heading")
 
 - if @on_vpn
   .alert.alert-warning.mb-4
-    %strong We think you are on a VPN.
-    This is the only page you can visit while using a VPN.
+    %strong= t(".on_vpn")
+    = t(".only_page")
 
 - if user_signed_in?
   .row
@@ -12,17 +12,17 @@
       .card.mb-4
         .card-header.d-flex.justify-content-between.align-items-center.clickable{role: "button", data: { bs_toggle: "collapse", bs_target: "#sdr-details" }, aria: { expanded: "false", controls: "sdr-details" }}
           %div
-            %strong SDR Access:
+            %strong= t(".access")
             - if @sdr_eligible
-              %span.text-success ✓ You can use SDR
+              %span.text-success ✓ #{t(".eligible")}
             - else
-              %span.text-danger ✗ You are not allowed to use SDR
+              %span.text-danger ✗ #{t(".not_eligible")}
           %span.chevron ▶
 
         .collapse#sdr-details
           .card-body
             %p.text-muted.mb-2
-              %strong Pass at least one:
+              %strong= t(".pass_one")
             %table.table.table-sm.mb-3
               %tbody
                 %tr
@@ -32,9 +32,9 @@
                     - else
                       %span.text-danger ✗
                   %td
-                    %strong Logged in with real IP recently
+                    %strong= t(".logged_in.title")
                     %br
-                    %small.text-muted Visited #{SITE_HOST} with a non-VPN IP in the past week
+                    %small.text-muted= t(".logged_in.explanation", site: SITE_HOST)
 
                 %tr
                   %td.align-top
@@ -43,9 +43,9 @@
                     - else
                       %span.text-danger ✗
                   %td
-                    %strong Played with real IP recently
+                    %strong= t(".played.title")
                     %br
-                    %small.text-muted Connected to a server with a non-VPN IP in the past week
+                    %small.text-muted= t(".played.explanation")
 
                 %tr
                   %td.align-top.icon-cell
@@ -54,44 +54,43 @@
                     - else
                       %span.text-danger ✗
                   %td
-                    %strong Longtime player
+                    %strong= t(".longtime.title")
                     %br
                     %small.text-muted
-                      First played with a non-VPN IP more than 1 year ago
+                      = t(".longtime.explanation")
                       - if @first_played_at
-                        (your first game: #{time_ago_in_words(@first_played_at)} ago)
+                        = t(".longtime.first_game", time: time_ago_in_words(@first_played_at))
                       - else
-                        (no games found)
+                        = t(".longtime.no_games")
 
             - unless @sdr_eligible
               .alert.alert-info.mt-3.mb-0
-                %strong How to qualify:
-                Visit this page or play on #{SITE_HOST} servers using your normal internet connection (no VPN) at least once per week.
+                %strong= t(".qualify.title")
+                = t(".qualify.explanation", site: SITE_HOST)
 - else
   .alert.alert-info.mb-4
-    %strong Note:
-    You must be logged in to see if you are eligible for SDR access.
-    Please log in to continue.
+    %strong= t(".login.title")
+    = t(".login.explanation")
 
 - if @sdr_eligible
   .row
     .col-md-6
       = form_with url: sdr_path, method: :get, data: { turbo_frame: "sdr_result" } do |f|
         .form-group
-          = f.label :ip_port, "Normal IP:port or connect string"
+          = f.label :ip_port, t(".ip_port")
           = f.text_field :ip_port, class: "form-control", placeholder: "bolus.fakkelbrigade.eu:27015", value: params[:ip_port]
-        = f.submit "Get SDR IP:Port", class: "btn btn-primary mt-3"
+        = f.submit t(".submit"), class: "btn btn-primary mt-3"
 
       = turbo_frame_tag "sdr_result" do
         - if params[:ip_port].present?
           .mt-4
             - if !params[:ip_port].match?(/:[0-9]+/)
-              .alert.alert-warning Invalid format. Please enter server address in format: domain:port or ip:port
+              .alert.alert-warning= t(".invalid_format")
             - elsif @server.nil? && @result.nil?
-              .alert.alert-warning Server not found
+              .alert.alert-warning= t(".server_not_found")
             - elsif @result.blank?
-              .alert.alert-warning No SDR IP available for this server
+              .alert.alert-warning= t(".no_sdr_ip")
             - else
-              %h4 SDR IP:Port:
+              %h4= t(".result")
               = @result
               = render "shared/copy_button", copy_button_id: "sdr_result", copy_text: @result

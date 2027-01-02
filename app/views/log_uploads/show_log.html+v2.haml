@@ -1,13 +1,13 @@
 = link_to new_reservation_log_upload_path(reservation, file_name: params[:file_name]), class: "v2-btn v2-btn-primary v2-btn-sm self-start m-3", title: "logs.tf" do
-  Send to logs.tf
+  = t("log_uploads.log_list.send_to_logs_tf")
   %i.fa.fa-upload
 
 .streaming-page
   %div{data: { controller: "virtual-log", virtual_log_view_url_value: show_log_view_reservation_log_uploads_path(reservation, file_name: @file_name), virtual_log_total_lines_value: @total_lines, virtual_log_line_height_value: 24, virtual_log_buffer_lines_value: 50, virtual_log_viewport_count_value: 200, virtual_log_initial_query_value: @initial_query, virtual_log_initial_total_matches_value: @initial_total_matches, virtual_log_timestamp_index_value: (@timestamp_index || []).to_json }}
     .log-controls-bar
       .log-search-container
-        %input.log-search-input{type: "text", placeholder: "Search logs...", value: @initial_query, data: { action: "input->virtual-log#search", virtual_log_target: "searchInput" }}
-        %button.log-search-clear{type: "button", data: { action: "click->virtual-log#clearSearch" }, title: "Clear search"} ×
+        %input.log-search-input{type: "text", placeholder: t("log_viewer.search"), value: @initial_query, data: { action: "input->virtual-log#search", virtual_log_target: "searchInput" }}
+        %button.log-search-clear{type: "button", data: { action: "click->virtual-log#clearSearch" }, title: t("log_viewer.clear_search")} ×
         %span.log-search-count{data: { virtual_log_target: "searchCount" }}
           - if @initial_total_matches.present?
             #{@initial_total_matches} / #{@total_lines}
@@ -15,7 +15,7 @@
     .log-lines-wrapper
       .log-loading-overlay{data: { virtual_log_target: "loadingOverlay" }}
         .log-load-more-spinner
-        %span Loading...
+        %span= t("log_viewer.loading")
 
       -# Virtual scroll viewport - fixed height, scrollable
       .virtual-log-viewport{data: { virtual_log_target: "viewport" }}
@@ -37,14 +37,14 @@
             .log-progress-tooltip{data: { virtual_log_target: "progressTooltip" }}
         .log-status-controls
           - if @total_lines > 0
-            %button.log-nav-btn{type: "button", data: { action: "click->virtual-log#scrollToTop", virtual_log_target: "topBtn" }, title: "Scroll to top (Home)"} ↑
+            %button.log-nav-btn{type: "button", data: { action: "click->virtual-log#scrollToTop", virtual_log_target: "topBtn" }, title: t("log_viewer.scroll_to_top")} ↑
           - if @initial_total_matches == 0 && @initial_query.present?
-            %span.log-status-text{data: { virtual_log_target: "statusText" }} No matches
+            %span.log-status-text{data: { virtual_log_target: "statusText" }}= t("javascript.virtual_log.no_matches")
           - elsif @total_lines == 0
-            %span.log-status-text{data: { virtual_log_target: "statusText" }} No log lines
+            %span.log-status-text{data: { virtual_log_target: "statusText" }}= t("log_viewer.no_log_lines")
           - elsif @initial_total_matches.present?
-            %span.log-status-text{data: { virtual_log_target: "statusText" }} Match 1 of #{@initial_total_matches}
+            %span.log-status-text{data: { virtual_log_target: "statusText" }}= t("javascript.virtual_log.match_of", current: 1, total: @initial_total_matches)
           - else
-            %span.log-status-text{data: { virtual_log_target: "statusText" }} Line 1 of #{@total_lines}
+            %span.log-status-text{data: { virtual_log_target: "statusText" }}= t("javascript.virtual_log.line_of", current: 1, total: @total_lines)
           - if @total_lines > 0
-            %button.log-nav-btn{type: "button", data: { action: "click->virtual-log#scrollToBottom", virtual_log_target: "bottomBtn" }, title: "Scroll to bottom (End)"} ↓
+            %button.log-nav-btn{type: "button", data: { action: "click->virtual-log#scrollToBottom", virtual_log_target: "bottomBtn" }, title: t("log_viewer.scroll_to_bottom")} ↓

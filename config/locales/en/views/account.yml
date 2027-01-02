@@ -1,0 +1,128 @@
+en:
+  access:
+    sign_in_first: Please log in first
+    banned: "You have been banned: %{reason}"
+    vpn: You appear to be on a VPN, please log in without it
+    donators_only: Only donators can do that...
+  activerecord:
+    attributes:
+      order:
+        product: Product
+      voucher:
+        code: Code
+    errors:
+      models:
+        order:
+          attributes:
+            product:
+              unavailable: is not available
+  sessions:
+    new:
+      title: Sign in with Steam
+      intro: Use your Steam account to reserve and manage TF2 servers.
+    failure:
+      title: Error
+      message: Couldn't authenticate you....
+      explanation: Maybe Valve's login servers are temporarily down/broken
+  vouchers:
+    new:
+      title: Claim premium code
+      intro: "With a premium code you can get premium status, here are the perks:"
+      claim: Claim
+      already_used: This code has already been used
+    create:
+      activated: "Code activated: %{product}"
+      invalid: Invalid code or already used
+  orders:
+    new:
+      activated: Thanks for buying premium, it's been immediately activated, enjoy!
+      gift_bought: Thanks for buying premium, because you've bought it for someone else, they need to activate it.
+      send_voucher_html: "Send %{link} to the person you want to give premium to"
+      voucher_link: this link
+      title: Buy premium
+      intro_html: "Thanks for your interest in our premium service! As a premium user you help to keep this site running and get some %{link} in return!"
+      intro_link: cool perks
+      patreon_html: "Get %{link}"
+      patreon_link: au.serveme.tf premium by subscribing to the ozfortress Patreon.
+      patreon_support_html: "If you don't receive your premium within 24 hours, please reach out to %{link}"
+      patreon_support_link: "@coreobs on Discord."
+    form:
+      product: Product
+      gift_or_personal: Gift or personal
+      personal: Personal, add premium to my account
+      gift: Gift, receive a sharable premium code
+      loading: Loading payment methods...
+      payment_method: Payment method
+      card: Card
+      pay: Pay
+      express_checkout: or use express checkout
+    premium_info:
+      perks: What do you get with premium?
+      money: "We use the money for the following things:"
+      servers_html: "Pay %{link}"
+      servers_link: for the servers
+      hosting: Pay for the hosting of the site
+      more_servers: Fund additional gameservers
+      site_specific: Premium status is site-specific, so you either pay for serveme.tf, na.serveme.tf, sea.serveme.tf or au.serveme.tf, make sure you're on the right site before paying.
+    paid:
+      gift: Your payment has been received and we've given you a premium code that you can give away
+      personal: Your payment has been received and your donator perks are now activated, thanks! <3
+    errors:
+      not_created: Something went wrong creating your order, please try again
+      could_not_create: Could not create order
+      not_found: Order not found
+      activation_failed: Something went wrong while trying to activate your donator status, please check if you have sufficient funds in your PayPal account
+      processing: An error occurred while processing your payment. Please contact support.
+      payment_failed: Payment failed
+      confirmation_failed: Payment confirmation failed
+      confirmation_failed_status: "Payment confirmation failed - status: %{status}"
+  donators:
+    leaderboard:
+      donators_only: This feature is only available for donators
+      title: Premium Supporters
+      intro: Top contributors ranked by total server time purchased.
+      rank: Rank
+      supporter: Supporter
+      total_time: Total Time
+      first: 1st
+      second: 2nd
+      third: 3rd
+      nth: "%{rank}th"
+      years:
+        one: "%{count} year"
+        other: "%{count} years"
+      months:
+        one: "%{count} month"
+        other: "%{count} months"
+      days:
+        one: "%{count} day"
+        other: "%{count} days"
+  private_servers:
+    create:
+      saved: Private server saved
+      not_allowed: You cannot select that server as your private server
+  discord:
+    callback:
+      denied: "Authorization denied: %{reason}"
+      invalid_state: Invalid or expired state. Please try again.
+      no_token: Failed to get access token from Discord.
+      no_user: Failed to get Discord user info.
+      no_steam: No Steam account linked to your Discord. Please link Steam in Discord Settings > Connections first.
+      no_account: "No serveme.tf account found for Steam ID %{steam_id}. Please create a reservation first to create your account."
+      already_linked: "This Discord account is already linked to another serveme.tf user (%{user})."
+      linked: "Success! Your Discord account (%{discord_user}) is now linked to %{user} on %{site}.\n\nYou can close this window and use /%{command} in Discord."
+  beta:
+    show:
+      page_title: Try the redesign
+      title: Try the new serveme.tf
+      intro: We're testing a refreshed look. It's opt-in and only changes your view — everyone else keeps the current site. You can switch back any time.
+      switch_back: Switch back to the classic look
+      try: Try the new look
+  javascript:
+    payment:
+      processing: Processing payment...
+      creating: Creating payment...
+      verifying: Verifying payment...
+      failed: Payment failed
+      failed_retry: Payment failed. Please try again.
+      pay: Pay

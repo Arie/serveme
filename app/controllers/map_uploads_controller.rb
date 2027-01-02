@@ -37,7 +37,7 @@ class MapUploadsController < ApplicationController
         @map_upload.user = current_user
 
         if @map_upload.save
-          flash[:notice] = "Map upload succeeded. It can take a few minutes for it to get synced to all servers."
+          flash[:notice] = t(".uploaded")
           redirect_to new_map_upload_path
         else
           render :new, status: :unprocessable_content
@@ -47,26 +47,26 @@ class MapUploadsController < ApplicationController
   end
 
   def presigned_url
-    return render json: { error: "Missing filename" }, status: :bad_request unless params[:filename].present?
+    return render json: { error: t("map_uploads.errors.missing_filename") }, status: :bad_request unless params[:filename].present?
 
     filename = params[:filename]
 
     unless filename.end_with?(".bsp")
-      return render json: { error: "Only .bsp files are allowed" }, status: :unprocessable_content
+      return render json: { error: t("map_uploads.errors.bsp_only") }, status: :unprocessable_content
     end
 
     begin
       MapUpload.sanitize_map_name(filename.delete_suffix(".bsp"))
     rescue ArgumentError
-      return render json: { error: "Invalid filename" }, status: :bad_request
+      return render json: { error: t("map_uploads.errors.invalid_filename") }, status: :bad_request
     end
 
     if ActiveStorage::Blob.service.exist?("maps/#{filename}")
-      return render json: { error: "Map already exists" }, status: :unprocessable_content
+      return render json: { error: t("map_uploads.errors.map_exists") }, status: :unprocessable_content
     end
 
     if MapUpload.blacklisted_type?(filename)
-      return render json: { error: "Game type not allowed" }, status: :unprocessable_content
+      return render json: { error: t("map_uploads.errors.game_type_not_allowed") }, status: :unprocessable_content
     end
 
     # The browser uploads to a quarantine key that isn't served or listed;
@@ -84,7 +84,7 @@ class MapUploadsController < ApplicationController
       }
     rescue => e
       Rails.logger.error "Error generating presigned URL: #{e.message}"
-      render json: { error: "Failed to generate upload URL" }, status: :internal_server_error
+      render json: { error: t("map_uploads.errors.no_upload_url") }, status: :internal_server_error
     end
   end
 
@@ -92,21 +92,21 @@ class MapUploadsController < ApplicationController
     key = params[:key]
     filename = params[:filename]
 
-    return render json: { error: "Missing parameters" }, status: :bad_request unless key.present? && filename.present?
+    return render json: { error: t("map_uploads.errors.missing_parameters") }, status: :bad_request unless key.present? && filename.present?
 
     unless MapUpload.pending_key_for?(key, filename)
-      return render json: { error: "Key does not match filename" }, status: :bad_request
+      return render json: { error: t("map_uploads.errors.key_mismatch") }, status: :bad_request
     end
 
     unless Rails.cache.read(pending_upload_cache_key(key)) == current_user.id
-      return render json: { error: "Unknown upload" }, status: :bad_request
+      return render json: { error: t("map_uploads.errors.unknown_upload") }, status: :bad_request
     end
 
     result = MapUpload.create_from_direct_upload(user: current_user, pending_key: key, filename: filename)
     Rails.cache.delete(pending_upload_cache_key(key)) if result[:success]
 
     if result[:success]
-      render json: { message: "Upload completed successfully" }
+      render json: { message: t(".completed") }
     else
       render json: { error: result[:error] }, status: :unprocessable_content
     end

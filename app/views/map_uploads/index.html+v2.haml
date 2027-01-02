@@ -1,19 +1,19 @@
-- cache "public-map-list-#{params[:sort_by]}", expires_in: 1.minute do
+- cache "public-map-list-#{params[:sort_by]}-#{Locales.current}", expires_in: 1.minute do
   .flex.items-center.justify-between.gap-4.my-6
-    %h1.v2-page-title Maps
+    %h1.v2-page-title= t(".heading")
     = link_to upload_map_path, class: "v2-btn v2-btn-primary" do
       %i.fa.fa-upload
-      Upload
+      = t(".upload")
 
   .v2-table-wrap
     %table.v2-table
       %thead
         %tr
-          %th= link_to("Map name", maps_sorted_path(sort_by: "name"))
-          %th= link_to("Times played", maps_sorted_path(sort_by: "times-played"))
-          %th= link_to("First played", maps_sorted_path(sort_by: "first-played"))
-          %th= link_to("Last played", maps_sorted_path(sort_by: "last-played"))
-          %th= link_to("Download", maps_sorted_path(sort_by: "size"))
+          %th= link_to(t(".map_name"), maps_sorted_path(sort_by: "name"))
+          %th= link_to(t(".times_played"), maps_sorted_path(sort_by: "times-played"))
+          %th= link_to(t(".first_played"), maps_sorted_path(sort_by: "first-played"))
+          %th= link_to(t(".last_played"), maps_sorted_path(sort_by: "last-played"))
+          %th= link_to(t(".download"), maps_sorted_path(sort_by: "size"))
       %tbody
         - @bucket_objects.each do |bucket_object|
           - next if bucket_object[:map_name].starts_with?(MapUpload.invalid_types_regex)
@@ -32,7 +32,7 @@
               %td{colspan: 3}
                 0
             %td
-              = link_to("https://fastdl.serveme.tf/#{bucket_object[:key]}", class: "v2-btn v2-btn-primary v2-btn-sm", title: "#{bucket_object[:size]} bytes") do
+              = link_to("https://fastdl.serveme.tf/#{bucket_object[:key]}", class: "v2-btn v2-btn-primary v2-btn-sm", title: t(".bytes", size: bucket_object[:size])) do
                 = number_to_human_size(bucket_object[:size])
                 %i.fa.fa-download
 

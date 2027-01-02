@@ -1,0 +1,52 @@
+de:
+  activerecord:
+    attributes:
+      user:
+        time_zone: Zeitzone
+        locale: Sprache
+  users:
+    edit:
+      page_title: Einstellungen
+      title: Deine Einstellungen
+      automatic_language: Automatisch (Sprache deines Browsers)
+      time_zone_hint: "Automatisch erkannte Zeitzone: %{time_zone}"
+      logs_tf_hint_html: "%{link} (auf der Website von logs.tf) und trag ihn hier ein"
+      logs_tf_link: Hol oder erstelle deinen logs.tf-API-Key
+      demos_tf_hint_html: "%{link} (auf der Website von demos.tf) und trag ihn hier ein"
+      demos_tf_link: Hol deinen demos.tf-API-Key
+      api_key: serveme.tf-API-Key
+      save: Speichern
+      discord_linked_html: "Dein Discord-Account ist verknüpft. Du kannst die Befehle von %{command} in Discord benutzen."
+      unlink: Verknüpfung aufheben
+      unlink_confirm: Möchtest du die Verknüpfung mit deinem Discord-Account wirklich aufheben?
+      discord_unlinked_html: "Verknüpfe deinen Discord-Account, um die Befehle von %{command} in Discord zu benutzen."
+      link_discord: Discord verknüpfen
+      your_private_server: Dein privater Server
+      private_server: Privater Server
+      save_private_server: Privaten Server speichern
+      premium_codes: Deine Premium-Codes
+      buy: Kaufen
+      code: Code
+      product: Produkt
+      generated: Erstellt
+      claimed: Eingelöst
+      claimed_by: Eingelöst von
+      no_product: k. A.
+    statistics:
+      title: Deine Statistiken
+      user_number: Nutzer-Nr.
+      date_joined: Dabei seit
+      login_count: Anzahl Anmeldungen
+      reservations_made: Erstellte Reservierungen
+      reservation_time: Reservierte Zeit insgesamt
+      hours:
+        one: "%{count} Stunde"
+        other: "%{count} Stunden"
+      logs_uploaded: Hochgeladene Logs
+      premium: Premium
+      premium_until: Premium bis
+    update:
+      saved: Einstellungen gespeichert
+    unlink_discord:
+      unlinked: Verknüpfung mit Discord aufgehoben
+      not_linked: Kein Discord-Account verknüpft

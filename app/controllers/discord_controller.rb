@@ -33,11 +33,11 @@ class DiscordController < ApplicationController
     error = params[:error]
 
     if error
-      return render plain: "Authorization denied: #{params[:error_description]}", status: :forbidden
+      return render plain: t(".denied", reason: params[:error_description]), status: :forbidden
     end
 
     unless state && Rails.cache.read("discord_link_state:#{state}")
-      return render plain: "Invalid or expired state. Please try again.", status: :bad_request
+      return render plain: t(".invalid_state"), status: :bad_request
     end
 
     Rails.cache.delete("discord_link_state:#{state}")
@@ -45,7 +45,7 @@ class DiscordController < ApplicationController
     # Exchange code for access token
     token_response = exchange_code_for_token(code)
     unless token_response
-      return render plain: "Failed to get access token from Discord.", status: :bad_gateway
+      return render plain: t(".no_token"), status: :bad_gateway
     end
 
     access_token = token_response["access_token"]
@@ -55,12 +55,12 @@ class DiscordController < ApplicationController
     connections = fetch_discord_connections(access_token)
 
     unless discord_user
-      return render plain: "Failed to get Discord user info.", status: :bad_gateway
+      return render plain: t(".no_user"), status: :bad_gateway
     end
 
     steam_connection = connections&.find { |c| c["type"] == "steam" }
     unless steam_connection
-      return render plain: "No Steam account linked to your Discord. Please link Steam in Discord Settings > Connections first.", status: :unprocessable_content
+      return render plain: t(".no_steam"), status: :unprocessable_content
     end
 
     discord_uid = discord_user["id"]
@@ -69,19 +69,19 @@ class DiscordController < ApplicationController
     # Find serveme user by Steam ID
     user = User.find_by(uid: steam_uid)
     unless user
-      return render plain: "No serveme.tf account found for Steam ID #{steam_uid}. Please create a reservation first to create your account.", status: :not_found
+      return render plain: t(".no_account", steam_id: steam_uid), status: :not_found
     end
 
     # Check if Discord is already linked to another user
     existing_link = User.where(discord_uid: discord_uid).where.not(id: user.id).first
     if existing_link
-      return render plain: "This Discord account is already linked to another serveme.tf user (#{existing_link.nickname}).", status: :conflict
+      return render plain: t(".already_linked", user: existing_link.nickname), status: :conflict
     end
 
     # Link the accounts
     user.update!(discord_uid: discord_uid)
 
-    render plain: "Success! Your Discord account (#{discord_user['username']}) is now linked to #{user.nickname} on #{SITE_HOST}.\n\nYou can close this window and use /#{discord_command_name} in Discord."
+    render plain: t(".linked", discord_user: discord_user["username"], user: user.nickname, site: SITE_HOST, command: discord_command_name)
   end
 
   private

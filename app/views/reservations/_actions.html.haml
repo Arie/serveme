@@ -1,31 +1,31 @@
 .reservation-actions.d-sm-flex.d-sm-flex-wrap.flex-column.d-sm-flex-row.gap-1{id: "reservation_actions_#{reservation.id}"}
   %span.d-contents
     = link_to reservation_path(reservation), class: "btn btn-sm btn-success" do
-      Details
+      = live_t("reservation_page.details")
       %i.fa.fa-list
     - unless reservation.past?
-      = link_to edit_reservation_path(reservation), class: "btn btn-sm btn-info", title: "Edit reservation" do
-        Edit
+      = link_to edit_reservation_path(reservation), class: "btn btn-sm btn-info", title: t("live.reservation_page.edit_title"), data: live_attributes(title: "reservation_page.edit_title") do
+        = live_t("reservation_page.edit")
         %i.fa.fa-edit
 
     - if reservation.active? || (reservation.now? && reservation.start_instantly?) || (reservation.now? && reservation.server&.cloud? && !reservation.provisioned?)
       - if reservation.less_than_1_hour_left?
-        = link_to extend_reservation_path(reservation), class: "btn btn-sm btn-primary", title: "Extend reservation", method: :post, data: { confirm: "This will extend your reservation if possible" } do
-          Extend
+        = link_to extend_reservation_path(reservation), class: "btn btn-sm btn-primary", title: t("live.reservation_page.extend_title"), method: :post, data: { confirm: t("live.reservation_page.extend_confirm") }.merge(live_attributes(title: "reservation_page.extend_title", "data-confirm": "reservation_page.extend_confirm")) do
+          = live_t("reservation_page.extend")
           %i.fa.fa-clock-o
 
       - if !reservation.end_instantly?
 
-        - end_message = "Are you sure you want to end your reservation?"
-        - end_message += " There #{I18n.t(:were_x_players_left, count: reservation.last_number_of_players, scope: :server)} left on the server at #{I18n.l(Time.zone.now, format: :time_without_seconds)}" if reservation.players_playing?
-        = link_to reservation_path(reservation), class: "btn btn-sm btn-danger", title: "End reservation", method: :delete, data: { confirm: end_message } do
-          End
+        - end_confirm = reservation.players_playing? ? "end_confirm_players" : "end_confirm"
+        - end_values = reservation.players_playing? ? { count: reservation.last_number_of_players, time: l(Time.zone.now, format: :time_without_seconds) } : {}
+        = link_to reservation_path(reservation), class: "btn btn-sm btn-danger", title: t("live.reservation_page.end_title"), method: :delete, data: { confirm: t("live.reservation_page.#{end_confirm}", **end_values) }.merge(live_attributes(end_values, title: "reservation_page.end_title", "data-confirm": "reservation_page.#{end_confirm}")) do
+          = live_t("reservation_page.end")
           %i.fa.fa-stop
 
         - if reservation.server && !reservation.server.sdr?
 
           = link_to reservation.server_connect_url, class: "btn btn-sm btn-warning" do
-            Join
+            = live_t("reservation_page.join")
             %i.fa.fa-play
 
           = link_to reservation.stv_connect_url, class: "btn btn-sm btn-primary" do
@@ -33,20 +33,20 @@
             %i.fa.fa-film
 
     - if reservation.cancellable?
-      = link_to reservation_path(reservation), class: "btn btn-sm btn-warning", title: "Cancel reservation",  method: :delete do
-        Cancel
+      = link_to reservation_path(reservation), class: "btn btn-sm btn-warning", title: t("live.reservation_page.cancel_title"), data: live_attributes(title: "reservation_page.cancel_title"),  method: :delete do
+        = live_t("reservation_page.cancel")
         %i.fa.fa-trash-o
 
     - if reservation.past?
       - if reservation.younger_than_cleanup_age? || reservation.zipfile.attached?
         = render "reservations/zip_file_link", reservation: reservation
-        = link_to reservation_log_uploads_path(reservation), class: "btn btn-sm btn-success", title: "Upload the match logs to logs.tf" do
+        = link_to reservation_log_uploads_path(reservation), class: "btn btn-sm btn-success", title: t("live.reservation_page.logs_tf_upload_title"), data: live_attributes(title: "reservation_page.logs_tf_upload_title") do
           logs.tf
           %i.fa.fa-upload
       - else
-        = link_to reservation.logs_tf_url, class: "btn btn-sm btn-info", title: "Search on logs.tf" do
+        = link_to reservation.logs_tf_url, class: "btn btn-sm btn-info", title: t("live.reservation_page.logs_tf_search_title"), data: live_attributes(title: "reservation_page.logs_tf_search_title") do
           logs.tf
           %i.fa.fa-search
-        = link_to demos_tf_url(reservation.user), class: "btn btn-sm btn-info", title: "Search on demos.tf" do
+        = link_to demos_tf_url(reservation.user), class: "btn btn-sm btn-info", title: t("live.reservation_page.demos_tf_search_title"), data: live_attributes(title: "reservation_page.demos_tf_search_title") do
           demos.tf
           %i.fa.fa-search

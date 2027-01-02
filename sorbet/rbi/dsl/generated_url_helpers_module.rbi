@@ -286,6 +286,9 @@ module GeneratedUrlHelpersModule
   def live_stv_url(*args); end
 
   sig { params(args: T.untyped).returns(String) }
+  def locale_url(*args); end
+
+  sig { params(args: T.untyped).returns(String) }
   def log_lines_api_reservation_url(*args); end
 
   sig { params(args: T.untyped).returns(String) }

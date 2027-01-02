@@ -1,63 +1,54 @@
-- content_for(:title) { "Cloud Servers" }
+- content_for(:title) { t(".title") }
 
 .flex.items-center.justify-between.gap-4.my-6.flex-wrap
-  %h1.v2-page-title Cloud Servers
+  %h1.v2-page-title= t(".title")
 
 .flex.flex-col.gap-4
   .v2-card
-    %h2.font-display.text-lg.font-bold.text-ink.mb-3 Your Status
+    %h2.font-display.text-lg.font-bold.text-ink.mb-3= t(".status.title")
     - if current_user&.cloud_server_access?
       .alert.alert-success
-        %strong You have access to cloud servers!
-      %p.text-muted.mt-2
-        You can launch on-demand cloud servers from the
-        = link_to "cloud reservation page", new_cloud_reservation_path
-        or through the "Cloud server" option in the reservation menu.
+        %strong= t(".status.access")
+      %p.text-muted.mt-2= t(".status.launch_html", link: link_to(t(".reservation_page"), new_cloud_reservation_path))
       - if current_user.donator? && !current_user.admin?
         = form_tag cloud_info_path, method: :post, class: "mt-3" do
           = hidden_field_tag :disable, "true"
           %button.v2-btn.v2-btn-danger.v2-btn-sm{type: :submit}
-            Disable cloud servers
+            = t(".status.disable")
     - elsif current_user&.donator?
       .alert.alert-info
-        %strong As a Premium user, you can enable cloud servers.
-      %p.text-muted.mt-2
-        Read about cloud servers below, then click the button to enable them on your account.
+        %strong= t(".status.can_enable")
+      %p.text-muted.mt-2= t(".status.enable_hint")
       = form_tag cloud_info_path, method: :post, class: "mt-3" do
         = hidden_field_tag :enable, "true"
         %button.v2-btn.v2-btn-primary{type: :submit}
-          Enable cloud servers
+          = t(".status.enable")
     - else
       .alert.alert-warning
-        %strong Cloud servers are available to Premium users.
-      %p.text-muted.mt-2
-        = link_to "Donate", donate_path
-        to become a Premium user and get access to cloud servers.
+        %strong= t(".status.premium_only")
+      %p.text-muted.mt-2= t(".status.donate_html", link: link_to(t(".status.donate_link"), donate_path))
 
   .v2-card
-    %h2.font-display.text-lg.font-bold.text-ink.mb-3 What are Cloud Servers?
-    %p.text-lg.text-ink
-      Cloud servers are on-demand TF2 servers that are provisioned just for you.
-      Instead of sharing a pool of permanent servers, a fresh server is spun up
-      in the cloud when you need it and destroyed when you're done.
+    %h2.font-display.text-lg.font-bold.text-ink.mb-3= t(".what.title")
+    %p.text-lg.text-ink= t(".what.text")
 
   %div{class: "grid grid-cols-1 md:grid-cols-2 gap-4"}
     .v2-card
-      %h2.font-display.text-lg.font-bold.text-ink.mb-3 More Locations
+      %h2.font-display.text-lg.font-bold.text-ink.mb-3= t(".locations.title")
       %ul.list-disc.list-inside.text-muted.space-y-1
-        %li Servers in regions not covered by permanent servers
-        %li Choose the location closest to your players
-        %li New locations added regularly
+        %li= t(".locations.regions")
+        %li= t(".locations.closest")
+        %li= t(".locations.new")
 
     .v2-card
-      %h2.font-display.text-lg.font-bold.text-ink.mb-3 Fresh Every Time
+      %h2.font-display.text-lg.font-bold.text-ink.mb-3= t(".fresh.title")
       %ul.list-disc.list-inside.text-muted.space-y-1
-        %li A brand new server instance for every reservation
-        %li Server is destroyed when your reservation ends
-        %li Available even when all permanent servers are in use
+        %li= t(".fresh.instance")
+        %li= t(".fresh.destroyed")
+        %li= t(".fresh.always_available")
 
   .v2-card
-    %h2.font-display.text-lg.font-bold.text-ink.mb-3 Available Locations
+    %h2.font-display.text-lg.font-bold.text-ink.mb-3= t(".locations.available")
     %div{class: "grid grid-cols-1 md:grid-cols-3 gap-3"}
       - @cloud_locations.each do |country, locations|
         %div
@@ -68,35 +59,25 @@
 
   %div{class: "grid grid-cols-1 md:grid-cols-2 gap-4"}
     .v2-card
-      %h2.font-display.text-lg.font-bold.text-ink.mb-3 On-Demand
+      %h2.font-display.text-lg.font-bold.text-ink.mb-3= t(".on_demand.title")
       %ul.list-disc.list-inside.text-muted.space-y-1
-        %li Servers are created when you need them
-        %li Schedule servers in advance
-        %li Provisioning takes about 5 minutes
-        %li Automatically destroyed when done
+        %li= t(".on_demand.created")
+        %li= t(".on_demand.schedule")
+        %li= t(".on_demand.provisioning")
+        %li= t(".on_demand.destroyed")
 
     .v2-card
-      %h2.font-display.text-lg.font-bold.text-ink.mb-3 Same Features
+      %h2.font-display.text-lg.font-bold.text-ink.mb-3= t(".features.title")
       %ul.list-disc.list-inside.text-muted.space-y-1
-        %li Full RCON access
-        %li Custom configs and whitelists
-        %li STV demos and log uploads
-        %li Plugin support
+        %li= t(".features.rcon")
+        %li= t(".features.configs")
+        %li= t(".features.demos")
+        %li= t(".features.plugins")
 
   .v2-card
-    %h2.font-display.text-lg.font-bold.text-ink.mb-3 How It Works
+    %h2.font-display.text-lg.font-bold.text-ink.mb-3= t(".how.title")
     %ol.list-decimal.list-inside.text-muted.space-y-1
-      %li
-        %strong.text-ink Launch a cloud server
-        from the
-        = link_to "cloud reservation page", new_cloud_reservation_path
-        or the reservation menu
-      %li
-        %strong.text-ink Pick a location
-        and configure your server settings
-      %li
-        %strong.text-ink Wait for provisioning
-        \- your server will be ready in a few minutes
-      %li
-        %strong.text-ink Play!
-        Connect and enjoy your dedicated server
+      %li= t(".how.launch_html", action: tag.strong(t(".how.launch_action"), class: "text-ink"), link: link_to(t(".reservation_page"), new_cloud_reservation_path))
+      %li= t(".how.location_html", action: tag.strong(t(".how.location_action"), class: "text-ink"))
+      %li= t(".how.wait_html", action: tag.strong(t(".how.wait_action"), class: "text-ink"))
+      %li= t(".how.play_html", action: tag.strong(t(".how.play_action"), class: "text-ink"))

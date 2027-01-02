@@ -9,12 +9,12 @@
       %col.col-loss
     %thead
       %tr
-        %th Player
-        %th Country
-        %th Distance
-        %th Connected
-        %th= link_to("Ping", player_statistics_path, title: "View player statistics")
-        %th= link_to("Loss", player_statistics_path, title: "View player statistics")
+        %th= live_t("players.player")
+        %th= live_t("players.country")
+        %th= live_t("players.distance")
+        %th= live_t("players.connected")
+        %th= link_to(live_t("players.ping"), player_statistics_path, title: t("live.players.view_statistics"), data: live_attributes(title: "players.view_statistics"))
+        %th= link_to(live_t("players.loss"), player_statistics_path, title: t("live.players.view_statistics"), data: live_attributes(title: "players.view_statistics"))
     %tbody
       - server_data[:players].each do |player_info|
         %tr
@@ -23,7 +23,7 @@
             - if reservation_player&.steam_uid && reservation_player&.name
               = link_to(reservation_player.name, "https://steamcommunity.com/profiles/#{reservation_player.steam_uid}", target: "_blank", class: "player-name")
             - else
-              %span.player-name= reservation_player&.name || "Unknown Player"
+              %span.player-name= reservation_player&.name || live_t("players.unknown_player")
           %td
             - if player_info[:sdr]
               %span.text-faint SDR
@@ -31,28 +31,28 @@
               = image_tag("flags/#{player_info[:country_code].downcase}.png", alt: player_info[:country_name], class: "flag flag-icon")
               = player_info[:country_name]
             - else
-              %span.text-faint Unknown
+              %span.text-faint= live_t("players.unknown")
           %td.font-mono
             - if player_info[:sdr]
               %span.text-faint SDR
             - elsif player_info[:distance].present?
               #{player_info[:distance]} #{distance_unit}
             - else
-              %span.text-faint.font-sans Unknown
+              %span.text-faint.font-sans= live_t("players.unknown")
           %td.font-mono
             - if player_info[:player_statistic]&.minutes_connected.present?
               #{player_info[:player_statistic].minutes_connected} min
             - else
-              %span.text-faint.font-sans Unknown
+              %span.text-faint.font-sans= live_t("players.unknown")
           %td.font-mono
             - if player_info[:player_statistic]&.ping.present?
               - steam_uid = player_info[:reservation_player].steam_uid
-              = link_to("#{player_info[:player_statistic].ping} ms", show_player_statistic_path(steam_uid), title: "View player statistics")
+              = link_to("#{player_info[:player_statistic].ping} ms", show_player_statistic_path(steam_uid), title: t("live.players.view_statistics"), data: live_attributes(title: "players.view_statistics"))
             - else
-              %span.text-faint.font-sans Unknown
+              %span.text-faint.font-sans= live_t("players.unknown")
           %td.font-mono
             - if player_info[:player_statistic]&.loss.present?
               - steam_uid = player_info[:reservation_player].steam_uid
-              = link_to("#{player_info[:player_statistic].loss}%", show_player_statistic_path(steam_uid), title: "View player statistics")
+              = link_to("#{player_info[:player_statistic].loss}%", show_player_statistic_path(steam_uid), title: t("live.players.view_statistics"), data: live_attributes(title: "players.view_statistics"))
             - else
-              %span.text-faint.font-sans Unknown
+              %span.text-faint.font-sans= live_t("players.unknown")

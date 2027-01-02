@@ -2,13 +2,10 @@
 - if servers.any?
   #server-reservations-table
     .v2-card.mb-4
+      - starts_at = reservation.starts_at || Time.current
       %h3.font-display.text-xl.font-bold.text-ink.mb-1
-        Reservation chart for
-        - starts_at = reservation.starts_at || Time.current
-        %span.font-mono= I18n.l(starts_at, format: :datepicker)
-        \-
-        %span.font-mono= I18n.l(starts_at + 7.hours, format: :time_without_seconds)
-      %p.text-muted.mb-4 Click on a bar to plan a reservation after that one, or click on a server name.
+        = t(".title_html", from: tag.span(l(starts_at, format: :datepicker), class: "font-mono"), until: tag.span(l(starts_at + 7.hours, format: :time_without_seconds), class: "font-mono"))
+      %p.text-muted.mb-4= t(".click_to_plan")
       - reservations = {}
       - servers.each do |s|
         - reservations[s.id] = []
@@ -42,7 +39,7 @@
   - if servers.any?
     %button.v2-btn.v2-btn-outline.v2-btn-sm#toggle-reservations-list
       %i.fa.fa-align-right
-      Reservation chart
+      = t(".show_chart")
   %button.v2-btn.v2-btn-info.v2-btn-sm{"data-bs-toggle" => "modal", "data-bs-target" => "#pings-modal", type: "button"}
     %i.fa.fa-signal
-    Server Pings
+    = t("reservations.form.server_pings")

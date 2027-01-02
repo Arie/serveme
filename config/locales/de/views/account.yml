@@ -1,0 +1,128 @@
+de:
+  access:
+    sign_in_first: Bitte melde dich zuerst an
+    banned: "Du wurdest gebannt: %{reason}"
+    vpn: Du benutzt anscheinend ein VPN, bitte melde dich ohne VPN an
+    donators_only: Das können nur Donatoren...
+  activerecord:
+    attributes:
+      order:
+        product: Produkt
+      voucher:
+        code: Code
+    errors:
+      models:
+        order:
+          attributes:
+            product:
+              unavailable: ist nicht verfügbar
+  sessions:
+    new:
+      title: Über Steam anmelden
+      intro: Mit deinem Steam-Account kannst du TF2-Server reservieren und verwalten.
+    failure:
+      title: Fehler
+      message: Wir konnten dich nicht anmelden...
+      explanation: Vielleicht sind die Login-Server von Valve gerade down oder kaputt
+  vouchers:
+    new:
+      title: Premium-Code einlösen
+      intro: "Mit einem Premium-Code bekommst du Premium. Das sind die Vorteile:"
+      claim: Einlösen
+      already_used: Dieser Code wurde schon eingelöst
+    create:
+      activated: "Code aktiviert: %{product}"
+      invalid: Der Code ist ungültig oder wurde schon eingelöst
+  orders:
+    new:
+      activated: Danke, dass du Premium gekauft hast! Es ist sofort aktiv, viel Spaß!
+      gift_bought: Danke, dass du Premium gekauft hast! Weil es ein Geschenk ist, muss es die andere Person noch aktivieren.
+      send_voucher_html: "Schick %{link} an die Person, der du Premium schenken möchtest"
+      voucher_link: diesen Link
+      title: Premium kaufen
+      intro_html: "Danke für dein Interesse an Premium! Mit Premium hilfst du, diese Seite am Laufen zu halten, und bekommst dafür ein paar %{link}!"
+      intro_link: coole Vorteile
+      patreon_html: "Hol dir %{link}"
+      patreon_link: au.serveme.tf Premium mit einem Abo beim Patreon von ozfortress.
+      patreon_support_html: "Wenn du dein Premium nicht innerhalb von 24 Stunden bekommst, melde dich bitte bei %{link}"
+      patreon_support_link: "@coreobs auf Discord."
+    form:
+      product: Produkt
+      gift_or_personal: Geschenk oder für dich
+      personal: Für mich, Premium für meinen Account
+      gift: Geschenk, ich bekomme einen Premium-Code zum Weitergeben
+      loading: Zahlungsmethoden werden geladen...
+      payment_method: Zahlungsmethode
+      card: Karte
+      pay: Bezahlen
+      express_checkout: oder per Express-Checkout
+    premium_info:
+      perks: Was bekommst du mit Premium?
+      money: "Dafür verwenden wir das Geld:"
+      servers_html: "Bezahlung %{link}"
+      servers_link: der Server
+      hosting: Bezahlung des Hostings der Seite
+      more_servers: Finanzierung weiterer Gameserver
+      site_specific: Premium gilt nur für eine Seite, du bezahlst also entweder für serveme.tf, na.serveme.tf, sea.serveme.tf oder au.serveme.tf. Achte vor dem Bezahlen darauf, dass du auf der richtigen Seite bist.
+    paid:
+      gift: Deine Zahlung ist angekommen und du hast einen Premium-Code zum Verschenken bekommen
+      personal: Deine Zahlung ist angekommen und deine Donator-Vorteile sind jetzt aktiv, danke! <3
+    errors:
+      not_created: Beim Erstellen deiner Bestellung ist etwas schiefgegangen, bitte versuche es noch einmal
+      could_not_create: Die Bestellung konnte nicht erstellt werden
+      not_found: Bestellung nicht gefunden
+      activation_failed: Beim Aktivieren deines Donator-Status ist etwas schiefgegangen, bitte prüfe, ob dein PayPal-Konto ausreichend gedeckt ist
+      processing: Bei der Verarbeitung deiner Zahlung ist ein Fehler aufgetreten. Bitte wende dich an den Support.
+      payment_failed: Zahlung fehlgeschlagen
+      confirmation_failed: Die Zahlung konnte nicht bestätigt werden
+      confirmation_failed_status: "Die Zahlung konnte nicht bestätigt werden - Status: %{status}"
+  donators:
+    leaderboard:
+      donators_only: Diese Funktion gibt es nur für Donatoren
+      title: Premium-Unterstützer
+      intro: Die größten Unterstützer, sortiert nach insgesamt gekaufter Serverzeit.
+      rank: Platz
+      supporter: Unterstützer
+      total_time: Gesamte Zeit
+      first: "1."
+      second: "2."
+      third: "3."
+      nth: "%{rank}."
+      years:
+        one: "%{count} Jahr"
+        other: "%{count} Jahre"
+      months:
+        one: "%{count} Monat"
+        other: "%{count} Monate"
+      days:
+        one: "%{count} Tag"
+        other: "%{count} Tage"
+  private_servers:
+    create:
+      saved: Privater Server gespeichert
+      not_allowed: Diesen Server kannst du nicht als privaten Server auswählen
+  discord:
+    callback:
+      denied: "Autorisierung abgelehnt: %{reason}"
+      invalid_state: Die Anfrage ist ungültig oder abgelaufen. Bitte versuche es noch einmal.
+      no_token: Wir konnten kein Zugriffstoken von Discord bekommen.
+      no_user: Wir konnten deine Discord-Daten nicht abrufen.
+      no_steam: Mit deinem Discord ist kein Steam-Account verknüpft. Bitte verknüpfe Steam zuerst in Discord unter Einstellungen > Verknüpfungen.
+      no_account: "Zur Steam-ID %{steam_id} gibt es keinen Account bei serveme.tf. Bitte erstelle zuerst eine Reservierung, damit dein Account angelegt wird."
+      already_linked: "Dieser Discord-Account ist schon mit einem anderen Nutzer von serveme.tf verknüpft (%{user})."
+      linked: "Geschafft! Dein Discord-Account (%{discord_user}) ist jetzt mit %{user} auf %{site} verknüpft.\n\nDu kannst dieses Fenster schließen und /%{command} in Discord benutzen."
+  beta:
+    show:
+      page_title: Teste das neue Design
+      title: Teste das neue serveme.tf
+      intro: Wir testen einen frischen Look. Das ist freiwillig und ändert nur deine Ansicht – alle anderen sehen weiterhin die aktuelle Seite. Du kannst jederzeit zurückwechseln.
+      switch_back: Zurück zum klassischen Look
+      try: Neuen Look ausprobieren
+  javascript:
+    payment:
+      processing: Zahlung wird verarbeitet...
+      creating: Zahlung wird erstellt...
+      verifying: Zahlung wird überprüft...
+      failed: Zahlung fehlgeschlagen
+      failed_retry: Zahlung fehlgeschlagen. Bitte versuche es noch einmal.
+      pay: Bezahlen

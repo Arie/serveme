@@ -1,0 +1,79 @@
+en:
+  pages:
+    faq:
+      title: FAQ
+      intro: Hey there, we hope you're enjoying serveme.tf. Here we'll try to answer your questions :)
+      sections:
+        getting_started: Getting Started
+        server_management: Server Management
+        account: Account & More
+      what:
+        question: 'Q: What is this?'
+        answer: 'A: This is the easiest way to borrow a TF2 server!'
+      free:
+        question: 'Q: Is this completely free?'
+        answer: 'A: Yep, but there are perks for those who help us pay the bills by donating.'
+      quality:
+        question: 'Q: Free huh? I guess these servers run on toasters with 3rd world internet!'
+        answer: 'A: Our servers are provided by community members with years of experience running TF2 servers. And we''re not tied to one location or country, so if you have lag or bad routing to a server, you can try another in a different location/country.'
+      usage:
+        question: 'Q: What can I use this for?'
+        answer: 'A: You''re allowed to use serveme for anything vaguely related to competitive TF2. 1v1 practice, private clan practice, pcw''s, scrims, mixes, lobbies or officials. Basically anything that''s not a pub or MvM match.'
+      donating:
+        question: 'Q: What do I get for donating?'
+        answer: 'A: Premium users get these benefits:'
+        more_servers: More servers to choose from
+        longer_reservations: Longer reservations (10h instead of 2h)
+        map_uploads: Ability to upload maps
+        multiple_reservations: More than 1 reservation at a time allowed
+        in_advance: Make reservations more than 3 hours in advance
+      bots:
+        question: 'Q: Can I use serveme for MvM or to play by myself against a lot of bots?'
+        answer: 'A: Nope, sorry. MvM and lots of TF2 bots are too resource intensive.'
+      one_click:
+        question: 'Q: What does "1-click-server" mean?'
+        answer: 'A: When you press this button, we try to make a reservation based on your previous one. Same settings, same server, 2 hour reservation starting now. If your previous server is in use, we''ll try a server on the same machine. If all servers on the machine are busy, we''ll try a server in the same country. If all those are busy we try any server that''s free and available for you.'
+      cannot_connect:
+        question: 'Q: Noone can connect to my server, what do I do?'
+        answer: 'A: It can take a couple of minutes for the server to start (and update to the latest TF2 version), please be patient. If the server isn''t up after 5 minutes, try another one.'
+      manage:
+        question: 'Q: How do I manage the server?'
+        answer: 'A: The RCON password is the server admin password, with it, you can execute commands on the server.'
+        rcon_password: To use it, type "rcon_password THE-RCON-PASSWORD-OF-YOUR-RESERVATION" in console while connected to the server.
+        sdr: 'For SDR servers: You can use !rcon command-goes-here in the in-game chat to execute commands, or !webrcon .'
+        web_rcon: Alternatively, on your booking page, you can use the "Web RCON" button!
+      commands:
+        question: 'Q: What commands are available inside the server chat?'
+        answer: 'A: If you booked the server, here are some handy admin commands you can use in chat:'
+        rcon_usage: "!rcon command-goes-here"
+        rcon: This runs a command on the server, for example you can run "!rcon changelevel koth_product" to change the map on the server to koth_product
+        webrcon: This command opens the HTML MOTD (Message of the Day) screen in-game and gives you the Web RCON available also via your booking page
+        extend: Extends the time of the reservation by 20 minutes, or by 1 hour for donators. However this will only work if the server is free to reserve.
+        end: Ends the reservation and kicks all players
+        lock: Locks the server to prevent new players from joining. Changes the password and kicks any players who join after locking.
+        unlock: Unlocks the server and restores the original password, allowing players to join again.
+        unbanall: Removes all banned players from the server's ban list.
+        everyone: 'These commands are available to everyone:'
+        who: Steam nickname of the person that reserved the server
+        timeleft: Minutes left in the reservation
+        password: Sends you the current server password via private message (requires SourceMod plugins to be enabled)
+      change_map:
+        question: 'Q: How do I change the map?'
+        answer: 'A: Assuming you don''t want to play on ctf_turbine, you''ll want to change the map: "rcon changelevel MAPNAME"'
+      maps:
+        question: 'Q: What maps are there?'
+        answer: 'A: You can simply type "rcon maps *" for the console to list you all the maps installed on the server. There are quite a few, and with premium you can upload new maps.'
+      config:
+        question: 'Q: I want to change my config.'
+        answer: 'A: The command is "rcon exec CONFIGNAME", some of the available configs:'
+      api:
+        question: 'Q: I want to use serveme.tf in one of my own projects, is there an API?'
+        answer_html: 'A: Yep! You can read how to use it %{link} Contact me for an API key, or get premium and look in your settings.'
+        link: here.
+      retention:
+        question: 'Q: How long do you store the demos/logs for a match?'
+        answer: 'A: You can download the demos/logs zip for a reservation you created or played in for 21 days.'
+      not_listed:
+        question: 'Q: I can''t find my question in this FAQ'
+        answer_html: 'A: Talk to us on %{link}'
+        link: our Discord

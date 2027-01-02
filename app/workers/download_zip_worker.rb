@@ -21,7 +21,7 @@ class DownloadZipWorker # Renamed class
 
     unless T.unsafe(@reservation).zipfile.attached?
       Rails.logger.error("DownloadZipWorker: No zipfile attached for Reservation #{reservation_id}.")
-      broadcast_error("No zipfile found in cloud storage.")
+      broadcast_error("zip_error_no_zipfile")
       return
     end
 
@@ -33,9 +33,9 @@ class DownloadZipWorker # Renamed class
       download_blob_with_progress
       handle_download_success
     rescue ActiveStorage::FileNotFoundError => e
-      handle_download_error(e, "Cloud file not found.")
+      handle_download_error(e, "zip_error_not_found")
     rescue StandardError => e
-      handle_download_error(e, "Error during download.")
+      handle_download_error(e, "zip_error_download")
     end
   end
 
@@ -59,7 +59,7 @@ class DownloadZipWorker # Renamed class
 
         # Throttle progress updates
         if progress > last_reported_progress && (progress == 100 || current_time - last_broadcast_time >= 0.2)
-          broadcast_progress(progress, "Preparing... #{progress}%")
+          broadcast_progress(progress)
           last_reported_progress = progress
           last_broadcast_time = current_time
         end
@@ -73,21 +73,21 @@ class DownloadZipWorker # Renamed class
     broadcast_completion
   end
 
-  def handle_download_error(error, user_message)
+  def handle_download_error(error, message_key)
     Rails.logger.error("DownloadZipWorker: Error downloading zip for Reservation #{@reservation.id}: #{error.message}\n#{error.backtrace.join("\n")}")
-    broadcast_error(user_message)
+    broadcast_error(message_key)
     FileUtils.rm_f(@tmp_path)
   end
 
   # Broadcast helpers now operate on @reservation implicitly
-  sig { params(progress: Integer, message: String).void }
-  def broadcast_progress(progress, message)
+  sig { params(progress: Integer).void }
+  def broadcast_progress(progress)
     progress_target_id = dom_id(@reservation, :zip_download_progress)
     BetaBroadcast.update(
       @reservation,
       target: progress_target_id,
       partial: "reservations/zip_download_progress_bar",
-      locals: { reservation: @reservation, progress: progress, message: message }
+      locals: { reservation: @reservation, progress: progress }
     )
   end
 
@@ -101,12 +101,12 @@ class DownloadZipWorker # Renamed class
     )
   end
 
-  sig { params(message: String).void }
-  def broadcast_error(message)
+  sig { params(message_key: String).void }
+  def broadcast_error(message_key)
     BetaBroadcast.update(
       @reservation,
       target: dom_id(@reservation, :zip_download_progress),
-      content: "<div class='text-danger'>Error: #{message}</div>"
+      content: "<div class='text-danger'>#{T.unsafe(ApplicationController).helpers.live_t("reservation_page.#{message_key}")}</div>"
     )
   end
 end

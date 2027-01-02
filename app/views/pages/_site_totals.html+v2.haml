@@ -2,12 +2,12 @@
   %table.v2-table
     %thead
       %tr
-        %th What
-        %th The numbers
+        %th= t(".what")
+        %th= t(".numbers")
     %tbody
       %tr
-        %td Total reservations
+        %td= t(".reservations")
         %td.font-mono= Statistic.total_reservations.to_i
       %tr
-        %td Total reservation time
-        %td.font-mono #{(Statistic.total_playtime_seconds / 3600.0).round} hours
+        %td= t(".reservation_time")
+        %td.font-mono= t(".hours", count: (Statistic.total_playtime_seconds / 3600.0).round)

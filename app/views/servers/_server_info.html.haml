@@ -10,7 +10,7 @@
     %td= statistic.number_of_players
     %td= statistic.fps
     %td.actions
-      #{server.inactive_minutes} minutes
+      #{pluralize(server.inactive_minutes, "minute")}
   - else
     - if reservation
       %td{colspan: 3} N/A

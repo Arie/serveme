@@ -15,7 +15,7 @@ class ReservationDecorator < Draper::Decorator
   sig { returns(String) }
   def flag
     abbreviation = server_location_flag
-    location_name = server_location
+    location_name = server_location_name
     h.tag.span "", class: "flags flags-#{abbreviation}", title: location_name
   end
 

@@ -1,0 +1,18 @@
+- content_for(:title) { "translations" }
+
+%h2 Translations: #{Locales::NAMES[@language]}
+
+%p
+  Change a text and save it. Keep parts like <code>%{count}</code> and <code>&lt;strong&gt;</code> as they are. Changes show up on the site after the next update.
+
+%p
+  - Locales::TRANSLATED.map(&:to_s).without(@language).each do |language|
+    = link_to Locales::NAMES[language], translations_path(language: language)
+  = link_to "Download changed texts", translations_path(language: @language, format: :csv), data: { turbo: false }
+
+%ul.nav.nav-pills.mb-3
+  - @sections.each do |section|
+    %li.nav-item= link_to (section == @language ? "General" : section.humanize), translations_path(language: @language, section: section), class: [ "nav-link", ("active" if section == @section) ]
+
+- @texts.each do |text|
+  = render "text", text: text, language: @language, saved: nil

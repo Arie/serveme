@@ -40,6 +40,7 @@ Serveme::Application.routes.draw do
   end
 
   resource :locale, only: :update
+  resources :translations, only: %i[index create]
 
   resources :cloud_reservations, only: %i[new create] do
     collection do

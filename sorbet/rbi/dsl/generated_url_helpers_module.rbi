@@ -679,6 +679,9 @@ module GeneratedUrlHelpersModule
   def tools_api_mcp_url(*args); end
 
   sig { params(args: T.untyped).returns(String) }
+  def translations_url(*args); end
+
+  sig { params(args: T.untyped).returns(String) }
   def turbo_recede_historical_location_url(*args); end
 
   sig { params(args: T.untyped).returns(String) }

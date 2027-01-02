@@ -1,0 +1,15 @@
+= turbo_frame_tag text.frame_id do
+  = form_with url: translations_path, class: "row mb-3" do |f|
+    = f.hidden_field :language, value: language, id: nil
+    = f.hidden_field :key, value: text.key, id: nil
+    .col-md-5
+      %div{lang: "en"}= text.english
+      %small.text-muted= text.key
+    .col-md-6
+      = f.text_area :value, value: text.value, id: "#{text.frame_id}_value", lang: language, rows: (text.value.length / 60) + 1, class: "form-control", required: true, aria: { label: text.key }
+      - if saved == false
+        %small.text-danger A text can't be empty
+      - elsif text.edit
+        %small.text-muted Changed by #{text.edit.user.nickname} on #{l(text.edit.created_at, format: :short)}, was: #{text.original}
+    .col-md-1
+      = f.submit "Save", class: "btn btn-primary"

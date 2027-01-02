@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2027_01_02_120000) do
+ActiveRecord::Schema[8.1].define(version: 2027_01_02_130000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "btree_gist"
   enable_extension "pg_catalog.plpgsql"
@@ -536,6 +536,18 @@ ActiveRecord::Schema[8.1].define(version: 2027_01_02_120000) do
     t.index ["search_name"], name: "index_tf_items_on_search_name", opclass: :gist_trgm_ops, using: :gist
   end
 
+  create_table "translation_edits", force: :cascade do |t|
+    t.datetime "created_at", null: false
+    t.string "key", null: false
+    t.string "locale", null: false
+    t.text "original", null: false
+    t.datetime "updated_at", null: false
+    t.bigint "user_id", null: false
+    t.text "value", null: false
+    t.index ["locale", "key"], name: "index_translation_edits_on_locale_and_key"
+    t.index ["user_id"], name: "index_translation_edits_on_user_id"
+  end
+
   create_table "users", force: :cascade do |t|
     t.text "api_key"
     t.datetime "created_at", precision: nil
@@ -612,4 +624,5 @@ ActiveRecord::Schema[8.1].define(version: 2027_01_02_120000) do
   add_foreign_key "file_upload_permissions", "users"
   add_foreign_key "mtr_runs", "mtr_traces"
   add_foreign_key "mtr_traces", "users"
+  add_foreign_key "translation_edits", "users"
 end

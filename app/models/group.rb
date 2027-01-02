@@ -12,6 +12,7 @@ class Group < ActiveRecord::Base
   TEAM_COMTRESS_GROUP = T.let(find_or_create_by(name: "Team Comtress"), Group)
   TRUSTED_API_GROUP = T.let(find_or_create_by(name: "Trusted API"), Group)
   CLOUD_GROUP = T.let(find_or_create_by(name: "Cloud"), Group)
+  LANGUAGE_REVIEWER_GROUP = T.let(find_or_create_by(name: "Language Reviewers"), Group)
 
   validates_presence_of :name
 
@@ -60,6 +61,11 @@ class Group < ActiveRecord::Base
   sig { returns(Group) }
   def self.cloud_group
     CLOUD_GROUP
+  end
+
+  sig { returns(Group) }
+  def self.language_reviewer_group
+    LANGUAGE_REVIEWER_GROUP
   end
 
   sig { params(user: User).returns(Group) }

@@ -103,6 +103,11 @@ class User < ActiveRecord::Base
   end
 
   sig { returns(T::Boolean) }
+  def language_reviewer?
+    @language_reviewer ||= group_ids.include?(Group.language_reviewer_group.id)
+  end
+
+  sig { returns(T::Boolean) }
   def trusted_api?
     @trusted_api ||= group_ids.include?(Group.trusted_api_group.id)
   end

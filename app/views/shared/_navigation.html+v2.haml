@@ -80,6 +80,9 @@
             ★ #{t(".premium")}
           = link_to t(".settings"), settings_path, class: "px-3 py-2 rounded-btn hover:text-ink hover:bg-white/5"
 
+        - if current_user&.language_reviewer?
+          = link_to "Translations", translations_path, class: "px-3 py-2 rounded-btn hover:text-ink hover:bg-white/5"
+
         - if current_user&.config_admin?
           .dropdown.relative
             %a{href: "#", data: { "bs-toggle" => "dropdown" }, class: "px-3 py-2 rounded-btn text-muted hover:text-ink hover:bg-white/5 cursor-pointer inline-flex items-center gap-1.5"}
@@ -93,6 +96,7 @@
               - if current_user.admin? || current_user.config_admin? || current_user.file_upload_permission.present?
                 = link_to "Upload file", upload_file_path, class: "dropdown-item"
               - if current_user.admin?
+                = link_to "Translations", translations_path, class: "dropdown-item"
                 = link_to "Launch Cloud Server", new_cloud_reservation_path, class: "dropdown-item"
                 = link_to "Docker Hosts", admin_docker_hosts_path, class: "dropdown-item"
                 - if SITE_HOST == "serveme.tf"

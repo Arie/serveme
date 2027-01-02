@@ -131,6 +131,12 @@
         - Locales::NAMES.except(Locales.current).each do |code, name|
           %li.nav-item= link_to name, locale_path(locale: code), data: { turbo_method: :put }, lang: code, class: "nav-link"
 
+      - if current_user&.language_reviewer?
+        %li.nav-item
+          = link_to translations_path, class: "nav-link", title: "Translations" do
+            %i.fa.fa-language
+            %span.nav-label Translations
+
       - if current_user && current_user.config_admin?
         %li.dropdown.nav-item
           %a.dropdown-toggle.nav-link{data: { "bs-toggle" => "dropdown" }, href: "#", title: "Admin"}
@@ -153,6 +159,9 @@
                 %i.fa.fa-file-o
                 Upload file
             - if current_user.admin?
+              = link_to translations_path, class: "dropdown-item" do
+                %i.fa.fa-language
+                Translations
               = link_to new_cloud_reservation_path, class: "dropdown-item" do
                 %i.fa.fa-cloud
                 Launch Cloud Server

@@ -22,7 +22,8 @@ describe Group do
         streamer_group: 'Streamers',
         trusted_api_group: 'Trusted API',
         team_comtress_group: 'Team Comtress',
-        cloud_group: 'Cloud'
+        cloud_group: 'Cloud',
+        language_reviewer_group: 'Language Reviewers'
       }.each do |method, expected_name|
         group = Group.public_send(method)
         expect(group).to be_a(Group)

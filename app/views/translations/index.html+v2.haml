@@ -1,0 +1,17 @@
+- content_for(:title) { "translations" }
+.flex.items-center.justify-between.gap-4.my-6
+  %h1.v2-page-title Translations: #{Locales::NAMES[@language]}
+  = link_to "Download changed texts", translations_path(language: @language, format: :csv), data: { turbo: false }, class: "v2-btn"
+
+%p.mb-4
+  Change a text and save it. Keep parts like <code>%{count}</code> and <code>&lt;strong&gt;</code> as they are. Changes show up on the site after the next update.
+
+.flex.flex-wrap.gap-2.mb-4
+  - Locales::TRANSLATED.map(&:to_s).without(@language).each do |language|
+    = link_to Locales::NAMES[language], translations_path(language: language), class: "v2-btn"
+  - @sections.each do |section|
+    = link_to (section == @language ? "General" : section.humanize), translations_path(language: @language, section: section), class: [ "v2-btn", ("v2-btn-primary" if section == @section) ]
+
+.v2-card
+  - @texts.each do |text|
+    = render "text", text: text, language: @language, saved: nil

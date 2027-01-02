@@ -8,6 +8,9 @@ en:
     maps:
       title: Map List
   shared:
+    translation_review:
+      text_html: "This site was translated automatically, so it may sound a bit off here and there. Would you like to review the translation? %{link}"
+      link: Let us know on our Discord!
     navigation:
       toggle: Toggle navigation
       switch_region: Switch region

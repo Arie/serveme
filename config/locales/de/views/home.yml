@@ -8,6 +8,9 @@ de:
     maps:
       title: Map-Liste
   shared:
+    translation_review:
+      text_html: "Diese Seite wurde automatisch übersetzt und klingt deshalb an manchen Stellen vielleicht etwas holprig. Hast du Lust, die Übersetzung zu überprüfen? %{link}"
+      link: Melde dich auf unserem Discord!
     navigation:
       toggle: Menü ein- und ausklappen
       switch_region: Region wechseln

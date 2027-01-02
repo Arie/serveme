@@ -55,4 +55,14 @@ describe "visitor language", type: :request do
     get "/faq", headers: { "Accept-Language" => "de" }
     expect(response.body).to include("&quot;live&quot;:")
   end
+
+  it "asks for reviewers on a translated home page in both designs" do
+    [ nil, "true" ].each do |v2|
+      cookies[:ui_v2] = v2
+      get "/", headers: { "Accept-Language" => "de" }
+      expect(response.body).to include("automatisch übersetzt")
+      get "/", headers: { "Accept-Language" => "en" }
+      expect(response.body).not_to include("translated automatically")
+    end
+  end
 end

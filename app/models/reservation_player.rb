@@ -194,17 +194,27 @@ class ReservationPlayer < ActiveRecord::Base
 
   sig { params(steam_uid: Integer).returns(T::Boolean) }
   def self.longtime_serveme_player?(steam_uid)
-    oldest_reservation_starts_at = joins(:reservation)
+    first_connected_at = first_connected_with_normal_ip_at(steam_uid)
+    return false unless first_connected_at
+
+    first_connected_at < 1.year.ago
+  end
+
+  # Kicked connections are saved too, so VPN and SDR rows can't count as history.
+  sig { params(steam_uid: Integer).returns(T.nilable(ActiveSupport::TimeWithZone)) }
+  def self.first_connected_with_normal_ip_at(steam_uid)
+    first_connects = joins(:reservation)
       .where(steam_uid: steam_uid)
+      .where.not(ip: nil)
+      .without_sdr_ip
+      .group(:ip)
       .minimum("reservations.starts_at")
 
-    return false unless oldest_reservation_starts_at
-
-    oldest_reservation_starts_at < 1.year.ago
+    first_connects.sort_by(&:last).find { |ip, _| !banned_ip?(ip) && !banned_asn_ip?(ip) }&.last
   end
 
   sig { params(steam_uid: Integer).returns(T::Boolean) }
-  def self.sdr_eligible_steam_profile?(steam_uid)
+  def self.anonymous_ip_allowed?(steam_uid)
     # A LAN install has no player history, and SDR is how remote friends join it.
     return true if LAN_MODE
     return true if longtime_serveme_player?(steam_uid)

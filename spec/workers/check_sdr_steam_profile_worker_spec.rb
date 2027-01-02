@@ -25,7 +25,7 @@ map     : koth_pro_viaduct_rc4
         allow(ReservationPlayer).to receive(:find_by).with(id: reservation_player.id).and_return(reservation_player)
         allow(reservation_player).to receive(:reservation).and_return(reservation)
         allow(reservation_player).to receive(:update).with(whitelisted: false).and_return(true)
-        allow(ReservationPlayer).to receive(:sdr_eligible_steam_profile?).with(steam_uid).and_return(false)
+        allow(ReservationPlayer).to receive(:anonymous_ip_allowed?).with(steam_uid).and_return(false)
         allow(reservation).to receive(:ended?).and_return(false)
 
         server_info = double(:server_info)
@@ -42,7 +42,7 @@ map     : koth_pro_viaduct_rc4
       it 'does not kick player with eligible Steam profile' do
         allow(ReservationPlayer).to receive(:find_by).with(id: reservation_player.id).and_return(reservation_player)
         allow(reservation_player).to receive(:reservation).and_return(reservation)
-        allow(ReservationPlayer).to receive(:sdr_eligible_steam_profile?).with(steam_uid).and_return(true)
+        allow(ReservationPlayer).to receive(:anonymous_ip_allowed?).with(steam_uid).and_return(true)
         allow(reservation).to receive(:ended?).and_return(false)
         expect(server).not_to receive(:rcon_exec)
 
@@ -52,7 +52,7 @@ map     : koth_pro_viaduct_rc4
       it 'does nothing if player is no longer connected' do
         allow(ReservationPlayer).to receive(:find_by).with(id: reservation_player.id).and_return(reservation_player)
         allow(reservation_player).to receive(:reservation).and_return(reservation)
-        allow(ReservationPlayer).to receive(:sdr_eligible_steam_profile?).with(steam_uid).and_return(false)
+        allow(ReservationPlayer).to receive(:anonymous_ip_allowed?).with(steam_uid).and_return(false)
         allow(reservation).to receive(:ended?).and_return(false)
 
         server_info = double(:server_info)
@@ -71,7 +71,7 @@ map     : koth_pro_viaduct_rc4
     context 'when reservation player does not exist' do
       it 'does nothing' do
         allow(ReservationPlayer).to receive(:find_by).with(id: 999999).and_return(nil)
-        expect(ReservationPlayer).not_to receive(:sdr_eligible_steam_profile?)
+        expect(ReservationPlayer).not_to receive(:anonymous_ip_allowed?)
 
         described_class.new.perform(999999)
       end
@@ -82,7 +82,7 @@ map     : koth_pro_viaduct_rc4
         allow(ReservationPlayer).to receive(:find_by).with(id: reservation_player.id).and_return(reservation_player)
         allow(reservation_player).to receive(:reservation).and_return(reservation)
         allow(reservation).to receive(:ended?).and_return(true)
-        expect(ReservationPlayer).not_to receive(:sdr_eligible_steam_profile?)
+        expect(ReservationPlayer).not_to receive(:anonymous_ip_allowed?)
         expect(server).not_to receive(:rcon_exec)
 
         described_class.new.perform(reservation_player.id)
@@ -93,7 +93,7 @@ map     : koth_pro_viaduct_rc4
       it 'logs warning but does not crash' do
         allow(ReservationPlayer).to receive(:find_by).with(id: reservation_player.id).and_return(reservation_player)
         allow(reservation_player).to receive(:reservation).and_return(reservation)
-        allow(ReservationPlayer).to receive(:sdr_eligible_steam_profile?).with(steam_uid).and_return(false)
+        allow(ReservationPlayer).to receive(:anonymous_ip_allowed?).with(steam_uid).and_return(false)
         allow(reservation).to receive(:ended?).and_return(false)
 
         server_info = double(:server_info)

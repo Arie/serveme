@@ -59,7 +59,7 @@ class ServerMetric
 
       uid3 = SteamCondenser::Community::SteamId.community_id_to_steam_id3(player.steam_uid.to_i)
       if banned_asn?(player)
-        server.rcon_exec "kickid #{player.user_id} [#{SITE_HOST}] Please play without VPN#{ReservationPlayer.permanent_ip_ban_clause(player.ip)}"
+        server.rcon_exec "kickid #{player.user_id} [#{SITE_HOST}] Please connect normally before joining with a VPN; addip 1 #{player.ip}"
         Rails.logger.info "Removed player on VPN with UID #{player.steam_uid}, IP #{player.ip}, name #{player.name}, from reservation #{T.must(current_reservation).id}"
       else
         ban_reason = banned_uid?(player) || banned_ip?(player)
@@ -85,7 +85,7 @@ class ServerMetric
 
         CheckSdrSteamProfileWorker.perform_async(rp.id)
 
-        unless ReservationPlayer.sdr_eligible_steam_profile?(player.steam_uid)
+        unless ReservationPlayer.anonymous_ip_allowed?(player.steam_uid)
           server.rcon_exec "kickid #{player.user_id} Please connect normally before joining with SDR; addip 1 #{player.ip}"
           Rails.logger.info "Kicked SDR player #{player.name} (#{player.steam_uid}) without normal IP history from reservation #{T.must(current_reservation).id}"
         end
@@ -141,7 +141,7 @@ class ServerMetric
 
   sig { params(player: RconStatusParser::Player).returns(T.nilable(T::Boolean)) }
   def banned_asn?(player)
-    ReservationPlayer.banned_asn_ip?(player.ip)
+    ReservationPlayer.banned_asn_ip?(player.ip) && !ReservationPlayer.anonymous_ip_allowed?(player.steam_uid)
   end
 
   sig { params(player: RconStatusParser::Player).returns(T.nilable(T.any(String, T::Boolean))) }

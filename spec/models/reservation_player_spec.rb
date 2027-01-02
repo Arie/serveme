@@ -196,6 +196,24 @@ describe ReservationPlayer do
       expect(described_class.longtime_serveme_player?(steam_uid)).to be false
     end
 
+    it 'ignores SDR, VPN and banned IPs' do
+      allow(described_class).to receive(:banned_asn_ip?).and_call_original
+      allow(described_class).to receive(:banned_asn_ip?).with('5.5.5.5').and_return(true)
+      old_reservation = create(:reservation)
+      old_reservation.update_column(:starts_at, 13.months.ago)
+      recent_reservation = create(:reservation)
+      recent_reservation.update_column(:starts_at, 6.months.ago)
+
+      %w[169.254.1.1 5.5.5.5 46.138.79.27].each do |ip|
+        create(:reservation_player, steam_uid: steam_uid, ip: ip, reservation: old_reservation)
+      end
+      expect(described_class.first_connected_with_normal_ip_at(steam_uid)).to be_nil
+
+      create(:reservation_player, steam_uid: steam_uid, ip: '1.128.0.1', reservation: recent_reservation)
+      expect(described_class.first_connected_with_normal_ip_at(steam_uid)).to be_within(1.second).of(recent_reservation.starts_at)
+      expect(described_class.longtime_serveme_player?(steam_uid)).to be false
+    end
+
     it 'uses oldest reservation date when player has multiple reservations' do
       old_reservation = create(:reservation)
       old_reservation.update_column(:starts_at, 13.months.ago)
@@ -247,28 +265,28 @@ describe ReservationPlayer do
     end
   end
 
-  context 'SDR eligibility' do
+  context 'anonymous IP (SDR and VPN) eligibility' do
     let(:steam_uid) { 76561198000000001 }
 
     it 'allows longtime players' do
       old_reservation = create(:reservation)
       old_reservation.update_column(:starts_at, 13.months.ago)
       create(:reservation_player, steam_uid: steam_uid, reservation: old_reservation)
-      expect(described_class.sdr_eligible_steam_profile?(steam_uid)).to be true
+      expect(described_class.anonymous_ip_allowed?(steam_uid)).to be true
     end
 
     it 'allows recent game server connections' do
       recent_reservation = create(:reservation)
       recent_reservation.update_column(:starts_at, 3.days.ago)
       create(:reservation_player, steam_uid: steam_uid, ip: '1.128.0.1', reservation: recent_reservation)
-      expect(described_class.sdr_eligible_steam_profile?(steam_uid)).to be true
+      expect(described_class.anonymous_ip_allowed?(steam_uid)).to be true
     end
 
     it 'allows recent website activity' do
-      expect(described_class.sdr_eligible_steam_profile?(steam_uid)).to be false
+      expect(described_class.anonymous_ip_allowed?(steam_uid)).to be false
 
       user = create(:user, uid: steam_uid.to_s, current_sign_in_ip: '1.128.0.1', updated_at: 3.days.ago)
-      expect(described_class.sdr_eligible_steam_profile?(steam_uid)).to be true
+      expect(described_class.anonymous_ip_allowed?(steam_uid)).to be true
     end
   end
 end

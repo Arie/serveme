@@ -35,9 +35,7 @@ class SdrController < ApplicationController
   def compute_eligibility_details
     steam_uid = current_user.uid.to_i
 
-    @first_played_at = ReservationPlayer.joins(:reservation)
-      .where(steam_uid: steam_uid)
-      .minimum("reservations.starts_at")
+    @first_played_at = ReservationPlayer.first_connected_with_normal_ip_at(steam_uid)
     @longtime_player = @first_played_at.present? && @first_played_at < 1.year.ago
 
     @connected_with_real_ip_recently = ReservationPlayer.has_connected_with_normal_ip_recently?(steam_uid)

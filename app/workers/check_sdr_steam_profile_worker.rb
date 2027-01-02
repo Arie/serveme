@@ -14,7 +14,7 @@ class CheckSdrSteamProfileWorker
     return unless reservation
     return if reservation.ended?
 
-    unless ReservationPlayer.sdr_eligible_steam_profile?(rp.steam_uid.to_i)
+    unless ReservationPlayer.anonymous_ip_allowed?(rp.steam_uid.to_i)
       server_info = reservation.server&.server_info
       return unless server_info
 

@@ -305,7 +305,7 @@ describe LogWorker do
     end
 
     it 'doesnt addip a banned player connecting over SDR' do
-      ReservationPlayer.should_receive(:sdr_eligible_steam_profile?).with(76561198113294936).at_least(:once).and_return(true)
+      ReservationPlayer.should_receive(:anonymous_ip_allowed?).with(76561198113294936).at_least(:once).and_return(true)
       ReservationPlayer.should_receive(:banned_uid?).with(76561198113294936).and_return("Cheating")
       server.should_receive(:rcon_exec).with('kickid 3 Cheating; banid 0 [U:1:153029208]')
       LogWorker.perform_async(connect_banned_uid_over_sdr)
@@ -351,10 +351,25 @@ describe LogWorker do
     end
 
     it 'kicks VPN players with clean message format' do
-      ReservationPlayer.should_receive(:banned_asn_ip?).with('109.81.174.1').and_return(true)
+      ReservationPlayer.should_receive(:banned_asn_ip?).with('109.81.174.1').at_least(:once).and_return(true)
       ReservationPlayer.should_receive(:whitelisted_uid?).with(76561197960278073).and_return(false)
-      server.should_receive(:rcon_exec).with('kickid 3 [localhost] Please play without VPN; addip 0 109.81.174.1')
+      server.should_receive(:rcon_exec).with('kickid 3 [localhost] Please connect normally before joining with a VPN; addip 1 109.81.174.1')
       LogWorker.perform_async(connect_banned_ip)
+    end
+
+    it 'allows VPN players with normal IP history' do
+      ReservationPlayer.should_receive(:banned_asn_ip?).with('1.128.0.1').at_least(:once).and_return(true)
+      ReservationPlayer.should_receive(:anonymous_ip_allowed?).and_return(true)
+      server.should_not_receive(:rcon_exec)
+      LogWorker.perform_async(connect_normal)
+    end
+
+    it 'still bans banned UIDs that are allowed to use a VPN' do
+      ReservationPlayer.should_receive(:banned_asn_ip?).with('1.128.0.1').at_least(:once).and_return(true)
+      ReservationPlayer.should_receive(:anonymous_ip_allowed?).with(76561198113294936).and_return(true)
+      ReservationPlayer.should_receive(:banned_uid?).with(76561198113294936).and_return("Cheating")
+      server.should_receive(:rcon_exec).with('kickid 3 Cheating; banid 0 [U:1:153029208]; addip 0 1.128.0.1')
+      LogWorker.perform_async(connect_banned_uid)
     end
 
     it 'doesnt ban others' do
@@ -376,7 +391,7 @@ describe LogWorker do
       ReservationPlayer.should_receive(:sdr_ip?).with('169.254.1.1').and_return(true)
       ReservationPlayer.should_receive(:whitelisted_uid?).with(76561197960365727).and_return(false)
       expect(CheckSdrSteamProfileWorker).to receive(:perform_async).with(kind_of(Integer))
-      ReservationPlayer.should_receive(:sdr_eligible_steam_profile?).with(76561197960365727).and_return(false)
+      ReservationPlayer.should_receive(:anonymous_ip_allowed?).with(76561197960365727).and_return(false)
       server.should_receive(:rcon_exec).with('kickid 3 Please connect normally before joining with SDR; addip 1 169.254.1.1')
       LogWorker.perform_async(connect_sdr_first_time)
     end

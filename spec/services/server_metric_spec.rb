@@ -67,14 +67,36 @@ Loaded plugins:
   end
 
   it 'kicks VPN players using numeric user ID' do
-    ReservationPlayer.should_receive(:banned_asn_ip?).with('1.128.0.1').twice.and_return(true)
+    ReservationPlayer.should_receive(:banned_asn_ip?).with('1.128.0.1').at_least(:twice).and_return(true)
     ReservationPlayer.should_receive(:whitelisted_uid?).with(76561198011511324).and_return(false)
-    server.should_receive(:rcon_exec).with('kickid 4 [localhost] Please play without VPN; addip 0 1.128.0.1')
+    server.should_receive(:rcon_exec).with('kickid 4 [localhost] Please connect normally before joining with a VPN; addip 1 1.128.0.1')
 
     ReservationPlayer.should_receive(:banned_asn_ip?).with('1.128.0.2').and_return(false)
     ReservationPlayer.should_receive(:whitelisted_uid?).with(76561198011189877).and_return(false)
 
     ServerMetric.new(server_info)
+  end
+
+  context 'when a player on a VPN has normal IP history' do
+    before do
+      allow(ReservationPlayer).to receive(:banned_asn_ip?).and_return(false)
+      allow(ReservationPlayer).to receive(:banned_asn_ip?).with('1.128.0.1').and_return(true)
+      allow(ReservationPlayer).to receive(:anonymous_ip_allowed?).with(76561198011511324).and_return(true)
+    end
+
+    it 'does not kick them' do
+      server.should_not_receive(:rcon_exec)
+
+      ServerMetric.new(server_info)
+    end
+
+    it 'still kicks them when their Steam ID is banned' do
+      allow(ReservationPlayer).to receive(:banned_uid?).and_return(nil)
+      allow(ReservationPlayer).to receive(:banned_uid?).with(76561198011511324).and_return('Cheating')
+      server.should_receive(:rcon_exec).with('kickid 4 Cheating; banid 0 [U:1:51245596]; addip 0 1.128.0.1')
+
+      ServerMetric.new(server_info)
+    end
   end
 
   it 'kicks banned players with proper command order and ban reason' do
@@ -130,7 +152,7 @@ players : 2 humans, 0 bots (25 max)
 
       # SDR player checks
       expect(CheckSdrSteamProfileWorker).to receive(:perform_async).with(kind_of(Integer))
-      ReservationPlayer.should_receive(:sdr_eligible_steam_profile?).with(sdr_steam_uid).and_return(false)
+      ReservationPlayer.should_receive(:anonymous_ip_allowed?).with(sdr_steam_uid).and_return(false)
       server.should_receive(:rcon_exec).with('kickid 3 Please connect normally before joining with SDR; addip 1 169.254.1.1')
 
       # Normal player should get firewall whitelisted
@@ -162,7 +184,7 @@ players : 2 humans, 0 bots (25 max)
 
       # SDR player checks
       expect(CheckSdrSteamProfileWorker).to receive(:perform_async).with(kind_of(Integer))
-      ReservationPlayer.should_receive(:sdr_eligible_steam_profile?).with(sdr_steam_uid).and_return(true)
+      ReservationPlayer.should_receive(:anonymous_ip_allowed?).with(sdr_steam_uid).and_return(true)
       server.should_not_receive(:rcon_exec).with(/kickid 3/)
 
       ServerMetric.new(server_info)

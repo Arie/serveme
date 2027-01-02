@@ -82,7 +82,7 @@ describe PlayerAnnouncementService do
       rp.update_column(:asn_number, banned_asn)
 
       result = described_class.build_info(steam_uid, ip)
-      expect(result).to include("VPN attempts: 1")
+      expect(result).to include("VPN connections: 1")
     end
 
     context "ETF2L league data (EU)" do

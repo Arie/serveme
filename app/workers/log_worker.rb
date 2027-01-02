@@ -149,7 +149,7 @@ class LogWorker
 
     CheckSdrSteamProfileWorker.perform_async(rp.id) if rp
 
-    return false if ReservationPlayer.sdr_eligible_steam_profile?(community_id)
+    return false if ReservationPlayer.anonymous_ip_allowed?(community_id)
 
     reservation&.server&.rcon_exec "kickid #{event.player.uid} Please connect normally before joining with SDR; addip 1 #{ip}"
     Rails.logger.info "Kicked SDR first-time player #{event.player.name} (#{community_id}) with IP #{ip} from reservation #{reservation_id}"
@@ -159,8 +159,9 @@ class LogWorker
   sig { params(community_id: Integer, ip: String, event: TF2LineParser::Events::Event).returns(T::Boolean) }
   def handle_banned_vpn_player(community_id, ip, event)
     return false unless ReservationPlayer.banned_asn_ip?(ip) && !ReservationPlayer.whitelisted_uid?(community_id)
+    return false if ReservationPlayer.anonymous_ip_allowed?(community_id)
 
-    reservation&.server&.rcon_exec "kickid #{event.player.uid} [#{SITE_HOST}] Please play without VPN#{ReservationPlayer.permanent_ip_ban_clause(ip)}"
+    reservation&.server&.rcon_exec "kickid #{event.player.uid} [#{SITE_HOST}] Please connect normally before joining with a VPN; addip 1 #{ip}"
     Rails.logger.info "Removed player on VPN with UID #{community_id}, IP #{event.message}, name #{event.player.name}, from reservation #{reservation_id}"
     true
   end

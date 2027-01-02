@@ -68,7 +68,7 @@ class PlayerAnnouncementService
 
     parts << "Games: #{game_count}" if game_count > 0
 
-    vpn_attempt_count = ReservationPlayer
+    vpn_connection_count = ReservationPlayer
       .joins(:reservation)
       .where(steam_uid: steam_uid)
       .where(asn_number: ReservationPlayer.banned_asns)
@@ -76,7 +76,7 @@ class PlayerAnnouncementService
       .without_sdr_ip
       .count
 
-    parts << "VPN attempts: #{vpn_attempt_count}" if vpn_attempt_count > 0
+    parts << "VPN connections: #{vpn_connection_count}" if vpn_connection_count > 0
 
     parts
   end

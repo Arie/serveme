@@ -171,6 +171,18 @@ describe MapUploadsController do
 
       expect(assigns(:map_upload).errors.full_messages.join).to include('name may only contain')
     end
+
+    it 'shows why the upload was refused in both designs' do
+      allow(ActiveStorage::Blob.service).to receive(:exist?).and_return(false)
+
+      [ nil, "true" ].each do |v2|
+        cookies[:ui_v2] = v2
+        post :create, params: { map_upload: { file: file_fixture_upload('cfg.zip', 'application/octet-stream') } }
+
+        expect(response).to have_http_status(:unprocessable_content)
+        expect(response.body).to include("not a map (bsp) file")
+      end
+    end
   end
 
   describe '#presigned_url' do

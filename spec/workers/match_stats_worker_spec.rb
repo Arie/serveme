@@ -4,7 +4,8 @@
 require 'spec_helper'
 
 describe MatchStatsWorker do
-  let(:reservation) { create :reservation }
+  # Parallel test processes share server_logs, so reservation ids must not overlap
+  let(:reservation) { create :reservation, id: 1_000_000 + Process.pid }
   let(:fixture_path) { Rails.root.join('spec', 'fixtures', 'logs', 'match.log').to_s }
   let(:log_dir) { Rails.root.join('server_logs', reservation.id.to_s) }
 
